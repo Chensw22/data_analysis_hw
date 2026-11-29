@@ -1,0 +1,1250 @@
+{
+  "primary": "two_fits_and_increment",
+  "reference": "Scored 82.464% coupled-service release, ref 59105828.",
+  "design": "Four views contribute logits on six shared hidden passenger types; three per transport outcome. Learn type scores directly by conditional outcome log loss. On entirely disjoint calibration bookings, learn each source weight from its type entropy, divergence from the other views, class agreement and observed source omission. Constant source weights form the same-support control. Swap the two support halves and average.",
+  "coverage": "All passengers, including solo orders. Missing neighboring information is explicit for solo bookings. No passenger name.",
+  "prior_work": "Earlier latent-class and dependency-tree mixtures maximize a generative manifest likelihood; previous two-view reliability learned which hard outcome to trust. Here supervision targets conditional outcome log likelihood, the gates act on shared subtype evidence before outcome marginalization, and two independent contexts must disagree with the incumbent.",
+  "limitation": "Subtype identities are unconstrained within the two transport outcomes and not interpreted causally. Repeated protocols share passenger labels and historical parent choices. Margin from the held-out foundation median is a proxy for incumbent confidence.",
+  "results": {
+    "random": {
+      "all_adaptive_dissent": {
+        "all": {
+          "fixed": 254,
+          "harmed": 472,
+          "net": -218,
+          "rows": 8532,
+          "parent_errors": 1419
+        },
+        "solo": {
+          "fixed": 140,
+          "harmed": 276,
+          "net": -136,
+          "rows": 4735,
+          "parent_errors": 860
+        },
+        "shared": {
+          "fixed": 203,
+          "harmed": 403,
+          "net": -200,
+          "rows": 8282,
+          "parent_errors": 1298
+        },
+        "hard": {
+          "fixed": 25,
+          "harmed": 58,
+          "net": -33,
+          "rows": 6988,
+          "parent_errors": 841
+        },
+        "persistent_solo": {
+          "fixed": 6,
+          "harmed": 20,
+          "net": -14,
+          "rows": 3256,
+          "parent_errors": 381
+        },
+        "new_orders": {
+          "fixed": 30,
+          "harmed": 62,
+          "net": -32,
+          "rows": 1033,
+          "parent_errors": 198
+        },
+        "old_unreached_and_current": {
+          "fixed": 9,
+          "harmed": 30,
+          "net": -21,
+          "rows": 5865,
+          "parent_errors": 594
+        },
+        "party": {
+          "fixed": 114,
+          "harmed": 196,
+          "net": -82,
+          "rows": 3797,
+          "parent_errors": 559
+        },
+        "hard_party": {
+          "fixed": 12,
+          "harmed": 22,
+          "net": -10,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 13,
+          "harmed": 36,
+          "net": -23,
+          "rows": 3821,
+          "parent_errors": 515
+        },
+        "net_per_fold": [
+          -30,
+          -20,
+          -34,
+          -39,
+          -17,
+          -15,
+          -24,
+          -39
+        ],
+        "test_changes": 396
+      },
+      "constant_dissent": {
+        "all": {
+          "fixed": 252,
+          "harmed": 468,
+          "net": -216,
+          "rows": 8532,
+          "parent_errors": 1419
+        },
+        "solo": {
+          "fixed": 142,
+          "harmed": 273,
+          "net": -131,
+          "rows": 4735,
+          "parent_errors": 860
+        },
+        "shared": {
+          "fixed": 204,
+          "harmed": 399,
+          "net": -195,
+          "rows": 8282,
+          "parent_errors": 1298
+        },
+        "hard": {
+          "fixed": 25,
+          "harmed": 60,
+          "net": -35,
+          "rows": 6988,
+          "parent_errors": 841
+        },
+        "persistent_solo": {
+          "fixed": 7,
+          "harmed": 19,
+          "net": -12,
+          "rows": 3256,
+          "parent_errors": 381
+        },
+        "new_orders": {
+          "fixed": 32,
+          "harmed": 63,
+          "net": -31,
+          "rows": 1033,
+          "parent_errors": 198
+        },
+        "old_unreached_and_current": {
+          "fixed": 11,
+          "harmed": 30,
+          "net": -19,
+          "rows": 5865,
+          "parent_errors": 594
+        },
+        "party": {
+          "fixed": 110,
+          "harmed": 195,
+          "net": -85,
+          "rows": 3797,
+          "parent_errors": 559
+        },
+        "hard_party": {
+          "fixed": 11,
+          "harmed": 24,
+          "net": -13,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 14,
+          "harmed": 36,
+          "net": -22,
+          "rows": 3821,
+          "parent_errors": 515
+        },
+        "net_per_fold": [
+          -29,
+          -22,
+          -36,
+          -36,
+          -16,
+          -14,
+          -21,
+          -42
+        ],
+        "test_changes": 404
+      },
+      "adaptive_crossing": {
+        "all": {
+          "fixed": 11,
+          "harmed": 22,
+          "net": -11,
+          "rows": 8532,
+          "parent_errors": 1419
+        },
+        "solo": {
+          "fixed": 6,
+          "harmed": 12,
+          "net": -6,
+          "rows": 4735,
+          "parent_errors": 860
+        },
+        "shared": {
+          "fixed": 8,
+          "harmed": 19,
+          "net": -11,
+          "rows": 8282,
+          "parent_errors": 1298
+        },
+        "hard": {
+          "fixed": 3,
+          "harmed": 6,
+          "net": -3,
+          "rows": 6988,
+          "parent_errors": 841
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 3,
+          "net": -3,
+          "rows": 3256,
+          "parent_errors": 381
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "rows": 1033,
+          "parent_errors": 198
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 4,
+          "net": -4,
+          "rows": 5865,
+          "parent_errors": 594
+        },
+        "party": {
+          "fixed": 5,
+          "harmed": 10,
+          "net": -5,
+          "rows": 3797,
+          "parent_errors": 559
+        },
+        "hard_party": {
+          "fixed": 2,
+          "harmed": 2,
+          "net": 0,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 1,
+          "harmed": 4,
+          "net": -3,
+          "rows": 3821,
+          "parent_errors": 515
+        },
+        "net_per_fold": [
+          -2,
+          2,
+          -1,
+          -4,
+          -2,
+          -1,
+          -4,
+          1
+        ],
+        "test_changes": 19
+      },
+      "both_direct": {
+        "all": {
+          "fixed": 160,
+          "harmed": 296,
+          "net": -136,
+          "rows": 8532,
+          "parent_errors": 1419
+        },
+        "solo": {
+          "fixed": 90,
+          "harmed": 173,
+          "net": -83,
+          "rows": 4735,
+          "parent_errors": 860
+        },
+        "shared": {
+          "fixed": 126,
+          "harmed": 252,
+          "net": -126,
+          "rows": 8282,
+          "parent_errors": 1298
+        },
+        "hard": {
+          "fixed": 14,
+          "harmed": 21,
+          "net": -7,
+          "rows": 6988,
+          "parent_errors": 841
+        },
+        "persistent_solo": {
+          "fixed": 3,
+          "harmed": 4,
+          "net": -1,
+          "rows": 3256,
+          "parent_errors": 381
+        },
+        "new_orders": {
+          "fixed": 19,
+          "harmed": 37,
+          "net": -18,
+          "rows": 1033,
+          "parent_errors": 198
+        },
+        "old_unreached_and_current": {
+          "fixed": 6,
+          "harmed": 9,
+          "net": -3,
+          "rows": 5865,
+          "parent_errors": 594
+        },
+        "party": {
+          "fixed": 70,
+          "harmed": 123,
+          "net": -53,
+          "rows": 3797,
+          "parent_errors": 559
+        },
+        "hard_party": {
+          "fixed": 6,
+          "harmed": 9,
+          "net": -3,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 8,
+          "harmed": 12,
+          "net": -4,
+          "rows": 3821,
+          "parent_errors": 515
+        },
+        "net_per_fold": [
+          -15,
+          -10,
+          -20,
+          -25,
+          -12,
+          -6,
+          -15,
+          -33
+        ],
+        "test_changes": 261
+      },
+      "increment": {
+        "all": {
+          "fixed": 19,
+          "harmed": 26,
+          "net": -7,
+          "rows": 8532,
+          "parent_errors": 1419
+        },
+        "solo": {
+          "fixed": 6,
+          "harmed": 12,
+          "net": -6,
+          "rows": 4735,
+          "parent_errors": 860
+        },
+        "shared": {
+          "fixed": 12,
+          "harmed": 15,
+          "net": -3,
+          "rows": 8282,
+          "parent_errors": 1298
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "rows": 6988,
+          "parent_errors": 841
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3256,
+          "parent_errors": 381
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 2,
+          "net": -1,
+          "rows": 1033,
+          "parent_errors": 198
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 5865,
+          "parent_errors": 594
+        },
+        "party": {
+          "fixed": 13,
+          "harmed": 14,
+          "net": -1,
+          "rows": 3797,
+          "parent_errors": 559
+        },
+        "hard_party": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "rows": 3821,
+          "parent_errors": 515
+        },
+        "net_per_fold": [
+          1,
+          1,
+          3,
+          -1,
+          -6,
+          -1,
+          -2,
+          -2
+        ],
+        "test_changes": 27
+      },
+      "two_fits_and_increment": {
+        "all": {
+          "fixed": 12,
+          "harmed": 15,
+          "net": -3,
+          "rows": 8532,
+          "parent_errors": 1419
+        },
+        "solo": {
+          "fixed": 2,
+          "harmed": 6,
+          "net": -4,
+          "rows": 4735,
+          "parent_errors": 860
+        },
+        "shared": {
+          "fixed": 8,
+          "harmed": 9,
+          "net": -1,
+          "rows": 8282,
+          "parent_errors": 1298
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 6988,
+          "parent_errors": 841
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3256,
+          "parent_errors": 381
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 2,
+          "net": -1,
+          "rows": 1033,
+          "parent_errors": 198
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 5865,
+          "parent_errors": 594
+        },
+        "party": {
+          "fixed": 10,
+          "harmed": 9,
+          "net": 1,
+          "rows": 3797,
+          "parent_errors": 559
+        },
+        "hard_party": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3821,
+          "parent_errors": 515
+        },
+        "net_per_fold": [
+          2,
+          -1,
+          2,
+          0,
+          -3,
+          1,
+          -2,
+          -2
+        ],
+        "test_changes": 20
+      },
+      "increment_vs_unweighted": {
+        "all": {
+          "fixed": 24,
+          "harmed": 20,
+          "net": 4,
+          "rows": 8532,
+          "parent_errors": 1419
+        },
+        "solo": {
+          "fixed": 9,
+          "harmed": 7,
+          "net": 2,
+          "rows": 4735,
+          "parent_errors": 860
+        },
+        "shared": {
+          "fixed": 15,
+          "harmed": 13,
+          "net": 2,
+          "rows": 8282,
+          "parent_errors": 1298
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 6988,
+          "parent_errors": 841
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3256,
+          "parent_errors": 381
+        },
+        "new_orders": {
+          "fixed": 2,
+          "harmed": 1,
+          "net": 1,
+          "rows": 1033,
+          "parent_errors": 198
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 5865,
+          "parent_errors": 594
+        },
+        "party": {
+          "fixed": 15,
+          "harmed": 13,
+          "net": 2,
+          "rows": 3797,
+          "parent_errors": 559
+        },
+        "hard_party": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3821,
+          "parent_errors": 515
+        },
+        "net_per_fold": [
+          1,
+          2,
+          -2,
+          0,
+          2,
+          3,
+          1,
+          -3
+        ],
+        "test_changes": 37
+      },
+      "fitted_weights_10th_50th_90th": [
+        [
+          0.6873037410837167,
+          0.7722827108673525,
+          0.7427246170389066,
+          0.3410484982038538
+        ],
+        [
+          0.8358456337831921,
+          0.866579811090685,
+          0.8653192880385752,
+          0.4653002530336079
+        ],
+        [
+          0.9632838435339763,
+          0.9678668417295211,
+          0.9948068718090205,
+          0.6028650207852175
+        ]
+      ],
+      "standalone_accuracy": [
+        0.8034050385367537,
+        0.8040952490509605,
+        0.8037501437938571
+      ],
+      "standalone_log_loss": [
+        0.4114475964762542,
+        0.40876497302809134,
+        0.40747137576005077
+      ],
+      "source_weight_crossings_vs_constant": {
+        "all_changed": 69,
+        "all_fixed": 33,
+        "hard_changed": 20,
+        "hard_newly_reverses_parent_wrong": 3,
+        "hard_newly_reverses_parent_correct": 6
+      }
+    },
+    "ordered": {
+      "all_adaptive_dissent": {
+        "all": {
+          "fixed": 272,
+          "harmed": 538,
+          "net": -266,
+          "rows": 8532,
+          "parent_errors": 1402
+        },
+        "solo": {
+          "fixed": 157,
+          "harmed": 318,
+          "net": -161,
+          "rows": 4735,
+          "parent_errors": 854
+        },
+        "shared": {
+          "fixed": 228,
+          "harmed": 461,
+          "net": -233,
+          "rows": 8273,
+          "parent_errors": 1291
+        },
+        "hard": {
+          "fixed": 50,
+          "harmed": 116,
+          "net": -66,
+          "rows": 6979,
+          "parent_errors": 838
+        },
+        "persistent_solo": {
+          "fixed": 13,
+          "harmed": 42,
+          "net": -29,
+          "rows": 3181,
+          "parent_errors": 363
+        },
+        "new_orders": {
+          "fixed": 40,
+          "harmed": 76,
+          "net": -36,
+          "rows": 1033,
+          "parent_errors": 194
+        },
+        "old_unreached_and_current": {
+          "fixed": 17,
+          "harmed": 64,
+          "net": -47,
+          "rows": 5767,
+          "parent_errors": 566
+        },
+        "party": {
+          "fixed": 115,
+          "harmed": 220,
+          "net": -105,
+          "rows": 3797,
+          "parent_errors": 548
+        },
+        "hard_party": {
+          "fixed": 21,
+          "harmed": 41,
+          "net": -20,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 29,
+          "harmed": 75,
+          "net": -46,
+          "rows": 3812,
+          "parent_errors": 512
+        },
+        "net_per_fold": [
+          -37,
+          -23,
+          -19,
+          -36,
+          -38,
+          -51,
+          -17,
+          -45
+        ],
+        "test_changes": 396
+      },
+      "constant_dissent": {
+        "all": {
+          "fixed": 274,
+          "harmed": 538,
+          "net": -264,
+          "rows": 8532,
+          "parent_errors": 1402
+        },
+        "solo": {
+          "fixed": 157,
+          "harmed": 322,
+          "net": -165,
+          "rows": 4735,
+          "parent_errors": 854
+        },
+        "shared": {
+          "fixed": 232,
+          "harmed": 463,
+          "net": -231,
+          "rows": 8273,
+          "parent_errors": 1291
+        },
+        "hard": {
+          "fixed": 52,
+          "harmed": 118,
+          "net": -66,
+          "rows": 6979,
+          "parent_errors": 838
+        },
+        "persistent_solo": {
+          "fixed": 13,
+          "harmed": 41,
+          "net": -28,
+          "rows": 3181,
+          "parent_errors": 363
+        },
+        "new_orders": {
+          "fixed": 40,
+          "harmed": 77,
+          "net": -37,
+          "rows": 1033,
+          "parent_errors": 194
+        },
+        "old_unreached_and_current": {
+          "fixed": 17,
+          "harmed": 60,
+          "net": -43,
+          "rows": 5767,
+          "parent_errors": 566
+        },
+        "party": {
+          "fixed": 117,
+          "harmed": 216,
+          "net": -99,
+          "rows": 3797,
+          "parent_errors": 548
+        },
+        "hard_party": {
+          "fixed": 21,
+          "harmed": 39,
+          "net": -18,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 31,
+          "harmed": 79,
+          "net": -48,
+          "rows": 3812,
+          "parent_errors": 512
+        },
+        "net_per_fold": [
+          -35,
+          -25,
+          -19,
+          -37,
+          -37,
+          -49,
+          -17,
+          -45
+        ],
+        "test_changes": 404
+      },
+      "adaptive_crossing": {
+        "all": {
+          "fixed": 7,
+          "harmed": 16,
+          "net": -9,
+          "rows": 8532,
+          "parent_errors": 1402
+        },
+        "solo": {
+          "fixed": 3,
+          "harmed": 6,
+          "net": -3,
+          "rows": 4735,
+          "parent_errors": 854
+        },
+        "shared": {
+          "fixed": 5,
+          "harmed": 13,
+          "net": -8,
+          "rows": 8273,
+          "parent_errors": 1291
+        },
+        "hard": {
+          "fixed": 1,
+          "harmed": 7,
+          "net": -6,
+          "rows": 6979,
+          "parent_errors": 838
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 2,
+          "net": -2,
+          "rows": 3181,
+          "parent_errors": 363
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "rows": 1033,
+          "parent_errors": 194
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 5,
+          "net": -5,
+          "rows": 5767,
+          "parent_errors": 566
+        },
+        "party": {
+          "fixed": 4,
+          "harmed": 10,
+          "net": -6,
+          "rows": 3797,
+          "parent_errors": 548
+        },
+        "hard_party": {
+          "fixed": 1,
+          "harmed": 5,
+          "net": -4,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 0,
+          "harmed": 2,
+          "net": -2,
+          "rows": 3812,
+          "parent_errors": 512
+        },
+        "net_per_fold": [
+          -1,
+          -1,
+          -2,
+          -2,
+          0,
+          0,
+          0,
+          -3
+        ],
+        "test_changes": 19
+      },
+      "both_direct": {
+        "all": {
+          "fixed": 173,
+          "harmed": 360,
+          "net": -187,
+          "rows": 8532,
+          "parent_errors": 1402
+        },
+        "solo": {
+          "fixed": 101,
+          "harmed": 211,
+          "net": -110,
+          "rows": 4735,
+          "parent_errors": 854
+        },
+        "shared": {
+          "fixed": 148,
+          "harmed": 308,
+          "net": -160,
+          "rows": 8273,
+          "parent_errors": 1291
+        },
+        "hard": {
+          "fixed": 27,
+          "harmed": 58,
+          "net": -31,
+          "rows": 6979,
+          "parent_errors": 838
+        },
+        "persistent_solo": {
+          "fixed": 7,
+          "harmed": 22,
+          "net": -15,
+          "rows": 3181,
+          "parent_errors": 363
+        },
+        "new_orders": {
+          "fixed": 30,
+          "harmed": 47,
+          "net": -17,
+          "rows": 1033,
+          "parent_errors": 194
+        },
+        "old_unreached_and_current": {
+          "fixed": 11,
+          "harmed": 31,
+          "net": -20,
+          "rows": 5767,
+          "parent_errors": 566
+        },
+        "party": {
+          "fixed": 72,
+          "harmed": 149,
+          "net": -77,
+          "rows": 3797,
+          "parent_errors": 548
+        },
+        "hard_party": {
+          "fixed": 11,
+          "harmed": 18,
+          "net": -7,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 16,
+          "harmed": 40,
+          "net": -24,
+          "rows": 3812,
+          "parent_errors": 512
+        },
+        "net_per_fold": [
+          -19,
+          -26,
+          -9,
+          -24,
+          -30,
+          -38,
+          -6,
+          -35
+        ],
+        "test_changes": 261
+      },
+      "increment": {
+        "all": {
+          "fixed": 21,
+          "harmed": 34,
+          "net": -13,
+          "rows": 8532,
+          "parent_errors": 1402
+        },
+        "solo": {
+          "fixed": 11,
+          "harmed": 18,
+          "net": -7,
+          "rows": 4735,
+          "parent_errors": 854
+        },
+        "shared": {
+          "fixed": 16,
+          "harmed": 17,
+          "net": -1,
+          "rows": 8273,
+          "parent_errors": 1291
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "rows": 6979,
+          "parent_errors": 838
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3181,
+          "parent_errors": 363
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 4,
+          "net": -4,
+          "rows": 1033,
+          "parent_errors": 194
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 5767,
+          "parent_errors": 566
+        },
+        "party": {
+          "fixed": 10,
+          "harmed": 16,
+          "net": -6,
+          "rows": 3797,
+          "parent_errors": 548
+        },
+        "hard_party": {
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3812,
+          "parent_errors": 512
+        },
+        "net_per_fold": [
+          -2,
+          -3,
+          0,
+          -5,
+          0,
+          -1,
+          2,
+          -4
+        ],
+        "test_changes": 27
+      },
+      "two_fits_and_increment": {
+        "all": {
+          "fixed": 14,
+          "harmed": 23,
+          "net": -9,
+          "rows": 8532,
+          "parent_errors": 1402
+        },
+        "solo": {
+          "fixed": 5,
+          "harmed": 11,
+          "net": -6,
+          "rows": 4735,
+          "parent_errors": 854
+        },
+        "shared": {
+          "fixed": 12,
+          "harmed": 12,
+          "net": 0,
+          "rows": 8273,
+          "parent_errors": 1291
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 6979,
+          "parent_errors": 838
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3181,
+          "parent_errors": 363
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 2,
+          "net": -2,
+          "rows": 1033,
+          "parent_errors": 194
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 5767,
+          "parent_errors": 566
+        },
+        "party": {
+          "fixed": 9,
+          "harmed": 12,
+          "net": -3,
+          "rows": 3797,
+          "parent_errors": 548
+        },
+        "hard_party": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3812,
+          "parent_errors": 512
+        },
+        "net_per_fold": [
+          0,
+          -3,
+          0,
+          -2,
+          -1,
+          -1,
+          2,
+          -4
+        ],
+        "test_changes": 20
+      },
+      "increment_vs_unweighted": {
+        "all": {
+          "fixed": 19,
+          "harmed": 34,
+          "net": -15,
+          "rows": 8532,
+          "parent_errors": 1402
+        },
+        "solo": {
+          "fixed": 4,
+          "harmed": 8,
+          "net": -4,
+          "rows": 4735,
+          "parent_errors": 854
+        },
+        "shared": {
+          "fixed": 16,
+          "harmed": 20,
+          "net": -4,
+          "rows": 8273,
+          "parent_errors": 1291
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 2,
+          "net": -2,
+          "rows": 6979,
+          "parent_errors": 838
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3181,
+          "parent_errors": 363
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 1,
+          "net": 0,
+          "rows": 1033,
+          "parent_errors": 194
+        },
+        "old_unreached_and_current": {
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "rows": 5767,
+          "parent_errors": 566
+        },
+        "party": {
+          "fixed": 15,
+          "harmed": 26,
+          "net": -11,
+          "rows": 3797,
+          "parent_errors": 548
+        },
+        "hard_party": {
+          "fixed": 0,
+          "harmed": 2,
+          "net": -2,
+          "rows": 3167,
+          "parent_errors": 326
+        },
+        "hard_solo": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "rows": 3812,
+          "parent_errors": 512
+        },
+        "net_per_fold": [
+          1,
+          -2,
+          -2,
+          -4,
+          -1,
+          -3,
+          1,
+          -5
+        ],
+        "test_changes": 37
+      },
+      "fitted_weights_10th_50th_90th": [
+        [
+          0.741349909467524,
+          0.7749486167753674,
+          0.7027051269681437,
+          0.30353813918146455
+        ],
+        [
+          0.8359095412033305,
+          0.8656060605729166,
+          0.850324530461772,
+          0.362862442469996
+        ],
+        [
+          0.9415428857972916,
+          0.9616487515770202,
+          0.9448187093202831,
+          0.44006553224470807
+        ]
+      ],
+      "standalone_accuracy": [
+        0.7955826527090762,
+        0.7996088807086161,
+        0.799493845622915
+      ],
+      "standalone_log_loss": [
+        0.42450967966250003,
+        0.41937993122375417,
+        0.4188874563773224
+      ],
+      "source_weight_crossings_vs_constant": {
+        "all_changed": 51,
+        "all_fixed": 25,
+        "hard_changed": 20,
+        "hard_newly_reverses_parent_wrong": 1,
+        "hard_newly_reverses_parent_correct": 7
+      }
+    }
+  }
+}
