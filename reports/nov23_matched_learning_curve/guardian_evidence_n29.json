@@ -1,0 +1,989 @@
+{
+  "observed_manifest": {
+    "observed_cabins": 9825,
+    "cabins_spanning_bookings": 0,
+    "missing_cabin": 299
+  },
+  "affected_population": {
+    "age_le_12": {
+      "training": 806,
+      "test": 351
+    },
+    "age_le_12_no_observed_adult": {
+      "training": 133,
+      "test": 73
+    },
+    "child_booking": {
+      "training": 2576,
+      "test": 1190
+    },
+    "different_probabilities_than_uniform": {
+      "training": 557,
+      "test": 320
+    }
+  },
+  "random": {
+    "population": {
+      "all": {
+        "rows": 8532,
+        "errors": 1414
+      },
+      "solo": {
+        "rows": 4735,
+        "errors": 858
+      },
+      "shared": {
+        "rows": 8270,
+        "errors": 1288
+      },
+      "hard": {
+        "rows": 6985,
+        "errors": 839
+      },
+      "persistent_solo": {
+        "rows": 3255,
+        "errors": 380
+      },
+      "new_orders": {
+        "rows": 1033,
+        "errors": 198
+      },
+      "tied": {
+        "rows": 8520,
+        "errors": 1407
+      },
+      "hard_tied": {
+        "rows": 6983,
+        "errors": 837
+      },
+      "original_144": {
+        "rows": 144,
+        "errors": 68
+      },
+      "children": {
+        "rows": 765,
+        "errors": 195
+      },
+      "children_no_known_adult": {
+        "rows": 127,
+        "errors": 36
+      },
+      "known_adult_present": {
+        "rows": 638,
+        "errors": 159
+      },
+      "dyads": {
+        "rows": 1652,
+        "errors": 208
+      },
+      "specific_link_available": {
+        "rows": 543,
+        "errors": 76
+      }
+    },
+    "policies": {
+      "ordinary": {
+        "all": {
+          "fixed": 236,
+          "harmed": 422
+        },
+        "solo": {
+          "fixed": 136,
+          "harmed": 257
+        },
+        "shared": {
+          "fixed": 171,
+          "harmed": 355
+        },
+        "hard": {
+          "fixed": 29,
+          "harmed": 57
+        },
+        "persistent_solo": {
+          "fixed": 3,
+          "harmed": 12
+        },
+        "new_orders": {
+          "fixed": 33,
+          "harmed": 60
+        },
+        "tied": {
+          "fixed": 231,
+          "harmed": 418
+        },
+        "hard_tied": {
+          "fixed": 29,
+          "harmed": 57
+        },
+        "original_144": {
+          "fixed": 11,
+          "harmed": 16
+        },
+        "children": {
+          "fixed": 31,
+          "harmed": 46
+        },
+        "children_no_known_adult": {
+          "fixed": 2,
+          "harmed": 7
+        },
+        "known_adult_present": {
+          "fixed": 29,
+          "harmed": 39
+        },
+        "dyads": {
+          "fixed": 35,
+          "harmed": 59
+        },
+        "specific_link_available": {
+          "fixed": 16,
+          "harmed": 33
+        },
+        "test": 303,
+        "test_tied": 300
+      },
+      "native_weighted": {
+        "all": {
+          "fixed": 239,
+          "harmed": 420
+        },
+        "solo": {
+          "fixed": 132,
+          "harmed": 248
+        },
+        "shared": {
+          "fixed": 173,
+          "harmed": 354
+        },
+        "hard": {
+          "fixed": 33,
+          "harmed": 52
+        },
+        "persistent_solo": {
+          "fixed": 2,
+          "harmed": 11
+        },
+        "new_orders": {
+          "fixed": 30,
+          "harmed": 60
+        },
+        "tied": {
+          "fixed": 235,
+          "harmed": 416
+        },
+        "hard_tied": {
+          "fixed": 33,
+          "harmed": 52
+        },
+        "original_144": {
+          "fixed": 14,
+          "harmed": 11
+        },
+        "children": {
+          "fixed": 35,
+          "harmed": 48
+        },
+        "children_no_known_adult": {
+          "fixed": 3,
+          "harmed": 9
+        },
+        "known_adult_present": {
+          "fixed": 32,
+          "harmed": 39
+        },
+        "dyads": {
+          "fixed": 33,
+          "harmed": 70
+        },
+        "specific_link_available": {
+          "fixed": 16,
+          "harmed": 25
+        },
+        "test": 343,
+        "test_tied": 338
+      },
+      "child_household_state": {
+        "all": {
+          "fixed": 19,
+          "harmed": 33
+        },
+        "solo": {
+          "fixed": 4,
+          "harmed": 1
+        },
+        "shared": {
+          "fixed": 11,
+          "harmed": 23
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 19,
+          "harmed": 33
+        },
+        "hard_tied": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "children": {
+          "fixed": 11,
+          "harmed": 21
+        },
+        "children_no_known_adult": {
+          "fixed": 2,
+          "harmed": 6
+        },
+        "known_adult_present": {
+          "fixed": 9,
+          "harmed": 15
+        },
+        "dyads": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "specific_link_available": {
+          "fixed": 1,
+          "harmed": 6
+        },
+        "test": 30,
+        "test_tied": 30
+      },
+      "adult_child_mean": {
+        "all": {
+          "fixed": 15,
+          "harmed": 21
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 9,
+          "harmed": 13
+        },
+        "hard": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 15,
+          "harmed": 21
+        },
+        "hard_tied": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "children": {
+          "fixed": 10,
+          "harmed": 11
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 10,
+          "harmed": 11
+        },
+        "dyads": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "specific_link_available": {
+          "fixed": 5,
+          "harmed": 4
+        },
+        "test": 16,
+        "test_tied": 16
+      },
+      "specific_link": {
+        "all": {
+          "fixed": 2,
+          "harmed": 8
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 1,
+          "harmed": 5
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 2,
+          "harmed": 8
+        },
+        "hard_tied": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "children": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "dyads": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "specific_link_available": {
+          "fixed": 2,
+          "harmed": 8
+        },
+        "test": 6,
+        "test_tied": 6
+      },
+      "placebo_confirmed_link": {
+        "all": {
+          "fixed": 2,
+          "harmed": 6
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 2,
+          "harmed": 6
+        },
+        "hard_tied": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "children": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "dyads": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "specific_link_available": {
+          "fixed": 2,
+          "harmed": 6
+        },
+        "test": 1,
+        "test_tied": 1
+      },
+      "any_linked_child_adult": {
+        "all": {
+          "fixed": 20,
+          "harmed": 23
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 16,
+          "harmed": 17
+        },
+        "hard": {
+          "fixed": 2,
+          "harmed": 3
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 20,
+          "harmed": 23
+        },
+        "hard_tied": {
+          "fixed": 2,
+          "harmed": 3
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "children": {
+          "fixed": 9,
+          "harmed": 11
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 9,
+          "harmed": 11
+        },
+        "dyads": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "specific_link_available": {
+          "fixed": 4,
+          "harmed": 7
+        },
+        "test": 21,
+        "test_tied": 21
+      }
+    }
+  },
+  "ordered": {
+    "population": {
+      "all": {
+        "rows": 8532,
+        "errors": 1400
+      },
+      "solo": {
+        "rows": 4735,
+        "errors": 851
+      },
+      "shared": {
+        "rows": 8264,
+        "errors": 1285
+      },
+      "hard": {
+        "rows": 6977,
+        "errors": 837
+      },
+      "persistent_solo": {
+        "rows": 3181,
+        "errors": 363
+      },
+      "new_orders": {
+        "rows": 1033,
+        "errors": 194
+      },
+      "tied": {
+        "rows": 8515,
+        "errors": 1390
+      },
+      "hard_tied": {
+        "rows": 6973,
+        "errors": 833
+      },
+      "original_144": {
+        "rows": 144,
+        "errors": 68
+      },
+      "children": {
+        "rows": 765,
+        "errors": 189
+      },
+      "children_no_known_adult": {
+        "rows": 127,
+        "errors": 37
+      },
+      "known_adult_present": {
+        "rows": 638,
+        "errors": 152
+      },
+      "dyads": {
+        "rows": 1652,
+        "errors": 210
+      },
+      "specific_link_available": {
+        "rows": 543,
+        "errors": 73
+      }
+    },
+    "policies": {
+      "ordinary": {
+        "all": {
+          "fixed": 260,
+          "harmed": 414
+        },
+        "solo": {
+          "fixed": 153,
+          "harmed": 261
+        },
+        "shared": {
+          "fixed": 208,
+          "harmed": 349
+        },
+        "hard": {
+          "fixed": 46,
+          "harmed": 68
+        },
+        "persistent_solo": {
+          "fixed": 2,
+          "harmed": 10
+        },
+        "new_orders": {
+          "fixed": 39,
+          "harmed": 59
+        },
+        "tied": {
+          "fixed": 256,
+          "harmed": 408
+        },
+        "hard_tied": {
+          "fixed": 46,
+          "harmed": 68
+        },
+        "original_144": {
+          "fixed": 17,
+          "harmed": 16
+        },
+        "children": {
+          "fixed": 33,
+          "harmed": 37
+        },
+        "children_no_known_adult": {
+          "fixed": 5,
+          "harmed": 4
+        },
+        "known_adult_present": {
+          "fixed": 28,
+          "harmed": 33
+        },
+        "dyads": {
+          "fixed": 35,
+          "harmed": 62
+        },
+        "specific_link_available": {
+          "fixed": 14,
+          "harmed": 24
+        },
+        "test": 303,
+        "test_tied": 300
+      },
+      "native_weighted": {
+        "all": {
+          "fixed": 260,
+          "harmed": 425
+        },
+        "solo": {
+          "fixed": 159,
+          "harmed": 273
+        },
+        "shared": {
+          "fixed": 207,
+          "harmed": 357
+        },
+        "hard": {
+          "fixed": 47,
+          "harmed": 65
+        },
+        "persistent_solo": {
+          "fixed": 4,
+          "harmed": 10
+        },
+        "new_orders": {
+          "fixed": 36,
+          "harmed": 65
+        },
+        "tied": {
+          "fixed": 256,
+          "harmed": 419
+        },
+        "hard_tied": {
+          "fixed": 47,
+          "harmed": 65
+        },
+        "original_144": {
+          "fixed": 17,
+          "harmed": 18
+        },
+        "children": {
+          "fixed": 34,
+          "harmed": 36
+        },
+        "children_no_known_adult": {
+          "fixed": 6,
+          "harmed": 6
+        },
+        "known_adult_present": {
+          "fixed": 28,
+          "harmed": 30
+        },
+        "dyads": {
+          "fixed": 31,
+          "harmed": 59
+        },
+        "specific_link_available": {
+          "fixed": 12,
+          "harmed": 26
+        },
+        "test": 343,
+        "test_tied": 338
+      },
+      "child_household_state": {
+        "all": {
+          "fixed": 14,
+          "harmed": 25
+        },
+        "solo": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "shared": {
+          "fixed": 10,
+          "harmed": 22
+        },
+        "hard": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "tied": {
+          "fixed": 14,
+          "harmed": 25
+        },
+        "hard_tied": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "children": {
+          "fixed": 8,
+          "harmed": 14
+        },
+        "children_no_known_adult": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "known_adult_present": {
+          "fixed": 7,
+          "harmed": 11
+        },
+        "dyads": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "specific_link_available": {
+          "fixed": 3,
+          "harmed": 9
+        },
+        "test": 30,
+        "test_tied": 30
+      },
+      "adult_child_mean": {
+        "all": {
+          "fixed": 11,
+          "harmed": 21
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 10,
+          "harmed": 14
+        },
+        "hard": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 11,
+          "harmed": 21
+        },
+        "hard_tied": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "original_144": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "children": {
+          "fixed": 7,
+          "harmed": 9
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 7,
+          "harmed": 9
+        },
+        "dyads": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "specific_link_available": {
+          "fixed": 1,
+          "harmed": 6
+        },
+        "test": 16,
+        "test_tied": 16
+      },
+      "specific_link": {
+        "all": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "hard_tied": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "children": {
+          "fixed": 2,
+          "harmed": 1
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 2,
+          "harmed": 1
+        },
+        "dyads": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "specific_link_available": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "test": 6,
+        "test_tied": 6
+      },
+      "placebo_confirmed_link": {
+        "all": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "hard": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "hard_tied": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "original_144": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "children": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "dyads": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "specific_link_available": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 1,
+        "test_tied": 1
+      },
+      "any_linked_child_adult": {
+        "all": {
+          "fixed": 15,
+          "harmed": 23
+        },
+        "solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "shared": {
+          "fixed": 14,
+          "harmed": 14
+        },
+        "hard": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "persistent_solo": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "tied": {
+          "fixed": 15,
+          "harmed": 23
+        },
+        "hard_tied": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "original_144": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "children": {
+          "fixed": 7,
+          "harmed": 12
+        },
+        "children_no_known_adult": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "known_adult_present": {
+          "fixed": 7,
+          "harmed": 12
+        },
+        "dyads": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "specific_link_available": {
+          "fixed": 3,
+          "harmed": 5
+        },
+        "test": 21,
+        "test_tied": 21
+      }
+    }
+  }
+}
