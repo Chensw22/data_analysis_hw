@@ -1,0 +1,2126 @@
+{
+  "primary": "added_by_synchronized_training_changes",
+  "models": [
+    "LightGBM fare features (archived)",
+    "ExtraTrees on passenger/booking features",
+    "ridge logistic regression on manifest and fixed nonlinear random features"
+  ],
+  "reference": "82.464% scored coupled-service parent; official submission predictions reproduced by its source reader.",
+  "protocol": "64 fits per architecture: leave one entire shuffled and one entire ordered outer booking block out; for each held passenger compare the eight paired inner deletions. Additional per-model fixed-seed fits use the exact same rows as the archived eight LightGBM refits. Score incumbent error only on disjoint calibration bookings within each outer fold. Test uses eight leave-one-block models per architecture.",
+  "controls": "Means only, within-method sensitivity, and joint synchronized changes. The permutation placebo preserves the complete set of eight predictions of each algorithm for each passenger and destroys synchronization between algorithms. Primary is new flips arising after adding synchronized features.",
+  "cautions": "Archives vary the LightGBM seed with the deletion; measured dispersion includes that contribution. The other two algorithms hold seeds fixed. Most training samples overlap across the eight deletion fits. Random and ordered assessments share the same 64 fits and passenger labels. Bookings are the unit of outer and inner exclusion.",
+  "results": {
+    "random": {
+      "rules": {
+        "means_error_head": {
+          "all": {
+            "fixed": 118,
+            "harmed": 171,
+            "net": -53
+          },
+          "solo": {
+            "fixed": 69,
+            "harmed": 91,
+            "net": -22
+          },
+          "shared": {
+            "fixed": 78,
+            "harmed": 132,
+            "net": -54
+          },
+          "hard": {
+            "fixed": 13,
+            "harmed": 16,
+            "net": -3
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 11,
+            "harmed": 15,
+            "net": -4
+          },
+          "previously_unreached": {
+            "fixed": 5,
+            "harmed": 8,
+            "net": -3
+          },
+          "unreached_solo": {
+            "fixed": 3,
+            "harmed": 3,
+            "net": 0
+          },
+          "unreached_party": {
+            "fixed": 2,
+            "harmed": 5,
+            "net": -3
+          },
+          "fold_net": [
+            -1,
+            -7,
+            -15,
+            1,
+            -8,
+            -12,
+            -2,
+            -9
+          ],
+          "test": 164
+        },
+        "within_error_head": {
+          "all": {
+            "fixed": 125,
+            "harmed": 171,
+            "net": -46
+          },
+          "solo": {
+            "fixed": 69,
+            "harmed": 102,
+            "net": -33
+          },
+          "shared": {
+            "fixed": 98,
+            "harmed": 138,
+            "net": -40
+          },
+          "hard": {
+            "fixed": 15,
+            "harmed": 25,
+            "net": -10
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 5,
+            "net": -4
+          },
+          "new_orders": {
+            "fixed": 13,
+            "harmed": 17,
+            "net": -4
+          },
+          "previously_unreached": {
+            "fixed": 7,
+            "harmed": 19,
+            "net": -12
+          },
+          "unreached_solo": {
+            "fixed": 5,
+            "harmed": 11,
+            "net": -6
+          },
+          "unreached_party": {
+            "fixed": 2,
+            "harmed": 8,
+            "net": -6
+          },
+          "fold_net": [
+            -9,
+            -5,
+            -17,
+            -5,
+            -8,
+            -4,
+            7,
+            -5
+          ],
+          "test": 167
+        },
+        "paired_error_head": {
+          "all": {
+            "fixed": 164,
+            "harmed": 218,
+            "net": -54
+          },
+          "solo": {
+            "fixed": 96,
+            "harmed": 133,
+            "net": -37
+          },
+          "shared": {
+            "fixed": 127,
+            "harmed": 183,
+            "net": -56
+          },
+          "hard": {
+            "fixed": 36,
+            "harmed": 54,
+            "net": -18
+          },
+          "persistent_solo": {
+            "fixed": 8,
+            "harmed": 18,
+            "net": -10
+          },
+          "new_orders": {
+            "fixed": 21,
+            "harmed": 25,
+            "net": -4
+          },
+          "previously_unreached": {
+            "fixed": 23,
+            "harmed": 39,
+            "net": -16
+          },
+          "unreached_solo": {
+            "fixed": 16,
+            "harmed": 26,
+            "net": -10
+          },
+          "unreached_party": {
+            "fixed": 7,
+            "harmed": 13,
+            "net": -6
+          },
+          "fold_net": [
+            -11,
+            0,
+            -15,
+            -6,
+            -15,
+            -3,
+            0,
+            -4
+          ],
+          "test": 232
+        },
+        "placebo_error_head": {
+          "all": {
+            "fixed": 172,
+            "harmed": 216,
+            "net": -44
+          },
+          "solo": {
+            "fixed": 105,
+            "harmed": 129,
+            "net": -24
+          },
+          "shared": {
+            "fixed": 133,
+            "harmed": 177,
+            "net": -44
+          },
+          "hard": {
+            "fixed": 31,
+            "harmed": 50,
+            "net": -19
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 18,
+            "net": -11
+          },
+          "new_orders": {
+            "fixed": 26,
+            "harmed": 28,
+            "net": -2
+          },
+          "previously_unreached": {
+            "fixed": 22,
+            "harmed": 38,
+            "net": -16
+          },
+          "unreached_solo": {
+            "fixed": 15,
+            "harmed": 24,
+            "net": -9
+          },
+          "unreached_party": {
+            "fixed": 7,
+            "harmed": 14,
+            "net": -7
+          },
+          "fold_net": [
+            -14,
+            -5,
+            -10,
+            -2,
+            -17,
+            1,
+            9,
+            -6
+          ],
+          "test": 201
+        },
+        "added_by_synchronized_training_changes": {
+          "all": {
+            "fixed": 65,
+            "harmed": 83,
+            "net": -18
+          },
+          "solo": {
+            "fixed": 42,
+            "harmed": 54,
+            "net": -12
+          },
+          "shared": {
+            "fixed": 52,
+            "harmed": 74,
+            "net": -22
+          },
+          "hard": {
+            "fixed": 24,
+            "harmed": 31,
+            "net": -7
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 13,
+            "net": -6
+          },
+          "new_orders": {
+            "fixed": 10,
+            "harmed": 12,
+            "net": -2
+          },
+          "previously_unreached": {
+            "fixed": 17,
+            "harmed": 21,
+            "net": -4
+          },
+          "unreached_solo": {
+            "fixed": 11,
+            "harmed": 15,
+            "net": -4
+          },
+          "unreached_party": {
+            "fixed": 6,
+            "harmed": 6,
+            "net": 0
+          },
+          "fold_net": [
+            -4,
+            5,
+            -1,
+            -4,
+            -7,
+            0,
+            -6,
+            -1
+          ],
+          "test": 101
+        },
+        "added_by_shuffled_deletion": {
+          "all": {
+            "fixed": 74,
+            "harmed": 83,
+            "net": -9
+          },
+          "solo": {
+            "fixed": 49,
+            "harmed": 55,
+            "net": -6
+          },
+          "shared": {
+            "fixed": 60,
+            "harmed": 69,
+            "net": -9
+          },
+          "hard": {
+            "fixed": 19,
+            "harmed": 29,
+            "net": -10
+          },
+          "persistent_solo": {
+            "fixed": 6,
+            "harmed": 15,
+            "net": -9
+          },
+          "new_orders": {
+            "fixed": 15,
+            "harmed": 15,
+            "net": 0
+          },
+          "previously_unreached": {
+            "fixed": 15,
+            "harmed": 23,
+            "net": -8
+          },
+          "unreached_solo": {
+            "fixed": 10,
+            "harmed": 16,
+            "net": -6
+          },
+          "unreached_party": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2
+          },
+          "fold_net": [
+            -9,
+            0,
+            6,
+            1,
+            -7,
+            1,
+            2,
+            -3
+          ],
+          "test": 86
+        },
+        "added_by_within_sensitivity": {
+          "all": {
+            "fixed": 60,
+            "harmed": 83,
+            "net": -23
+          },
+          "solo": {
+            "fixed": 34,
+            "harmed": 50,
+            "net": -16
+          },
+          "shared": {
+            "fixed": 51,
+            "harmed": 70,
+            "net": -19
+          },
+          "hard": {
+            "fixed": 9,
+            "harmed": 18,
+            "net": -9
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 5,
+            "net": -4
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 10,
+            "net": -4
+          },
+          "previously_unreached": {
+            "fixed": 7,
+            "harmed": 15,
+            "net": -8
+          },
+          "unreached_solo": {
+            "fixed": 5,
+            "harmed": 9,
+            "net": -4
+          },
+          "unreached_party": {
+            "fixed": 2,
+            "harmed": 6,
+            "net": -4
+          },
+          "fold_net": [
+            -5,
+            -2,
+            -5,
+            -7,
+            -3,
+            1,
+            0,
+            -2
+          ],
+          "test": 86
+        },
+        "stable_any": {
+          "all": {
+            "fixed": 313,
+            "harmed": 562,
+            "net": -249
+          },
+          "solo": {
+            "fixed": 193,
+            "harmed": 332,
+            "net": -139
+          },
+          "shared": {
+            "fixed": 250,
+            "harmed": 498,
+            "net": -248
+          },
+          "hard": {
+            "fixed": 49,
+            "harmed": 110,
+            "net": -61
+          },
+          "persistent_solo": {
+            "fixed": 15,
+            "harmed": 35,
+            "net": -20
+          },
+          "new_orders": {
+            "fixed": 49,
+            "harmed": 76,
+            "net": -27
+          },
+          "previously_unreached": {
+            "fixed": 34,
+            "harmed": 76,
+            "net": -42
+          },
+          "unreached_solo": {
+            "fixed": 17,
+            "harmed": 42,
+            "net": -25
+          },
+          "unreached_party": {
+            "fixed": 17,
+            "harmed": 34,
+            "net": -17
+          },
+          "fold_net": [
+            -32,
+            -26,
+            -31,
+            -28,
+            -24,
+            -43,
+            -26,
+            -39
+          ],
+          "test": 472
+        },
+        "stable_two": {
+          "all": {
+            "fixed": 70,
+            "harmed": 166,
+            "net": -96
+          },
+          "solo": {
+            "fixed": 46,
+            "harmed": 99,
+            "net": -53
+          },
+          "shared": {
+            "fixed": 52,
+            "harmed": 141,
+            "net": -89
+          },
+          "hard": {
+            "fixed": 1,
+            "harmed": 4,
+            "net": -3
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 10,
+            "harmed": 19,
+            "net": -9
+          },
+          "previously_unreached": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "unreached_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "unreached_party": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "fold_net": [
+            -7,
+            -12,
+            -15,
+            -8,
+            -12,
+            -13,
+            -8,
+            -21
+          ],
+          "test": 146
+        },
+        "unstable_only": {
+          "all": {
+            "fixed": 488,
+            "harmed": 877,
+            "net": -389
+          },
+          "solo": {
+            "fixed": 287,
+            "harmed": 496,
+            "net": -209
+          },
+          "shared": {
+            "fixed": 435,
+            "harmed": 817,
+            "net": -382
+          },
+          "hard": {
+            "fixed": 235,
+            "harmed": 508,
+            "net": -273
+          },
+          "persistent_solo": {
+            "fixed": 72,
+            "harmed": 181,
+            "net": -109
+          },
+          "new_orders": {
+            "fixed": 68,
+            "harmed": 117,
+            "net": -49
+          },
+          "previously_unreached": {
+            "fixed": 170,
+            "harmed": 409,
+            "net": -239
+          },
+          "unreached_solo": {
+            "fixed": 101,
+            "harmed": 232,
+            "net": -131
+          },
+          "unreached_party": {
+            "fixed": 69,
+            "harmed": 177,
+            "net": -108
+          },
+          "fold_net": [
+            -42,
+            -59,
+            -39,
+            -44,
+            -54,
+            -42,
+            -48,
+            -61
+          ],
+          "test": 697
+        },
+        "no_alternative_prediction": {
+          "all": {
+            "fixed": 618,
+            "harmed": 5674,
+            "net": -5056
+          },
+          "solo": {
+            "fixed": 380,
+            "harmed": 3047,
+            "net": -2667
+          },
+          "shared": {
+            "fixed": 613,
+            "harmed": 5669,
+            "net": -5056
+          },
+          "hard": {
+            "fixed": 557,
+            "harmed": 5529,
+            "net": -4972
+          },
+          "persistent_solo": {
+            "fixed": 294,
+            "harmed": 2659,
+            "net": -2365
+          },
+          "new_orders": {
+            "fixed": 81,
+            "harmed": 642,
+            "net": -561
+          },
+          "previously_unreached": {
+            "fixed": 516,
+            "harmed": 5302,
+            "net": -4786
+          },
+          "unreached_solo": {
+            "fixed": 320,
+            "harmed": 2826,
+            "net": -2506
+          },
+          "unreached_party": {
+            "fixed": 196,
+            "harmed": 2476,
+            "net": -2280
+          },
+          "fold_net": [
+            -630,
+            -621,
+            -692,
+            -618,
+            -661,
+            -573,
+            -641,
+            -620
+          ],
+          "test": 3108
+        },
+        "boost_stable": {
+          "all": {
+            "fixed": 67,
+            "harmed": 113,
+            "net": -46
+          },
+          "solo": {
+            "fixed": 41,
+            "harmed": 60,
+            "net": -19
+          },
+          "shared": {
+            "fixed": 45,
+            "harmed": 92,
+            "net": -47
+          },
+          "hard": {
+            "fixed": 1,
+            "harmed": 10,
+            "net": -9
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 12,
+            "harmed": 12,
+            "net": 0
+          },
+          "previously_unreached": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "unreached_solo": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "unreached_party": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "fold_net": [
+            -7,
+            -2,
+            -9,
+            0,
+            -4,
+            -9,
+            0,
+            -15
+          ],
+          "test": 86
+        },
+        "boost_variable": {
+          "all": {
+            "fixed": 350,
+            "harmed": 511,
+            "net": -161
+          },
+          "solo": {
+            "fixed": 217,
+            "harmed": 305,
+            "net": -88
+          },
+          "shared": {
+            "fixed": 280,
+            "harmed": 435,
+            "net": -155
+          },
+          "hard": {
+            "fixed": 99,
+            "harmed": 159,
+            "net": -60
+          },
+          "persistent_solo": {
+            "fixed": 17,
+            "harmed": 48,
+            "net": -31
+          },
+          "new_orders": {
+            "fixed": 51,
+            "harmed": 67,
+            "net": -16
+          },
+          "previously_unreached": {
+            "fixed": 57,
+            "harmed": 115,
+            "net": -58
+          },
+          "unreached_solo": {
+            "fixed": 36,
+            "harmed": 79,
+            "net": -43
+          },
+          "unreached_party": {
+            "fixed": 21,
+            "harmed": 36,
+            "net": -15
+          },
+          "fold_net": [
+            -19,
+            -38,
+            -8,
+            -31,
+            -27,
+            -25,
+            -4,
+            -9
+          ],
+          "test": 464
+        },
+        "extra_trees_stable": {
+          "all": {
+            "fixed": 128,
+            "harmed": 239,
+            "net": -111
+          },
+          "solo": {
+            "fixed": 85,
+            "harmed": 144,
+            "net": -59
+          },
+          "shared": {
+            "fixed": 99,
+            "harmed": 206,
+            "net": -107
+          },
+          "hard": {
+            "fixed": 11,
+            "harmed": 16,
+            "net": -5
+          },
+          "persistent_solo": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 19,
+            "harmed": 32,
+            "net": -13
+          },
+          "previously_unreached": {
+            "fixed": 7,
+            "harmed": 11,
+            "net": -4
+          },
+          "unreached_solo": {
+            "fixed": 4,
+            "harmed": 7,
+            "net": -3
+          },
+          "unreached_party": {
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1
+          },
+          "fold_net": [
+            -11,
+            -15,
+            -13,
+            -6,
+            -15,
+            -20,
+            -7,
+            -24
+          ],
+          "test": 202
+        },
+        "extra_trees_variable": {
+          "all": {
+            "fixed": 437,
+            "harmed": 681,
+            "net": -244
+          },
+          "solo": {
+            "fixed": 256,
+            "harmed": 405,
+            "net": -149
+          },
+          "shared": {
+            "fixed": 376,
+            "harmed": 623,
+            "net": -247
+          },
+          "hard": {
+            "fixed": 144,
+            "harmed": 272,
+            "net": -128
+          },
+          "persistent_solo": {
+            "fixed": 45,
+            "harmed": 110,
+            "net": -65
+          },
+          "new_orders": {
+            "fixed": 64,
+            "harmed": 95,
+            "net": -31
+          },
+          "previously_unreached": {
+            "fixed": 102,
+            "harmed": 217,
+            "net": -115
+          },
+          "unreached_solo": {
+            "fixed": 61,
+            "harmed": 133,
+            "net": -72
+          },
+          "unreached_party": {
+            "fixed": 41,
+            "harmed": 84,
+            "net": -43
+          },
+          "fold_net": [
+            -37,
+            -25,
+            -32,
+            -29,
+            -31,
+            -31,
+            -29,
+            -30
+          ],
+          "test": 585
+        },
+        "random_features_stable": {
+          "all": {
+            "fixed": 206,
+            "harmed": 399,
+            "net": -193
+          },
+          "solo": {
+            "fixed": 125,
+            "harmed": 239,
+            "net": -114
+          },
+          "shared": {
+            "fixed": 168,
+            "harmed": 358,
+            "net": -190
+          },
+          "hard": {
+            "fixed": 38,
+            "harmed": 88,
+            "net": -50
+          },
+          "persistent_solo": {
+            "fixed": 12,
+            "harmed": 29,
+            "net": -17
+          },
+          "new_orders": {
+            "fixed": 30,
+            "harmed": 53,
+            "net": -23
+          },
+          "previously_unreached": {
+            "fixed": 26,
+            "harmed": 63,
+            "net": -37
+          },
+          "unreached_solo": {
+            "fixed": 13,
+            "harmed": 34,
+            "net": -21
+          },
+          "unreached_party": {
+            "fixed": 13,
+            "harmed": 29,
+            "net": -16
+          },
+          "fold_net": [
+            -20,
+            -21,
+            -25,
+            -28,
+            -17,
+            -28,
+            -27,
+            -27
+          ],
+          "test": 341
+        },
+        "random_features_variable": {
+          "all": {
+            "fixed": 255,
+            "harmed": 505,
+            "net": -250
+          },
+          "solo": {
+            "fixed": 128,
+            "harmed": 263,
+            "net": -135
+          },
+          "shared": {
+            "fixed": 214,
+            "harmed": 461,
+            "net": -247
+          },
+          "hard": {
+            "fixed": 104,
+            "harmed": 272,
+            "net": -168
+          },
+          "persistent_solo": {
+            "fixed": 31,
+            "harmed": 89,
+            "net": -58
+          },
+          "new_orders": {
+            "fixed": 32,
+            "harmed": 67,
+            "net": -35
+          },
+          "previously_unreached": {
+            "fixed": 76,
+            "harmed": 218,
+            "net": -142
+          },
+          "unreached_solo": {
+            "fixed": 41,
+            "harmed": 116,
+            "net": -75
+          },
+          "unreached_party": {
+            "fixed": 35,
+            "harmed": 102,
+            "net": -67
+          },
+          "fold_net": [
+            -34,
+            -30,
+            -18,
+            -38,
+            -35,
+            -20,
+            -28,
+            -47
+          ],
+          "test": 372
+        }
+      },
+      "eligible": {
+        "all": [
+          8532,
+          1419
+        ],
+        "solo": [
+          4735,
+          860
+        ],
+        "shared": [
+          8282,
+          1298
+        ],
+        "hard": [
+          6988,
+          841
+        ],
+        "persistent_solo": [
+          3256,
+          381
+        ],
+        "new_orders": [
+          1033,
+          198
+        ],
+        "previously_unreached": [
+          6507,
+          720
+        ],
+        "unreached_solo": [
+          3538,
+          438
+        ],
+        "unreached_party": [
+          2969,
+          282
+        ]
+      },
+      "blind_error_log_loss_by_design": [
+        0.2837701949128377,
+        0.28128308448738837,
+        0.28213554877445607,
+        0.28232109563828084
+      ],
+      "ranking_unreached": {
+        "means": {
+          "top_decile_reviewed": 660,
+          "errors_in_top_decile": 242,
+          "auc": 0.8243251156807404
+        },
+        "within": {
+          "top_decile_reviewed": 660,
+          "errors_in_top_decile": 231,
+          "auc": 0.8236420713092565
+        },
+        "paired": {
+          "top_decile_reviewed": 660,
+          "errors_in_top_decile": 229,
+          "auc": 0.8219769406524202
+        },
+        "shuffled": {
+          "top_decile_reviewed": 660,
+          "errors_in_top_decile": 224,
+          "auc": 0.8215245377570416
+        }
+      }
+    },
+    "ordered": {
+      "rules": {
+        "means_error_head": {
+          "all": {
+            "fixed": 102,
+            "harmed": 147,
+            "net": -45
+          },
+          "solo": {
+            "fixed": 72,
+            "harmed": 85,
+            "net": -13
+          },
+          "shared": {
+            "fixed": 79,
+            "harmed": 116,
+            "net": -37
+          },
+          "hard": {
+            "fixed": 10,
+            "harmed": 6,
+            "net": 4
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 0,
+            "net": 2
+          },
+          "new_orders": {
+            "fixed": 21,
+            "harmed": 14,
+            "net": 7
+          },
+          "previously_unreached": {
+            "fixed": 5,
+            "harmed": 4,
+            "net": 1
+          },
+          "unreached_solo": {
+            "fixed": 5,
+            "harmed": 3,
+            "net": 2
+          },
+          "unreached_party": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "fold_net": [
+            -11,
+            -6,
+            -3,
+            -7,
+            -11,
+            -8,
+            4,
+            -3
+          ],
+          "test": 141
+        },
+        "within_error_head": {
+          "all": {
+            "fixed": 92,
+            "harmed": 175,
+            "net": -83
+          },
+          "solo": {
+            "fixed": 61,
+            "harmed": 98,
+            "net": -37
+          },
+          "shared": {
+            "fixed": 73,
+            "harmed": 147,
+            "net": -74
+          },
+          "hard": {
+            "fixed": 15,
+            "harmed": 38,
+            "net": -23
+          },
+          "persistent_solo": {
+            "fixed": 3,
+            "harmed": 11,
+            "net": -8
+          },
+          "new_orders": {
+            "fixed": 15,
+            "harmed": 14,
+            "net": 1
+          },
+          "previously_unreached": {
+            "fixed": 9,
+            "harmed": 25,
+            "net": -16
+          },
+          "unreached_solo": {
+            "fixed": 6,
+            "harmed": 13,
+            "net": -7
+          },
+          "unreached_party": {
+            "fixed": 3,
+            "harmed": 12,
+            "net": -9
+          },
+          "fold_net": [
+            -16,
+            -15,
+            -14,
+            -10,
+            -7,
+            -5,
+            -11,
+            -5
+          ],
+          "test": 148
+        },
+        "paired_error_head": {
+          "all": {
+            "fixed": 142,
+            "harmed": 229,
+            "net": -87
+          },
+          "solo": {
+            "fixed": 95,
+            "harmed": 130,
+            "net": -35
+          },
+          "shared": {
+            "fixed": 117,
+            "harmed": 196,
+            "net": -79
+          },
+          "hard": {
+            "fixed": 26,
+            "harmed": 50,
+            "net": -24
+          },
+          "persistent_solo": {
+            "fixed": 4,
+            "harmed": 11,
+            "net": -7
+          },
+          "new_orders": {
+            "fixed": 21,
+            "harmed": 19,
+            "net": 2
+          },
+          "previously_unreached": {
+            "fixed": 14,
+            "harmed": 31,
+            "net": -17
+          },
+          "unreached_solo": {
+            "fixed": 10,
+            "harmed": 15,
+            "net": -5
+          },
+          "unreached_party": {
+            "fixed": 4,
+            "harmed": 16,
+            "net": -12
+          },
+          "fold_net": [
+            -17,
+            -19,
+            -6,
+            -13,
+            -9,
+            -1,
+            -4,
+            -18
+          ],
+          "test": 201
+        },
+        "placebo_error_head": {
+          "all": {
+            "fixed": 125,
+            "harmed": 224,
+            "net": -99
+          },
+          "solo": {
+            "fixed": 82,
+            "harmed": 123,
+            "net": -41
+          },
+          "shared": {
+            "fixed": 105,
+            "harmed": 189,
+            "net": -84
+          },
+          "hard": {
+            "fixed": 32,
+            "harmed": 56,
+            "net": -24
+          },
+          "persistent_solo": {
+            "fixed": 8,
+            "harmed": 12,
+            "net": -4
+          },
+          "new_orders": {
+            "fixed": 22,
+            "harmed": 21,
+            "net": 1
+          },
+          "previously_unreached": {
+            "fixed": 22,
+            "harmed": 34,
+            "net": -12
+          },
+          "unreached_solo": {
+            "fixed": 16,
+            "harmed": 17,
+            "net": -1
+          },
+          "unreached_party": {
+            "fixed": 6,
+            "harmed": 17,
+            "net": -11
+          },
+          "fold_net": [
+            -20,
+            -10,
+            -18,
+            -12,
+            -13,
+            -3,
+            -7,
+            -16
+          ],
+          "test": 197
+        },
+        "added_by_synchronized_training_changes": {
+          "all": {
+            "fixed": 65,
+            "harmed": 85,
+            "net": -20
+          },
+          "solo": {
+            "fixed": 43,
+            "harmed": 53,
+            "net": -10
+          },
+          "shared": {
+            "fixed": 57,
+            "harmed": 75,
+            "net": -18
+          },
+          "hard": {
+            "fixed": 14,
+            "harmed": 17,
+            "net": -3
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 3,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 7,
+            "harmed": 9,
+            "net": -2
+          },
+          "previously_unreached": {
+            "fixed": 8,
+            "harmed": 10,
+            "net": -2
+          },
+          "unreached_solo": {
+            "fixed": 5,
+            "harmed": 5,
+            "net": 0
+          },
+          "unreached_party": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "fold_net": [
+            1,
+            -9,
+            0,
+            -6,
+            -1,
+            3,
+            5,
+            -13
+          ],
+          "test": 82
+        },
+        "added_by_shuffled_deletion": {
+          "all": {
+            "fixed": 54,
+            "harmed": 90,
+            "net": -36
+          },
+          "solo": {
+            "fixed": 37,
+            "harmed": 56,
+            "net": -19
+          },
+          "shared": {
+            "fixed": 50,
+            "harmed": 78,
+            "net": -28
+          },
+          "hard": {
+            "fixed": 23,
+            "harmed": 27,
+            "net": -4
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 7,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 9,
+            "harmed": 12,
+            "net": -3
+          },
+          "previously_unreached": {
+            "fixed": 18,
+            "harmed": 17,
+            "net": 1
+          },
+          "unreached_solo": {
+            "fixed": 13,
+            "harmed": 10,
+            "net": 3
+          },
+          "unreached_party": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2
+          },
+          "fold_net": [
+            -8,
+            0,
+            -7,
+            -5,
+            -6,
+            0,
+            1,
+            -11
+          ],
+          "test": 82
+        },
+        "added_by_within_sensitivity": {
+          "all": {
+            "fixed": 49,
+            "harmed": 101,
+            "net": -52
+          },
+          "solo": {
+            "fixed": 31,
+            "harmed": 58,
+            "net": -27
+          },
+          "shared": {
+            "fixed": 42,
+            "harmed": 91,
+            "net": -49
+          },
+          "hard": {
+            "fixed": 13,
+            "harmed": 36,
+            "net": -23
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 11,
+            "net": -9
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 10,
+            "net": -4
+          },
+          "previously_unreached": {
+            "fixed": 7,
+            "harmed": 25,
+            "net": -18
+          },
+          "unreached_solo": {
+            "fixed": 4,
+            "harmed": 13,
+            "net": -9
+          },
+          "unreached_party": {
+            "fixed": 3,
+            "harmed": 12,
+            "net": -9
+          },
+          "fold_net": [
+            -11,
+            -8,
+            -11,
+            -4,
+            -1,
+            -2,
+            -13,
+            -2
+          ],
+          "test": 84
+        },
+        "stable_any": {
+          "all": {
+            "fixed": 346,
+            "harmed": 615,
+            "net": -269
+          },
+          "solo": {
+            "fixed": 207,
+            "harmed": 370,
+            "net": -163
+          },
+          "shared": {
+            "fixed": 297,
+            "harmed": 540,
+            "net": -243
+          },
+          "hard": {
+            "fixed": 80,
+            "harmed": 142,
+            "net": -62
+          },
+          "persistent_solo": {
+            "fixed": 19,
+            "harmed": 42,
+            "net": -23
+          },
+          "new_orders": {
+            "fixed": 51,
+            "harmed": 81,
+            "net": -30
+          },
+          "previously_unreached": {
+            "fixed": 47,
+            "harmed": 83,
+            "net": -36
+          },
+          "unreached_solo": {
+            "fixed": 28,
+            "harmed": 45,
+            "net": -17
+          },
+          "unreached_party": {
+            "fixed": 19,
+            "harmed": 38,
+            "net": -19
+          },
+          "fold_net": [
+            -36,
+            -34,
+            -25,
+            -36,
+            -33,
+            -50,
+            -20,
+            -35
+          ],
+          "test": 501
+        },
+        "stable_two": {
+          "all": {
+            "fixed": 109,
+            "harmed": 222,
+            "net": -113
+          },
+          "solo": {
+            "fixed": 65,
+            "harmed": 137,
+            "net": -72
+          },
+          "shared": {
+            "fixed": 88,
+            "harmed": 186,
+            "net": -98
+          },
+          "hard": {
+            "fixed": 5,
+            "harmed": 9,
+            "net": -4
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 4,
+            "net": -3
+          },
+          "new_orders": {
+            "fixed": 18,
+            "harmed": 30,
+            "net": -12
+          },
+          "previously_unreached": {
+            "fixed": 2,
+            "harmed": 2,
+            "net": 0
+          },
+          "unreached_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "unreached_party": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "fold_net": [
+            -10,
+            -19,
+            -5,
+            -11,
+            -23,
+            -24,
+            -6,
+            -15
+          ],
+          "test": 151
+        },
+        "unstable_only": {
+          "all": {
+            "fixed": 440,
+            "harmed": 881,
+            "net": -441
+          },
+          "solo": {
+            "fixed": 276,
+            "harmed": 487,
+            "net": -211
+          },
+          "shared": {
+            "fixed": 392,
+            "harmed": 826,
+            "net": -434
+          },
+          "hard": {
+            "fixed": 223,
+            "harmed": 530,
+            "net": -307
+          },
+          "persistent_solo": {
+            "fixed": 69,
+            "harmed": 170,
+            "net": -101
+          },
+          "new_orders": {
+            "fixed": 66,
+            "harmed": 120,
+            "net": -54
+          },
+          "previously_unreached": {
+            "fixed": 158,
+            "harmed": 411,
+            "net": -253
+          },
+          "unreached_solo": {
+            "fixed": 98,
+            "harmed": 215,
+            "net": -117
+          },
+          "unreached_party": {
+            "fixed": 60,
+            "harmed": 196,
+            "net": -136
+          },
+          "fold_net": [
+            -45,
+            -49,
+            -65,
+            -54,
+            -65,
+            -69,
+            -40,
+            -54
+          ],
+          "test": 640
+        },
+        "no_alternative_prediction": {
+          "all": {
+            "fixed": 616,
+            "harmed": 5634,
+            "net": -5018
+          },
+          "solo": {
+            "fixed": 371,
+            "harmed": 3024,
+            "net": -2653
+          },
+          "shared": {
+            "fixed": 602,
+            "harmed": 5616,
+            "net": -5014
+          },
+          "hard": {
+            "fixed": 535,
+            "harmed": 5469,
+            "net": -4934
+          },
+          "persistent_solo": {
+            "fixed": 275,
+            "harmed": 2606,
+            "net": -2331
+          },
+          "new_orders": {
+            "fixed": 77,
+            "harmed": 638,
+            "net": -561
+          },
+          "previously_unreached": {
+            "fixed": 500,
+            "harmed": 5267,
+            "net": -4767
+          },
+          "unreached_solo": {
+            "fixed": 303,
+            "harmed": 2815,
+            "net": -2512
+          },
+          "unreached_party": {
+            "fixed": 197,
+            "harmed": 2452,
+            "net": -2255
+          },
+          "fold_net": [
+            -621,
+            -541,
+            -579,
+            -658,
+            -664,
+            -707,
+            -619,
+            -629
+          ],
+          "test": 3136
+        },
+        "boost_stable": {
+          "all": {
+            "fixed": 79,
+            "harmed": 143,
+            "net": -64
+          },
+          "solo": {
+            "fixed": 48,
+            "harmed": 84,
+            "net": -36
+          },
+          "shared": {
+            "fixed": 62,
+            "harmed": 108,
+            "net": -46
+          },
+          "hard": {
+            "fixed": 5,
+            "harmed": 14,
+            "net": -9
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 13,
+            "harmed": 14,
+            "net": -1
+          },
+          "previously_unreached": {
+            "fixed": 1,
+            "harmed": 5,
+            "net": -4
+          },
+          "unreached_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "unreached_party": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "fold_net": [
+            -12,
+            -10,
+            -9,
+            -13,
+            -5,
+            -7,
+            -1,
+            -7
+          ],
+          "test": 78
+        },
+        "boost_variable": {
+          "all": {
+            "fixed": 338,
+            "harmed": 523,
+            "net": -185
+          },
+          "solo": {
+            "fixed": 219,
+            "harmed": 305,
+            "net": -86
+          },
+          "shared": {
+            "fixed": 282,
+            "harmed": 456,
+            "net": -174
+          },
+          "hard": {
+            "fixed": 114,
+            "harmed": 185,
+            "net": -71
+          },
+          "persistent_solo": {
+            "fixed": 19,
+            "harmed": 45,
+            "net": -26
+          },
+          "new_orders": {
+            "fixed": 56,
+            "harmed": 68,
+            "net": -12
+          },
+          "previously_unreached": {
+            "fixed": 65,
+            "harmed": 116,
+            "net": -51
+          },
+          "unreached_solo": {
+            "fixed": 42,
+            "harmed": 64,
+            "net": -22
+          },
+          "unreached_party": {
+            "fixed": 23,
+            "harmed": 52,
+            "net": -29
+          },
+          "fold_net": [
+            -34,
+            -8,
+            -4,
+            -25,
+            -23,
+            -40,
+            -14,
+            -37
+          ],
+          "test": 474
+        },
+        "extra_trees_stable": {
+          "all": {
+            "fixed": 152,
+            "harmed": 276,
+            "net": -124
+          },
+          "solo": {
+            "fixed": 88,
+            "harmed": 171,
+            "net": -83
+          },
+          "shared": {
+            "fixed": 126,
+            "harmed": 241,
+            "net": -115
+          },
+          "hard": {
+            "fixed": 17,
+            "harmed": 22,
+            "net": -5
+          },
+          "persistent_solo": {
+            "fixed": 3,
+            "harmed": 9,
+            "net": -6
+          },
+          "new_orders": {
+            "fixed": 23,
+            "harmed": 37,
+            "net": -14
+          },
+          "previously_unreached": {
+            "fixed": 10,
+            "harmed": 7,
+            "net": 3
+          },
+          "unreached_solo": {
+            "fixed": 6,
+            "harmed": 4,
+            "net": 2
+          },
+          "unreached_party": {
+            "fixed": 4,
+            "harmed": 3,
+            "net": 1
+          },
+          "fold_net": [
+            -8,
+            -23,
+            -6,
+            -13,
+            -21,
+            -23,
+            -14,
+            -16
+          ],
+          "test": 215
+        },
+        "extra_trees_variable": {
+          "all": {
+            "fixed": 394,
+            "harmed": 640,
+            "net": -246
+          },
+          "solo": {
+            "fixed": 252,
+            "harmed": 374,
+            "net": -122
+          },
+          "shared": {
+            "fixed": 348,
+            "harmed": 595,
+            "net": -247
+          },
+          "hard": {
+            "fixed": 149,
+            "harmed": 282,
+            "net": -133
+          },
+          "persistent_solo": {
+            "fixed": 41,
+            "harmed": 96,
+            "net": -55
+          },
+          "new_orders": {
+            "fixed": 57,
+            "harmed": 87,
+            "net": -30
+          },
+          "previously_unreached": {
+            "fixed": 103,
+            "harmed": 213,
+            "net": -110
+          },
+          "unreached_solo": {
+            "fixed": 61,
+            "harmed": 121,
+            "net": -60
+          },
+          "unreached_party": {
+            "fixed": 42,
+            "harmed": 92,
+            "net": -50
+          },
+          "fold_net": [
+            -27,
+            -14,
+            -46,
+            -23,
+            -43,
+            -38,
+            -28,
+            -27
+          ],
+          "test": 543
+        },
+        "random_features_stable": {
+          "all": {
+            "fixed": 250,
+            "harmed": 453,
+            "net": -203
+          },
+          "solo": {
+            "fixed": 150,
+            "harmed": 274,
+            "net": -124
+          },
+          "shared": {
+            "fixed": 216,
+            "harmed": 401,
+            "net": -185
+          },
+          "hard": {
+            "fixed": 63,
+            "harmed": 115,
+            "net": -52
+          },
+          "persistent_solo": {
+            "fixed": 17,
+            "harmed": 37,
+            "net": -20
+          },
+          "new_orders": {
+            "fixed": 35,
+            "harmed": 62,
+            "net": -27
+          },
+          "previously_unreached": {
+            "fixed": 38,
+            "harmed": 73,
+            "net": -35
+          },
+          "unreached_solo": {
+            "fixed": 22,
+            "harmed": 39,
+            "net": -17
+          },
+          "unreached_party": {
+            "fixed": 16,
+            "harmed": 34,
+            "net": -18
+          },
+          "fold_net": [
+            -31,
+            -24,
+            -16,
+            -21,
+            -30,
+            -45,
+            -9,
+            -27
+          ],
+          "test": 367
+        },
+        "random_features_variable": {
+          "all": {
+            "fixed": 199,
+            "harmed": 491,
+            "net": -292
+          },
+          "solo": {
+            "fixed": 105,
+            "harmed": 243,
+            "net": -138
+          },
+          "shared": {
+            "fixed": 172,
+            "harmed": 447,
+            "net": -275
+          },
+          "hard": {
+            "fixed": 91,
+            "harmed": 278,
+            "net": -187
+          },
+          "persistent_solo": {
+            "fixed": 27,
+            "harmed": 85,
+            "net": -58
+          },
+          "new_orders": {
+            "fixed": 27,
+            "harmed": 67,
+            "net": -40
+          },
+          "previously_unreached": {
+            "fixed": 61,
+            "harmed": 211,
+            "net": -150
+          },
+          "unreached_solo": {
+            "fixed": 35,
+            "harmed": 99,
+            "net": -64
+          },
+          "unreached_party": {
+            "fixed": 26,
+            "harmed": 112,
+            "net": -86
+          },
+          "fold_net": [
+            -31,
+            -32,
+            -48,
+            -61,
+            -31,
+            -45,
+            -20,
+            -24
+          ],
+          "test": 316
+        }
+      },
+      "eligible": {
+        "all": [
+          8532,
+          1402
+        ],
+        "solo": [
+          4735,
+          854
+        ],
+        "shared": [
+          8273,
+          1291
+        ],
+        "hard": [
+          6979,
+          838
+        ],
+        "persistent_solo": [
+          3181,
+          363
+        ],
+        "new_orders": [
+          1033,
+          194
+        ],
+        "previously_unreached": [
+          6466,
+          705
+        ],
+        "unreached_solo": [
+          3504,
+          429
+        ],
+        "unreached_party": [
+          2962,
+          276
+        ]
+      },
+      "blind_error_log_loss_by_design": [
+        0.2801668900158135,
+        0.2777783986057664,
+        0.2787593732818495,
+        0.27843118737748923
+      ],
+      "ranking_unreached": {
+        "means": {
+          "top_decile_reviewed": 652,
+          "errors_in_top_decile": 222,
+          "auc": 0.826593836521191
+        },
+        "within": {
+          "top_decile_reviewed": 652,
+          "errors_in_top_decile": 220,
+          "auc": 0.8261361244169342
+        },
+        "paired": {
+          "top_decile_reviewed": 652,
+          "errors_in_top_decile": 217,
+          "auc": 0.8244355232850877
+        },
+        "shuffled": {
+          "top_decile_reviewed": 652,
+          "errors_in_top_decile": 224,
+          "auc": 0.8249397698636343
+        }
+      }
+    }
+  }
+}
