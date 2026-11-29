@@ -1,5 +1,7 @@
 # 项目约定
 
+- 11 月 29 日 23:11 北京时间，第 6 次主账号正式提交 59109605 得 82.534%，第 95 / 2,213（前 4.29%），第三名 84.264%，本周期可用 4 次。以 cabin_basket_champion_n29.data() 重放当前最佳。相比 82.464%，13 人从传送改为未传送，全部有正消费，11 人独行；9 人有舱位记录，4 人整条舱位记录缺失。详情见 reports/proposal_n29_cabin_basket_concordance/followup_result.json。
+
 - 11 月 29 日 21:52 北京时间，主账号本周期已用 5 次、可用 5 次。第 4 次支付分组 14 人版为 82.277%（59106105）；第 5 次母星与同行消费 17 人版为 82.394%（59106313）。两者均与同一 82.464% 父版比较。账户最佳第 98 / 2,210 名，第三名 84.264%。见 reports/nov23_matched_learning_curve/scored_edit_support.json。
 
 - 11 月 29 日 21:37 北京时间，主账号第 3 次提交（59105828）得 82.464%，高于原最佳 82.440%，第 98 / 2,212 名，第三名 84.264%，剩 7 次。复现这一版本及其共同判断人群使用 coupled_service_champion_n29.data()。改判 15 人，其中 9 人为此前六份同分版本及原最佳一致判断。见 reports/proposal_n29_coupled_service_families/followup_result.json。
