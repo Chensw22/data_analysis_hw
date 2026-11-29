@@ -1,0 +1,1120 @@
+{
+  "parent": "59109605, public 0.82534",
+  "mechanism": "Local gaps and uninterrupted stretches in cabin numbering on the recorded deck and side (both directions at 3/9/27 berths). No test or neighboring outcome is a feature. The complete unlabeled manifest is used to map cabin geometry, including test fields.",
+  "controls": "All models condition on the training prevalence within the same declared sleep, planet and deck. The same outcome-weighted shallow histogram boosting fit sees raw cabin number, side, age, missing bills, party size, cabin occupancy, destination and VIP. The challenger adds only local gap features. Sham permutes those features within registry strata separately inside train and query.",
+  "primary": "layout_correction",
+  "counts": "[fixed,harmed]. Target comprises all previously unopposed, zero-positive-charge, parent-true historical consensus passengers including all correct comparators. Reported test changes use the whole eligible population.",
+  "limitations": "Eight held entire-booking folds, random and contiguous, on the same people and historical labels. The previously identified 301 define an audit subset; the candidate is trained on all zero-charge passengers in the training bookings. Gaps denote unrecorded cabin numbers and do not imply physical vacancy.",
+  "known_features": {
+    "complete_cabin": 12671,
+    "passengers": 12970
+  },
+  "results": {
+    "random": {
+      "rules": {
+        "layout_correction": {
+          "all": [
+            5,
+            9
+          ],
+          "target_and_comparators": [
+            0,
+            0
+          ],
+          "fresh_orders": [
+            0,
+            1
+          ],
+          "test_flips": 12
+        },
+        "layout_new_crossing": {
+          "all": [
+            8,
+            14
+          ],
+          "target_and_comparators": [
+            1,
+            0
+          ],
+          "fresh_orders": [
+            0,
+            1
+          ],
+          "test_flips": 8
+        },
+        "sham_correction": {
+          "all": [
+            5,
+            7
+          ],
+          "target_and_comparators": [
+            0,
+            0
+          ],
+          "fresh_orders": [
+            0,
+            0
+          ],
+          "test_flips": 5
+        },
+        "raw_control": {
+          "all": [
+            11,
+            22
+          ],
+          "target_and_comparators": [
+            0,
+            1
+          ],
+          "fresh_orders": [
+            2,
+            1
+          ],
+          "test_flips": 16
+        },
+        "raw_layout": {
+          "all": [
+            12,
+            28
+          ],
+          "target_and_comparators": [
+            1,
+            1
+          ],
+          "fresh_orders": [
+            0,
+            1
+          ],
+          "test_flips": 16
+        }
+      },
+      "target": {
+        "target_full_controls": [
+          301,
+          2416
+        ],
+        "auc": [
+          0.8659579822226134,
+          0.8658046577633056,
+          0.8643319178895954
+        ],
+        "logloss": [
+          0.25263016498079777,
+          0.252311133208104,
+          0.2535376241578648
+        ],
+        "matched_pair_count": 138572,
+        "within_cell_auc_control_layout_increment_sham_increment": [
+          0.6802709060993563,
+          0.4974561960569235,
+          0.5073391449932165
+        ]
+      },
+      "matched_cells": {
+        "False/Earth/E": {
+          "cases_controls": [
+            0,
+            3
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Earth/F": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Earth/G": {
+          "cases_controls": [
+            28,
+            57
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Earth/unknown": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/A": {
+          "cases_controls": [
+            2,
+            8
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/B": {
+          "cases_controls": [
+            1,
+            29
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/C": {
+          "cases_controls": [
+            0,
+            13
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/D": {
+          "cases_controls": [
+            1,
+            0
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/E": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Mars/E": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Mars/F": {
+          "cases_controls": [
+            0,
+            76
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/unknown/F": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/unknown/G": {
+          "cases_controls": [
+            1,
+            0
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/E": {
+          "cases_controls": [
+            4,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/F": {
+          "cases_controls": [
+            3,
+            4
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/G": {
+          "cases_controls": [
+            217,
+            610
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/unknown": {
+          "cases_controls": [
+            7,
+            14
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/A": {
+          "cases_controls": [
+            4,
+            62
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/B": {
+          "cases_controls": [
+            3,
+            408
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/C": {
+          "cases_controls": [
+            2,
+            285
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/D": {
+          "cases_controls": [
+            0,
+            68
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/E": {
+          "cases_controls": [
+            1,
+            49
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/unknown": {
+          "cases_controls": [
+            0,
+            29
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/D": {
+          "cases_controls": [
+            1,
+            32
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/E": {
+          "cases_controls": [
+            5,
+            10
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/F": {
+          "cases_controls": [
+            4,
+            518
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/unknown": {
+          "cases_controls": [
+            1,
+            14
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/A": {
+          "cases_controls": [
+            0,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/B": {
+          "cases_controls": [
+            0,
+            8
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/C": {
+          "cases_controls": [
+            0,
+            7
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/D": {
+          "cases_controls": [
+            0,
+            3
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/E": {
+          "cases_controls": [
+            0,
+            6
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/F": {
+          "cases_controls": [
+            1,
+            16
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/G": {
+          "cases_controls": [
+            8,
+            17
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/unknown": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Earth/F": {
+          "cases_controls": [
+            1,
+            0
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Earth/G": {
+          "cases_controls": [
+            1,
+            12
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Earth/unknown": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/A": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/B": {
+          "cases_controls": [
+            0,
+            9
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/C": {
+          "cases_controls": [
+            0,
+            12
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/D": {
+          "cases_controls": [
+            0,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/E": {
+          "cases_controls": [
+            0,
+            3
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/unknown": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Mars/F": {
+          "cases_controls": [
+            1,
+            16
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "ordered": {
+      "rules": {
+        "layout_correction": {
+          "all": [
+            3,
+            9
+          ],
+          "target_and_comparators": [
+            0,
+            0
+          ],
+          "fresh_orders": [
+            0,
+            0
+          ],
+          "test_flips": 12
+        },
+        "layout_new_crossing": {
+          "all": [
+            6,
+            10
+          ],
+          "target_and_comparators": [
+            0,
+            1
+          ],
+          "fresh_orders": [
+            0,
+            0
+          ],
+          "test_flips": 8
+        },
+        "sham_correction": {
+          "all": [
+            2,
+            8
+          ],
+          "target_and_comparators": [
+            0,
+            0
+          ],
+          "fresh_orders": [
+            0,
+            1
+          ],
+          "test_flips": 5
+        },
+        "raw_control": {
+          "all": [
+            13,
+            32
+          ],
+          "target_and_comparators": [
+            0,
+            6
+          ],
+          "fresh_orders": [
+            2,
+            2
+          ],
+          "test_flips": 16
+        },
+        "raw_layout": {
+          "all": [
+            10,
+            29
+          ],
+          "target_and_comparators": [
+            0,
+            5
+          ],
+          "fresh_orders": [
+            0,
+            1
+          ],
+          "test_flips": 16
+        }
+      },
+      "target": {
+        "target_full_controls": [
+          301,
+          2416
+        ],
+        "auc": [
+          0.8610846020989638,
+          0.8595733592220194,
+          0.8585028382213812
+        ],
+        "logloss": [
+          0.25645004229009816,
+          0.2565341997296505,
+          0.25867383155462825
+        ],
+        "matched_pair_count": 138572,
+        "within_cell_auc_control_layout_increment_sham_increment": [
+          0.6763162832318216,
+          0.49718918684871405,
+          0.5478379470600122
+        ]
+      },
+      "matched_cells": {
+        "False/Earth/E": {
+          "cases_controls": [
+            0,
+            3
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Earth/F": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Earth/G": {
+          "cases_controls": [
+            28,
+            57
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Earth/unknown": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/A": {
+          "cases_controls": [
+            2,
+            8
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/B": {
+          "cases_controls": [
+            1,
+            29
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/C": {
+          "cases_controls": [
+            0,
+            13
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/D": {
+          "cases_controls": [
+            1,
+            0
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Europa/E": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Mars/E": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/Mars/F": {
+          "cases_controls": [
+            0,
+            76
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/unknown/F": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "False/unknown/G": {
+          "cases_controls": [
+            1,
+            0
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/E": {
+          "cases_controls": [
+            4,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/F": {
+          "cases_controls": [
+            3,
+            4
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/G": {
+          "cases_controls": [
+            217,
+            610
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Earth/unknown": {
+          "cases_controls": [
+            7,
+            14
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/A": {
+          "cases_controls": [
+            4,
+            62
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/B": {
+          "cases_controls": [
+            3,
+            408
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/C": {
+          "cases_controls": [
+            2,
+            285
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/D": {
+          "cases_controls": [
+            0,
+            68
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/E": {
+          "cases_controls": [
+            1,
+            49
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Europa/unknown": {
+          "cases_controls": [
+            0,
+            29
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/D": {
+          "cases_controls": [
+            1,
+            32
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/E": {
+          "cases_controls": [
+            5,
+            10
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/F": {
+          "cases_controls": [
+            4,
+            518
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/Mars/unknown": {
+          "cases_controls": [
+            1,
+            14
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/A": {
+          "cases_controls": [
+            0,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/B": {
+          "cases_controls": [
+            0,
+            8
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/C": {
+          "cases_controls": [
+            0,
+            7
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/D": {
+          "cases_controls": [
+            0,
+            3
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/E": {
+          "cases_controls": [
+            0,
+            6
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/F": {
+          "cases_controls": [
+            1,
+            16
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/G": {
+          "cases_controls": [
+            8,
+            17
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "True/unknown/unknown": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Earth/F": {
+          "cases_controls": [
+            1,
+            0
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Earth/G": {
+          "cases_controls": [
+            1,
+            12
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Earth/unknown": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/A": {
+          "cases_controls": [
+            1,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/B": {
+          "cases_controls": [
+            0,
+            9
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/C": {
+          "cases_controls": [
+            0,
+            12
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/D": {
+          "cases_controls": [
+            0,
+            2
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/E": {
+          "cases_controls": [
+            0,
+            3
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Europa/unknown": {
+          "cases_controls": [
+            0,
+            1
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        },
+        "unknown/Mars/F": {
+          "cases_controls": [
+            1,
+            16
+          ],
+          "primary_fixed_harmed": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}
