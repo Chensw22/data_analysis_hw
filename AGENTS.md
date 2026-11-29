@@ -1,5 +1,7 @@
 # 项目约定
 
+- 11 月 29 日 21:52 北京时间，主账号本周期已用 5 次、可用 5 次。第 4 次支付分组 14 人版为 82.277%（59106105）；第 5 次母星与同行消费 17 人版为 82.394%（59106313）。两者均与同一 82.464% 父版比较。账户最佳第 98 / 2,210 名，第三名 84.264%。见 reports/nov23_matched_learning_curve/scored_edit_support.json。
+
 - 11 月 29 日 21:37 北京时间，主账号第 3 次提交（59105828）得 82.464%，高于原最佳 82.440%，第 98 / 2,212 名，第三名 84.264%，剩 7 次。复现这一版本及其共同判断人群使用 coupled_service_champion_n29.data()。改判 15 人，其中 9 人为此前六份同分版本及原最佳一致判断。见 reports/proposal_n29_coupled_service_families/followup_result.json。
 
 - 11 月 29 日 17:18 北京时间复查主账号，公榜最佳 82.440%，第 99 / 2,208，第三名 84.264%；官方本周期已用 2 次、可用 8 次。相似乘客与独立账单模型验证见 reports/nov23_matched_learning_curve/retained_error_profiles.json。
