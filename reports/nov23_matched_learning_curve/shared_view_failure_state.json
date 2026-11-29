@@ -1,0 +1,1063 @@
+{
+  "parent": "ref 59109605, official 82.534%",
+  "primary": "joint_state_increment",
+  "method": "Train four classifiers with registration, charges, cabin, or all inputs. A separate supervised mixture models whether those source votes will jointly fail. For each possible true outcome, a latent Bernoulli state raises all view error log odds by separate nonnegative shifts; its probability depends on observable context and individual confidences. Compute each possible outcome posterior from the observed votes using both conditional likelihoods and an estimated outcome prior.",
+  "controls": "Identical conditional margins without a shared state, a joint state trained after shuffling error alignment within outcome and per-source confidence/record bins, and direct logistic soft stacking. Every base prediction used for learning these distributions excludes its own inner booking and the entire outer fold. All queries use three distinct inner fits.",
+  "limits": "Latent state is a predictive model, with no measured causal interpretation. The all-fields view overlaps the three narrow views. Repeated validations reuse historical labels and parent selection.",
+  "protocols": {
+    "random": {
+      "populations": {
+        "all": {
+          "rows": 8532,
+          "errors": 1414
+        },
+        "solo": {
+          "rows": 4735,
+          "errors": 858
+        },
+        "shared": {
+          "rows": 8270,
+          "errors": 1288
+        },
+        "hard": {
+          "rows": 6985,
+          "errors": 839
+        },
+        "persistent_solo": {
+          "rows": 3255,
+          "errors": 380
+        },
+        "new_orders": {
+          "rows": 1033,
+          "errors": 198
+        },
+        "historical_3007": {
+          "rows": 3007,
+          "errors": 277
+        },
+        "retained_recurring_solo": {
+          "rows": 3007,
+          "errors": 277
+        }
+      },
+      "rules": {
+        "direct_joint": {
+          "all": {
+            "fixed": 331,
+            "harmed": 556,
+            "net": -225
+          },
+          "solo": {
+            "fixed": 199,
+            "harmed": 345,
+            "net": -146
+          },
+          "shared": {
+            "fixed": 270,
+            "harmed": 484,
+            "net": -214
+          },
+          "hard": {
+            "fixed": 100,
+            "harmed": 145,
+            "net": -45
+          },
+          "persistent_solo": {
+            "fixed": 18,
+            "harmed": 38,
+            "net": -20
+          },
+          "new_orders": {
+            "fixed": 53,
+            "harmed": 74,
+            "net": -21
+          },
+          "historical_3007": {
+            "fixed": 4,
+            "harmed": 8,
+            "net": -4
+          },
+          "retained_recurring_solo": {
+            "fixed": 4,
+            "harmed": 8,
+            "net": -4
+          },
+          "fold_net": [
+            -27,
+            -31,
+            -20,
+            -40,
+            -23,
+            -30,
+            -19,
+            -35
+          ],
+          "test_changes": 515
+        },
+        "direct_independent": {
+          "all": {
+            "fixed": 306,
+            "harmed": 532,
+            "net": -226
+          },
+          "solo": {
+            "fixed": 188,
+            "harmed": 328,
+            "net": -140
+          },
+          "shared": {
+            "fixed": 246,
+            "harmed": 463,
+            "net": -217
+          },
+          "hard": {
+            "fixed": 91,
+            "harmed": 129,
+            "net": -38
+          },
+          "persistent_solo": {
+            "fixed": 15,
+            "harmed": 31,
+            "net": -16
+          },
+          "new_orders": {
+            "fixed": 51,
+            "harmed": 74,
+            "net": -23
+          },
+          "historical_3007": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "retained_recurring_solo": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "fold_net": [
+            -30,
+            -29,
+            -14,
+            -36,
+            -25,
+            -36,
+            -18,
+            -38
+          ],
+          "test_changes": 499
+        },
+        "ordinary_soft_stack": {
+          "all": {
+            "fixed": 250,
+            "harmed": 447,
+            "net": -197
+          },
+          "solo": {
+            "fixed": 160,
+            "harmed": 269,
+            "net": -109
+          },
+          "shared": {
+            "fixed": 188,
+            "harmed": 375,
+            "net": -187
+          },
+          "hard": {
+            "fixed": 38,
+            "harmed": 82,
+            "net": -44
+          },
+          "persistent_solo": {
+            "fixed": 6,
+            "harmed": 20,
+            "net": -14
+          },
+          "new_orders": {
+            "fixed": 42,
+            "harmed": 62,
+            "net": -20
+          },
+          "historical_3007": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "retained_recurring_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "fold_net": [
+            -27,
+            -16,
+            -30,
+            -22,
+            -22,
+            -17,
+            -27,
+            -36
+          ],
+          "test_changes": 369
+        },
+        "joint_crossing": {
+          "all": {
+            "fixed": 44,
+            "harmed": 61,
+            "net": -17
+          },
+          "solo": {
+            "fixed": 23,
+            "harmed": 37,
+            "net": -14
+          },
+          "shared": {
+            "fixed": 39,
+            "harmed": 54,
+            "net": -15
+          },
+          "hard": {
+            "fixed": 15,
+            "harmed": 29,
+            "net": -14
+          },
+          "persistent_solo": {
+            "fixed": 4,
+            "harmed": 8,
+            "net": -4
+          },
+          "new_orders": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2
+          },
+          "historical_3007": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "retained_recurring_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "fold_net": [
+            1,
+            -6,
+            -5,
+            -4,
+            1,
+            -4,
+            -3,
+            3
+          ],
+          "test_changes": 48
+        },
+        "joint_state_increment": {
+          "all": {
+            "fixed": 49,
+            "harmed": 75,
+            "net": -26
+          },
+          "solo": {
+            "fixed": 21,
+            "harmed": 37,
+            "net": -16
+          },
+          "shared": {
+            "fixed": 37,
+            "harmed": 59,
+            "net": -22
+          },
+          "hard": {
+            "fixed": 9,
+            "harmed": 7,
+            "net": 2
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 2,
+            "net": 4
+          },
+          "historical_3007": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "retained_recurring_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "fold_net": [
+            -7,
+            -2,
+            2,
+            -2,
+            -8,
+            -5,
+            -1,
+            -3
+          ],
+          "test_changes": 77
+        },
+        "replicated_increment": {
+          "all": {
+            "fixed": 31,
+            "harmed": 40,
+            "net": -9
+          },
+          "solo": {
+            "fixed": 13,
+            "harmed": 20,
+            "net": -7
+          },
+          "shared": {
+            "fixed": 23,
+            "harmed": 32,
+            "net": -9
+          },
+          "hard": {
+            "fixed": 6,
+            "harmed": 4,
+            "net": 2
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 5,
+            "harmed": 2,
+            "net": 3
+          },
+          "historical_3007": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "retained_recurring_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "fold_net": [
+            -5,
+            1,
+            2,
+            -2,
+            -3,
+            -2,
+            4,
+            -4
+          ],
+          "test_changes": 43
+        },
+        "real_over_shuffled": {
+          "all": {
+            "fixed": 113,
+            "harmed": 152,
+            "net": -39
+          },
+          "solo": {
+            "fixed": 73,
+            "harmed": 101,
+            "net": -28
+          },
+          "shared": {
+            "fixed": 99,
+            "harmed": 131,
+            "net": -32
+          },
+          "hard": {
+            "fixed": 48,
+            "harmed": 68,
+            "net": -20
+          },
+          "persistent_solo": {
+            "fixed": 9,
+            "harmed": 19,
+            "net": -10
+          },
+          "new_orders": {
+            "fixed": 20,
+            "harmed": 24,
+            "net": -4
+          },
+          "historical_3007": {
+            "fixed": 3,
+            "harmed": 6,
+            "net": -3
+          },
+          "retained_recurring_solo": {
+            "fixed": 3,
+            "harmed": 6,
+            "net": -3
+          },
+          "fold_net": [
+            -1,
+            -16,
+            4,
+            -12,
+            -14,
+            -8,
+            4,
+            4
+          ],
+          "test_changes": 172
+        },
+        "shuffled_increment": {
+          "all": {
+            "fixed": 147,
+            "harmed": 227,
+            "net": -80
+          },
+          "solo": {
+            "fixed": 75,
+            "harmed": 107,
+            "net": -32
+          },
+          "shared": {
+            "fixed": 123,
+            "harmed": 206,
+            "net": -83
+          },
+          "hard": {
+            "fixed": 38,
+            "harmed": 53,
+            "net": -15
+          },
+          "persistent_solo": {
+            "fixed": 5,
+            "harmed": 8,
+            "net": -3
+          },
+          "new_orders": {
+            "fixed": 21,
+            "harmed": 24,
+            "net": -3
+          },
+          "historical_3007": {
+            "fixed": 3,
+            "harmed": 1,
+            "net": 2
+          },
+          "retained_recurring_solo": {
+            "fixed": 3,
+            "harmed": 1,
+            "net": 2
+          },
+          "fold_net": [
+            -1,
+            -19,
+            -15,
+            -9,
+            -6,
+            -6,
+            -10,
+            -14
+          ],
+          "test_changes": 188
+        },
+        "joint_over_soft_stack": {
+          "all": {
+            "fixed": 172,
+            "harmed": 249,
+            "net": -77
+          },
+          "solo": {
+            "fixed": 95,
+            "harmed": 150,
+            "net": -55
+          },
+          "shared": {
+            "fixed": 153,
+            "harmed": 223,
+            "net": -70
+          },
+          "hard": {
+            "fixed": 77,
+            "harmed": 105,
+            "net": -28
+          },
+          "persistent_solo": {
+            "fixed": 15,
+            "harmed": 29,
+            "net": -14
+          },
+          "new_orders": {
+            "fixed": 25,
+            "harmed": 28,
+            "net": -3
+          },
+          "historical_3007": {
+            "fixed": 4,
+            "harmed": 8,
+            "net": -4
+          },
+          "retained_recurring_solo": {
+            "fixed": 4,
+            "harmed": 8,
+            "net": -4
+          },
+          "fold_net": [
+            -11,
+            -20,
+            -6,
+            -15,
+            -11,
+            -12,
+            -2,
+            0
+          ],
+          "test_changes": 284
+        }
+      },
+      "model_accuracy": [
+        0.8007592315656276,
+        0.801104336822731,
+        0.7985735649373059,
+        0.8061658805935811
+      ],
+      "model_log_loss": [
+        0.4311728041861968,
+        0.41341005375692774,
+        0.44390045726062793,
+        0.3895633704342821
+      ]
+    },
+    "ordered": {
+      "populations": {
+        "all": {
+          "rows": 8532,
+          "errors": 1400
+        },
+        "solo": {
+          "rows": 4735,
+          "errors": 851
+        },
+        "shared": {
+          "rows": 8264,
+          "errors": 1285
+        },
+        "hard": {
+          "rows": 6977,
+          "errors": 837
+        },
+        "persistent_solo": {
+          "rows": 3181,
+          "errors": 363
+        },
+        "new_orders": {
+          "rows": 1033,
+          "errors": 194
+        },
+        "historical_3007": {
+          "rows": 3007,
+          "errors": 277
+        },
+        "retained_recurring_solo": {
+          "rows": 3007,
+          "errors": 277
+        }
+      },
+      "rules": {
+        "direct_joint": {
+          "all": {
+            "fixed": 316,
+            "harmed": 552,
+            "net": -236
+          },
+          "solo": {
+            "fixed": 183,
+            "harmed": 343,
+            "net": -160
+          },
+          "shared": {
+            "fixed": 258,
+            "harmed": 481,
+            "net": -223
+          },
+          "hard": {
+            "fixed": 100,
+            "harmed": 137,
+            "net": -37
+          },
+          "persistent_solo": {
+            "fixed": 20,
+            "harmed": 28,
+            "net": -8
+          },
+          "new_orders": {
+            "fixed": 47,
+            "harmed": 77,
+            "net": -30
+          },
+          "historical_3007": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2
+          },
+          "retained_recurring_solo": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2
+          },
+          "fold_net": [
+            -35,
+            -26,
+            -17,
+            -52,
+            -22,
+            -31,
+            -17,
+            -36
+          ],
+          "test_changes": 515
+        },
+        "direct_independent": {
+          "all": {
+            "fixed": 293,
+            "harmed": 533,
+            "net": -240
+          },
+          "solo": {
+            "fixed": 171,
+            "harmed": 328,
+            "net": -157
+          },
+          "shared": {
+            "fixed": 239,
+            "harmed": 461,
+            "net": -222
+          },
+          "hard": {
+            "fixed": 87,
+            "harmed": 125,
+            "net": -38
+          },
+          "persistent_solo": {
+            "fixed": 16,
+            "harmed": 25,
+            "net": -9
+          },
+          "new_orders": {
+            "fixed": 43,
+            "harmed": 78,
+            "net": -35
+          },
+          "historical_3007": {
+            "fixed": 4,
+            "harmed": 5,
+            "net": -1
+          },
+          "retained_recurring_solo": {
+            "fixed": 4,
+            "harmed": 5,
+            "net": -1
+          },
+          "fold_net": [
+            -26,
+            -29,
+            -20,
+            -56,
+            -24,
+            -38,
+            -15,
+            -32
+          ],
+          "test_changes": 499
+        },
+        "ordinary_soft_stack": {
+          "all": {
+            "fixed": 262,
+            "harmed": 461,
+            "net": -199
+          },
+          "solo": {
+            "fixed": 154,
+            "harmed": 284,
+            "net": -130
+          },
+          "shared": {
+            "fixed": 207,
+            "harmed": 392,
+            "net": -185
+          },
+          "hard": {
+            "fixed": 44,
+            "harmed": 79,
+            "net": -35
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 12,
+            "net": -5
+          },
+          "new_orders": {
+            "fixed": 43,
+            "harmed": 65,
+            "net": -22
+          },
+          "historical_3007": {
+            "fixed": 2,
+            "harmed": 1,
+            "net": 1
+          },
+          "retained_recurring_solo": {
+            "fixed": 2,
+            "harmed": 1,
+            "net": 1
+          },
+          "fold_net": [
+            -21,
+            -24,
+            -23,
+            -40,
+            -23,
+            -30,
+            -14,
+            -24
+          ],
+          "test_changes": 369
+        },
+        "joint_crossing": {
+          "all": {
+            "fixed": 34,
+            "harmed": 51,
+            "net": -17
+          },
+          "solo": {
+            "fixed": 18,
+            "harmed": 31,
+            "net": -13
+          },
+          "shared": {
+            "fixed": 29,
+            "harmed": 47,
+            "net": -18
+          },
+          "hard": {
+            "fixed": 16,
+            "harmed": 29,
+            "net": -13
+          },
+          "persistent_solo": {
+            "fixed": 4,
+            "harmed": 6,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 4,
+            "harmed": 3,
+            "net": 1
+          },
+          "historical_3007": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "retained_recurring_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "fold_net": [
+            -7,
+            2,
+            1,
+            -2,
+            1,
+            0,
+            -6,
+            -6
+          ],
+          "test_changes": 48
+        },
+        "joint_state_increment": {
+          "all": {
+            "fixed": 32,
+            "harmed": 65,
+            "net": -33
+          },
+          "solo": {
+            "fixed": 13,
+            "harmed": 30,
+            "net": -17
+          },
+          "shared": {
+            "fixed": 22,
+            "harmed": 47,
+            "net": -25
+          },
+          "hard": {
+            "fixed": 3,
+            "harmed": 10,
+            "net": -7
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 4,
+            "harmed": 3,
+            "net": 1
+          },
+          "historical_3007": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "retained_recurring_solo": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "fold_net": [
+            -9,
+            -4,
+            -5,
+            -3,
+            -3,
+            0,
+            -1,
+            -8
+          ],
+          "test_changes": 77
+        },
+        "replicated_increment": {
+          "all": {
+            "fixed": 19,
+            "harmed": 34,
+            "net": -15
+          },
+          "solo": {
+            "fixed": 9,
+            "harmed": 15,
+            "net": -6
+          },
+          "shared": {
+            "fixed": 14,
+            "harmed": 24,
+            "net": -10
+          },
+          "hard": {
+            "fixed": 2,
+            "harmed": 2,
+            "net": 0
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 4,
+            "harmed": 2,
+            "net": 2
+          },
+          "historical_3007": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "retained_recurring_solo": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "fold_net": [
+            -3,
+            -1,
+            -3,
+            0,
+            -4,
+            -1,
+            1,
+            -4
+          ],
+          "test_changes": 43
+        },
+        "real_over_shuffled": {
+          "all": {
+            "fixed": 112,
+            "harmed": 147,
+            "net": -35
+          },
+          "solo": {
+            "fixed": 72,
+            "harmed": 99,
+            "net": -27
+          },
+          "shared": {
+            "fixed": 89,
+            "harmed": 130,
+            "net": -41
+          },
+          "hard": {
+            "fixed": 55,
+            "harmed": 71,
+            "net": -16
+          },
+          "persistent_solo": {
+            "fixed": 14,
+            "harmed": 18,
+            "net": -4
+          },
+          "new_orders": {
+            "fixed": 20,
+            "harmed": 28,
+            "net": -8
+          },
+          "historical_3007": {
+            "fixed": 3,
+            "harmed": 3,
+            "net": 0
+          },
+          "retained_recurring_solo": {
+            "fixed": 3,
+            "harmed": 3,
+            "net": 0
+          },
+          "fold_net": [
+            -7,
+            -4,
+            5,
+            -4,
+            -7,
+            -11,
+            1,
+            -8
+          ],
+          "test_changes": 172
+        },
+        "shuffled_increment": {
+          "all": {
+            "fixed": 154,
+            "harmed": 240,
+            "net": -86
+          },
+          "solo": {
+            "fixed": 81,
+            "harmed": 118,
+            "net": -37
+          },
+          "shared": {
+            "fixed": 134,
+            "harmed": 210,
+            "net": -76
+          },
+          "hard": {
+            "fixed": 36,
+            "harmed": 48,
+            "net": -12
+          },
+          "persistent_solo": {
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 21,
+            "harmed": 27,
+            "net": -6
+          },
+          "historical_3007": {
+            "fixed": 3,
+            "harmed": 2,
+            "net": 1
+          },
+          "retained_recurring_solo": {
+            "fixed": 3,
+            "harmed": 2,
+            "net": 1
+          },
+          "fold_net": [
+            -11,
+            -3,
+            -16,
+            -11,
+            -10,
+            -13,
+            -6,
+            -16
+          ],
+          "test_changes": 188
+        },
+        "joint_over_soft_stack": {
+          "all": {
+            "fixed": 155,
+            "harmed": 232,
+            "net": -77
+          },
+          "solo": {
+            "fixed": 93,
+            "harmed": 133,
+            "net": -40
+          },
+          "shared": {
+            "fixed": 135,
+            "harmed": 200,
+            "net": -65
+          },
+          "hard": {
+            "fixed": 72,
+            "harmed": 96,
+            "net": -24
+          },
+          "persistent_solo": {
+            "fixed": 14,
+            "harmed": 22,
+            "net": -8
+          },
+          "new_orders": {
+            "fixed": 19,
+            "harmed": 26,
+            "net": -7
+          },
+          "historical_3007": {
+            "fixed": 3,
+            "harmed": 7,
+            "net": -4
+          },
+          "retained_recurring_solo": {
+            "fixed": 3,
+            "harmed": 7,
+            "net": -4
+          },
+          "fold_net": [
+            -17,
+            -7,
+            -5,
+            -18,
+            1,
+            -6,
+            -8,
+            -17
+          ],
+          "test_changes": 284
+        }
+      },
+      "model_accuracy": [
+        0.8019095824226389,
+        0.8025997929368457,
+        0.7978833544230991,
+        0.8078914068790981
+      ],
+      "model_log_loss": [
+        0.4323912778957424,
+        0.41252461924178924,
+        0.4459759597969693,
+        0.3914518561696996
+      ]
+    }
+  }
+}
