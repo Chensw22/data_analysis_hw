@@ -1,0 +1,1964 @@
+{
+  "parent": "proposal_n29_coupled_service_families, 82.464% official",
+  "primary": "independent_splits_confirm_increment",
+  "design": "No cabin, geographic coordinates, passenger names or order sequence. Two coarse matches group observations by (origin/sleep/solo/number of positive services) or (sleep/solo/age band/bill band). For each match, one half of training bookings chooses depth-three feature splits; the untouched half estimates outcome rates with 12 prior observations at the cell prevalence. Reverse both halves. Compare to the same unsplit cells and to trees selected using outcome permutations within cells.",
+  "limits": "Exact profiles exclude cabin and passenger identifiers; conflicting labels do not establish an irreducible error rate or mislabeled examples. Continuous register values and amounts are discretized only for the stricter near-match audit. Random and ordered protocols hold out entire bookings and share passenger outcomes. Test rows are unlabeled.",
+  "results": {
+    "random": {
+      "matching": {
+        "exact_nonspatial_profile": {
+          "all": {
+            "any_other_match": 2071,
+            "any_matching_wrong": 381,
+            "mixed_labels": 746,
+            "mixed_labels_wrong": 211,
+            "majority_dissent_fixed": 46,
+            "majority_dissent_harmed": 96,
+            "unmatched_wrong": 1038,
+            "all_matched_labels_support_parent_wrong": 106,
+            "all_matched_labels_oppose_parent_wrong": 64
+          },
+          "solo": {
+            "any_other_match": 1105,
+            "any_matching_wrong": 235,
+            "mixed_labels": 588,
+            "mixed_labels_wrong": 167,
+            "majority_dissent_fixed": 28,
+            "majority_dissent_harmed": 74,
+            "unmatched_wrong": 625,
+            "all_matched_labels_support_parent_wrong": 45,
+            "all_matched_labels_oppose_parent_wrong": 23
+          },
+          "shared": {
+            "any_other_match": 2024,
+            "any_matching_wrong": 357,
+            "mixed_labels": 726,
+            "mixed_labels_wrong": 201,
+            "majority_dissent_fixed": 35,
+            "majority_dissent_harmed": 91,
+            "unmatched_wrong": 941,
+            "all_matched_labels_support_parent_wrong": 99,
+            "all_matched_labels_oppose_parent_wrong": 57
+          },
+          "hard": {
+            "any_other_match": 1725,
+            "any_matching_wrong": 226,
+            "mixed_labels": 549,
+            "mixed_labels_wrong": 124,
+            "majority_dissent_fixed": 21,
+            "majority_dissent_harmed": 59,
+            "unmatched_wrong": 615,
+            "all_matched_labels_support_parent_wrong": 67,
+            "all_matched_labels_oppose_parent_wrong": 35
+          },
+          "persistent_solo": {
+            "any_other_match": 836,
+            "any_matching_wrong": 113,
+            "mixed_labels": 397,
+            "mixed_labels_wrong": 77,
+            "majority_dissent_fixed": 6,
+            "majority_dissent_harmed": 35,
+            "unmatched_wrong": 268,
+            "all_matched_labels_support_parent_wrong": 28,
+            "all_matched_labels_oppose_parent_wrong": 8
+          },
+          "new_orders": {
+            "any_other_match": 237,
+            "any_matching_wrong": 57,
+            "mixed_labels": 124,
+            "mixed_labels_wrong": 35,
+            "majority_dissent_fixed": 7,
+            "majority_dissent_harmed": 17,
+            "unmatched_wrong": 141,
+            "all_matched_labels_support_parent_wrong": 12,
+            "all_matched_labels_oppose_parent_wrong": 10
+          },
+          "three_unopposed": {
+            "any_other_match": 1694,
+            "any_matching_wrong": 212,
+            "mixed_labels": 530,
+            "mixed_labels_wrong": 116,
+            "majority_dissent_fixed": 18,
+            "majority_dissent_harmed": 55,
+            "unmatched_wrong": 508,
+            "all_matched_labels_support_parent_wrong": 65,
+            "all_matched_labels_oppose_parent_wrong": 31
+          },
+          "three_unopposed_paid": {
+            "any_other_match": 0,
+            "any_matching_wrong": 0,
+            "mixed_labels": 0,
+            "mixed_labels_wrong": 0,
+            "majority_dissent_fixed": 0,
+            "majority_dissent_harmed": 0,
+            "unmatched_wrong": 366,
+            "all_matched_labels_support_parent_wrong": 0,
+            "all_matched_labels_oppose_parent_wrong": 0
+          },
+          "three_unopposed_no_positive": {
+            "any_other_match": 1694,
+            "any_matching_wrong": 212,
+            "mixed_labels": 530,
+            "mixed_labels_wrong": 116,
+            "majority_dissent_fixed": 18,
+            "majority_dissent_harmed": 55,
+            "unmatched_wrong": 142,
+            "all_matched_labels_support_parent_wrong": 65,
+            "all_matched_labels_oppose_parent_wrong": 31
+          },
+          "three_unopposed_solo": {
+            "any_other_match": 881,
+            "any_matching_wrong": 133,
+            "mixed_labels": 423,
+            "mixed_labels_wrong": 91,
+            "majority_dissent_fixed": 10,
+            "majority_dissent_harmed": 44,
+            "unmatched_wrong": 305,
+            "all_matched_labels_support_parent_wrong": 29,
+            "all_matched_labels_oppose_parent_wrong": 13
+          },
+          "three_unopposed_party": {
+            "any_other_match": 813,
+            "any_matching_wrong": 79,
+            "mixed_labels": 107,
+            "mixed_labels_wrong": 25,
+            "majority_dissent_fixed": 8,
+            "majority_dissent_harmed": 11,
+            "unmatched_wrong": 203,
+            "all_matched_labels_support_parent_wrong": 36,
+            "all_matched_labels_oppose_parent_wrong": 18
+          }
+        },
+        "binned_nonspatial_profile": {
+          "all": {
+            "any_other_match": 4795,
+            "any_matching_wrong": 817,
+            "mixed_labels": 2380,
+            "mixed_labels_wrong": 571,
+            "majority_dissent_fixed": 122,
+            "majority_dissent_harmed": 247,
+            "unmatched_wrong": 602,
+            "all_matched_labels_support_parent_wrong": 175,
+            "all_matched_labels_oppose_parent_wrong": 71
+          },
+          "solo": {
+            "any_other_match": 2585,
+            "any_matching_wrong": 482,
+            "mixed_labels": 1293,
+            "mixed_labels_wrong": 308,
+            "majority_dissent_fixed": 61,
+            "majority_dissent_harmed": 121,
+            "unmatched_wrong": 378,
+            "all_matched_labels_support_parent_wrong": 122,
+            "all_matched_labels_oppose_parent_wrong": 52
+          },
+          "shared": {
+            "any_other_match": 4664,
+            "any_matching_wrong": 758,
+            "mixed_labels": 2293,
+            "mixed_labels_wrong": 536,
+            "majority_dissent_fixed": 102,
+            "majority_dissent_harmed": 217,
+            "unmatched_wrong": 540,
+            "all_matched_labels_support_parent_wrong": 164,
+            "all_matched_labels_oppose_parent_wrong": 58
+          },
+          "hard": {
+            "any_other_match": 3957,
+            "any_matching_wrong": 491,
+            "mixed_labels": 1810,
+            "mixed_labels_wrong": 340,
+            "majority_dissent_fixed": 37,
+            "majority_dissent_harmed": 104,
+            "unmatched_wrong": 350,
+            "all_matched_labels_support_parent_wrong": 125,
+            "all_matched_labels_oppose_parent_wrong": 26
+          },
+          "persistent_solo": {
+            "any_other_match": 1870,
+            "any_matching_wrong": 222,
+            "mixed_labels": 877,
+            "mixed_labels_wrong": 136,
+            "majority_dissent_fixed": 7,
+            "majority_dissent_harmed": 37,
+            "unmatched_wrong": 159,
+            "all_matched_labels_support_parent_wrong": 75,
+            "all_matched_labels_oppose_parent_wrong": 11
+          },
+          "new_orders": {
+            "any_other_match": 576,
+            "any_matching_wrong": 115,
+            "mixed_labels": 280,
+            "mixed_labels_wrong": 72,
+            "majority_dissent_fixed": 17,
+            "majority_dissent_harmed": 26,
+            "unmatched_wrong": 83,
+            "all_matched_labels_support_parent_wrong": 30,
+            "all_matched_labels_oppose_parent_wrong": 13
+          },
+          "three_unopposed": {
+            "any_other_match": 3783,
+            "any_matching_wrong": 432,
+            "mixed_labels": 1732,
+            "mixed_labels_wrong": 306,
+            "majority_dissent_fixed": 29,
+            "majority_dissent_harmed": 95,
+            "unmatched_wrong": 288,
+            "all_matched_labels_support_parent_wrong": 106,
+            "all_matched_labels_oppose_parent_wrong": 20
+          },
+          "three_unopposed_paid": {
+            "any_other_match": 1141,
+            "any_matching_wrong": 103,
+            "mixed_labels": 159,
+            "mixed_labels_wrong": 16,
+            "majority_dissent_fixed": 2,
+            "majority_dissent_harmed": 31,
+            "unmatched_wrong": 263,
+            "all_matched_labels_support_parent_wrong": 70,
+            "all_matched_labels_oppose_parent_wrong": 17
+          },
+          "three_unopposed_no_positive": {
+            "any_other_match": 2642,
+            "any_matching_wrong": 329,
+            "mixed_labels": 1573,
+            "mixed_labels_wrong": 290,
+            "majority_dissent_fixed": 27,
+            "majority_dissent_harmed": 64,
+            "unmatched_wrong": 25,
+            "all_matched_labels_support_parent_wrong": 36,
+            "all_matched_labels_oppose_parent_wrong": 3
+          },
+          "three_unopposed_solo": {
+            "any_other_match": 1988,
+            "any_matching_wrong": 253,
+            "mixed_labels": 939,
+            "mixed_labels_wrong": 160,
+            "majority_dissent_fixed": 14,
+            "majority_dissent_harmed": 49,
+            "unmatched_wrong": 185,
+            "all_matched_labels_support_parent_wrong": 79,
+            "all_matched_labels_oppose_parent_wrong": 14
+          },
+          "three_unopposed_party": {
+            "any_other_match": 1795,
+            "any_matching_wrong": 179,
+            "mixed_labels": 793,
+            "mixed_labels_wrong": 146,
+            "majority_dissent_fixed": 15,
+            "majority_dissent_harmed": 46,
+            "unmatched_wrong": 103,
+            "all_matched_labels_support_parent_wrong": 27,
+            "all_matched_labels_oppose_parent_wrong": 6
+          }
+        }
+      },
+      "policies": {
+        "coarse": {
+          "all": {
+            "fixed": 407,
+            "harmed": 1188,
+            "net": -781
+          },
+          "solo": {
+            "fixed": 227,
+            "harmed": 657,
+            "net": -430
+          },
+          "shared": {
+            "fixed": 346,
+            "harmed": 1122,
+            "net": -776
+          },
+          "hard": {
+            "fixed": 143,
+            "harmed": 706,
+            "net": -563
+          },
+          "persistent_solo": {
+            "fixed": 12,
+            "harmed": 137,
+            "net": -125
+          },
+          "new_orders": {
+            "fixed": 58,
+            "harmed": 143,
+            "net": -85
+          },
+          "three_unopposed": {
+            "fixed": 58,
+            "harmed": 435,
+            "net": -377
+          },
+          "three_unopposed_paid": {
+            "fixed": 27,
+            "harmed": 365,
+            "net": -338
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 31,
+            "harmed": 70,
+            "net": -39
+          },
+          "three_unopposed_solo": {
+            "fixed": 26,
+            "harmed": 216,
+            "net": -190
+          },
+          "three_unopposed_party": {
+            "fixed": 32,
+            "harmed": 219,
+            "net": -187
+          },
+          "fold_net": [
+            -89,
+            -95,
+            -104,
+            -113,
+            -92,
+            -71,
+            -106,
+            -111
+          ],
+          "test_changes": 809
+        },
+        "local_subdivision": {
+          "all": {
+            "fixed": 386,
+            "harmed": 931,
+            "net": -545
+          },
+          "solo": {
+            "fixed": 209,
+            "harmed": 529,
+            "net": -320
+          },
+          "shared": {
+            "fixed": 324,
+            "harmed": 869,
+            "net": -545
+          },
+          "hard": {
+            "fixed": 129,
+            "harmed": 465,
+            "net": -336
+          },
+          "persistent_solo": {
+            "fixed": 11,
+            "harmed": 103,
+            "net": -92
+          },
+          "new_orders": {
+            "fixed": 52,
+            "harmed": 120,
+            "net": -68
+          },
+          "three_unopposed": {
+            "fixed": 58,
+            "harmed": 280,
+            "net": -222
+          },
+          "three_unopposed_paid": {
+            "fixed": 27,
+            "harmed": 214,
+            "net": -187
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 31,
+            "harmed": 66,
+            "net": -35
+          },
+          "three_unopposed_solo": {
+            "fixed": 26,
+            "harmed": 152,
+            "net": -126
+          },
+          "three_unopposed_party": {
+            "fixed": 32,
+            "harmed": 128,
+            "net": -96
+          },
+          "fold_net": [
+            -66,
+            -65,
+            -59,
+            -83,
+            -68,
+            -55,
+            -76,
+            -73
+          ],
+          "test_changes": 658
+        },
+        "placebo_subdivision": {
+          "all": {
+            "fixed": 406,
+            "harmed": 1143,
+            "net": -737
+          },
+          "solo": {
+            "fixed": 227,
+            "harmed": 633,
+            "net": -406
+          },
+          "shared": {
+            "fixed": 345,
+            "harmed": 1077,
+            "net": -732
+          },
+          "hard": {
+            "fixed": 142,
+            "harmed": 663,
+            "net": -521
+          },
+          "persistent_solo": {
+            "fixed": 12,
+            "harmed": 131,
+            "net": -119
+          },
+          "new_orders": {
+            "fixed": 58,
+            "harmed": 137,
+            "net": -79
+          },
+          "three_unopposed": {
+            "fixed": 58,
+            "harmed": 405,
+            "net": -347
+          },
+          "three_unopposed_paid": {
+            "fixed": 27,
+            "harmed": 335,
+            "net": -308
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 31,
+            "harmed": 70,
+            "net": -39
+          },
+          "three_unopposed_solo": {
+            "fixed": 26,
+            "harmed": 203,
+            "net": -177
+          },
+          "three_unopposed_party": {
+            "fixed": 32,
+            "harmed": 202,
+            "net": -170
+          },
+          "fold_net": [
+            -80,
+            -86,
+            -97,
+            -110,
+            -86,
+            -68,
+            -105,
+            -105
+          ],
+          "test_changes": 792
+        },
+        "new_over_coarse": {
+          "all": {
+            "fixed": 11,
+            "harmed": 17,
+            "net": -6
+          },
+          "solo": {
+            "fixed": 7,
+            "harmed": 10,
+            "net": -3
+          },
+          "shared": {
+            "fixed": 8,
+            "harmed": 16,
+            "net": -8
+          },
+          "hard": {
+            "fixed": 5,
+            "harmed": 4,
+            "net": 1
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "three_unopposed": {
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1
+          },
+          "three_unopposed_paid": {
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "three_unopposed_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "three_unopposed_party": {
+            "fixed": 2,
+            "harmed": 1,
+            "net": 1
+          },
+          "fold_net": [
+            -1,
+            -2,
+            2,
+            -1,
+            -5,
+            0,
+            1,
+            0
+          ],
+          "test_changes": 17
+        },
+        "corroborated": {
+          "all": {
+            "fixed": 330,
+            "harmed": 763,
+            "net": -433
+          },
+          "solo": {
+            "fixed": 170,
+            "harmed": 414,
+            "net": -244
+          },
+          "shared": {
+            "fixed": 276,
+            "harmed": 708,
+            "net": -432
+          },
+          "hard": {
+            "fixed": 101,
+            "harmed": 352,
+            "net": -251
+          },
+          "persistent_solo": {
+            "fixed": 9,
+            "harmed": 81,
+            "net": -72
+          },
+          "new_orders": {
+            "fixed": 43,
+            "harmed": 94,
+            "net": -51
+          },
+          "three_unopposed": {
+            "fixed": 50,
+            "harmed": 206,
+            "net": -156
+          },
+          "three_unopposed_paid": {
+            "fixed": 22,
+            "harmed": 152,
+            "net": -130
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 28,
+            "harmed": 54,
+            "net": -26
+          },
+          "three_unopposed_solo": {
+            "fixed": 20,
+            "harmed": 114,
+            "net": -94
+          },
+          "three_unopposed_party": {
+            "fixed": 30,
+            "harmed": 92,
+            "net": -62
+          },
+          "fold_net": [
+            -54,
+            -53,
+            -54,
+            -72,
+            -58,
+            -39,
+            -51,
+            -52
+          ],
+          "test_changes": 582
+        },
+        "increment": {
+          "all": {
+            "fixed": 39,
+            "harmed": 75,
+            "net": -36
+          },
+          "solo": {
+            "fixed": 20,
+            "harmed": 43,
+            "net": -23
+          },
+          "shared": {
+            "fixed": 32,
+            "harmed": 64,
+            "net": -32
+          },
+          "hard": {
+            "fixed": 4,
+            "harmed": 6,
+            "net": -2
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 9,
+            "net": -3
+          },
+          "three_unopposed": {
+            "fixed": 2,
+            "harmed": 6,
+            "net": -4
+          },
+          "three_unopposed_paid": {
+            "fixed": 2,
+            "harmed": 4,
+            "net": -2
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "three_unopposed_solo": {
+            "fixed": 1,
+            "harmed": 4,
+            "net": -3
+          },
+          "three_unopposed_party": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "fold_net": [
+            -7,
+            -4,
+            3,
+            -3,
+            -9,
+            -10,
+            -1,
+            -5
+          ],
+          "test_changes": 55
+        },
+        "independent_splits_confirm_increment": {
+          "all": {
+            "fixed": 36,
+            "harmed": 66,
+            "net": -30
+          },
+          "solo": {
+            "fixed": 19,
+            "harmed": 37,
+            "net": -18
+          },
+          "shared": {
+            "fixed": 30,
+            "harmed": 55,
+            "net": -25
+          },
+          "hard": {
+            "fixed": 3,
+            "harmed": 3,
+            "net": 0
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 8,
+            "net": -2
+          },
+          "three_unopposed": {
+            "fixed": 2,
+            "harmed": 3,
+            "net": -1
+          },
+          "three_unopposed_paid": {
+            "fixed": 2,
+            "harmed": 1,
+            "net": 1
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "three_unopposed_solo": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "three_unopposed_party": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "fold_net": [
+            -7,
+            -3,
+            3,
+            -3,
+            -4,
+            -10,
+            -1,
+            -5
+          ],
+          "test_changes": 46
+        },
+        "corroborated_real_only": {
+          "all": {
+            "fixed": 9,
+            "harmed": 10,
+            "net": -1
+          },
+          "solo": {
+            "fixed": 6,
+            "harmed": 5,
+            "net": 1
+          },
+          "shared": {
+            "fixed": 7,
+            "harmed": 9,
+            "net": -2
+          },
+          "hard": {
+            "fixed": 4,
+            "harmed": 3,
+            "net": 1
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "three_unopposed": {
+            "fixed": 3,
+            "harmed": 2,
+            "net": 1
+          },
+          "three_unopposed_paid": {
+            "fixed": 3,
+            "harmed": 2,
+            "net": 1
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "three_unopposed_solo": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "three_unopposed_party": {
+            "fixed": 2,
+            "harmed": 0,
+            "net": 2
+          },
+          "fold_net": [
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            0,
+            1,
+            1
+          ],
+          "test_changes": 5
+        },
+        "exact_nonspatial_profile_majority": {
+          "all": {
+            "fixed": 46,
+            "harmed": 96,
+            "net": -50
+          },
+          "solo": {
+            "fixed": 28,
+            "harmed": 74,
+            "net": -46
+          },
+          "shared": {
+            "fixed": 35,
+            "harmed": 91,
+            "net": -56
+          },
+          "hard": {
+            "fixed": 21,
+            "harmed": 59,
+            "net": -38
+          },
+          "persistent_solo": {
+            "fixed": 6,
+            "harmed": 35,
+            "net": -29
+          },
+          "new_orders": {
+            "fixed": 7,
+            "harmed": 17,
+            "net": -10
+          },
+          "three_unopposed": {
+            "fixed": 18,
+            "harmed": 55,
+            "net": -37
+          },
+          "three_unopposed_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 18,
+            "harmed": 55,
+            "net": -37
+          },
+          "three_unopposed_solo": {
+            "fixed": 10,
+            "harmed": 44,
+            "net": -34
+          },
+          "three_unopposed_party": {
+            "fixed": 8,
+            "harmed": 11,
+            "net": -3
+          },
+          "fold_net": [
+            -9,
+            -6,
+            -9,
+            -4,
+            -2,
+            -9,
+            -3,
+            -8
+          ],
+          "test_changes": 85
+        },
+        "binned_nonspatial_profile_majority": {
+          "all": {
+            "fixed": 122,
+            "harmed": 247,
+            "net": -125
+          },
+          "solo": {
+            "fixed": 61,
+            "harmed": 121,
+            "net": -60
+          },
+          "shared": {
+            "fixed": 102,
+            "harmed": 217,
+            "net": -115
+          },
+          "hard": {
+            "fixed": 37,
+            "harmed": 104,
+            "net": -67
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 37,
+            "net": -30
+          },
+          "new_orders": {
+            "fixed": 17,
+            "harmed": 26,
+            "net": -9
+          },
+          "three_unopposed": {
+            "fixed": 29,
+            "harmed": 95,
+            "net": -66
+          },
+          "three_unopposed_paid": {
+            "fixed": 2,
+            "harmed": 31,
+            "net": -29
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 27,
+            "harmed": 64,
+            "net": -37
+          },
+          "three_unopposed_solo": {
+            "fixed": 14,
+            "harmed": 49,
+            "net": -35
+          },
+          "three_unopposed_party": {
+            "fixed": 15,
+            "harmed": 46,
+            "net": -31
+          },
+          "fold_net": [
+            -23,
+            -5,
+            -10,
+            -16,
+            -24,
+            -18,
+            -14,
+            -15
+          ],
+          "test_changes": 228
+        }
+      },
+      "scopes": {
+        "all": {
+          "n": 8532,
+          "errors": 1419
+        },
+        "solo": {
+          "n": 4735,
+          "errors": 860
+        },
+        "shared": {
+          "n": 8282,
+          "errors": 1298
+        },
+        "hard": {
+          "n": 6988,
+          "errors": 841
+        },
+        "persistent_solo": {
+          "n": 3256,
+          "errors": 381
+        },
+        "new_orders": {
+          "n": 1033,
+          "errors": 198
+        },
+        "three_unopposed": {
+          "n": 6507,
+          "errors": 720
+        },
+        "three_unopposed_paid": {
+          "n": 3654,
+          "errors": 366
+        },
+        "three_unopposed_no_positive": {
+          "n": 2853,
+          "errors": 354
+        },
+        "three_unopposed_solo": {
+          "n": 3538,
+          "errors": 438
+        },
+        "three_unopposed_party": {
+          "n": 2969,
+          "errors": 282
+        }
+      }
+    },
+    "ordered": {
+      "matching": {
+        "exact_nonspatial_profile": {
+          "all": {
+            "any_other_match": 2079,
+            "any_matching_wrong": 363,
+            "mixed_labels": 754,
+            "mixed_labels_wrong": 210,
+            "majority_dissent_fixed": 42,
+            "majority_dissent_harmed": 102,
+            "unmatched_wrong": 1039,
+            "all_matched_labels_support_parent_wrong": 96,
+            "all_matched_labels_oppose_parent_wrong": 57
+          },
+          "solo": {
+            "any_other_match": 1104,
+            "any_matching_wrong": 227,
+            "mixed_labels": 586,
+            "mixed_labels_wrong": 166,
+            "majority_dissent_fixed": 27,
+            "majority_dissent_harmed": 75,
+            "unmatched_wrong": 627,
+            "all_matched_labels_support_parent_wrong": 40,
+            "all_matched_labels_oppose_parent_wrong": 21
+          },
+          "shared": {
+            "any_other_match": 2041,
+            "any_matching_wrong": 351,
+            "mixed_labels": 734,
+            "mixed_labels_wrong": 204,
+            "majority_dissent_fixed": 36,
+            "majority_dissent_harmed": 95,
+            "unmatched_wrong": 940,
+            "all_matched_labels_support_parent_wrong": 93,
+            "all_matched_labels_oppose_parent_wrong": 54
+          },
+          "hard": {
+            "any_other_match": 1737,
+            "any_matching_wrong": 222,
+            "mixed_labels": 550,
+            "mixed_labels_wrong": 123,
+            "majority_dissent_fixed": 19,
+            "majority_dissent_harmed": 64,
+            "unmatched_wrong": 616,
+            "all_matched_labels_support_parent_wrong": 62,
+            "all_matched_labels_oppose_parent_wrong": 37
+          },
+          "persistent_solo": {
+            "any_other_match": 815,
+            "any_matching_wrong": 107,
+            "mixed_labels": 373,
+            "mixed_labels_wrong": 72,
+            "majority_dissent_fixed": 7,
+            "majority_dissent_harmed": 32,
+            "unmatched_wrong": 256,
+            "all_matched_labels_support_parent_wrong": 26,
+            "all_matched_labels_oppose_parent_wrong": 9
+          },
+          "new_orders": {
+            "any_other_match": 236,
+            "any_matching_wrong": 52,
+            "mixed_labels": 124,
+            "mixed_labels_wrong": 35,
+            "majority_dissent_fixed": 6,
+            "majority_dissent_harmed": 18,
+            "unmatched_wrong": 142,
+            "all_matched_labels_support_parent_wrong": 8,
+            "all_matched_labels_oppose_parent_wrong": 9
+          },
+          "three_unopposed": {
+            "any_other_match": 1695,
+            "any_matching_wrong": 206,
+            "mixed_labels": 528,
+            "mixed_labels_wrong": 116,
+            "majority_dissent_fixed": 18,
+            "majority_dissent_harmed": 56,
+            "unmatched_wrong": 499,
+            "all_matched_labels_support_parent_wrong": 60,
+            "all_matched_labels_oppose_parent_wrong": 30
+          },
+          "three_unopposed_paid": {
+            "any_other_match": 0,
+            "any_matching_wrong": 0,
+            "mixed_labels": 0,
+            "mixed_labels_wrong": 0,
+            "majority_dissent_fixed": 0,
+            "majority_dissent_harmed": 0,
+            "unmatched_wrong": 365,
+            "all_matched_labels_support_parent_wrong": 0,
+            "all_matched_labels_oppose_parent_wrong": 0
+          },
+          "three_unopposed_no_positive": {
+            "any_other_match": 1695,
+            "any_matching_wrong": 206,
+            "mixed_labels": 528,
+            "mixed_labels_wrong": 116,
+            "majority_dissent_fixed": 18,
+            "majority_dissent_harmed": 56,
+            "unmatched_wrong": 134,
+            "all_matched_labels_support_parent_wrong": 60,
+            "all_matched_labels_oppose_parent_wrong": 30
+          },
+          "three_unopposed_solo": {
+            "any_other_match": 875,
+            "any_matching_wrong": 131,
+            "mixed_labels": 416,
+            "mixed_labels_wrong": 91,
+            "majority_dissent_fixed": 11,
+            "majority_dissent_harmed": 41,
+            "unmatched_wrong": 298,
+            "all_matched_labels_support_parent_wrong": 27,
+            "all_matched_labels_oppose_parent_wrong": 13
+          },
+          "three_unopposed_party": {
+            "any_other_match": 820,
+            "any_matching_wrong": 75,
+            "mixed_labels": 112,
+            "mixed_labels_wrong": 25,
+            "majority_dissent_fixed": 7,
+            "majority_dissent_harmed": 15,
+            "unmatched_wrong": 201,
+            "all_matched_labels_support_parent_wrong": 33,
+            "all_matched_labels_oppose_parent_wrong": 17
+          }
+        },
+        "binned_nonspatial_profile": {
+          "all": {
+            "any_other_match": 4793,
+            "any_matching_wrong": 813,
+            "mixed_labels": 2392,
+            "mixed_labels_wrong": 570,
+            "majority_dissent_fixed": 132,
+            "majority_dissent_harmed": 247,
+            "unmatched_wrong": 589,
+            "all_matched_labels_support_parent_wrong": 170,
+            "all_matched_labels_oppose_parent_wrong": 73
+          },
+          "solo": {
+            "any_other_match": 2581,
+            "any_matching_wrong": 486,
+            "mixed_labels": 1307,
+            "mixed_labels_wrong": 313,
+            "majority_dissent_fixed": 54,
+            "majority_dissent_harmed": 118,
+            "unmatched_wrong": 368,
+            "all_matched_labels_support_parent_wrong": 125,
+            "all_matched_labels_oppose_parent_wrong": 48
+          },
+          "shared": {
+            "any_other_match": 4663,
+            "any_matching_wrong": 763,
+            "mixed_labels": 2313,
+            "mixed_labels_wrong": 539,
+            "majority_dissent_fixed": 120,
+            "majority_dissent_harmed": 218,
+            "unmatched_wrong": 528,
+            "all_matched_labels_support_parent_wrong": 160,
+            "all_matched_labels_oppose_parent_wrong": 64
+          },
+          "hard": {
+            "any_other_match": 3949,
+            "any_matching_wrong": 497,
+            "mixed_labels": 1819,
+            "mixed_labels_wrong": 345,
+            "majority_dissent_fixed": 46,
+            "majority_dissent_harmed": 112,
+            "unmatched_wrong": 341,
+            "all_matched_labels_support_parent_wrong": 121,
+            "all_matched_labels_oppose_parent_wrong": 31
+          },
+          "persistent_solo": {
+            "any_other_match": 1808,
+            "any_matching_wrong": 209,
+            "mixed_labels": 850,
+            "mixed_labels_wrong": 131,
+            "majority_dissent_fixed": 7,
+            "majority_dissent_harmed": 38,
+            "unmatched_wrong": 154,
+            "all_matched_labels_support_parent_wrong": 68,
+            "all_matched_labels_oppose_parent_wrong": 10
+          },
+          "new_orders": {
+            "any_other_match": 569,
+            "any_matching_wrong": 111,
+            "mixed_labels": 283,
+            "mixed_labels_wrong": 71,
+            "majority_dissent_fixed": 14,
+            "majority_dissent_harmed": 25,
+            "unmatched_wrong": 83,
+            "all_matched_labels_support_parent_wrong": 30,
+            "all_matched_labels_oppose_parent_wrong": 10
+          },
+          "three_unopposed": {
+            "any_other_match": 3737,
+            "any_matching_wrong": 421,
+            "mixed_labels": 1719,
+            "mixed_labels_wrong": 301,
+            "majority_dissent_fixed": 34,
+            "majority_dissent_harmed": 93,
+            "unmatched_wrong": 284,
+            "all_matched_labels_support_parent_wrong": 98,
+            "all_matched_labels_oppose_parent_wrong": 22
+          },
+          "three_unopposed_paid": {
+            "any_other_match": 1134,
+            "any_matching_wrong": 105,
+            "mixed_labels": 159,
+            "mixed_labels_wrong": 17,
+            "majority_dissent_fixed": 2,
+            "majority_dissent_harmed": 31,
+            "unmatched_wrong": 260,
+            "all_matched_labels_support_parent_wrong": 69,
+            "all_matched_labels_oppose_parent_wrong": 19
+          },
+          "three_unopposed_no_positive": {
+            "any_other_match": 2603,
+            "any_matching_wrong": 316,
+            "mixed_labels": 1560,
+            "mixed_labels_wrong": 284,
+            "majority_dissent_fixed": 32,
+            "majority_dissent_harmed": 62,
+            "unmatched_wrong": 24,
+            "all_matched_labels_support_parent_wrong": 29,
+            "all_matched_labels_oppose_parent_wrong": 3
+          },
+          "three_unopposed_solo": {
+            "any_other_match": 1954,
+            "any_matching_wrong": 249,
+            "mixed_labels": 934,
+            "mixed_labels_wrong": 160,
+            "majority_dissent_fixed": 14,
+            "majority_dissent_harmed": 48,
+            "unmatched_wrong": 180,
+            "all_matched_labels_support_parent_wrong": 75,
+            "all_matched_labels_oppose_parent_wrong": 14
+          },
+          "three_unopposed_party": {
+            "any_other_match": 1783,
+            "any_matching_wrong": 172,
+            "mixed_labels": 785,
+            "mixed_labels_wrong": 141,
+            "majority_dissent_fixed": 20,
+            "majority_dissent_harmed": 45,
+            "unmatched_wrong": 104,
+            "all_matched_labels_support_parent_wrong": 23,
+            "all_matched_labels_oppose_parent_wrong": 8
+          }
+        }
+      },
+      "policies": {
+        "coarse": {
+          "all": {
+            "fixed": 393,
+            "harmed": 1193,
+            "net": -800
+          },
+          "solo": {
+            "fixed": 215,
+            "harmed": 652,
+            "net": -437
+          },
+          "shared": {
+            "fixed": 338,
+            "harmed": 1123,
+            "net": -785
+          },
+          "hard": {
+            "fixed": 139,
+            "harmed": 706,
+            "net": -567
+          },
+          "persistent_solo": {
+            "fixed": 6,
+            "harmed": 132,
+            "net": -126
+          },
+          "new_orders": {
+            "fixed": 54,
+            "harmed": 141,
+            "net": -87
+          },
+          "three_unopposed": {
+            "fixed": 55,
+            "harmed": 438,
+            "net": -383
+          },
+          "three_unopposed_paid": {
+            "fixed": 30,
+            "harmed": 373,
+            "net": -343
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 25,
+            "harmed": 65,
+            "net": -40
+          },
+          "three_unopposed_solo": {
+            "fixed": 26,
+            "harmed": 221,
+            "net": -195
+          },
+          "three_unopposed_party": {
+            "fixed": 29,
+            "harmed": 217,
+            "net": -188
+          },
+          "fold_net": [
+            -84,
+            -86,
+            -63,
+            -134,
+            -141,
+            -147,
+            -65,
+            -80
+          ],
+          "test_changes": 809
+        },
+        "local_subdivision": {
+          "all": {
+            "fixed": 371,
+            "harmed": 937,
+            "net": -566
+          },
+          "solo": {
+            "fixed": 201,
+            "harmed": 535,
+            "net": -334
+          },
+          "shared": {
+            "fixed": 318,
+            "harmed": 867,
+            "net": -549
+          },
+          "hard": {
+            "fixed": 125,
+            "harmed": 459,
+            "net": -334
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 105,
+            "net": -98
+          },
+          "new_orders": {
+            "fixed": 52,
+            "harmed": 118,
+            "net": -66
+          },
+          "three_unopposed": {
+            "fixed": 53,
+            "harmed": 284,
+            "net": -231
+          },
+          "three_unopposed_paid": {
+            "fixed": 28,
+            "harmed": 219,
+            "net": -191
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 25,
+            "harmed": 65,
+            "net": -40
+          },
+          "three_unopposed_solo": {
+            "fixed": 24,
+            "harmed": 158,
+            "net": -134
+          },
+          "three_unopposed_party": {
+            "fixed": 29,
+            "harmed": 126,
+            "net": -97
+          },
+          "fold_net": [
+            -54,
+            -45,
+            -47,
+            -103,
+            -108,
+            -116,
+            -41,
+            -52
+          ],
+          "test_changes": 658
+        },
+        "placebo_subdivision": {
+          "all": {
+            "fixed": 389,
+            "harmed": 1153,
+            "net": -764
+          },
+          "solo": {
+            "fixed": 212,
+            "harmed": 637,
+            "net": -425
+          },
+          "shared": {
+            "fixed": 335,
+            "harmed": 1083,
+            "net": -748
+          },
+          "hard": {
+            "fixed": 137,
+            "harmed": 668,
+            "net": -531
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 131,
+            "net": -124
+          },
+          "new_orders": {
+            "fixed": 53,
+            "harmed": 136,
+            "net": -83
+          },
+          "three_unopposed": {
+            "fixed": 56,
+            "harmed": 411,
+            "net": -355
+          },
+          "three_unopposed_paid": {
+            "fixed": 31,
+            "harmed": 346,
+            "net": -315
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 25,
+            "harmed": 65,
+            "net": -40
+          },
+          "three_unopposed_solo": {
+            "fixed": 27,
+            "harmed": 210,
+            "net": -183
+          },
+          "three_unopposed_party": {
+            "fixed": 29,
+            "harmed": 201,
+            "net": -172
+          },
+          "fold_net": [
+            -80,
+            -77,
+            -59,
+            -125,
+            -134,
+            -144,
+            -65,
+            -80
+          ],
+          "test_changes": 792
+        },
+        "new_over_coarse": {
+          "all": {
+            "fixed": 16,
+            "harmed": 27,
+            "net": -11
+          },
+          "solo": {
+            "fixed": 11,
+            "harmed": 19,
+            "net": -8
+          },
+          "shared": {
+            "fixed": 14,
+            "harmed": 23,
+            "net": -9
+          },
+          "hard": {
+            "fixed": 5,
+            "harmed": 8,
+            "net": -3
+          },
+          "persistent_solo": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1
+          },
+          "three_unopposed": {
+            "fixed": 5,
+            "harmed": 8,
+            "net": -3
+          },
+          "three_unopposed_paid": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "three_unopposed_solo": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "three_unopposed_party": {
+            "fixed": 2,
+            "harmed": 3,
+            "net": -1
+          },
+          "fold_net": [
+            -3,
+            0,
+            -4,
+            0,
+            -2,
+            1,
+            -2,
+            -1
+          ],
+          "test_changes": 17
+        },
+        "corroborated": {
+          "all": {
+            "fixed": 302,
+            "harmed": 777,
+            "net": -475
+          },
+          "solo": {
+            "fixed": 156,
+            "harmed": 432,
+            "net": -276
+          },
+          "shared": {
+            "fixed": 256,
+            "harmed": 717,
+            "net": -461
+          },
+          "hard": {
+            "fixed": 91,
+            "harmed": 358,
+            "net": -267
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 81,
+            "net": -79
+          },
+          "new_orders": {
+            "fixed": 40,
+            "harmed": 97,
+            "net": -57
+          },
+          "three_unopposed": {
+            "fixed": 38,
+            "harmed": 218,
+            "net": -180
+          },
+          "three_unopposed_paid": {
+            "fixed": 18,
+            "harmed": 171,
+            "net": -153
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 20,
+            "harmed": 47,
+            "net": -27
+          },
+          "three_unopposed_solo": {
+            "fixed": 16,
+            "harmed": 123,
+            "net": -107
+          },
+          "three_unopposed_party": {
+            "fixed": 22,
+            "harmed": 95,
+            "net": -73
+          },
+          "fold_net": [
+            -39,
+            -39,
+            -34,
+            -87,
+            -96,
+            -97,
+            -39,
+            -44
+          ],
+          "test_changes": 582
+        },
+        "increment": {
+          "all": {
+            "fixed": 40,
+            "harmed": 78,
+            "net": -38
+          },
+          "solo": {
+            "fixed": 23,
+            "harmed": 45,
+            "net": -22
+          },
+          "shared": {
+            "fixed": 36,
+            "harmed": 68,
+            "net": -32
+          },
+          "hard": {
+            "fixed": 2,
+            "harmed": 7,
+            "net": -5
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 2,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1
+          },
+          "three_unopposed": {
+            "fixed": 2,
+            "harmed": 6,
+            "net": -4
+          },
+          "three_unopposed_paid": {
+            "fixed": 2,
+            "harmed": 3,
+            "net": -1
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 3,
+            "net": -3
+          },
+          "three_unopposed_solo": {
+            "fixed": 2,
+            "harmed": 4,
+            "net": -2
+          },
+          "three_unopposed_party": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "fold_net": [
+            2,
+            3,
+            -2,
+            -8,
+            -8,
+            -11,
+            -5,
+            -9
+          ],
+          "test_changes": 55
+        },
+        "independent_splits_confirm_increment": {
+          "all": {
+            "fixed": 34,
+            "harmed": 67,
+            "net": -33
+          },
+          "solo": {
+            "fixed": 19,
+            "harmed": 37,
+            "net": -18
+          },
+          "shared": {
+            "fixed": 31,
+            "harmed": 59,
+            "net": -28
+          },
+          "hard": {
+            "fixed": 1,
+            "harmed": 7,
+            "net": -6
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 5,
+            "harmed": 5,
+            "net": 0
+          },
+          "three_unopposed": {
+            "fixed": 1,
+            "harmed": 6,
+            "net": -5
+          },
+          "three_unopposed_paid": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 3,
+            "net": -3
+          },
+          "three_unopposed_solo": {
+            "fixed": 1,
+            "harmed": 4,
+            "net": -3
+          },
+          "three_unopposed_party": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "fold_net": [
+            3,
+            3,
+            0,
+            -7,
+            -8,
+            -11,
+            -5,
+            -8
+          ],
+          "test_changes": 46
+        },
+        "corroborated_real_only": {
+          "all": {
+            "fixed": 9,
+            "harmed": 14,
+            "net": -5
+          },
+          "solo": {
+            "fixed": 6,
+            "harmed": 10,
+            "net": -4
+          },
+          "shared": {
+            "fixed": 7,
+            "harmed": 12,
+            "net": -5
+          },
+          "hard": {
+            "fixed": 2,
+            "harmed": 7,
+            "net": -5
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "three_unopposed": {
+            "fixed": 2,
+            "harmed": 7,
+            "net": -5
+          },
+          "three_unopposed_paid": {
+            "fixed": 2,
+            "harmed": 7,
+            "net": -5
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "three_unopposed_solo": {
+            "fixed": 1,
+            "harmed": 5,
+            "net": -4
+          },
+          "three_unopposed_party": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "fold_net": [
+            -1,
+            0,
+            -1,
+            0,
+            -2,
+            0,
+            -1,
+            0
+          ],
+          "test_changes": 5
+        },
+        "exact_nonspatial_profile_majority": {
+          "all": {
+            "fixed": 42,
+            "harmed": 102,
+            "net": -60
+          },
+          "solo": {
+            "fixed": 27,
+            "harmed": 75,
+            "net": -48
+          },
+          "shared": {
+            "fixed": 36,
+            "harmed": 95,
+            "net": -59
+          },
+          "hard": {
+            "fixed": 19,
+            "harmed": 64,
+            "net": -45
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 32,
+            "net": -25
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 18,
+            "net": -12
+          },
+          "three_unopposed": {
+            "fixed": 18,
+            "harmed": 56,
+            "net": -38
+          },
+          "three_unopposed_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 18,
+            "harmed": 56,
+            "net": -38
+          },
+          "three_unopposed_solo": {
+            "fixed": 11,
+            "harmed": 41,
+            "net": -30
+          },
+          "three_unopposed_party": {
+            "fixed": 7,
+            "harmed": 15,
+            "net": -8
+          },
+          "fold_net": [
+            -4,
+            -2,
+            -2,
+            -11,
+            -10,
+            -14,
+            -10,
+            -7
+          ],
+          "test_changes": 85
+        },
+        "binned_nonspatial_profile_majority": {
+          "all": {
+            "fixed": 132,
+            "harmed": 247,
+            "net": -115
+          },
+          "solo": {
+            "fixed": 54,
+            "harmed": 118,
+            "net": -64
+          },
+          "shared": {
+            "fixed": 120,
+            "harmed": 218,
+            "net": -98
+          },
+          "hard": {
+            "fixed": 46,
+            "harmed": 112,
+            "net": -66
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 38,
+            "net": -31
+          },
+          "new_orders": {
+            "fixed": 14,
+            "harmed": 25,
+            "net": -11
+          },
+          "three_unopposed": {
+            "fixed": 34,
+            "harmed": 93,
+            "net": -59
+          },
+          "three_unopposed_paid": {
+            "fixed": 2,
+            "harmed": 31,
+            "net": -29
+          },
+          "three_unopposed_no_positive": {
+            "fixed": 32,
+            "harmed": 62,
+            "net": -30
+          },
+          "three_unopposed_solo": {
+            "fixed": 14,
+            "harmed": 48,
+            "net": -34
+          },
+          "three_unopposed_party": {
+            "fixed": 20,
+            "harmed": 45,
+            "net": -25
+          },
+          "fold_net": [
+            -10,
+            -6,
+            -9,
+            -20,
+            -15,
+            -24,
+            -6,
+            -25
+          ],
+          "test_changes": 228
+        }
+      },
+      "scopes": {
+        "all": {
+          "n": 8532,
+          "errors": 1402
+        },
+        "solo": {
+          "n": 4735,
+          "errors": 854
+        },
+        "shared": {
+          "n": 8273,
+          "errors": 1291
+        },
+        "hard": {
+          "n": 6979,
+          "errors": 838
+        },
+        "persistent_solo": {
+          "n": 3181,
+          "errors": 363
+        },
+        "new_orders": {
+          "n": 1033,
+          "errors": 194
+        },
+        "three_unopposed": {
+          "n": 6466,
+          "errors": 705
+        },
+        "three_unopposed_paid": {
+          "n": 3645,
+          "errors": 365
+        },
+        "three_unopposed_no_positive": {
+          "n": 2821,
+          "errors": 340
+        },
+        "three_unopposed_solo": {
+          "n": 3504,
+          "errors": 429
+        },
+        "three_unopposed_party": {
+          "n": 2962,
+          "errors": 276
+        }
+      }
+    }
+  }
+}
