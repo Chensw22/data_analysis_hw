@@ -1,0 +1,1756 @@
+{
+  "parent": "proposal_n29_zero_receipt_density",
+  "labeled_passengers": 8693,
+  "paired_views": [
+    "TabICL/conditional_spending_percentiles",
+    "TabICL/restore_cabin_side",
+    "TabICL/restore_home_planet",
+    "TabICL/restore_dominant_service",
+    "Nori/companion_fare",
+    "Nori/nominal_categories",
+    "Nori/adjacent_cabins",
+    "Mitra/fare_deck_evidence"
+  ],
+  "primary": "equal_family_update",
+  "method": "Fixed positive direction for every pair. Equal-weight logit increments within family and across families. No validation label, tuning, or selection of direction in any decision.",
+  "validation": "Frozen foundation scores all use 8 random held-order folds. Ordered reruns the receipt models and cohort construction only. Scope and target population can differ between the two views.",
+  "limitations": "Development labels have been reviewed previously. Inverse-feature TabICL uses three separately conditioned reconstructions. Correlated views share a backbone. Exploratory reach is an oracle diagnostic, not a deployable improvement.",
+  "results": {
+    "random": {
+      "eligible": 5865,
+      "original_errors": 594,
+      "original_correct": 5271,
+      "families": {
+        "TabICL": {
+          "mean_shift_wrong": -0.0647415240798863,
+          "mean_shift_correct": -0.2492691173208939,
+          "single_family_update": {
+            "fixed": 5,
+            "harmed": 13,
+            "net": -8,
+            "orders": 18,
+            "fold_net": [
+              -4,
+              -3,
+              1,
+              1,
+              0,
+              0,
+              -2,
+              -1
+            ]
+          }
+        },
+        "Nori": {
+          "mean_shift_wrong": 0.010689569156638804,
+          "mean_shift_correct": 0.01664260674777241,
+          "single_family_update": {
+            "fixed": 6,
+            "harmed": 19,
+            "net": -13,
+            "orders": 25,
+            "fold_net": [
+              -1,
+              -1,
+              -1,
+              -4,
+              -2,
+              -4,
+              0,
+              0
+            ]
+          }
+        },
+        "Mitra": {
+          "mean_shift_wrong": -0.016290344339644713,
+          "mean_shift_correct": -0.01843526305612707,
+          "single_family_update": {
+            "fixed": 12,
+            "harmed": 20,
+            "net": -8,
+            "orders": 32,
+            "fold_net": [
+              -1,
+              -4,
+              2,
+              -3,
+              2,
+              -1,
+              -2,
+              -1
+            ]
+          }
+        }
+      },
+      "features": {
+        "TabICL/conditional_spending_percentiles": {
+          "induced_crossings": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2,
+            "orders": 12,
+            "fold_net": [
+              1,
+              1,
+              1,
+              -1,
+              -2,
+              0,
+              -2,
+              0
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1,
+            "orders": 13,
+            "fold_net": [
+              1,
+              1,
+              1,
+              -1,
+              -2,
+              0,
+              -2,
+              1
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.19651248628798235,
+              -0.014271714846619432,
+              0.16713360559160106
+            ],
+            "mean_log_odds": -0.0037386379664927382,
+            "fraction_toward_reversal": 0.4781144781144781
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.2044134184895332,
+              0.0,
+              0.16348160198946848
+            ],
+            "mean_log_odds": -0.02955351864726935,
+            "fraction_toward_reversal": 0.4042876114589262
+          }
+        },
+        "TabICL/restore_cabin_side": {
+          "induced_crossings": {
+            "fixed": 3,
+            "harmed": 1,
+            "net": 2,
+            "orders": 4,
+            "fold_net": [
+              1,
+              0,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 6,
+            "harmed": 6,
+            "net": 0,
+            "orders": 12,
+            "fold_net": [
+              2,
+              0,
+              0,
+              -2,
+              0,
+              2,
+              0,
+              -2
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.17515071525645962,
+              -0.0026574317849858975,
+              0.09873678729778512
+            ],
+            "mean_log_odds": -0.03458456537851095,
+            "fraction_toward_reversal": 0.45791245791245794
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.2870010832719977,
+              -0.008242688935055087,
+              0.09021287573666559
+            ],
+            "mean_log_odds": -0.22571847067934456,
+            "fraction_toward_reversal": 0.38683361790931514
+          }
+        },
+        "TabICL/restore_home_planet": {
+          "induced_crossings": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2,
+            "orders": 8,
+            "fold_net": [
+              0,
+              -2,
+              0,
+              1,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 6,
+            "harmed": 6,
+            "net": 0,
+            "orders": 12,
+            "fold_net": [
+              0,
+              -2,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.0026473534586126113,
+              -0.0006242890177954874,
+              0.0008418130420676517
+            ],
+            "mean_log_odds": -0.012336163638603244,
+            "fraction_toward_reversal": 0.3720538720538721
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.005842136980144463,
+              -0.0008321590442736948,
+              1.4929920103670669e-05
+            ],
+            "mean_log_odds": -0.10348244583746904,
+            "fraction_toward_reversal": 0.2519446025422121
+          }
+        },
+        "TabICL/restore_dominant_service": {
+          "induced_crossings": {
+            "fixed": 9,
+            "harmed": 12,
+            "net": -3,
+            "orders": 21,
+            "fold_net": [
+              -2,
+              -1,
+              1,
+              3,
+              1,
+              -2,
+              -3,
+              0
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 10,
+            "harmed": 26,
+            "net": -16,
+            "orders": 36,
+            "fold_net": [
+              -6,
+              -3,
+              -1,
+              2,
+              -1,
+              -3,
+              -3,
+              -1
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.6511118734156054,
+              -0.0,
+              -0.0
+            ],
+            "mean_log_odds": -0.20830672933593822,
+            "fraction_toward_reversal": 0.18013468013468015
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -1.0977060361848743,
+              0.0,
+              -0.0
+            ],
+            "mean_log_odds": -0.6383220341194927,
+            "fraction_toward_reversal": 0.07455890722822994
+          }
+        },
+        "Nori/companion_fare": {
+          "induced_crossings": {
+            "fixed": 18,
+            "harmed": 35,
+            "net": -17,
+            "orders": 52,
+            "fold_net": [
+              -1,
+              -2,
+              -6,
+              -1,
+              0,
+              -5,
+              -3,
+              1
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 18,
+            "harmed": 35,
+            "net": -17,
+            "orders": 52,
+            "fold_net": [
+              -1,
+              -2,
+              -6,
+              -1,
+              0,
+              -5,
+              -3,
+              1
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.1503475809763612,
+              0.05269616421044809,
+              0.2890478326957716
+            ],
+            "mean_log_odds": 0.04060769447908166,
+            "fraction_toward_reversal": 0.5555555555555556
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.1438424548914682,
+              0.0,
+              0.36966256133422637
+            ],
+            "mean_log_odds": 0.10726652516415196,
+            "fraction_toward_reversal": 0.4674634794156706
+          }
+        },
+        "Nori/nominal_categories": {
+          "induced_crossings": {
+            "fixed": 7,
+            "harmed": 22,
+            "net": -15,
+            "orders": 29,
+            "fold_net": [
+              1,
+              -4,
+              -1,
+              -1,
+              -2,
+              -8,
+              1,
+              -1
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 7,
+            "harmed": 22,
+            "net": -15,
+            "orders": 29,
+            "fold_net": [
+              1,
+              -4,
+              -1,
+              -1,
+              -2,
+              -8,
+              1,
+              -1
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.22750432279304458,
+              -0.00020102195052135174,
+              0.25163009810040715
+            ],
+            "mean_log_odds": -0.004739888969605107,
+            "fraction_toward_reversal": 0.4882154882154882
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.25545321412360567,
+              0.0,
+              0.17425153632024892
+            ],
+            "mean_log_odds": -0.03352152936955864,
+            "fraction_toward_reversal": 0.3621703661544299
+          }
+        },
+        "Nori/adjacent_cabins": {
+          "induced_crossings": {
+            "fixed": 13,
+            "harmed": 12,
+            "net": 1,
+            "orders": 25,
+            "fold_net": [
+              1,
+              2,
+              0,
+              2,
+              0,
+              -2,
+              -3,
+              1
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 14,
+            "harmed": 19,
+            "net": -5,
+            "orders": 33,
+            "fold_net": [
+              0,
+              2,
+              1,
+              2,
+              0,
+              -5,
+              -4,
+              -1
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.24875615655193145,
+              -0.007123155715683782,
+              0.20779795033070458
+            ],
+            "mean_log_odds": -0.0037990980395601515,
+            "fraction_toward_reversal": 0.4764309764309764
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.2657489997588143,
+              0.0,
+              0.15983803451616485
+            ],
+            "mean_log_odds": -0.023817175551276083,
+            "fraction_toward_reversal": 0.35420223866439005
+          }
+        },
+        "Mitra/fare_deck_evidence": {
+          "induced_crossings": {
+            "fixed": 22,
+            "harmed": 51,
+            "net": -29,
+            "orders": 72,
+            "fold_net": [
+              -2,
+              -4,
+              -5,
+              -7,
+              -2,
+              1,
+              -8,
+              -2
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 48,
+            "harmed": 136,
+            "net": -88,
+            "orders": 173,
+            "fold_net": [
+              -2,
+              -9,
+              -13,
+              -9,
+              -6,
+              -11,
+              -28,
+              -10
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.14062502178276376,
+              0.0,
+              0.12500010640329562
+            ],
+            "mean_log_odds": -0.016290344339644713,
+            "fraction_toward_reversal": 0.4158249158249158
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.18750007180868,
+              0.0,
+              0.16308506025425018
+            ],
+            "mean_log_odds": -0.01843526305612707,
+            "fraction_toward_reversal": 0.4469740087269968
+          }
+        }
+      },
+      "policies": {
+        "equal_family_update": {
+          "blind": {
+            "fixed": 3,
+            "harmed": 8,
+            "net": -5,
+            "orders": 11,
+            "fold_net": [
+              -4,
+              -1,
+              -1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 0,
+            "harmed": 3,
+            "net": -3,
+            "orders": 3,
+            "fold_net": [
+              -2,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "all_seven": {
+            "fixed": 7,
+            "harmed": 14,
+            "net": -7,
+            "orders": 21,
+            "fold_net": [
+              -6,
+              -1,
+              -1,
+              1,
+              -1,
+              0,
+              0,
+              1
+            ]
+          },
+          "all_known": {
+            "fixed": 74,
+            "harmed": 116,
+            "net": -42,
+            "orders": 181,
+            "fold_net": [
+              -9,
+              -7,
+              -9,
+              -9,
+              -9,
+              4,
+              0,
+              -3
+            ]
+          }
+        },
+        "two_family_updates": {
+          "blind": {
+            "fixed": 2,
+            "harmed": 4,
+            "net": -2,
+            "orders": 6,
+            "fold_net": [
+              -3,
+              -1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2,
+            "orders": 2,
+            "fold_net": [
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "all_seven": {
+            "fixed": 4,
+            "harmed": 9,
+            "net": -5,
+            "orders": 13,
+            "fold_net": [
+              -6,
+              -2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              1
+            ]
+          },
+          "all_known": {
+            "fixed": 74,
+            "harmed": 115,
+            "net": -41,
+            "orders": 181,
+            "fold_net": [
+              -13,
+              -8,
+              -6,
+              -10,
+              -10,
+              2,
+              4,
+              0
+            ]
+          }
+        },
+        "two_family_endpoints": {
+          "blind": {
+            "fixed": 2,
+            "harmed": 2,
+            "net": 0,
+            "orders": 4,
+            "fold_net": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              -1,
+              0
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "orders": 0,
+            "fold_net": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "all_seven": {
+            "fixed": 7,
+            "harmed": 8,
+            "net": -1,
+            "orders": 14,
+            "fold_net": [
+              -1,
+              -1,
+              0,
+              1,
+              0,
+              4,
+              -2,
+              -2
+            ]
+          },
+          "all_known": {
+            "fixed": 178,
+            "harmed": 301,
+            "net": -123,
+            "orders": 443,
+            "fold_net": [
+              -16,
+              -15,
+              -28,
+              -5,
+              -15,
+              -5,
+              -7,
+              -32
+            ]
+          }
+        },
+        "any_alternative_endpoint": {
+          "blind": {
+            "fixed": 89,
+            "harmed": 220,
+            "net": -131,
+            "orders": 297,
+            "fold_net": [
+              -4,
+              -18,
+              -17,
+              -10,
+              -11,
+              -23,
+              -37,
+              -11
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 10,
+            "harmed": 26,
+            "net": -16,
+            "orders": 36,
+            "fold_net": [
+              1,
+              -3,
+              -3,
+              -2,
+              -1,
+              -4,
+              -2,
+              -2
+            ]
+          },
+          "all_seven": {
+            "fixed": 204,
+            "harmed": 491,
+            "net": -287,
+            "orders": 653,
+            "fold_net": [
+              -24,
+              -31,
+              -50,
+              -29,
+              -37,
+              -28,
+              -52,
+              -36
+            ]
+          },
+          "all_known": {
+            "fixed": 706,
+            "harmed": 1258,
+            "net": -552,
+            "orders": 1711,
+            "fold_net": [
+              -61,
+              -75,
+              -76,
+              -64,
+              -72,
+              -63,
+              -60,
+              -81
+            ]
+          }
+        },
+        "any_induced_crossing": {
+          "blind": {
+            "fixed": 63,
+            "harmed": 126,
+            "net": -63,
+            "orders": 187,
+            "fold_net": [
+              -3,
+              -10,
+              -11,
+              -5,
+              -6,
+              -11,
+              -16,
+              -1
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 7,
+            "harmed": 11,
+            "net": -4,
+            "orders": 18,
+            "fold_net": [
+              0,
+              -1,
+              -1,
+              -1,
+              1,
+              0,
+              -1,
+              -1
+            ]
+          },
+          "all_seven": {
+            "fixed": 129,
+            "harmed": 248,
+            "net": -119,
+            "orders": 365,
+            "fold_net": [
+              -10,
+              -16,
+              -23,
+              -12,
+              -19,
+              -10,
+              -20,
+              -9
+            ]
+          },
+          "all_known": {
+            "fixed": 424,
+            "harmed": 674,
+            "net": -250,
+            "orders": 1007,
+            "fold_net": [
+              -32,
+              -39,
+              -35,
+              -23,
+              -39,
+              -30,
+              -22,
+              -30
+            ]
+          }
+        }
+      },
+      "review_weakest_decile": {
+        "incumbent_margin_only": {
+          "fixed": 191,
+          "harmed": 404,
+          "net": -213,
+          "orders": 579,
+          "fold_net": [
+            -29,
+            -31,
+            -18,
+            -18,
+            -31,
+            -25,
+            -29,
+            -32
+          ]
+        },
+        "incumbent_plus_equal_family_changes": {
+          "fixed": 189,
+          "harmed": 406,
+          "net": -217,
+          "orders": 579,
+          "fold_net": [
+            -31,
+            -27,
+            -22,
+            -14,
+            -33,
+            -31,
+            -31,
+            -28
+          ]
+        },
+        "incumbent_plus_inverse_service_identity": {
+          "fixed": 187,
+          "harmed": 408,
+          "net": -221,
+          "orders": 580,
+          "fold_net": [
+            -37,
+            -25,
+            -16,
+            -18,
+            -33,
+            -31,
+            -35,
+            -26
+          ]
+        }
+      },
+      "non_opposed_by_any_alternative": 505
+    },
+    "ordered": {
+      "eligible": 5767,
+      "original_errors": 566,
+      "original_correct": 5201,
+      "families": {
+        "TabICL": {
+          "mean_shift_wrong": -0.0635886455769387,
+          "mean_shift_correct": -0.24886687633783192,
+          "single_family_update": {
+            "fixed": 5,
+            "harmed": 12,
+            "net": -7,
+            "orders": 17,
+            "fold_net": [
+              -4,
+              -3,
+              0,
+              2,
+              0,
+              0,
+              -1,
+              -1
+            ]
+          }
+        },
+        "Nori": {
+          "mean_shift_wrong": 0.009599359181075925,
+          "mean_shift_correct": 0.016785994424250297,
+          "single_family_update": {
+            "fixed": 5,
+            "harmed": 15,
+            "net": -10,
+            "orders": 20,
+            "fold_net": [
+              1,
+              0,
+              -2,
+              -3,
+              -2,
+              -5,
+              0,
+              1
+            ]
+          }
+        },
+        "Mitra": {
+          "mean_shift_wrong": -0.015446775020056206,
+          "mean_shift_correct": -0.019837687248853417,
+          "single_family_update": {
+            "fixed": 7,
+            "harmed": 20,
+            "net": -13,
+            "orders": 27,
+            "fold_net": [
+              -3,
+              -4,
+              0,
+              -4,
+              1,
+              -3,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "features": {
+        "TabICL/conditional_spending_percentiles": {
+          "induced_crossings": {
+            "fixed": 5,
+            "harmed": 6,
+            "net": -1,
+            "orders": 11,
+            "fold_net": [
+              1,
+              1,
+              1,
+              -1,
+              -1,
+              0,
+              -2,
+              0
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1,
+            "orders": 13,
+            "fold_net": [
+              1,
+              1,
+              2,
+              -1,
+              -1,
+              0,
+              -3,
+              0
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.18668498012486756,
+              -0.012882293998531524,
+              0.16134590620696035
+            ],
+            "mean_log_odds": -0.006100661865457295,
+            "fraction_toward_reversal": 0.47703180212014135
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.20424459985060128,
+              0.0,
+              0.16144369048188256
+            ],
+            "mean_log_odds": -0.02899479102308308,
+            "fraction_toward_reversal": 0.40549894251105556
+          }
+        },
+        "TabICL/restore_cabin_side": {
+          "induced_crossings": {
+            "fixed": 2,
+            "harmed": 0,
+            "net": 2,
+            "orders": 2,
+            "fold_net": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 4,
+            "harmed": 5,
+            "net": -1,
+            "orders": 9,
+            "fold_net": [
+              2,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -2
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.1760336529694091,
+              -0.0021432468876989574,
+              0.10061054111208001
+            ],
+            "mean_log_odds": -0.034583988445762125,
+            "fraction_toward_reversal": 0.45229681978798586
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.28640338272110744,
+              -0.008633785480043343,
+              0.08981630327951562
+            ],
+            "mean_log_odds": -0.22618053383568973,
+            "fraction_toward_reversal": 0.38492597577388965
+          }
+        },
+        "TabICL/restore_home_planet": {
+          "induced_crossings": {
+            "fixed": 4,
+            "harmed": 5,
+            "net": -1,
+            "orders": 9,
+            "fold_net": [
+              0,
+              -2,
+              0,
+              2,
+              -1,
+              0,
+              0,
+              0
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 7,
+            "harmed": 7,
+            "net": 0,
+            "orders": 14,
+            "fold_net": [
+              0,
+              -2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.002627586965539025,
+              -0.000613640808910132,
+              0.000855220540507115
+            ],
+            "mean_log_odds": 7.441742946471385e-05,
+            "fraction_toward_reversal": 0.3763250883392226
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.006022785712655576,
+              -0.000836145775921171,
+              1.2722225146699628e-05
+            ],
+            "mean_log_odds": -0.10403507980028459,
+            "fraction_toward_reversal": 0.25149009805806577
+          }
+        },
+        "TabICL/restore_dominant_service": {
+          "induced_crossings": {
+            "fixed": 6,
+            "harmed": 11,
+            "net": -5,
+            "orders": 17,
+            "fold_net": [
+              -2,
+              -2,
+              0,
+              2,
+              1,
+              0,
+              -3,
+              -1
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 7,
+            "harmed": 27,
+            "net": -20,
+            "orders": 34,
+            "fold_net": [
+              -5,
+              -3,
+              -5,
+              0,
+              -1,
+              -1,
+              -3,
+              -2
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.6511118734156054,
+              -0.0,
+              -0.0
+            ],
+            "mean_log_odds": -0.21374434942600012,
+            "fraction_toward_reversal": 0.17137809187279152
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -1.0937771986306122,
+              0.0,
+              0.0
+            ],
+            "mean_log_odds": -0.6362571006922701,
+            "fraction_toward_reversal": 0.07537012113055182
+          }
+        },
+        "Nori/companion_fare": {
+          "induced_crossings": {
+            "fixed": 16,
+            "harmed": 31,
+            "net": -15,
+            "orders": 47,
+            "fold_net": [
+              0,
+              -1,
+              -4,
+              -2,
+              1,
+              -5,
+              -4,
+              0
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 16,
+            "harmed": 31,
+            "net": -15,
+            "orders": 47,
+            "fold_net": [
+              0,
+              -1,
+              -4,
+              -2,
+              1,
+              -5,
+              -4,
+              0
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.15280343096430227,
+              0.05269616421044809,
+              0.2926593497233442
+            ],
+            "mean_log_odds": 0.03724976042567064,
+            "fraction_toward_reversal": 0.5618374558303887
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.14757938402857285,
+              0.0,
+              0.3703379307712371
+            ],
+            "mean_log_odds": 0.10678102762776959,
+            "fraction_toward_reversal": 0.4662564891367045
+          }
+        },
+        "Nori/nominal_categories": {
+          "induced_crossings": {
+            "fixed": 8,
+            "harmed": 24,
+            "net": -16,
+            "orders": 32,
+            "fold_net": [
+              1,
+              -3,
+              -2,
+              -2,
+              1,
+              -10,
+              0,
+              -1
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 8,
+            "harmed": 24,
+            "net": -16,
+            "orders": 32,
+            "fold_net": [
+              1,
+              -3,
+              -2,
+              -2,
+              1,
+              -10,
+              0,
+              -1
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.2185930053620195,
+              -0.003414903632823707,
+              0.25345074907142917
+            ],
+            "mean_log_odds": -0.001633947061257957,
+            "fraction_toward_reversal": 0.4840989399293286
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.255585849618865,
+              0.0,
+              0.1790000211428373
+            ],
+            "mean_log_odds": -0.033378625830496486,
+            "fraction_toward_reversal": 0.36089213612766774
+          }
+        },
+        "Nori/adjacent_cabins": {
+          "induced_crossings": {
+            "fixed": 11,
+            "harmed": 17,
+            "net": -6,
+            "orders": 27,
+            "fold_net": [
+              -2,
+              2,
+              -1,
+              -1,
+              1,
+              -4,
+              -3,
+              2
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 11,
+            "harmed": 23,
+            "net": -12,
+            "orders": 33,
+            "fold_net": [
+              -2,
+              2,
+              -1,
+              -1,
+              1,
+              -8,
+              -4,
+              1
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.24887298214263928,
+              -0.015395293187842163,
+              0.19503154753604346
+            ],
+            "mean_log_odds": -0.006817735821184896,
+            "fraction_toward_reversal": 0.4664310954063604
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.26602019548675326,
+              0.0,
+              0.16165989552013027
+            ],
+            "mean_log_odds": -0.023044418524522204,
+            "fraction_toward_reversal": 0.3533935781580465
+          }
+        },
+        "Mitra/fare_deck_evidence": {
+          "induced_crossings": {
+            "fixed": 20,
+            "harmed": 48,
+            "net": -28,
+            "orders": 67,
+            "fold_net": [
+              -2,
+              -5,
+              -6,
+              -6,
+              0,
+              1,
+              -8,
+              -2
+            ]
+          },
+          "absolute_dissent": {
+            "fixed": 40,
+            "harmed": 124,
+            "net": -84,
+            "orders": 154,
+            "fold_net": [
+              -4,
+              -10,
+              -14,
+              -8,
+              -2,
+              -9,
+              -29,
+              -8
+            ]
+          },
+          "originally_wrong": {
+            "q25_median_q75_log_odds": [
+              -0.1552734301692289,
+              -0.0,
+              0.1250001050178846
+            ],
+            "mean_log_odds": -0.015446775020056206,
+            "fraction_toward_reversal": 0.4098939929328622
+          },
+          "originally_correct": {
+            "q25_median_q75_log_odds": [
+              -0.18750009002985446,
+              0.0,
+              0.16015178301948385
+            ],
+            "mean_log_odds": -0.019837687248853417,
+            "fraction_toward_reversal": 0.4451067102480292
+          }
+        }
+      },
+      "policies": {
+        "equal_family_update": {
+          "blind": {
+            "fixed": 1,
+            "harmed": 7,
+            "net": -6,
+            "orders": 8,
+            "fold_net": [
+              -2,
+              -1,
+              -1,
+              0,
+              0,
+              -2,
+              0,
+              0
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2,
+            "orders": 2,
+            "fold_net": [
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "all_seven": {
+            "fixed": 7,
+            "harmed": 13,
+            "net": -6,
+            "orders": 20,
+            "fold_net": [
+              -6,
+              -1,
+              -1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "all_known": {
+            "fixed": 63,
+            "harmed": 116,
+            "net": -53,
+            "orders": 171,
+            "fold_net": [
+              -7,
+              -5,
+              -11,
+              -10,
+              -14,
+              -2,
+              -1,
+              -3
+            ]
+          }
+        },
+        "two_family_updates": {
+          "blind": {
+            "fixed": 1,
+            "harmed": 4,
+            "net": -3,
+            "orders": 5,
+            "fold_net": [
+              -2,
+              -1,
+              0,
+              0,
+              1,
+              -1,
+              0,
+              0
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1,
+            "orders": 1,
+            "fold_net": [
+              0,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "all_seven": {
+            "fixed": 4,
+            "harmed": 9,
+            "net": -5,
+            "orders": 13,
+            "fold_net": [
+              -6,
+              -2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              1
+            ]
+          },
+          "all_known": {
+            "fixed": 68,
+            "harmed": 123,
+            "net": -55,
+            "orders": 183,
+            "fold_net": [
+              -10,
+              -8,
+              -9,
+              -12,
+              -15,
+              -3,
+              4,
+              -2
+            ]
+          }
+        },
+        "two_family_endpoints": {
+          "blind": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2,
+            "orders": 4,
+            "fold_net": [
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              -1,
+              0
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "orders": 0,
+            "fold_net": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "all_seven": {
+            "fixed": 7,
+            "harmed": 8,
+            "net": -1,
+            "orders": 14,
+            "fold_net": [
+              0,
+              -1,
+              0,
+              1,
+              0,
+              3,
+              -3,
+              -1
+            ]
+          },
+          "all_known": {
+            "fixed": 172,
+            "harmed": 314,
+            "net": -142,
+            "orders": 446,
+            "fold_net": [
+              -12,
+              -16,
+              -32,
+              -12,
+              -21,
+              -7,
+              -13,
+              -29
+            ]
+          }
+        },
+        "any_alternative_endpoint": {
+          "blind": {
+            "fixed": 75,
+            "harmed": 209,
+            "net": -134,
+            "orders": 273,
+            "fold_net": [
+              -8,
+              -17,
+              -24,
+              -12,
+              -5,
+              -22,
+              -36,
+              -10
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 11,
+            "harmed": 23,
+            "net": -12,
+            "orders": 34,
+            "fold_net": [
+              1,
+              -3,
+              0,
+              0,
+              0,
+              -4,
+              -2,
+              -4
+            ]
+          },
+          "all_seven": {
+            "fixed": 197,
+            "harmed": 488,
+            "net": -291,
+            "orders": 643,
+            "fold_net": [
+              -21,
+              -33,
+              -50,
+              -30,
+              -36,
+              -29,
+              -57,
+              -35
+            ]
+          },
+          "all_known": {
+            "fixed": 687,
+            "harmed": 1275,
+            "net": -588,
+            "orders": 1707,
+            "fold_net": [
+              -50,
+              -78,
+              -81,
+              -78,
+              -84,
+              -69,
+              -72,
+              -76
+            ]
+          }
+        },
+        "any_induced_crossing": {
+          "blind": {
+            "fixed": 57,
+            "harmed": 122,
+            "net": -65,
+            "orders": 177,
+            "fold_net": [
+              -5,
+              -10,
+              -13,
+              -8,
+              0,
+              -11,
+              -16,
+              -2
+            ]
+          },
+          "blind_fresh": {
+            "fixed": 9,
+            "harmed": 11,
+            "net": -2,
+            "orders": 20,
+            "fold_net": [
+              0,
+              -1,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              -2
+            ]
+          },
+          "all_seven": {
+            "fixed": 125,
+            "harmed": 247,
+            "net": -122,
+            "orders": 360,
+            "fold_net": [
+              -8,
+              -18,
+              -23,
+              -12,
+              -18,
+              -11,
+              -24,
+              -8
+            ]
+          },
+          "all_known": {
+            "fixed": 410,
+            "harmed": 684,
+            "net": -274,
+            "orders": 1005,
+            "fold_net": [
+              -31,
+              -40,
+              -35,
+              -33,
+              -46,
+              -35,
+              -29,
+              -25
+            ]
+          }
+        }
+      },
+      "review_weakest_decile": {
+        "incumbent_margin_only": {
+          "fixed": 186,
+          "harmed": 398,
+          "net": -212,
+          "orders": 569,
+          "fold_net": [
+            -33,
+            -28,
+            -23,
+            -20,
+            -24,
+            -24,
+            -31,
+            -29
+          ]
+        },
+        "incumbent_plus_equal_family_changes": {
+          "fixed": 190,
+          "harmed": 394,
+          "net": -204,
+          "orders": 571,
+          "fold_net": [
+            -33,
+            -26,
+            -25,
+            -18,
+            -24,
+            -26,
+            -31,
+            -21
+          ]
+        },
+        "incumbent_plus_inverse_service_identity": {
+          "fixed": 183,
+          "harmed": 401,
+          "net": -218,
+          "orders": 568,
+          "fold_net": [
+            -33,
+            -28,
+            -19,
+            -20,
+            -24,
+            -30,
+            -35,
+            -29
+          ]
+        }
+      },
+      "non_opposed_by_any_alternative": 491
+    }
+  }
+}
