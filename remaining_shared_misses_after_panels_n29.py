@@ -26,8 +26,7 @@ def restore(folder, tag, fold, ids, key, eligible=None):
     return out
 
 
-def run():
-    f, y, g, ids, folds, conf, base, masks, solo, same = data()
+def repeated_objections(f, y, ids, folds, conf, base, masks, solo, same):
     n = len(y)
     paid = f[FEES].gt(0).any(axis=1).to_numpy()
     _, top, _, eligible = features(f)
@@ -43,6 +42,15 @@ def run():
         gap = restore('exceptional_service_gap', tag, fold, ids, 'scores', eligible)[:, 2] * side > 0
         banks[tag] = np.c_[old, three, companion, gap]
     repeated = banks['random'] & banks['ordered']
+    return core, repeated
+
+
+def run():
+    f, y, g, ids, folds, conf, base, masks, solo, same = data()
+    n = len(y)
+    paid = f[FEES].gt(0).any(axis=1).to_numpy()
+    _, top, _, _ = features(f)
+    core, repeated = repeated_objections(f, y, ids, folds, conf, base, masks, solo, same)
     initial = repeated[:, :4].any(1)
     any_new = repeated[:, 4:].any(1)
     wrong = y != base['random'][:n]
