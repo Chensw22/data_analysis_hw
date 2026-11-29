@@ -1,0 +1,181 @@
+{
+  "method": "Match each persistent error to one distinct correctly classified passenger whose incumbent decision and largest service match exactly. Minimize global distance in origin, destination, sleep, deck, booking size, maximum charge and original confidence. No match within a booking; all pairs are descriptive and cannot be constructed without labels. Random and ordered use exactly the same pairs. Repeated passengers from the same booking may appear across pairs.",
+  "results": {
+    "zero": {
+      "pairs": 301,
+      "matching": {
+        "exact_origin": 301,
+        "exact_sleep": 297,
+        "exact_deck": 292,
+        "median_absolute_pilot_margin_gap": 0.024798354296926006,
+        "median_absolute_log_charge_gap": 0.0
+      },
+      "scores": {
+        "random": {
+          "parent_confidence": {
+            "correct_order": 123,
+            "reverse": 133,
+            "tied": 45,
+            "paired_accuracy": 0.4833887043189369
+          },
+          "matching_prior": {
+            "correct_order": 168,
+            "reverse": 127,
+            "tied": 6,
+            "paired_accuracy": 0.5681063122923589
+          },
+          "matched_conditional": {
+            "correct_order": 176,
+            "reverse": 125,
+            "tied": 0,
+            "paired_accuracy": 0.584717607973422
+          },
+          "conditional_increment": {
+            "correct_order": 147,
+            "reverse": 154,
+            "tied": 0,
+            "paired_accuracy": 0.4883720930232558
+          },
+          "ordinary_tree": {
+            "correct_order": 155,
+            "reverse": 146,
+            "tied": 0,
+            "paired_accuracy": 0.5149501661129569
+          },
+          "order_exception": {
+            "correct_order": 164,
+            "reverse": 137,
+            "tied": 0,
+            "paired_accuracy": 0.5448504983388704
+          }
+        },
+        "ordered": {
+          "parent_confidence": {
+            "correct_order": 123,
+            "reverse": 133,
+            "tied": 45,
+            "paired_accuracy": 0.4833887043189369
+          },
+          "matching_prior": {
+            "correct_order": 147,
+            "reverse": 132,
+            "tied": 22,
+            "paired_accuracy": 0.5249169435215947
+          },
+          "matched_conditional": {
+            "correct_order": 161,
+            "reverse": 134,
+            "tied": 6,
+            "paired_accuracy": 0.5448504983388704
+          },
+          "conditional_increment": {
+            "correct_order": 141,
+            "reverse": 154,
+            "tied": 6,
+            "paired_accuracy": 0.47840531561461797
+          },
+          "ordinary_tree": {
+            "correct_order": 165,
+            "reverse": 134,
+            "tied": 2,
+            "paired_accuracy": 0.5514950166112956
+          },
+          "order_exception": {
+            "correct_order": 156,
+            "reverse": 143,
+            "tied": 2,
+            "paired_accuracy": 0.521594684385382
+          }
+        }
+      }
+    },
+    "personal": {
+      "pairs": 209,
+      "matching": {
+        "exact_origin": 205,
+        "exact_sleep": 207,
+        "exact_deck": 204,
+        "median_absolute_pilot_margin_gap": 0.0641041335049477,
+        "median_absolute_log_charge_gap": 0.0868820694314234
+      },
+      "scores": {
+        "random": {
+          "parent_confidence": {
+            "correct_order": 114,
+            "reverse": 93,
+            "tied": 2,
+            "paired_accuracy": 0.5502392344497608
+          },
+          "matching_prior": {
+            "correct_order": 73,
+            "reverse": 117,
+            "tied": 19,
+            "paired_accuracy": 0.39473684210526316
+          },
+          "matched_conditional": {
+            "correct_order": 88,
+            "reverse": 121,
+            "tied": 0,
+            "paired_accuracy": 0.42105263157894735
+          },
+          "conditional_increment": {
+            "correct_order": 105,
+            "reverse": 104,
+            "tied": 0,
+            "paired_accuracy": 0.5023923444976076
+          },
+          "ordinary_tree": {
+            "correct_order": 99,
+            "reverse": 110,
+            "tied": 0,
+            "paired_accuracy": 0.4736842105263158
+          },
+          "order_exception": {
+            "correct_order": 97,
+            "reverse": 112,
+            "tied": 0,
+            "paired_accuracy": 0.46411483253588515
+          }
+        },
+        "ordered": {
+          "parent_confidence": {
+            "correct_order": 114,
+            "reverse": 93,
+            "tied": 2,
+            "paired_accuracy": 0.5502392344497608
+          },
+          "matching_prior": {
+            "correct_order": 77,
+            "reverse": 118,
+            "tied": 14,
+            "paired_accuracy": 0.4019138755980861
+          },
+          "matched_conditional": {
+            "correct_order": 85,
+            "reverse": 124,
+            "tied": 0,
+            "paired_accuracy": 0.40669856459330145
+          },
+          "conditional_increment": {
+            "correct_order": 99,
+            "reverse": 110,
+            "tied": 0,
+            "paired_accuracy": 0.4736842105263158
+          },
+          "ordinary_tree": {
+            "correct_order": 97,
+            "reverse": 112,
+            "tied": 0,
+            "paired_accuracy": 0.46411483253588515
+          },
+          "order_exception": {
+            "correct_order": 93,
+            "reverse": 116,
+            "tied": 0,
+            "paired_accuracy": 0.4449760765550239
+          }
+        }
+      }
+    }
+  }
+}
