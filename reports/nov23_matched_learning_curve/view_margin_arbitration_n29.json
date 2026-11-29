@@ -1,0 +1,1069 @@
+{
+  "parent": "Scored 82.534% cabin-basket parent 59109605; the separately scored age tie differs on eight test passengers. The all-passenger rates refer to the cabin parent; common scope also requires the tie to agree.",
+  "primary": "new_from_opposing_strength",
+  "counts": "Each paired [x,y] is [fixed,harmed]. Strength bins refer to probability assigned to the opposite class using the average logit over three base refits.",
+  "protocol": "8 outer whole-booking folds; every source model excludes that entire fold. The second-stage classifier trains only on three of four blocks of bookings WITHIN the same outer fold and predicts the untouched fourth. Thus neither a source score nor an arbitration label for a training booking can incorporate evaluation outcomes in these new fits. Historical incumbent and cohort development reused these public training labels. Random and sequential protocols use the same people and are not independent replications.",
+  "controls": "Same incumbent confidence, direction and 16 labeled objection patterns in every arm. Learn positive objection magnitudes, then additionally negative supporting magnitudes. Sham swaps magnitude vectors between passengers with the same incumbent direction and pattern separately in each training or query block.",
+  "results": {
+    "random": {
+      "rules": {
+        "opposition_signs": {
+          "all": [
+            78,
+            120
+          ],
+          "common": [
+            16,
+            26
+          ],
+          "solo_recurring": [
+            0,
+            1
+          ],
+          "new_orders": [
+            13,
+            24
+          ],
+          "all_fold_net": [
+            -4,
+            2,
+            -10,
+            -5,
+            -5,
+            -16,
+            2,
+            -6
+          ],
+          "test_all": 96,
+          "test_common": 21
+        },
+        "opposing_strength": {
+          "all": [
+            86,
+            135
+          ],
+          "common": [
+            14,
+            31
+          ],
+          "solo_recurring": [
+            0,
+            2
+          ],
+          "new_orders": [
+            16,
+            26
+          ],
+          "all_fold_net": [
+            -3,
+            2,
+            -13,
+            -8,
+            -5,
+            -18,
+            -1,
+            -3
+          ],
+          "test_all": 117,
+          "test_common": 28
+        },
+        "both_strengths": {
+          "all": [
+            109,
+            160
+          ],
+          "common": [
+            26,
+            44
+          ],
+          "solo_recurring": [
+            1,
+            3
+          ],
+          "new_orders": [
+            16,
+            26
+          ],
+          "all_fold_net": [
+            -5,
+            2,
+            -15,
+            -10,
+            -6,
+            -15,
+            0,
+            -2
+          ],
+          "test_all": 141,
+          "test_common": 38
+        },
+        "new_from_opposing_strength": {
+          "all": [
+            24,
+            33
+          ],
+          "common": [
+            2,
+            6
+          ],
+          "solo_recurring": [
+            0,
+            1
+          ],
+          "new_orders": [
+            4,
+            2
+          ],
+          "all_fold_net": [
+            -1,
+            1,
+            -3,
+            -1,
+            0,
+            -2,
+            -4,
+            1
+          ],
+          "test_all": 33,
+          "test_common": 9
+        },
+        "new_from_both_strengths": {
+          "all": [
+            39,
+            54
+          ],
+          "common": [
+            8,
+            19
+          ],
+          "solo_recurring": [
+            1,
+            2
+          ],
+          "new_orders": [
+            4,
+            2
+          ],
+          "all_fold_net": [
+            -2,
+            1,
+            -4,
+            -5,
+            -2,
+            -1,
+            -5,
+            3
+          ],
+          "test_all": 56,
+          "test_common": 17
+        },
+        "new_from_permuted_strength": {
+          "all": [
+            27,
+            43
+          ],
+          "common": [
+            7,
+            6
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            4,
+            6
+          ],
+          "all_fold_net": [
+            -1,
+            0,
+            -6,
+            -2,
+            -1,
+            0,
+            -6,
+            0
+          ],
+          "test_all": 29,
+          "test_common": 9
+        },
+        "opposing_strength_beats_sham": {
+          "all": [
+            30,
+            38
+          ],
+          "common": [
+            4,
+            8
+          ],
+          "solo_recurring": [
+            0,
+            1
+          ],
+          "new_orders": [
+            3,
+            9
+          ],
+          "all_fold_net": [
+            0,
+            0,
+            -4,
+            -2,
+            2,
+            -4,
+            -1,
+            1
+          ],
+          "test_all": 43,
+          "test_common": 14
+        },
+        "new_from_registration_alone": {
+          "all": [
+            14,
+            17
+          ],
+          "common": [
+            2,
+            5
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "all_fold_net": [
+            -1,
+            1,
+            -4,
+            1,
+            0,
+            -1,
+            -1,
+            2
+          ],
+          "test_all": 11,
+          "test_common": 3
+        },
+        "new_from_charges_alone": {
+          "all": [
+            3,
+            12
+          ],
+          "common": [
+            0,
+            1
+          ],
+          "solo_recurring": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "all_fold_net": [
+            -2,
+            0,
+            1,
+            -2,
+            -1,
+            -2,
+            -2,
+            -1
+          ],
+          "test_all": 9,
+          "test_common": 3
+        },
+        "new_from_cabin_alone": {
+          "all": [
+            4,
+            5
+          ],
+          "common": [
+            2,
+            2
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            0,
+            1
+          ],
+          "all_fold_net": [
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            2,
+            -1,
+            0
+          ],
+          "test_all": 9,
+          "test_common": 5
+        },
+        "new_from_all_fields_alone": {
+          "all": [
+            8,
+            8
+          ],
+          "common": [
+            0,
+            0
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            1,
+            1
+          ],
+          "all_fold_net": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "test_all": 8,
+          "test_common": 2
+        }
+      },
+      "common_source_bins": {
+        "registration": [
+          [
+            690,
+            5417
+          ],
+          [
+            36,
+            147
+          ],
+          [
+            93,
+            512
+          ],
+          [
+            18,
+            70
+          ]
+        ],
+        "charges": [
+          [
+            770,
+            5966
+          ],
+          [
+            20,
+            73
+          ],
+          [
+            7,
+            26
+          ],
+          [
+            40,
+            81
+          ]
+        ],
+        "cabin": [
+          [
+            452,
+            4151
+          ],
+          [
+            233,
+            1067
+          ],
+          [
+            138,
+            811
+          ],
+          [
+            14,
+            117
+          ]
+        ],
+        "all_fields": [
+          [
+            814,
+            6096
+          ],
+          [
+            23,
+            48
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "bin_order": [
+        "backs_parent_or_tie",
+        "opposite_50_to_60",
+        "60_to_75",
+        "75_plus"
+      ],
+      "feature_set_order": [
+        "signs",
+        "opposing_strength",
+        "both_strengths",
+        "permuted_opposing_strength",
+        "registration",
+        "charges",
+        "cabin",
+        "all_fields"
+      ],
+      "metrics": {
+        "all": {
+          "population": [
+            8532,
+            1414
+          ],
+          "log_loss": [
+            0.36662623345860545,
+            0.3696367349757305,
+            0.3677578862284286,
+            0.3690128360828258,
+            0.3672423063252186,
+            0.3680800186431336,
+            0.36708648882718875,
+            0.3678479284274216
+          ],
+          "auc": [
+            0.7980314067211322,
+            0.7947565945331336,
+            0.7970135079979318,
+            0.7960831416100307,
+            0.7974588697379753,
+            0.7961788211093416,
+            0.7972000979249373,
+            0.796461935058757
+          ]
+        },
+        "common": {
+          "population": [
+            6983,
+            837
+          ],
+          "log_loss": [
+            0.29609034363249337,
+            0.2967872745328432,
+            0.2948372241333,
+            0.29654597552848316,
+            0.2962502330507343,
+            0.2962443884039478,
+            0.29637488043897325,
+            0.29608153466462633
+          ],
+          "auc": [
+            0.8167874239775186,
+            0.8155335851896951,
+            0.8178100315656345,
+            0.8154097564597969,
+            0.8166954757997451,
+            0.8165749517612255,
+            0.8157287563746525,
+            0.8168410766140209
+          ]
+        },
+        "solo_recurring": {
+          "population": [
+            3007,
+            277
+          ],
+          "log_loss": [
+            0.26170858940193265,
+            0.26259376285060854,
+            0.26086032655302327,
+            0.26150185444682594,
+            0.26147330413488756,
+            0.26165844596254934,
+            0.26298302704656756,
+            0.26169798671755623
+          ],
+          "auc": [
+            0.7865612726623558,
+            0.7841452771055659,
+            0.7868105420451992,
+            0.7868931910448156,
+            0.787083614339932,
+            0.7868574866769813,
+            0.7828017349677999,
+            0.786548048822417
+          ]
+        },
+        "new_orders": {
+          "population": [
+            1033,
+            198
+          ],
+          "log_loss": [
+            0.4113012219942634,
+            0.409994887431515,
+            0.408571198712145,
+            0.4139528567120644,
+            0.4117398025940796,
+            0.4122064488653052,
+            0.4103022448866972,
+            0.4107336698297955
+          ],
+          "auc": [
+            0.7766557793503902,
+            0.7807596927357405,
+            0.7820177826165849,
+            0.7729873586161011,
+            0.77660739127805,
+            0.7752283312163551,
+            0.7783947257001149,
+            0.7781316155567652
+          ]
+        }
+      }
+    },
+    "ordered": {
+      "rules": {
+        "opposition_signs": {
+          "all": [
+            50,
+            93
+          ],
+          "common": [
+            4,
+            16
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            6,
+            6
+          ],
+          "all_fold_net": [
+            -7,
+            -13,
+            -2,
+            -1,
+            -5,
+            -6,
+            -5,
+            -4
+          ],
+          "test_all": 78,
+          "test_common": 12
+        },
+        "opposing_strength": {
+          "all": [
+            71,
+            128
+          ],
+          "common": [
+            9,
+            26
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            6,
+            12
+          ],
+          "all_fold_net": [
+            -11,
+            -10,
+            -4,
+            -5,
+            -6,
+            -13,
+            -6,
+            -2
+          ],
+          "test_all": 98,
+          "test_common": 20
+        },
+        "both_strengths": {
+          "all": [
+            90,
+            144
+          ],
+          "common": [
+            15,
+            33
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            11,
+            13
+          ],
+          "all_fold_net": [
+            -5,
+            -14,
+            -8,
+            -5,
+            -3,
+            -10,
+            -2,
+            -7
+          ],
+          "test_all": 137,
+          "test_common": 35
+        },
+        "new_from_opposing_strength": {
+          "all": [
+            26,
+            46
+          ],
+          "common": [
+            5,
+            11
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            1,
+            7
+          ],
+          "all_fold_net": [
+            -3,
+            0,
+            -5,
+            -2,
+            -2,
+            -8,
+            -2,
+            2
+          ],
+          "test_all": 35,
+          "test_common": 9
+        },
+        "new_from_both_strengths": {
+          "all": [
+            44,
+            62
+          ],
+          "common": [
+            10,
+            19
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            6,
+            8
+          ],
+          "all_fold_net": [
+            1,
+            -4,
+            -8,
+            -2,
+            1,
+            -5,
+            2,
+            -3
+          ],
+          "test_all": 68,
+          "test_common": 22
+        },
+        "new_from_permuted_strength": {
+          "all": [
+            23,
+            32
+          ],
+          "common": [
+            3,
+            6
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            3,
+            6
+          ],
+          "all_fold_net": [
+            0,
+            0,
+            -2,
+            1,
+            1,
+            0,
+            -7,
+            -2
+          ],
+          "test_all": 29,
+          "test_common": 7
+        },
+        "opposing_strength_beats_sham": {
+          "all": [
+            27,
+            47
+          ],
+          "common": [
+            6,
+            10
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            0,
+            5
+          ],
+          "all_fold_net": [
+            -4,
+            -1,
+            -4,
+            -3,
+            -2,
+            -6,
+            -1,
+            1
+          ],
+          "test_all": 37,
+          "test_common": 8
+        },
+        "new_from_registration_alone": {
+          "all": [
+            10,
+            18
+          ],
+          "common": [
+            3,
+            6
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            0,
+            3
+          ],
+          "all_fold_net": [
+            -3,
+            1,
+            -2,
+            -1,
+            -1,
+            0,
+            -2,
+            0
+          ],
+          "test_all": 15,
+          "test_common": 5
+        },
+        "new_from_charges_alone": {
+          "all": [
+            8,
+            12
+          ],
+          "common": [
+            0,
+            2
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            0,
+            1
+          ],
+          "all_fold_net": [
+            -2,
+            1,
+            -1,
+            0,
+            -1,
+            0,
+            0,
+            -1
+          ],
+          "test_all": 9,
+          "test_common": 1
+        },
+        "new_from_cabin_alone": {
+          "all": [
+            4,
+            10
+          ],
+          "common": [
+            2,
+            4
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            1,
+            1
+          ],
+          "all_fold_net": [
+            -1,
+            -2,
+            1,
+            -1,
+            0,
+            -1,
+            -2,
+            0
+          ],
+          "test_all": 10,
+          "test_common": 5
+        },
+        "new_from_all_fields_alone": {
+          "all": [
+            3,
+            13
+          ],
+          "common": [
+            0,
+            0
+          ],
+          "solo_recurring": [
+            0,
+            0
+          ],
+          "new_orders": [
+            0,
+            1
+          ],
+          "all_fold_net": [
+            -3,
+            2,
+            -1,
+            -1,
+            -2,
+            -3,
+            -1,
+            -1
+          ],
+          "test_all": 10,
+          "test_common": 0
+        }
+      },
+      "common_source_bins": {
+        "registration": [
+          [
+            689,
+            5413
+          ],
+          [
+            32,
+            154
+          ],
+          [
+            95,
+            493
+          ],
+          [
+            17,
+            80
+          ]
+        ],
+        "charges": [
+          [
+            764,
+            5955
+          ],
+          [
+            25,
+            78
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            39,
+            86
+          ]
+        ],
+        "cabin": [
+          [
+            455,
+            4140
+          ],
+          [
+            216,
+            1011
+          ],
+          [
+            148,
+            882
+          ],
+          [
+            14,
+            107
+          ]
+        ],
+        "all_fields": [
+          [
+            799,
+            6086
+          ],
+          [
+            33,
+            46
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "bin_order": [
+        "backs_parent_or_tie",
+        "opposite_50_to_60",
+        "60_to_75",
+        "75_plus"
+      ],
+      "feature_set_order": [
+        "signs",
+        "opposing_strength",
+        "both_strengths",
+        "permuted_opposing_strength",
+        "registration",
+        "charges",
+        "cabin",
+        "all_fields"
+      ],
+      "metrics": {
+        "all": {
+          "population": [
+            8532,
+            1400
+          ],
+          "log_loss": [
+            0.3642237758787659,
+            0.36632521192859957,
+            0.36542698352741226,
+            0.36684915391018796,
+            0.36501007901547544,
+            0.3649979161470397,
+            0.3646545765047589,
+            0.3647989120231238
+          ],
+          "auc": [
+            0.8002669557727746,
+            0.7984089816521112,
+            0.7998339476003525,
+            0.7968974841759475,
+            0.7992544167134044,
+            0.7995784592580722,
+            0.7995805624549315,
+            0.8002330041663327
+          ]
+        },
+        "common": {
+          "population": [
+            6973,
+            833
+          ],
+          "log_loss": [
+            0.29438063883615095,
+            0.29487392149076797,
+            0.2940669022462381,
+            0.2948248164669441,
+            0.2942566000372011,
+            0.2943837446195117,
+            0.29491154843458206,
+            0.2944890510840294
+          ],
+          "auc": [
+            0.8187401019039539,
+            0.8178166706421983,
+            0.8173878020263479,
+            0.8178708291134041,
+            0.8190756107003062,
+            0.8187837024060438,
+            0.8175611286860022,
+            0.8186374549819928
+          ]
+        },
+        "solo_recurring": {
+          "population": [
+            3007,
+            277
+          ],
+          "log_loss": [
+            0.26218645984868894,
+            0.26259654884893807,
+            0.26275659993251804,
+            0.26278228973437817,
+            0.2618629229074387,
+            0.26206317248277566,
+            0.26301680270991096,
+            0.2621716076328204
+          ],
+          "auc": [
+            0.7863205987754724,
+            0.7841102339297285,
+            0.7813067798627366,
+            0.7846193517673662,
+            0.7870055936842941,
+            0.7863906851271473,
+            0.7832850663175573,
+            0.7863563031433067
+          ]
+        },
+        "new_orders": {
+          "population": [
+            1033,
+            194
+          ],
+          "log_loss": [
+            0.40643166984607737,
+            0.4104245968933653,
+            0.4112857489126617,
+            0.40901253066178167,
+            0.4078887896450867,
+            0.40846758704208375,
+            0.406944332223494,
+            0.40807396627331677
+          ],
+          "auc": [
+            0.7772753523463131,
+            0.7708243736406868,
+            0.7697430667338387,
+            0.774971431380018,
+            0.7756779671430152,
+            0.773564503643267,
+            0.7757148298784757,
+            0.7739945688903088
+          ]
+        }
+      }
+    }
+  }
+}
