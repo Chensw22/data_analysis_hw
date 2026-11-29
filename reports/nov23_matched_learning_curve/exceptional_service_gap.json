@@ -1,0 +1,688 @@
+{
+  "services": [
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck"
+  ],
+  "method": "Use only complete bills with a unique largest service. Estimate its log gap to the next-largest service relative to a median from held-out bookings. Model the class-specific residual distribution with a boundary-corrected body density and a generalized Pareto upper tail. Compare a shared upper-tail density, an exponential tail, and direct tree classification.",
+  "splits": {
+    "random": {
+      "distribution": {
+        "all": {
+          "all": {
+            "fixed": 156,
+            "harmed": 309
+          },
+          "solo": {
+            "fixed": 106,
+            "harmed": 198
+          },
+          "shared": {
+            "fixed": 108,
+            "harmed": 267
+          },
+          "hard": {
+            "fixed": 22,
+            "harmed": 67
+          },
+          "persistent_solo": {
+            "fixed": 6,
+            "harmed": 25
+          },
+          "new_orders": {
+            "fixed": 17,
+            "harmed": 50
+          },
+          "test": 244
+        },
+        "unreached": {
+          "all": {
+            "fixed": 28,
+            "harmed": 89
+          },
+          "solo": {
+            "fixed": 17,
+            "harmed": 59
+          },
+          "shared": {
+            "fixed": 20,
+            "harmed": 80
+          },
+          "hard": {
+            "fixed": 2,
+            "harmed": 5
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "new_orders": {
+            "fixed": 4,
+            "harmed": 11
+          },
+          "test": 75
+        }
+      },
+      "both_models": {
+        "all": {
+          "all": {
+            "fixed": 109,
+            "harmed": 227
+          },
+          "solo": {
+            "fixed": 74,
+            "harmed": 150
+          },
+          "shared": {
+            "fixed": 65,
+            "harmed": 192
+          },
+          "hard": {
+            "fixed": 8,
+            "harmed": 30
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 11
+          },
+          "new_orders": {
+            "fixed": 14,
+            "harmed": 36
+          },
+          "test": 174
+        },
+        "unreached": {
+          "all": {
+            "fixed": 23,
+            "harmed": 75
+          },
+          "solo": {
+            "fixed": 13,
+            "harmed": 53
+          },
+          "shared": {
+            "fixed": 15,
+            "harmed": 68
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "new_orders": {
+            "fixed": 4,
+            "harmed": 9
+          },
+          "test": 62
+        }
+      },
+      "amount_decides": {
+        "all": {
+          "all": {
+            "fixed": 22,
+            "harmed": 43
+          },
+          "solo": {
+            "fixed": 15,
+            "harmed": 26
+          },
+          "shared": {
+            "fixed": 13,
+            "harmed": 37
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 13
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 7
+          },
+          "new_orders": {
+            "fixed": 3,
+            "harmed": 6
+          },
+          "test": 42
+        },
+        "unreached": {
+          "all": {
+            "fixed": 1,
+            "harmed": 3
+          },
+          "solo": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "shared": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 7
+        }
+      },
+      "tail_decides": {
+        "all": {
+          "all": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "solo": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "shared": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 1
+        },
+        "unreached": {
+          "all": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "shared": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 1
+        }
+      },
+      "two_tail_models": {
+        "all": {
+          "all": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "shared": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 1
+        },
+        "unreached": {
+          "all": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "shared": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 1
+        }
+      },
+      "increment": {
+        "all": {
+          "all": {
+            "fixed": 56,
+            "harmed": 72
+          },
+          "solo": {
+            "fixed": 39,
+            "harmed": 44
+          },
+          "shared": {
+            "fixed": 39,
+            "harmed": 55
+          },
+          "hard": {
+            "fixed": 6,
+            "harmed": 12
+          },
+          "persistent_solo": {
+            "fixed": 3,
+            "harmed": 4
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 9
+          },
+          "test": 72
+        },
+        "unreached": {
+          "all": {
+            "fixed": 7,
+            "harmed": 16
+          },
+          "solo": {
+            "fixed": 4,
+            "harmed": 9
+          },
+          "shared": {
+            "fixed": 6,
+            "harmed": 14
+          },
+          "hard": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "new_orders": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "test": 21
+        }
+      }
+    },
+    "ordered": {
+      "distribution": {
+        "all": {
+          "all": {
+            "fixed": 145,
+            "harmed": 328
+          },
+          "solo": {
+            "fixed": 97,
+            "harmed": 213
+          },
+          "shared": {
+            "fixed": 119,
+            "harmed": 283
+          },
+          "hard": {
+            "fixed": 33,
+            "harmed": 85
+          },
+          "persistent_solo": {
+            "fixed": 6,
+            "harmed": 36
+          },
+          "new_orders": {
+            "fixed": 23,
+            "harmed": 47
+          },
+          "test": 244
+        },
+        "unreached": {
+          "all": {
+            "fixed": 25,
+            "harmed": 92
+          },
+          "solo": {
+            "fixed": 14,
+            "harmed": 62
+          },
+          "shared": {
+            "fixed": 19,
+            "harmed": 84
+          },
+          "hard": {
+            "fixed": 2,
+            "harmed": 5
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "new_orders": {
+            "fixed": 3,
+            "harmed": 10
+          },
+          "test": 75
+        }
+      },
+      "both_models": {
+        "all": {
+          "all": {
+            "fixed": 101,
+            "harmed": 239
+          },
+          "solo": {
+            "fixed": 67,
+            "harmed": 158
+          },
+          "shared": {
+            "fixed": 78,
+            "harmed": 201
+          },
+          "hard": {
+            "fixed": 12,
+            "harmed": 37
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 16
+          },
+          "new_orders": {
+            "fixed": 13,
+            "harmed": 33
+          },
+          "test": 174
+        },
+        "unreached": {
+          "all": {
+            "fixed": 22,
+            "harmed": 82
+          },
+          "solo": {
+            "fixed": 12,
+            "harmed": 58
+          },
+          "shared": {
+            "fixed": 16,
+            "harmed": 75
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "new_orders": {
+            "fixed": 2,
+            "harmed": 10
+          },
+          "test": 62
+        }
+      },
+      "amount_decides": {
+        "all": {
+          "all": {
+            "fixed": 23,
+            "harmed": 47
+          },
+          "solo": {
+            "fixed": 16,
+            "harmed": 25
+          },
+          "shared": {
+            "fixed": 19,
+            "harmed": 42
+          },
+          "hard": {
+            "fixed": 5,
+            "harmed": 22
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 8
+          },
+          "new_orders": {
+            "fixed": 5,
+            "harmed": 7
+          },
+          "test": 42
+        },
+        "unreached": {
+          "all": {
+            "fixed": 2,
+            "harmed": 5
+          },
+          "solo": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "shared": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "hard": {
+            "fixed": 1,
+            "harmed": 3
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "new_orders": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "test": 7
+        }
+      },
+      "tail_decides": {
+        "all": {
+          "all": {
+            "fixed": 3,
+            "harmed": 7
+          },
+          "solo": {
+            "fixed": 1,
+            "harmed": 4
+          },
+          "shared": {
+            "fixed": 3,
+            "harmed": 7
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 3
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "new_orders": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "test": 1
+        },
+        "unreached": {
+          "all": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "shared": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 1
+        }
+      },
+      "two_tail_models": {
+        "all": {
+          "all": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "shared": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 1
+        },
+        "unreached": {
+          "all": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "shared": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "hard": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "new_orders": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 1
+        }
+      },
+      "increment": {
+        "all": {
+          "all": {
+            "fixed": 45,
+            "harmed": 78
+          },
+          "solo": {
+            "fixed": 33,
+            "harmed": 43
+          },
+          "shared": {
+            "fixed": 37,
+            "harmed": 57
+          },
+          "hard": {
+            "fixed": 8,
+            "harmed": 13
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 5
+          },
+          "new_orders": {
+            "fixed": 9,
+            "harmed": 9
+          },
+          "test": 72
+        },
+        "unreached": {
+          "all": {
+            "fixed": 6,
+            "harmed": 15
+          },
+          "solo": {
+            "fixed": 3,
+            "harmed": 7
+          },
+          "shared": {
+            "fixed": 6,
+            "harmed": 13
+          },
+          "hard": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "new_orders": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "test": 21
+        }
+      }
+    }
+  }
+}
