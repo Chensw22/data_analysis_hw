@@ -1,0 +1,1854 @@
+{
+  "parent": "82.464% coupled-service release",
+  "method": "Compare observed port/starboard outcomes after separately cross-fitting outcome and probability of side given origin, charges, deck, deck-wide cabin rank, age and booking manifest. Fit a regularized conditional difference to outcome residuals and side residuals. Distinct held orders provide every nuisance estimate. Test own registered side in the conditional probability; no neighbor labels, test outcomes or names.",
+  "controls": "Ordinary classifier seeing side, constant adjusted side contrast, side-flip placebo preserving within-booking relationships, and conditional contrast estimated from multi-person training bookings only.",
+  "limits": "Observational contrasts are predictive associations; unrecorded selection into berths may persist. For missing side or probabilities outside [.1,.9], the conditional contrast contributes zero. Full-fit test predictions and external validation predictions use different training counts. Both held-order evaluations share passengers and historical parent selection.",
+  "primary": "side_adjustment_over_ordinary_model",
+  "protocols": {
+    "random": {
+      "population": {
+        "all": {
+          "passengers": 8532,
+          "previous_errors": 1419,
+          "supported": 8268,
+          "supported_wrong": 1364
+        },
+        "solo": {
+          "passengers": 4735,
+          "previous_errors": 860,
+          "supported": 4605,
+          "supported_wrong": 827
+        },
+        "shared": {
+          "passengers": 8282,
+          "previous_errors": 1298,
+          "supported": 8030,
+          "supported_wrong": 1250
+        },
+        "hard": {
+          "passengers": 6988,
+          "previous_errors": 841,
+          "supported": 6770,
+          "supported_wrong": 803
+        },
+        "persistent_solo": {
+          "passengers": 3256,
+          "previous_errors": 381,
+          "supported": 3160,
+          "supported_wrong": 362
+        },
+        "new_orders": {
+          "passengers": 1033,
+          "previous_errors": 198,
+          "supported": 1000,
+          "supported_wrong": 190
+        },
+        "recurring_solo": {
+          "passengers": 3007,
+          "previous_errors": 277,
+          "supported": 2922,
+          "supported_wrong": 263
+        },
+        "recurring_solo_paid": {
+          "passengers": 1991,
+          "previous_errors": 178,
+          "supported": 1937,
+          "supported_wrong": 170
+        },
+        "recurring_solo_no_positive": {
+          "passengers": 1016,
+          "previous_errors": 99,
+          "supported": 985,
+          "supported_wrong": 93
+        }
+      },
+      "rules": {
+        "ordinary_side_fit": {
+          "all": {
+            "fixed": 231,
+            "harmed": 398,
+            "net": -167
+          },
+          "solo": {
+            "fixed": 141,
+            "harmed": 250,
+            "net": -109
+          },
+          "shared": {
+            "fixed": 179,
+            "harmed": 343,
+            "net": -164
+          },
+          "hard": {
+            "fixed": 28,
+            "harmed": 53,
+            "net": -25
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 10,
+            "net": -8
+          },
+          "new_orders": {
+            "fixed": 31,
+            "harmed": 59,
+            "net": -28
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "net_per_fold": [
+            -13,
+            -20,
+            -29,
+            -8,
+            -22,
+            -25,
+            -17,
+            -33
+          ],
+          "test_changes": 329
+        },
+        "adjusted_side_fit": {
+          "all": {
+            "fixed": 247,
+            "harmed": 408,
+            "net": -161
+          },
+          "solo": {
+            "fixed": 149,
+            "harmed": 248,
+            "net": -99
+          },
+          "shared": {
+            "fixed": 191,
+            "harmed": 348,
+            "net": -157
+          },
+          "hard": {
+            "fixed": 33,
+            "harmed": 55,
+            "net": -22
+          },
+          "persistent_solo": {
+            "fixed": 5,
+            "harmed": 12,
+            "net": -7
+          },
+          "new_orders": {
+            "fixed": 34,
+            "harmed": 58,
+            "net": -24
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "net_per_fold": [
+            -12,
+            -16,
+            -20,
+            -18,
+            -20,
+            -24,
+            -18,
+            -33
+          ],
+          "test_changes": 351
+        },
+        "homogeneous_side_fit": {
+          "all": {
+            "fixed": 254,
+            "harmed": 438,
+            "net": -184
+          },
+          "solo": {
+            "fixed": 141,
+            "harmed": 263,
+            "net": -122
+          },
+          "shared": {
+            "fixed": 201,
+            "harmed": 385,
+            "net": -184
+          },
+          "hard": {
+            "fixed": 49,
+            "harmed": 78,
+            "net": -29
+          },
+          "persistent_solo": {
+            "fixed": 11,
+            "harmed": 24,
+            "net": -13
+          },
+          "new_orders": {
+            "fixed": 41,
+            "harmed": 62,
+            "net": -21
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 6,
+            "net": -5
+          },
+          "recurring_solo_paid": {
+            "fixed": 0,
+            "harmed": 3,
+            "net": -3
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "net_per_fold": [
+            -27,
+            -17,
+            -18,
+            -30,
+            -15,
+            -21,
+            -20,
+            -36
+          ],
+          "test_changes": 409
+        },
+        "adjusted_vs_no_side": {
+          "all": {
+            "fixed": 46,
+            "harmed": 54,
+            "net": -8
+          },
+          "solo": {
+            "fixed": 33,
+            "harmed": 31,
+            "net": 2
+          },
+          "shared": {
+            "fixed": 29,
+            "harmed": 42,
+            "net": -13
+          },
+          "hard": {
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 4,
+            "harmed": 4,
+            "net": 0
+          },
+          "recurring_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "net_per_fold": [
+            4,
+            1,
+            0,
+            9,
+            -10,
+            -3,
+            -4,
+            -5
+          ],
+          "test_changes": 49
+        },
+        "induced_vs_average": {
+          "all": {
+            "fixed": 69,
+            "harmed": 86,
+            "net": -17
+          },
+          "solo": {
+            "fixed": 53,
+            "harmed": 54,
+            "net": -1
+          },
+          "shared": {
+            "fixed": 56,
+            "harmed": 71,
+            "net": -15
+          },
+          "hard": {
+            "fixed": 13,
+            "harmed": 21,
+            "net": -8
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 4,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 9,
+            "harmed": 15,
+            "net": -6
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "net_per_fold": [
+            9,
+            2,
+            -2,
+            -1,
+            -9,
+            -10,
+            -6,
+            0
+          ],
+          "test_changes": 77
+        },
+        "side_adjustment_over_ordinary_model": {
+          "all": {
+            "fixed": 56,
+            "harmed": 110,
+            "net": -54
+          },
+          "solo": {
+            "fixed": 32,
+            "harmed": 59,
+            "net": -27
+          },
+          "shared": {
+            "fixed": 40,
+            "harmed": 83,
+            "net": -43
+          },
+          "hard": {
+            "fixed": 3,
+            "harmed": 10,
+            "net": -7
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 3,
+            "net": -3
+          },
+          "new_orders": {
+            "fixed": 8,
+            "harmed": 10,
+            "net": -2
+          },
+          "recurring_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "recurring_solo_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "net_per_fold": [
+            -11,
+            -6,
+            -4,
+            -5,
+            -8,
+            -9,
+            -5,
+            -6
+          ],
+          "test_changes": 89
+        },
+        "transferred_from_groups": {
+          "all": {
+            "fixed": 50,
+            "harmed": 66,
+            "net": -16
+          },
+          "solo": {
+            "fixed": 31,
+            "harmed": 32,
+            "net": -1
+          },
+          "shared": {
+            "fixed": 31,
+            "harmed": 50,
+            "net": -19
+          },
+          "hard": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 4,
+            "harmed": 7,
+            "net": -3
+          },
+          "recurring_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "net_per_fold": [
+            3,
+            -1,
+            -2,
+            1,
+            -3,
+            -5,
+            -5,
+            -4
+          ],
+          "test_changes": 50
+        },
+        "adjusted_vs_sham": {
+          "all": {
+            "fixed": 55,
+            "harmed": 48,
+            "net": 7
+          },
+          "solo": {
+            "fixed": 38,
+            "harmed": 26,
+            "net": 12
+          },
+          "shared": {
+            "fixed": 34,
+            "harmed": 36,
+            "net": -2
+          },
+          "hard": {
+            "fixed": 3,
+            "harmed": 3,
+            "net": 0
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 7,
+            "harmed": 6,
+            "net": 1
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "net_per_fold": [
+            5,
+            2,
+            2,
+            7,
+            -2,
+            1,
+            -6,
+            -2
+          ],
+          "test_changes": 56
+        },
+        "placebo_over_ordinary": {
+          "all": {
+            "fixed": 103,
+            "harmed": 200,
+            "net": -97
+          },
+          "solo": {
+            "fixed": 51,
+            "harmed": 106,
+            "net": -55
+          },
+          "shared": {
+            "fixed": 80,
+            "harmed": 164,
+            "net": -84
+          },
+          "hard": {
+            "fixed": 18,
+            "harmed": 31,
+            "net": -13
+          },
+          "persistent_solo": {
+            "fixed": 5,
+            "harmed": 7,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 18,
+            "harmed": 28,
+            "net": -10
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 8,
+            "net": -7
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 5,
+            "net": -4
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 3,
+            "net": -3
+          },
+          "net_per_fold": [
+            -13,
+            -9,
+            -12,
+            -13,
+            -11,
+            -16,
+            -7,
+            -16
+          ],
+          "test_changes": 200
+        },
+        "natural_pairs_direct": {
+          "all": {
+            "fixed": 266,
+            "harmed": 457,
+            "net": -191
+          },
+          "solo": {
+            "fixed": 161,
+            "harmed": 281,
+            "net": -120
+          },
+          "shared": {
+            "fixed": 210,
+            "harmed": 399,
+            "net": -189
+          },
+          "hard": {
+            "fixed": 50,
+            "harmed": 95,
+            "net": -45
+          },
+          "persistent_solo": {
+            "fixed": 13,
+            "harmed": 31,
+            "net": -18
+          },
+          "new_orders": {
+            "fixed": 37,
+            "harmed": 66,
+            "net": -29
+          },
+          "recurring_solo": {
+            "fixed": 4,
+            "harmed": 10,
+            "net": -6
+          },
+          "recurring_solo_paid": {
+            "fixed": 2,
+            "harmed": 6,
+            "net": -4
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 2,
+            "harmed": 4,
+            "net": -2
+          },
+          "net_per_fold": [
+            -27,
+            -23,
+            -18,
+            -20,
+            -27,
+            -22,
+            -22,
+            -32
+          ],
+          "test_changes": 390
+        },
+        "natural_pairs_induced": {
+          "all": {
+            "fixed": 95,
+            "harmed": 138,
+            "net": -43
+          },
+          "solo": {
+            "fixed": 73,
+            "harmed": 91,
+            "net": -18
+          },
+          "shared": {
+            "fixed": 75,
+            "harmed": 118,
+            "net": -43
+          },
+          "hard": {
+            "fixed": 22,
+            "harmed": 55,
+            "net": -33
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 19,
+            "net": -12
+          },
+          "new_orders": {
+            "fixed": 15,
+            "harmed": 23,
+            "net": -8
+          },
+          "recurring_solo": {
+            "fixed": 3,
+            "harmed": 6,
+            "net": -3
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 4,
+            "net": -3
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 2,
+            "harmed": 2,
+            "net": 0
+          },
+          "net_per_fold": [
+            -5,
+            -9,
+            -3,
+            -3,
+            -11,
+            -1,
+            -9,
+            -2
+          ],
+          "test_changes": 127
+        },
+        "natural_pairs_increment": {
+          "all": {
+            "fixed": 137,
+            "harmed": 189,
+            "net": -52
+          },
+          "solo": {
+            "fixed": 84,
+            "harmed": 120,
+            "net": -36
+          },
+          "shared": {
+            "fixed": 109,
+            "harmed": 164,
+            "net": -55
+          },
+          "hard": {
+            "fixed": 17,
+            "harmed": 32,
+            "net": -15
+          },
+          "persistent_solo": {
+            "fixed": 5,
+            "harmed": 12,
+            "net": -7
+          },
+          "new_orders": {
+            "fixed": 20,
+            "harmed": 27,
+            "net": -7
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 6,
+            "net": -5
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 4,
+            "net": -4
+          },
+          "net_per_fold": [
+            -12,
+            -6,
+            -1,
+            -8,
+            -9,
+            -3,
+            -6,
+            -7
+          ],
+          "test_changes": 177
+        },
+        "natural_pairs_agree_with_orthogonal": {
+          "all": {
+            "fixed": 71,
+            "harmed": 99,
+            "net": -28
+          },
+          "solo": {
+            "fixed": 34,
+            "harmed": 57,
+            "net": -23
+          },
+          "shared": {
+            "fixed": 54,
+            "harmed": 86,
+            "net": -32
+          },
+          "hard": {
+            "fixed": 3,
+            "harmed": 7,
+            "net": -4
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 7,
+            "harmed": 10,
+            "net": -3
+          },
+          "recurring_solo": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "recurring_solo_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "net_per_fold": [
+            -4,
+            -6,
+            0,
+            -5,
+            2,
+            -7,
+            -2,
+            -6
+          ],
+          "test_changes": 83
+        },
+        "natural_pairs_superior_to_sham": {
+          "all": {
+            "fixed": 94,
+            "harmed": 138,
+            "net": -44
+          },
+          "solo": {
+            "fixed": 64,
+            "harmed": 95,
+            "net": -31
+          },
+          "shared": {
+            "fixed": 74,
+            "harmed": 116,
+            "net": -42
+          },
+          "hard": {
+            "fixed": 25,
+            "harmed": 49,
+            "net": -24
+          },
+          "persistent_solo": {
+            "fixed": 6,
+            "harmed": 16,
+            "net": -10
+          },
+          "new_orders": {
+            "fixed": 13,
+            "harmed": 23,
+            "net": -10
+          },
+          "recurring_solo": {
+            "fixed": 3,
+            "harmed": 7,
+            "net": -4
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 5,
+            "net": -4
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 2,
+            "harmed": 2,
+            "net": 0
+          },
+          "net_per_fold": [
+            -5,
+            -11,
+            -2,
+            -2,
+            -12,
+            0,
+            -7,
+            -5
+          ],
+          "test_changes": 130
+        }
+      },
+      "propensity_brier": 0.24953850574349112,
+      "mean_training_adjusted_side_contrast": 0.08378790689284049,
+      "standalone_accuracy": [
+        0.8024847578511446,
+        0.809501898078914,
+        0.8074312665362936,
+        0.8090417577361095,
+        0.8076613367076958,
+        0.8017945473369378,
+        0.8014494420798344,
+        0.8015644771655355
+      ],
+      "natural_pair_coverage": {
+        "all": {
+          "passengers": 7959,
+          "errors": 1315
+        },
+        "solo": {
+          "passengers": 4484,
+          "errors": 812
+        },
+        "shared": {
+          "passengers": 7726,
+          "errors": 1203
+        },
+        "hard": {
+          "passengers": 6515,
+          "errors": 775
+        },
+        "persistent_solo": {
+          "passengers": 3080,
+          "errors": 359
+        },
+        "new_orders": {
+          "passengers": 971,
+          "errors": 185
+        },
+        "recurring_solo": {
+          "passengers": 2843,
+          "errors": 261
+        },
+        "recurring_solo_paid": {
+          "passengers": 1912,
+          "errors": 170
+        },
+        "recurring_solo_no_positive": {
+          "passengers": 931,
+          "errors": 91
+        }
+      }
+    },
+    "ordered": {
+      "population": {
+        "all": {
+          "passengers": 8532,
+          "previous_errors": 1402,
+          "supported": 7770,
+          "supported_wrong": 1291
+        },
+        "solo": {
+          "passengers": 4735,
+          "previous_errors": 854,
+          "supported": 4342,
+          "supported_wrong": 787
+        },
+        "shared": {
+          "passengers": 8273,
+          "previous_errors": 1291,
+          "supported": 7535,
+          "supported_wrong": 1190
+        },
+        "hard": {
+          "passengers": 6979,
+          "previous_errors": 838,
+          "supported": 6328,
+          "supported_wrong": 763
+        },
+        "persistent_solo": {
+          "passengers": 3181,
+          "previous_errors": 363,
+          "supported": 2893,
+          "supported_wrong": 329
+        },
+        "new_orders": {
+          "passengers": 1033,
+          "previous_errors": 194,
+          "supported": 938,
+          "supported_wrong": 177
+        },
+        "recurring_solo": {
+          "passengers": 3007,
+          "previous_errors": 277,
+          "supported": 2736,
+          "supported_wrong": 249
+        },
+        "recurring_solo_paid": {
+          "passengers": 1991,
+          "previous_errors": 178,
+          "supported": 1810,
+          "supported_wrong": 157
+        },
+        "recurring_solo_no_positive": {
+          "passengers": 1016,
+          "previous_errors": 99,
+          "supported": 926,
+          "supported_wrong": 92
+        }
+      },
+      "rules": {
+        "ordinary_side_fit": {
+          "all": {
+            "fixed": 227,
+            "harmed": 404,
+            "net": -177
+          },
+          "solo": {
+            "fixed": 135,
+            "harmed": 244,
+            "net": -109
+          },
+          "shared": {
+            "fixed": 181,
+            "harmed": 350,
+            "net": -169
+          },
+          "hard": {
+            "fixed": 32,
+            "harmed": 60,
+            "net": -28
+          },
+          "persistent_solo": {
+            "fixed": 2,
+            "harmed": 13,
+            "net": -11
+          },
+          "new_orders": {
+            "fixed": 33,
+            "harmed": 51,
+            "net": -18
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "net_per_fold": [
+            -18,
+            -17,
+            -15,
+            -38,
+            -29,
+            -28,
+            -5,
+            -27
+          ],
+          "test_changes": 329
+        },
+        "adjusted_side_fit": {
+          "all": {
+            "fixed": 266,
+            "harmed": 445,
+            "net": -179
+          },
+          "solo": {
+            "fixed": 169,
+            "harmed": 274,
+            "net": -105
+          },
+          "shared": {
+            "fixed": 218,
+            "harmed": 389,
+            "net": -171
+          },
+          "hard": {
+            "fixed": 55,
+            "harmed": 79,
+            "net": -24
+          },
+          "persistent_solo": {
+            "fixed": 9,
+            "harmed": 19,
+            "net": -10
+          },
+          "new_orders": {
+            "fixed": 37,
+            "harmed": 59,
+            "net": -22
+          },
+          "recurring_solo": {
+            "fixed": 4,
+            "harmed": 8,
+            "net": -4
+          },
+          "recurring_solo_paid": {
+            "fixed": 3,
+            "harmed": 3,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 1,
+            "harmed": 5,
+            "net": -4
+          },
+          "net_per_fold": [
+            -21,
+            -20,
+            -23,
+            -37,
+            -27,
+            -28,
+            1,
+            -24
+          ],
+          "test_changes": 351
+        },
+        "homogeneous_side_fit": {
+          "all": {
+            "fixed": 255,
+            "harmed": 486,
+            "net": -231
+          },
+          "solo": {
+            "fixed": 152,
+            "harmed": 293,
+            "net": -141
+          },
+          "shared": {
+            "fixed": 210,
+            "harmed": 423,
+            "net": -213
+          },
+          "hard": {
+            "fixed": 54,
+            "harmed": 105,
+            "net": -51
+          },
+          "persistent_solo": {
+            "fixed": 17,
+            "harmed": 32,
+            "net": -15
+          },
+          "new_orders": {
+            "fixed": 35,
+            "harmed": 62,
+            "net": -27
+          },
+          "recurring_solo": {
+            "fixed": 3,
+            "harmed": 8,
+            "net": -5
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 4,
+            "net": -3
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 2,
+            "harmed": 4,
+            "net": -2
+          },
+          "net_per_fold": [
+            -42,
+            -28,
+            -27,
+            -40,
+            -33,
+            -37,
+            1,
+            -25
+          ],
+          "test_changes": 409
+        },
+        "adjusted_vs_no_side": {
+          "all": {
+            "fixed": 63,
+            "harmed": 76,
+            "net": -13
+          },
+          "solo": {
+            "fixed": 47,
+            "harmed": 54,
+            "net": -7
+          },
+          "shared": {
+            "fixed": 41,
+            "harmed": 64,
+            "net": -23
+          },
+          "hard": {
+            "fixed": 11,
+            "harmed": 9,
+            "net": 2
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 9,
+            "harmed": 12,
+            "net": -3
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "net_per_fold": [
+            0,
+            -8,
+            -3,
+            -5,
+            0,
+            1,
+            4,
+            -2
+          ],
+          "test_changes": 49
+        },
+        "induced_vs_average": {
+          "all": {
+            "fixed": 82,
+            "harmed": 80,
+            "net": 2
+          },
+          "solo": {
+            "fixed": 60,
+            "harmed": 56,
+            "net": 4
+          },
+          "shared": {
+            "fixed": 71,
+            "harmed": 73,
+            "net": -2
+          },
+          "hard": {
+            "fixed": 29,
+            "harmed": 29,
+            "net": 0
+          },
+          "persistent_solo": {
+            "fixed": 4,
+            "harmed": 6,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 14,
+            "harmed": 12,
+            "net": 2
+          },
+          "recurring_solo": {
+            "fixed": 2,
+            "harmed": 1,
+            "net": 1
+          },
+          "recurring_solo_paid": {
+            "fixed": 2,
+            "harmed": 0,
+            "net": 2
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "net_per_fold": [
+            8,
+            1,
+            0,
+            -3,
+            0,
+            -1,
+            0,
+            -3
+          ],
+          "test_changes": 77
+        },
+        "side_adjustment_over_ordinary_model": {
+          "all": {
+            "fixed": 88,
+            "harmed": 118,
+            "net": -30
+          },
+          "solo": {
+            "fixed": 60,
+            "harmed": 69,
+            "net": -9
+          },
+          "shared": {
+            "fixed": 70,
+            "harmed": 92,
+            "net": -22
+          },
+          "hard": {
+            "fixed": 16,
+            "harmed": 13,
+            "net": 3
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 3,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 9,
+            "harmed": 15,
+            "net": -6
+          },
+          "recurring_solo": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "recurring_solo_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "net_per_fold": [
+            -5,
+            -4,
+            -1,
+            -5,
+            -9,
+            -6,
+            5,
+            -5
+          ],
+          "test_changes": 89
+        },
+        "transferred_from_groups": {
+          "all": {
+            "fixed": 61,
+            "harmed": 66,
+            "net": -5
+          },
+          "solo": {
+            "fixed": 45,
+            "harmed": 41,
+            "net": 4
+          },
+          "shared": {
+            "fixed": 46,
+            "harmed": 51,
+            "net": -5
+          },
+          "hard": {
+            "fixed": 13,
+            "harmed": 8,
+            "net": 5
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1
+          },
+          "recurring_solo": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "net_per_fold": [
+            1,
+            1,
+            3,
+            -3,
+            0,
+            0,
+            -1,
+            -6
+          ],
+          "test_changes": 50
+        },
+        "adjusted_vs_sham": {
+          "all": {
+            "fixed": 65,
+            "harmed": 73,
+            "net": -8
+          },
+          "solo": {
+            "fixed": 48,
+            "harmed": 50,
+            "net": -2
+          },
+          "shared": {
+            "fixed": 48,
+            "harmed": 60,
+            "net": -12
+          },
+          "hard": {
+            "fixed": 14,
+            "harmed": 9,
+            "net": 5
+          },
+          "persistent_solo": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "new_orders": {
+            "fixed": 10,
+            "harmed": 11,
+            "net": -1
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1
+          },
+          "net_per_fold": [
+            5,
+            -8,
+            0,
+            -4,
+            0,
+            0,
+            2,
+            -3
+          ],
+          "test_changes": 56
+        },
+        "placebo_over_ordinary": {
+          "all": {
+            "fixed": 128,
+            "harmed": 217,
+            "net": -89
+          },
+          "solo": {
+            "fixed": 71,
+            "harmed": 108,
+            "net": -37
+          },
+          "shared": {
+            "fixed": 105,
+            "harmed": 175,
+            "net": -70
+          },
+          "hard": {
+            "fixed": 26,
+            "harmed": 37,
+            "net": -11
+          },
+          "persistent_solo": {
+            "fixed": 7,
+            "harmed": 6,
+            "net": 1
+          },
+          "new_orders": {
+            "fixed": 19,
+            "harmed": 31,
+            "net": -12
+          },
+          "recurring_solo": {
+            "fixed": 2,
+            "harmed": 4,
+            "net": -2
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "net_per_fold": [
+            -18,
+            -2,
+            -5,
+            -16,
+            -18,
+            -22,
+            2,
+            -10
+          ],
+          "test_changes": 200
+        },
+        "natural_pairs_direct": {
+          "all": {
+            "fixed": 268,
+            "harmed": 479,
+            "net": -211
+          },
+          "solo": {
+            "fixed": 169,
+            "harmed": 289,
+            "net": -120
+          },
+          "shared": {
+            "fixed": 218,
+            "harmed": 413,
+            "net": -195
+          },
+          "hard": {
+            "fixed": 66,
+            "harmed": 103,
+            "net": -37
+          },
+          "persistent_solo": {
+            "fixed": 20,
+            "harmed": 26,
+            "net": -6
+          },
+          "new_orders": {
+            "fixed": 41,
+            "harmed": 69,
+            "net": -28
+          },
+          "recurring_solo": {
+            "fixed": 5,
+            "harmed": 11,
+            "net": -6
+          },
+          "recurring_solo_paid": {
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 2,
+            "harmed": 7,
+            "net": -5
+          },
+          "net_per_fold": [
+            -32,
+            -19,
+            -28,
+            -36,
+            -36,
+            -37,
+            -2,
+            -21
+          ],
+          "test_changes": 390
+        },
+        "natural_pairs_induced": {
+          "all": {
+            "fixed": 82,
+            "harmed": 120,
+            "net": -38
+          },
+          "solo": {
+            "fixed": 64,
+            "harmed": 74,
+            "net": -10
+          },
+          "shared": {
+            "fixed": 67,
+            "harmed": 98,
+            "net": -31
+          },
+          "hard": {
+            "fixed": 28,
+            "harmed": 44,
+            "net": -16
+          },
+          "persistent_solo": {
+            "fixed": 12,
+            "harmed": 13,
+            "net": -1
+          },
+          "new_orders": {
+            "fixed": 13,
+            "harmed": 21,
+            "net": -8
+          },
+          "recurring_solo": {
+            "fixed": 3,
+            "harmed": 5,
+            "net": -2
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 2,
+            "harmed": 5,
+            "net": -3
+          },
+          "net_per_fold": [
+            -10,
+            -3,
+            -14,
+            1,
+            -3,
+            0,
+            0,
+            -9
+          ],
+          "test_changes": 127
+        },
+        "natural_pairs_increment": {
+          "all": {
+            "fixed": 132,
+            "harmed": 213,
+            "net": -81
+          },
+          "solo": {
+            "fixed": 87,
+            "harmed": 131,
+            "net": -44
+          },
+          "shared": {
+            "fixed": 110,
+            "harmed": 173,
+            "net": -63
+          },
+          "hard": {
+            "fixed": 29,
+            "harmed": 37,
+            "net": -8
+          },
+          "persistent_solo": {
+            "fixed": 8,
+            "harmed": 11,
+            "net": -3
+          },
+          "new_orders": {
+            "fixed": 24,
+            "harmed": 29,
+            "net": -5
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 2,
+            "net": -1
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 2,
+            "net": -2
+          },
+          "net_per_fold": [
+            -12,
+            -10,
+            -14,
+            -3,
+            -14,
+            -19,
+            -3,
+            -6
+          ],
+          "test_changes": 177
+        },
+        "natural_pairs_agree_with_orthogonal": {
+          "all": {
+            "fixed": 85,
+            "harmed": 126,
+            "net": -41
+          },
+          "solo": {
+            "fixed": 59,
+            "harmed": 77,
+            "net": -18
+          },
+          "shared": {
+            "fixed": 69,
+            "harmed": 104,
+            "net": -35
+          },
+          "hard": {
+            "fixed": 14,
+            "harmed": 11,
+            "net": 3
+          },
+          "persistent_solo": {
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 16,
+            "harmed": 16,
+            "net": 0
+          },
+          "recurring_solo": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0
+          },
+          "net_per_fold": [
+            -2,
+            -8,
+            -3,
+            -4,
+            -12,
+            -13,
+            -1,
+            2
+          ],
+          "test_changes": 83
+        },
+        "natural_pairs_superior_to_sham": {
+          "all": {
+            "fixed": 95,
+            "harmed": 127,
+            "net": -32
+          },
+          "solo": {
+            "fixed": 72,
+            "harmed": 80,
+            "net": -8
+          },
+          "shared": {
+            "fixed": 75,
+            "harmed": 108,
+            "net": -33
+          },
+          "hard": {
+            "fixed": 33,
+            "harmed": 45,
+            "net": -12
+          },
+          "persistent_solo": {
+            "fixed": 10,
+            "harmed": 10,
+            "net": 0
+          },
+          "new_orders": {
+            "fixed": 14,
+            "harmed": 23,
+            "net": -9
+          },
+          "recurring_solo": {
+            "fixed": 3,
+            "harmed": 3,
+            "net": 0
+          },
+          "recurring_solo_paid": {
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1
+          },
+          "recurring_solo_no_positive": {
+            "fixed": 2,
+            "harmed": 3,
+            "net": -1
+          },
+          "net_per_fold": [
+            -5,
+            -3,
+            -8,
+            0,
+            -6,
+            -1,
+            1,
+            -10
+          ],
+          "test_changes": 130
+        }
+      },
+      "propensity_brier": 0.29361816569093097,
+      "mean_training_adjusted_side_contrast": 0.083896126810901,
+      "standalone_accuracy": [
+        0.8055907051650754,
+        0.8101921085931209,
+        0.8039802139652594,
+        0.809501898078914,
+        0.8086966524790061,
+        0.8061658805935811,
+        0.8030599332796503,
+        0.8037501437938571
+      ],
+      "natural_pair_coverage": {
+        "all": {
+          "passengers": 7485,
+          "errors": 1246
+        },
+        "solo": {
+          "passengers": 4224,
+          "errors": 773
+        },
+        "shared": {
+          "passengers": 7255,
+          "errors": 1147
+        },
+        "hard": {
+          "passengers": 6093,
+          "errors": 737
+        },
+        "persistent_solo": {
+          "passengers": 2815,
+          "errors": 325
+        },
+        "new_orders": {
+          "passengers": 910,
+          "errors": 174
+        },
+        "recurring_solo": {
+          "passengers": 2661,
+          "errors": 248
+        },
+        "recurring_solo_paid": {
+          "passengers": 1788,
+          "errors": 157
+        },
+        "recurring_solo_no_positive": {
+          "passengers": 873,
+          "errors": 91
+        }
+      }
+    }
+  },
+  "natural_comparison": "For each query, find up to twelve distinct training bookings on each side of the same deck, exact origin, sleep, positive-spend and solo-status cell, with similar age, service amounts, destination and longitudinal cabin rank. Require four per side; add the shrunk arm difference with the cross-fitted originating-side propensity to the side-blind baseline. A fixed per-booking random side is the control."
+}
