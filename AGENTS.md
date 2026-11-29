@@ -1,5 +1,7 @@
 # 项目约定
 
+- 11 月 29 日 17:18 北京时间复查主账号，公榜最佳 82.440%，第 99 / 2,208，第三名 84.264%；官方本周期已用 2 次、可用 8 次。相似乘客与独立账单模型验证见 reports/nov23_matched_learning_curve/retained_error_profiles.json。
+
 - 11 月 29 日 14:02 北京时间，主账号第 2 次提交的零消费及单项消费 12 人版得 82.394%（59087521）。本周期可用 8 次，最佳为 82.440%，第 99 / 2,214，第三名 84.264%。见 reports/proposal_n29_basket_end_evidence/followup_result.json。
 
 - 11 月 29 日 13:44 北京时间，零正消费联合账单版正式公榜 82.440%（59086862），主账号第 99 / 2,214，第三名 84.264%。本周期已提交 1 次，还可提交 9 次。新最佳相对 82.370% 父版改判 25 人，均来自此前六份最佳一致的乘客。见 reports/proposal_n29_zero_receipt_density/followup_result.json。
