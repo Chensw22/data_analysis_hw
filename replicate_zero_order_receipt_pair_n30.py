@@ -22,12 +22,12 @@ OUT=ART/'nov30_replicate_zero_order_receipt_pair'
 SEED=39019
 
 
-def fit_extra(f,y,g,ids,zero,mixed,eligible):
+def fit_extra(f,y,g,ids,zero,mixed,eligible,seed=SEED):
     n=len(y)
     fold=np.empty(n,int)
-    for k,(_,h) in enumerate(GroupKFold(8,shuffle=True,random_state=SEED).split(g[:n],groups=g[:n])):
+    for k,(_,h) in enumerate(GroupKFold(8,shuffle=True,random_state=seed).split(g[:n],groups=g[:n])):
         fold[h]=k
-    test_fold=membership(g[n:],str(SEED),g[:n],fold)
+    test_fold=membership(g[n:],str(seed),g[:n],fold)
     x,reg,_=fields(f)
     registration,fees,spatial,party=matrices(f)
     common=np.column_stack([registration,spatial,party])
@@ -40,7 +40,7 @@ def fit_extra(f,y,g,ids,zero,mixed,eligible):
         q=np.r_[np.flatnonzero(fold==k),n+np.flatnonzero(test_fold==k)]
         assert not np.isin(g[q],g[t]).any() and np.isin(g,g[q]).sum()==len(q)
         dest=q[eligible[q]]
-        path=OUT/f'{SEED}_{k}.npz'
+        path=OUT/f'{seed}_{k}.npz'
         if not path.exists():
             new_t=t[domain[t]]
             new_q=q[domain[q]]
@@ -91,9 +91,13 @@ def run():
     write(ROOT/'reports/nov23_matched_learning_curve/replicate_zero_order_receipt_pair_n30.json',report)
     print(report,flush=True)
     if not select:return
+    export(NAME,f,n,ids,b,eligible,odds,votes,report)
+
+
+def export(name,f,n,ids,b,eligible,odds,votes,report):
     p,original,digest=source(PARENT,f.iloc[n:])
     np.testing.assert_array_equal(original,b[n:])
-    dst=ART/NAME;dst.mkdir(exist_ok=True)
+    dst=ART/name;dst.mkdir(exist_ok=True)
     packet=dict(ids=ids[n:],parent=p,eligible=eligible[n:],odds=odds[:,n:])
     path=dst/'inputs.npz'
     np.savez_compressed(path,**packet)
@@ -106,11 +110,11 @@ def run():
     pd.DataFrame(dict(PassengerId=ids[n:],probability=pred,reload_probability=again)).to_csv(dst/'test_probabilities.csv',index=False)
     checked=validate_submission(csv,ROOT/'data/raw/test.csv')
     assert not any(json.loads(v.read_text()).get('file_sha256')==checked['sha256'] for v in (ROOT/'reports').glob('*/online_attempts/*.json'))
-    version=NAME.removeprefix('proposal_')
-    for folder in [dst,ROOT/'reports'/NAME]:
+    version=name.removeprefix('proposal_')
+    for folder in [dst,ROOT/'reports'/name]:
         write(folder/'selection.json',dict(version=version,**report))
         write(folder/'manifest.json',dict(**checked,version=version,training_rows=n,parents={PARENT:digest},
-              changed=primary['test'],model_sha256=sha256(path),reload_difference=0))
+              changed=int(((pred>=.5)!=original).sum()),model_sha256=sha256(path),reload_difference=0))
 
 
 if __name__=='__main__':
