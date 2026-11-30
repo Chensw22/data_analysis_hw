@@ -1,5 +1,7 @@
 # 项目约定
 
+- 北京时间 11 月 30 日 12:28，主账号本周期第 5 次提交 59138979 得 82.534%，与三份既有最佳同分。排名 96 / 2,220，第三名 84.264%，官方提示剩 5 次。目的地与消费联合版相对首份最佳改动 12 人，四份公开最佳在 4,251 / 4,277 名测试乘客上同判。使用 four_tied_releases_n30.data() 重放四份共同判断。原 522 个持续错误有 512 人四份仍同判。混合消费的 199 个漏报中，五种后续模型按同一方法在两划分均提出异议计算，覆盖 21 人、同时误改 110 人，另有 178 个错例均未被覆盖。见 reports/nov23_matched_learning_curve/audit_remaining_mixed_receipt_votes_n30.json 与本次正式回执。
+
 - 11 月 30 日北京时间 12:02 核对，主账号最佳 82.534%，排名 96 / 2,220，第三名 84.264%，当日已用 4 次、可用 6 次。四种新的判别方法逐人合并后，六种旧方法两种划分均漏掉的 554 名乘客中，稳定修回 32 人，同时误改同区域 312 人。剩余 522 个错例中，完整零账单误报传送 242 人，零售与个人服务均消费却漏报传送 199 人。针对两组的匹配例外模型重复验证为 59 修 86 伤，未提交。分布和试验见 reports/nov23_matched_learning_curve/locate_unrecovered_passengers_n30.json 和 distinguish_two_receipt_exceptions_n30.json。
 
 - 北京时间 11 月 30 日 11:49，主账号本周期第 4 次提交 59137635（有正消费乘客的年龄与消费联合版）得 82.440%，余 6 次。最佳仍为 82.534%，第 96 / 2,220，第三名 84.264%。659 个持续错例中，554 人在两种整单划分里均未被原六种方案中的任何一种纠正，100 人只有一种划分出现异议，5 人在两种划分中分别被不同方案纠正。逐人计数见 reports/nov23_matched_learning_curve/cross_family_rescue_inventory_n30.json；新 TabICL 组合的完整重训结果见 rare_demonstrations_joint_target_n30.json 的 fully_retrained_controlled_crossing 字段。

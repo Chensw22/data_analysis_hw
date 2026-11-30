@@ -1,0 +1,173 @@
+{
+  "population": 2221,
+  "errors": 199,
+  "otherwise_correct": 2022,
+  "methods": {
+    "receipt_contrast": {
+      "all": {
+        "fixed": 14,
+        "harmed": 79
+      },
+      "exclusive": {
+        "fixed": 13,
+        "harmed": 63
+      }
+    },
+    "peer_receipt": {
+      "all": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "exclusive": {
+        "fixed": 0,
+        "harmed": 1
+      }
+    },
+    "transferred_single_service": {
+      "all": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "exclusive": {
+        "fixed": 0,
+        "harmed": 0
+      }
+    },
+    "matched_exception": {
+      "all": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "exclusive": {
+        "fixed": 1,
+        "harmed": 1
+      }
+    },
+    "ordinal_receipt": {
+      "all": {
+        "fixed": 7,
+        "harmed": 45
+      },
+      "exclusive": {
+        "fixed": 6,
+        "harmed": 29
+      }
+    }
+  },
+  "at_least": {
+    "1": {
+      "fixed": 21,
+      "harmed": 110
+    },
+    "2": {
+      "fixed": 1,
+      "harmed": 16
+    },
+    "3": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "4": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "5": {
+      "fixed": 0,
+      "harmed": 0
+    }
+  },
+  "pairs": {
+    "receipt_contrast+peer_receipt": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "receipt_contrast+transferred_single_service": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "receipt_contrast+matched_exception": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "receipt_contrast+ordinal_receipt": {
+      "fixed": 1,
+      "harmed": 16
+    },
+    "peer_receipt+transferred_single_service": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "peer_receipt+matched_exception": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "peer_receipt+ordinal_receipt": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "transferred_single_service+matched_exception": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "transferred_single_service+ordinal_receipt": {
+      "fixed": 0,
+      "harmed": 0
+    },
+    "matched_exception+ordinal_receipt": {
+      "fixed": 0,
+      "harmed": 0
+    }
+  },
+  "groups": {
+    "larger_retail": {
+      "errors": 31,
+      "otherwise_correct": 124,
+      "any_family": {
+        "fixed": 4,
+        "harmed": 8
+      },
+      "two_families": {
+        "fixed": 0,
+        "harmed": 0
+      }
+    },
+    "larger_or_equal_personal": {
+      "errors": 168,
+      "otherwise_correct": 1898,
+      "any_family": {
+        "fixed": 17,
+        "harmed": 102
+      },
+      "two_families": {
+        "fixed": 1,
+        "harmed": 16
+      }
+    },
+    "solo": {
+      "errors": 139,
+      "otherwise_correct": 1228,
+      "any_family": {
+        "fixed": 11,
+        "harmed": 55
+      },
+      "two_families": {
+        "fixed": 1,
+        "harmed": 6
+      }
+    },
+    "multi": {
+      "errors": 60,
+      "otherwise_correct": 794,
+      "any_family": {
+        "fixed": 10,
+        "harmed": 55
+      },
+      "two_families": {
+        "fixed": 0,
+        "harmed": 10
+      }
+    }
+  },
+  "uncovered_errors": 178,
+  "method": "Local four-release agreement on mixed purchases with an original non-transport prediction and no repeat recovery by four previously audited sources after six historical families stayed silent. Direct votes from five later methods count only when the same method requests transport in both outer allocations. These rules are descriptive on this 2,221-row population and use no leaderboard-derived individual outcomes."
+}
