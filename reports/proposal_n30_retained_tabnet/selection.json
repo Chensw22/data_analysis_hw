@@ -1,0 +1,45 @@
+{
+  "version": "n30_retained_tabnet",
+  "source": "nov27_outsider_directional/TabNet_retained",
+  "paired": {
+    "random": {
+      "all": {
+        "fixed": 34,
+        "harmed": 29
+      },
+      "hard": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "new_orders": {
+        "fixed": 4,
+        "harmed": 3
+      },
+      "test": 16
+    },
+    "ordered": {
+      "all": {
+        "fixed": 36,
+        "harmed": 31
+      },
+      "hard": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "new_orders": {
+        "fixed": 6,
+        "harmed": 4
+      },
+      "test": 16
+    }
+  },
+  "hypothesis": "Use majority support from eight historical class-conditional TabNet thresholds only if the historical and all three current leaders retain the same side.",
+  "votes_against_parents": {
+    "proposal_n29_cabin_basket_concordance": 22,
+    "proposal_n29_missing_age_distribution": 30,
+    "proposal_n30_routed_consensus_age_receipt": 16
+  },
+  "official_hashes_checked": 131,
+  "source_sha256": "bc206e49adacea9cff0653c096575a7528bfd38144996a9b4372da58ac9d603c",
+  "limitation": "The random and ordered calibration fits reuse the base neural training folds and labels. They are not independent retraining of TabNet."
+}
