@@ -1,0 +1,159 @@
+{
+  "version": "n30_routed_unbilled_solo_cabins",
+  "minimum": 2,
+  "local": {
+    "parent": "proposal_n29_cabin_basket_concordance",
+    "replay": "Assign each previously unseen booking to one of the eight historical-sized fits in each split. A stable hash assigns random-split test orders; training-fold order-number boundaries assign the contiguous split. Validation orders use their real OOF fold. Test order assignments were fixed without labels.",
+    "hypotheses": "Two preregistered replication operators: at least one objection and at least two objections over three folds per traveler; each passenger is counted once. Only solo travelers with no positive charge, three agreeing leaders, and identical incumbent across both original local protocols are eligible for their paired comparison. The new seed retrains both components but uses the confirmed random incumbent.",
+    "sources": "Local model computes neighboring cabin manifest, permuted comparison and transport score. The side model estimates a covariate-adjusted contrast between port and starboard, with a within-booking placebo. No labels from the test or from the query booking are used.",
+    "limitations": "The two initial split results selected the mechanism. The new seed reuses the same labeled passengers, hence is not a new independent evaluation set.",
+    "initial_screen": {
+      "eligible": [],
+      "criterion": "Requiring the new single fit to be nonnegative rejected both operators. Its solo result was 8 fixed and 10 harmed."
+    },
+    "select": "Both vote operators were specified before running. After results were visible, freeze a supported joint operator with positive deduplicated net and test coverage, nonnegative fresh-order net, and positive local net when any one vote source is removed. This is exploratory operator selection. It does not undo the negative single-seed result.",
+    "per_fit_train": {
+      "random": [
+        7637,
+        7640,
+        7563,
+        7620,
+        7571,
+        7621,
+        7569,
+        7630
+      ],
+      "ordered": [
+        7590,
+        7620,
+        7633,
+        7595,
+        7620,
+        7532,
+        7685,
+        7576
+      ],
+      "30673": [
+        7589,
+        7606,
+        7583,
+        7596,
+        7616,
+        7580,
+        7614,
+        7667
+      ]
+    },
+    "partitions": {
+      "random": {
+        "all": {
+          "fixed": 9,
+          "harmed": 5
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "historic_consensus": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test": 9
+      },
+      "ordered": {
+        "all": {
+          "fixed": 19,
+          "harmed": 14
+        },
+        "new_orders": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "historic_consensus": {
+          "fixed": 3,
+          "harmed": 9
+        },
+        "test": 16
+      },
+      "30673": {
+        "all": {
+          "fixed": 8,
+          "harmed": 10
+        },
+        "new_orders": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "historic_consensus": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "test": 7
+      }
+    },
+    "operators": {
+      "1": {
+        "all": {
+          "fixed": 26,
+          "harmed": 25
+        },
+        "historical_consensus": {
+          "fixed": 5,
+          "harmed": 11
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 3
+        },
+        "test": 27,
+        "accuracy": 0.8343881856540084,
+        "omit": {
+          "random": {
+            "fixed": 22,
+            "harmed": 22
+          },
+          "ordered": {
+            "fixed": 12,
+            "harmed": 14
+          },
+          "30673": {
+            "fixed": 24,
+            "harmed": 17
+          }
+        }
+      },
+      "2": {
+        "all": {
+          "fixed": 6,
+          "harmed": 3
+        },
+        "historical_consensus": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 4,
+        "accuracy": 0.8346225972808251,
+        "omit": {
+          "random": {
+            "fixed": 4,
+            "harmed": 1
+          },
+          "ordered": {
+            "fixed": 5,
+            "harmed": 1
+          },
+          "30673": {
+            "fixed": 3,
+            "harmed": 1
+          }
+        }
+      }
+    },
+    "selected": 2
+  },
+  "file_sha256": "5043bf4a93800d68ab69677a2ab3d432bab31c02b5c369dfa321ee81b73088ad"
+}
