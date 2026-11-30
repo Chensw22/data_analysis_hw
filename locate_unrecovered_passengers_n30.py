@@ -12,8 +12,7 @@ from map_broad_rescue_overlap_n30 import opinion_panels, restore
 from three_tied_releases_n30 import data
 
 
-def run():
-    frame,y,_,ids,folds,conf,base,_,solo,_=data()
+def inventory(frame,y,ids,folds,conf,base):
     n=len(y)
     with np.load(BOOKING/'aligned.npz') as z:
         np.testing.assert_array_equal(z['ids'],ids)
@@ -29,6 +28,15 @@ def run():
         votes.append(np.column_stack([prior_votes(frame,fold,tag,ids,y,p),
                                       decisions(raw,p,conf)['both_directions']])[:n])
     recovered=(votes[0]&votes[1]).any(1)
+    return silent,recovered
+
+
+def run():
+    frame,y,_,ids,folds,conf,base,_,solo,_=data()
+    n=len(y)
+    silent,recovered=inventory(frame,y,ids,folds,conf,base)
+    bills=frame[FEES]
+    paid=bills.gt(0).any(axis=1).to_numpy()
     reference=base['random'][:n]
     np.testing.assert_array_equal(reference[silent],base['ordered'][:n][silent])
     wrong=reference!=y
