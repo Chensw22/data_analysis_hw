@@ -1,0 +1,137 @@
+{
+  "neither": {
+    "people": 5768,
+    "baseline_errors": 554,
+    "baseline_correct": 5214,
+    "solo_errors": 346,
+    "new_models": {
+      "field_changes": {
+        "fixed": 6,
+        "harmed": 12
+      },
+      "age_bands": {
+        "fixed": 4,
+        "harmed": 6
+      },
+      "age_service_pattern": {
+        "fixed": 20,
+        "harmed": 291
+      }
+    },
+    "new_union": {
+      "fixed": 27,
+      "harmed": 305
+    }
+  },
+  "one_split_only": {
+    "people": 481,
+    "baseline_errors": 100,
+    "baseline_correct": 381,
+    "solo_errors": 64,
+    "new_models": {
+      "field_changes": {
+        "fixed": 1,
+        "harmed": 6
+      },
+      "age_bands": {
+        "fixed": 2,
+        "harmed": 3
+      },
+      "age_service_pattern": {
+        "fixed": 24,
+        "harmed": 109
+      }
+    },
+    "new_union": {
+      "fixed": 27,
+      "harmed": 116
+    }
+  },
+  "both_different_sources": {
+    "people": 32,
+    "baseline_errors": 5,
+    "baseline_correct": 27,
+    "solo_errors": 1,
+    "new_models": {
+      "field_changes": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "age_bands": {
+        "fixed": 0,
+        "harmed": 2
+      },
+      "age_service_pattern": {
+        "fixed": 2,
+        "harmed": 8
+      }
+    },
+    "new_union": {
+      "fixed": 2,
+      "harmed": 9
+    }
+  },
+  "cross_pairs": {
+    "age+receipt_density": {
+      "fixed": 0,
+      "harmed": 1
+    },
+    "age+cross_service": {
+      "fixed": 0,
+      "harmed": 1
+    },
+    "age+receipt_exchange": {
+      "fixed": 0,
+      "harmed": 1
+    },
+    "age+spatial": {
+      "fixed": 0,
+      "harmed": 1
+    },
+    "age+manifest_tree": {
+      "fixed": 0,
+      "harmed": 1
+    },
+    "receipt_density+cross_service": {
+      "fixed": 2,
+      "harmed": 4
+    },
+    "receipt_density+receipt_exchange": {
+      "fixed": 2,
+      "harmed": 2
+    },
+    "receipt_density+spatial": {
+      "fixed": 0,
+      "harmed": 4
+    },
+    "receipt_density+manifest_tree": {
+      "fixed": 1,
+      "harmed": 4
+    },
+    "cross_service+receipt_exchange": {
+      "fixed": 0,
+      "harmed": 3
+    },
+    "cross_service+spatial": {
+      "fixed": 0,
+      "harmed": 1
+    },
+    "cross_service+manifest_tree": {
+      "fixed": 1,
+      "harmed": 2
+    },
+    "receipt_exchange+spatial": {
+      "fixed": 0,
+      "harmed": 2
+    },
+    "receipt_exchange+manifest_tree": {
+      "fixed": 1,
+      "harmed": 7
+    },
+    "spatial+manifest_tree": {
+      "fixed": 0,
+      "harmed": 0
+    }
+  },
+  "definition": "The original six-method blind set requires no individual method to oppose the incumbent in both protocols. Split its 659 mistakes and all corresponding originally correct passengers by whether any method opposed in neither, one, or both protocols. In the last category the sources necessarily differ. New union requires one of three newer methods to object in both. Pair counts can overlap; main categories cannot. No test-row labels or inferred test membership for these two-fit states."
+}

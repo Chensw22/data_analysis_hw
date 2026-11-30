@@ -29,17 +29,8 @@ def restore(folder, tag, fold, ids, y, eligible):
     return out
 
 
-def run():
-    f, y, g, ids, folds, conf, base, masks, solo, same = data()
-    n = len(y)
-    core, old = repeated_objections(f, y, ids, folds, conf, base, masks, solo, same)
-    test = test_consensus(f, y, ids) & same['random'][n:]
-    active = np.r_[core, test]
+def opinion_panels(f, y, ids, folds, base, active, paid):
     known = np.ones(len(ids), bool)
-    fees = f[FEES].fillna(0).to_numpy()
-    paid = fees.max(1) > 0
-    personal = paid & np.isin(fees.argmax(1), [0, 3, 4])
-    wrong = base['random'][:n] != y
     opinions = []
     for tag, fold in folds.items():
         side = np.where(base[tag], -1., 1.)
@@ -55,11 +46,24 @@ def run():
         applicable = dict(age=f.Age.notna().to_numpy(), receipt_exchange=paid, cross_service=paid,
                           spatial=f.Cabin.notna().to_numpy())
         opinions.append(np.column_stack([active & applicable.get(k, known) & (z*side > 0) for k,z in scores.items()]))
+    return list(scores), opinions
+
+
+def run():
+    f, y, g, ids, folds, conf, base, masks, solo, same = data()
+    n = len(y)
+    core, old = repeated_objections(f, y, ids, folds, conf, base, masks, solo, same)
+    test = test_consensus(f, y, ids) & same['random'][n:]
+    active = np.r_[core, test]
+    fees = f[FEES].fillna(0).to_numpy()
+    paid = fees.max(1) > 0
+    personal = paid & np.isin(fees.argmax(1), [0, 3, 4])
+    wrong = base['random'][:n] != y
+    names, opinions = opinion_panels(f, y, ids, folds, base, active, paid)
     local = opinions[0][:n] & opinions[1][:n]
     np.testing.assert_array_equal(opinions[0][n:], opinions[1][n:])
     final = opinions[0][n:]
     votes = local.sum(1)
-    names = list(scores)
     row = lambda flag, region: {'fixed':int((flag & region & wrong).sum()), 'harmed':int((flag & region & ~wrong).sum())}
     groups = dict(historical=core, previously_unchallenged=core & ~old.any(1),
         no_positive_charge=core & ~paid[:n], personal=core & personal[:n], retail=core & paid[:n] & ~personal[:n])
