@@ -1,0 +1,168 @@
+{
+  "version": "n30_repeated_unbilled_age",
+  "selected": "cross_3",
+  "results": {
+    "cross_1": {
+      "all": {
+        "fixed": 58,
+        "harmed": 77
+      },
+      "new_orders": {
+        "fixed": 9,
+        "harmed": 4
+      },
+      "common": {
+        "fixed": 20,
+        "harmed": 30
+      },
+      "unchallenged": {
+        "fixed": 12,
+        "harmed": 22
+      },
+      "test": 89,
+      "changed_bookings": 131
+    },
+    "cross_2": {
+      "all": {
+        "fixed": 30,
+        "harmed": 35
+      },
+      "new_orders": {
+        "fixed": 7,
+        "harmed": 2
+      },
+      "common": {
+        "fixed": 9,
+        "harmed": 11
+      },
+      "unchallenged": {
+        "fixed": 3,
+        "harmed": 8
+      },
+      "test": 38,
+      "changed_bookings": 63
+    },
+    "cross_3": {
+      "all": {
+        "fixed": 18,
+        "harmed": 17
+      },
+      "new_orders": {
+        "fixed": 5,
+        "harmed": 0
+      },
+      "common": {
+        "fixed": 6,
+        "harmed": 5
+      },
+      "unchallenged": {
+        "fixed": 2,
+        "harmed": 4
+      },
+      "test": 14,
+      "changed_bookings": 35
+    },
+    "cross_new_seed": {
+      "all": {
+        "fixed": 33,
+        "harmed": 38
+      },
+      "new_orders": {
+        "fixed": 6,
+        "harmed": 2
+      },
+      "common": {
+        "fixed": 12,
+        "harmed": 18
+      },
+      "unchallenged": {
+        "fixed": 7,
+        "harmed": 13
+      },
+      "test": 43,
+      "changed_bookings": 71
+    },
+    "over_margin_1": {
+      "all": {
+        "fixed": 45,
+        "harmed": 52
+      },
+      "new_orders": {
+        "fixed": 9,
+        "harmed": 3
+      },
+      "common": {
+        "fixed": 12,
+        "harmed": 17
+      },
+      "unchallenged": {
+        "fixed": 6,
+        "harmed": 12
+      },
+      "test": 61,
+      "changed_bookings": 95
+    },
+    "over_margin_2": {
+      "all": {
+        "fixed": 25,
+        "harmed": 29
+      },
+      "new_orders": {
+        "fixed": 6,
+        "harmed": 1
+      },
+      "common": {
+        "fixed": 6,
+        "harmed": 7
+      },
+      "unchallenged": {
+        "fixed": 1,
+        "harmed": 5
+      },
+      "test": 30,
+      "changed_bookings": 53
+    },
+    "over_margin_3": {
+      "all": {
+        "fixed": 15,
+        "harmed": 16
+      },
+      "new_orders": {
+        "fixed": 4,
+        "harmed": 0
+      },
+      "common": {
+        "fixed": 4,
+        "harmed": 5
+      },
+      "unchallenged": {
+        "fixed": 1,
+        "harmed": 4
+      },
+      "test": 12,
+      "changed_bookings": 31
+    },
+    "over_margin_new_seed": {
+      "all": {
+        "fixed": 29,
+        "harmed": 29
+      },
+      "new_orders": {
+        "fixed": 5,
+        "harmed": 1
+      },
+      "common": {
+        "fixed": 9,
+        "harmed": 12
+      },
+      "unchallenged": {
+        "fixed": 5,
+        "harmed": 9
+      },
+      "test": 34,
+      "changed_bookings": 58
+    }
+  },
+  "method": "On visibly zero-charge records with observed age and a common incumbent decision, use an age-induced sign reversal on at least one, two, or all three whole-order fits. The third split uses a new grouped seed. Test predictions use the same training size and deterministic booking routing as validation.",
+  "limitation": "The passenger labels, baseline and older development folds are shared. Historical-new orders are a subgroup; counts overlap between splits. Only the test file receives an official score."
+}
