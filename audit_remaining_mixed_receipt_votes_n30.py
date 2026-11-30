@@ -14,8 +14,7 @@ from locate_unrecovered_passengers_n30 import inventory
 from shared_receipt_intensity_n30 import OUT as INTENSITY
 
 
-def run():
-    f,y,_,ids,folds,conf,base,masks,solo,same=data()
+def populations(f,y,ids,folds,conf,base,solo,same):
     n=len(y)
     paid=f[FEES].gt(0).to_numpy()
     zero=~paid.any(1)&f[FEES].notna().all(axis=1).to_numpy()
@@ -39,6 +38,13 @@ def run():
         assert np.isfinite(rank[scope]).all() and np.isfinite(intensity).all()
         flags.append(np.column_stack([raw[:,0]>0,(raw[:,3]>0)&~solo[:n],raw[:,6]>0,rank>0,intensity>0]))
     repeated=flags[0]&flags[1]
+    return scope,repeated
+
+
+def run():
+    f,y,_,ids,folds,conf,base,_,solo,same=data()
+    n=len(y)
+    scope,repeated=populations(f,y,ids,folds,conf,base,solo,same)
     names=['receipt_contrast','peer_receipt','transferred_single_service','matched_exception','ordinal_receipt']
     totals=repeated.sum(1)
     res={k:{'all':count(repeated[:,j],scope,y),
