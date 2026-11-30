@@ -1,0 +1,1574 @@
+{
+  "three_public_scores": {
+    "cabin": "59109605",
+    "missing_age": "59110280",
+    "age_receipt": "59112114"
+  },
+  "prior_experiments": "Existing class/error likelihood work learned full covariance on errors too. Here all geometry is estimated exclusively on easy and correctly classified travelers; only a separate calibration set supplies error labels to its one-dimensional readout.",
+  "source_models": [
+    "bill_regime_tree",
+    "class_neighborhood_mass",
+    "fixed_bill_margins",
+    "maxout",
+    "companion_transition",
+    "Mitra",
+    "TabICL fare",
+    "Nori fare"
+  ],
+  "primary": "new_from_covariance",
+  "prototypes": 5267,
+  "protocol": "Complete original outer booking fold excluded by every underlying opinion. Within it, use two quarters of bookings for prototypes, a disjoint quarter for calibration, and the fourth quarter for evaluation. Rotate the calibration group three ways. Repeat ordering the inner bookings randomly and sequentially. Test is assigned in advance to equally structured banks. Historical base model fits are fixed across the two protocols.",
+  "controls": "All three positions use the same positive and negative prototype centers, same easy orders (median predicts actual outcome with >=75% confidence), and same known contexts (no positive bill, dominant high or lower personal service bill, or retail-dominant, by solo status). Covariance estimated within outcome is compared to diagonal weighting and equal weighting, with the same regularized readout. Direct corrections use a risk probability >=0.5, without requiring the source models to cross 0.5.",
+  "limitations": "Two validations reuse passengers and labels, and the archives played a role in development of the incumbents. All pair counts are [fixed,harmed]. High personal means RoomService, Spa or VRDeck is largest and at least 1000. Final intersection requires all three releases agreeing in both protocols.",
+  "results": {
+    "random": {
+      "cabin": {
+        "equal_direct": {
+          "all": [
+            7,
+            25
+          ],
+          "new_orders": [
+            1,
+            4
+          ],
+          "three_agree": [
+            7,
+            25
+          ],
+          "historic_consensus": [
+            1,
+            2
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 23,
+          "test_three_agree": 22
+        },
+        "diagonal_direct": {
+          "all": [
+            7,
+            25
+          ],
+          "new_orders": [
+            1,
+            4
+          ],
+          "three_agree": [
+            7,
+            25
+          ],
+          "historic_consensus": [
+            1,
+            2
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 23,
+          "test_three_agree": 22
+        },
+        "covariance_direct": {
+          "all": [
+            6,
+            25
+          ],
+          "new_orders": [
+            1,
+            3
+          ],
+          "three_agree": [
+            6,
+            25
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            1
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 27,
+          "test_three_agree": 26
+        },
+        "new_from_covariance": {
+          "all": [
+            0,
+            3
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            3
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            1
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 4,
+          "test_three_agree": 4
+        },
+        "covariance_only_in_consensus": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 2,
+          "test_three_agree": 2
+        },
+        "covariance_only_high_personal": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            1
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 0,
+          "test_three_agree": 0
+        }
+      },
+      "missing_age": {
+        "equal_direct": {
+          "all": [
+            5,
+            24
+          ],
+          "new_orders": [
+            0,
+            2
+          ],
+          "three_agree": [
+            5,
+            24
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 25,
+          "test_three_agree": 25
+        },
+        "diagonal_direct": {
+          "all": [
+            4,
+            23
+          ],
+          "new_orders": [
+            0,
+            2
+          ],
+          "three_agree": [
+            4,
+            23
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 25,
+          "test_three_agree": 25
+        },
+        "covariance_direct": {
+          "all": [
+            4,
+            24
+          ],
+          "new_orders": [
+            0,
+            3
+          ],
+          "three_agree": [
+            4,
+            24
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 28,
+          "test_three_agree": 28
+        },
+        "new_from_covariance": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            1
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 3,
+          "test_three_agree": 3
+        },
+        "covariance_only_in_consensus": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 2,
+          "test_three_agree": 2
+        },
+        "covariance_only_high_personal": {
+          "all": [
+            0,
+            0
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            0
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 0,
+          "test_three_agree": 0
+        }
+      },
+      "age_receipt": {
+        "equal_direct": {
+          "all": [
+            7,
+            25
+          ],
+          "new_orders": [
+            1,
+            3
+          ],
+          "three_agree": [
+            7,
+            25
+          ],
+          "historic_consensus": [
+            1,
+            2
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 27,
+          "test_three_agree": 26
+        },
+        "diagonal_direct": {
+          "all": [
+            7,
+            26
+          ],
+          "new_orders": [
+            1,
+            4
+          ],
+          "three_agree": [
+            7,
+            26
+          ],
+          "historic_consensus": [
+            1,
+            2
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 28,
+          "test_three_agree": 27
+        },
+        "covariance_direct": {
+          "all": [
+            6,
+            26
+          ],
+          "new_orders": [
+            1,
+            4
+          ],
+          "three_agree": [
+            6,
+            26
+          ],
+          "historic_consensus": [
+            1,
+            2
+          ],
+          "high_personal": [
+            0,
+            1
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 29,
+          "test_three_agree": 28
+        },
+        "new_from_covariance": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            1
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 2,
+          "test_three_agree": 2
+        },
+        "covariance_only_in_consensus": {
+          "all": [
+            1,
+            2
+          ],
+          "new_orders": [
+            0,
+            1
+          ],
+          "three_agree": [
+            1,
+            2
+          ],
+          "historic_consensus": [
+            1,
+            2
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 2,
+          "test_three_agree": 2
+        },
+        "covariance_only_high_personal": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            1
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 0,
+          "test_three_agree": 0
+        }
+      }
+    },
+    "ordered": {
+      "cabin": {
+        "equal_direct": {
+          "all": [
+            12,
+            22
+          ],
+          "new_orders": [
+            3,
+            2
+          ],
+          "three_agree": [
+            12,
+            22
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 14,
+          "test_three_agree": 14
+        },
+        "diagonal_direct": {
+          "all": [
+            12,
+            22
+          ],
+          "new_orders": [
+            3,
+            2
+          ],
+          "three_agree": [
+            12,
+            22
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 14,
+          "test_three_agree": 14
+        },
+        "covariance_direct": {
+          "all": [
+            11,
+            24
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "three_agree": [
+            11,
+            24
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 15,
+          "test_three_agree": 15
+        },
+        "new_from_covariance": {
+          "all": [
+            0,
+            3
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            3
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 1,
+          "test_three_agree": 1
+        },
+        "covariance_only_in_consensus": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 3,
+          "test_three_agree": 3
+        },
+        "covariance_only_high_personal": {
+          "all": [
+            1,
+            0
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            1,
+            0
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 0,
+          "test_three_agree": 0
+        }
+      },
+      "missing_age": {
+        "equal_direct": {
+          "all": [
+            10,
+            20
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "three_agree": [
+            10,
+            20
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 15,
+          "test_three_agree": 15
+        },
+        "diagonal_direct": {
+          "all": [
+            11,
+            20
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "three_agree": [
+            11,
+            20
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 15,
+          "test_three_agree": 15
+        },
+        "covariance_direct": {
+          "all": [
+            11,
+            22
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "three_agree": [
+            11,
+            22
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 14,
+          "test_three_agree": 14
+        },
+        "new_from_covariance": {
+          "all": [
+            0,
+            2
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            2
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 0,
+          "test_three_agree": 0
+        },
+        "covariance_only_in_consensus": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 2,
+          "test_three_agree": 2
+        },
+        "covariance_only_high_personal": {
+          "all": [
+            1,
+            0
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            1,
+            0
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 1,
+          "test_three_agree": 1
+        }
+      },
+      "age_receipt": {
+        "equal_direct": {
+          "all": [
+            7,
+            18
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "three_agree": [
+            7,
+            18
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 11,
+          "test_three_agree": 11
+        },
+        "diagonal_direct": {
+          "all": [
+            7,
+            19
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "three_agree": [
+            7,
+            19
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 11,
+          "test_three_agree": 11
+        },
+        "covariance_direct": {
+          "all": [
+            7,
+            20
+          ],
+          "new_orders": [
+            2,
+            2
+          ],
+          "three_agree": [
+            7,
+            20
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 11,
+          "test_three_agree": 11
+        },
+        "new_from_covariance": {
+          "all": [
+            0,
+            2
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            2
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 0,
+          "test_three_agree": 0
+        },
+        "covariance_only_in_consensus": {
+          "all": [
+            0,
+            1
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            0,
+            1
+          ],
+          "historic_consensus": [
+            0,
+            1
+          ],
+          "high_personal": [
+            0,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 1,
+          "test_three_agree": 1
+        },
+        "covariance_only_high_personal": {
+          "all": [
+            1,
+            0
+          ],
+          "new_orders": [
+            0,
+            0
+          ],
+          "three_agree": [
+            1,
+            0
+          ],
+          "historic_consensus": [
+            0,
+            0
+          ],
+          "high_personal": [
+            1,
+            0
+          ],
+          "consensus_high_personal": [
+            0,
+            0
+          ],
+          "test": 0,
+          "test_three_agree": 0
+        }
+      }
+    }
+  },
+  "repeat_in_all_three": {
+    "cabin": {
+      "equal_direct": {
+        "all": [
+          1,
+          7
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 6
+      },
+      "diagonal_direct": {
+        "all": [
+          1,
+          7
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 6
+      },
+      "covariance_direct": {
+        "all": [
+          1,
+          5
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 6
+      },
+      "new_from_covariance": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "covariance_only_in_consensus": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "covariance_only_high_personal": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "missing_age": {
+      "equal_direct": {
+        "all": [
+          1,
+          5
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 6
+      },
+      "diagonal_direct": {
+        "all": [
+          1,
+          5
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 6
+      },
+      "covariance_direct": {
+        "all": [
+          1,
+          5
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 6
+      },
+      "new_from_covariance": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "covariance_only_in_consensus": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "covariance_only_high_personal": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "age_receipt": {
+      "equal_direct": {
+        "all": [
+          1,
+          5
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 5
+      },
+      "diagonal_direct": {
+        "all": [
+          1,
+          5
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 5
+      },
+      "covariance_direct": {
+        "all": [
+          1,
+          5
+        ],
+        "new_orders": [
+          0,
+          1
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 5
+      },
+      "new_from_covariance": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "covariance_only_in_consensus": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "covariance_only_high_personal": {
+        "all": [
+          0,
+          0
+        ],
+        "new_orders": [
+          0,
+          0
+        ],
+        "earlier_consensus": [
+          0,
+          0
+        ],
+        "high_personal": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    }
+  },
+  "easy_sample_correlation": {
+    "False": {
+      "passengers": 2764,
+      "median_pair": 0.6030702289756178,
+      "matrix": [
+        [
+          1.0,
+          0.5029794989780845,
+          0.7278050758440715,
+          0.7212708564349157,
+          0.5947259973661352,
+          0.8126710231260998,
+          0.6439379701778456,
+          0.6114144605851003
+        ],
+        [
+          0.5029794989780845,
+          1.0,
+          0.40795460355974694,
+          0.6158595388417298,
+          0.20840255812388658,
+          0.23824352883301092,
+          0.41815501733494786,
+          0.3538278078866671
+        ],
+        [
+          0.7278050758440715,
+          0.40795460355974694,
+          1.0,
+          0.6212263692292469,
+          0.5294316378756823,
+          0.7679426653674618,
+          0.6321819260393227,
+          0.6246228030204365
+        ],
+        [
+          0.7212708564349157,
+          0.6158595388417298,
+          0.621226369229247,
+          1.0,
+          0.7356911643228079,
+          0.5676847763922274,
+          0.5655423507644018,
+          0.48480676533466516
+        ],
+        [
+          0.5947259973661351,
+          0.20840255812388658,
+          0.5294316378756824,
+          0.735691164322808,
+          1.0,
+          0.5863288481675203,
+          0.4766250642727485,
+          0.42993199188222797
+        ],
+        [
+          0.8126710231260997,
+          0.23824352883301095,
+          0.7679426653674617,
+          0.5676847763922274,
+          0.5863288481675203,
+          1.0,
+          0.633262650985481,
+          0.6834355242723218
+        ],
+        [
+          0.6439379701778456,
+          0.41815501733494786,
+          0.6321819260393228,
+          0.5655423507644018,
+          0.4766250642727485,
+          0.633262650985481,
+          1.0,
+          0.7698172748080057
+        ],
+        [
+          0.6114144605851003,
+          0.3538278078866671,
+          0.6246228030204365,
+          0.4848067653346651,
+          0.429931991882228,
+          0.6834355242723218,
+          0.7698172748080057,
+          1.0
+        ]
+      ]
+    },
+    "True": {
+      "passengers": 2503,
+      "median_pair": 0.6960141746035864,
+      "matrix": [
+        [
+          1.0,
+          0.8213259331815081,
+          0.648187516851393,
+          0.9191521584045136,
+          0.7641048200599152,
+          0.5887096784497788,
+          0.5925717652800676,
+          0.5327961176327152
+        ],
+        [
+          0.821325933181508,
+          1.0,
+          0.7324540360765961,
+          0.923421452084866,
+          0.7062212390400229,
+          0.5774147944522088,
+          0.5908929336711536,
+          0.5421034328023985
+        ],
+        [
+          0.6481875168513931,
+          0.7324540360765961,
+          1.0,
+          0.7493327437096887,
+          0.6432291155872459,
+          0.7619089463092418,
+          0.7350088746109543,
+          0.7238010010614565
+        ],
+        [
+          0.9191521584045136,
+          0.923421452084866,
+          0.7493327437096887,
+          1.0,
+          0.8481249815421893,
+          0.6559482356265233,
+          0.6724032774052664,
+          0.6031420882382207
+        ],
+        [
+          0.7641048200599151,
+          0.7062212390400229,
+          0.6432291155872459,
+          0.8481249815421893,
+          0.9999999999999999,
+          0.6637390082416957,
+          0.6858071101671499,
+          0.6127133104717579
+        ],
+        [
+          0.5887096784497788,
+          0.5774147944522088,
+          0.7619089463092419,
+          0.6559482356265233,
+          0.6637390082416957,
+          1.0,
+          0.8777534715805877,
+          0.876885227216401
+        ],
+        [
+          0.5925717652800675,
+          0.5908929336711537,
+          0.7350088746109543,
+          0.6724032774052663,
+          0.6858071101671499,
+          0.8777534715805877,
+          1.0,
+          0.860782472699759
+        ],
+        [
+          0.5327961176327152,
+          0.5421034328023985,
+          0.7238010010614564,
+          0.6031420882382207,
+          0.6127133104717579,
+          0.876885227216401,
+          0.8607824726997592,
+          1.0
+        ]
+      ]
+    }
+  },
+  "repeat_definition": "Each entry is one readout evaluated on its named parent; edits must repeat across two orderings and occur on passengers for whom all three incumbents agree."
+}
