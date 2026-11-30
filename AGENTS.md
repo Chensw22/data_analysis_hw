@@ -1,5 +1,7 @@
 # 项目约定
 
+- 北京时间 11 月 30 日 11:49，主账号本周期第 4 次提交 59137635（有正消费乘客的年龄与消费联合版）得 82.440%，余 6 次。最佳仍为 82.534%，第 96 / 2,220，第三名 84.264%。659 个持续错例中，554 人在两种整单划分里均未被原六种方案中的任何一种纠正，100 人只有一种划分出现异议，5 人在两种划分中分别被不同方案纠正。逐人计数见 reports/nov23_matched_learning_curve/cross_family_rescue_inventory_n30.json；新 TabICL 组合的完整重训结果见 rare_demonstrations_joint_target_n30.json 的 fully_retrained_controlled_crossing 字段。
+
 - 11 月 30 日北京时间 11:32，主账号第 3 次评测 59136979（无正消费独行与多人订单舱位组合）得 82.487%，本周期剩 7 次。账号最佳 82.534%，第 96 / 2,219，第三名 84.264%。6 名测试改判中 4 人独行、2 人同行。逐人重算的两套整体验证为 11 修 5 伤、14 修 6 伤；在六类模型持续漏掉的 659 人所属区域，两种验证都是 0 修 1 伤，测试中该区域改动 0 人。见 reports/proposal_n30_solo_and_group_cabin_evidence/followup_result.json 与 reports/nov23_matched_learning_curve/replay_combined_cabin_evidence_n30.json。
 
 - 11 月 30 日北京时间 11:08，主账号本周期已用 2 次，剩 8 次。三次整单划分都支持的零正消费年龄版（59135741）为 82.440%，TabNet 复核版（59135974）为 82.300%。账号最佳仍为 82.534%，第 96 / 2,218，第三名 84.264%。本地允许按相对父版的增益提交，83% 只作参考。三份最佳一致且历史模型共同判错的 818 人中，六类新方法有至少一种在两种划分都能救回的共 159 人，同时误伤 511 人。见 reports/nov23_matched_learning_curve/broad_rescue_overlap_n30.json 及两份正式回执。
