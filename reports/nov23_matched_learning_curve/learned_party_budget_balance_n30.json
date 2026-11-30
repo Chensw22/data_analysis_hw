@@ -1,0 +1,1334 @@
+{
+  "method": "Use individual registration, location, age/sleep and booking size to estimate five expected bills with Poisson boosted regression. Inner-held-booking predictions supply expected amounts to every outer training booking. Reallocate each actually observed service total proportional to estimated budgets, compare individual and peer under/overspends, and predict outcomes alongside explicit individual-only and actual-peer-total controls. Separately regress individual log charges on other members\u2019 observed and expected spending without seeing that person\u2019s receipts. Ignore missing service amounts in group totals and reconstruction losses. Three outer booking partitions include all training and testing passengers; updates are eligible on four-way-agree multi-person bookings.",
+  "individual_model_order": [
+    "self",
+    "ordinary_peer",
+    "adjusted_budget",
+    "both_peer_views"
+  ],
+  "receipt_rmse_order": [
+    "self",
+    "with_peers"
+  ],
+  "services": [
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck"
+  ],
+  "diagnostics": {
+    "random": {
+      "log_charge_rmse": [
+        1.8772223254951999,
+        1.8825393287411756
+      ],
+      "log_charge_rmse_by_service": [
+        [
+          1.7961675856502,
+          1.803211298549342
+        ],
+        [
+          1.8130012533223259,
+          1.8196751222983072
+        ],
+        [
+          1.868070249385093,
+          1.8750124725626105
+        ],
+        [
+          1.9953470136346787,
+          2.0045050260352886
+        ],
+        [
+          1.9066308445537135,
+          1.9034198100658417
+        ]
+      ],
+      "multi_transport_accuracy": [
+        0.8258744855967078,
+        0.8256172839506173,
+        0.8279320987654321,
+        0.8281893004115226
+      ]
+    },
+    "ordered": {
+      "log_charge_rmse": [
+        1.8822510541450863,
+        1.8937445097262553
+      ],
+      "log_charge_rmse_by_service": [
+        [
+          1.8005175616433695,
+          1.8199027001961083
+        ],
+        [
+          1.817790280497334,
+          1.825216389402521
+        ],
+        [
+          1.8743816868827088,
+          1.890800097922254
+        ],
+        [
+          1.995457910108831,
+          2.003364633764358
+        ],
+        [
+          1.9164293760311457,
+          1.9232970430946466
+        ]
+      ],
+      "multi_transport_accuracy": [
+        0.8317901234567902,
+        0.834619341563786,
+        0.8307613168724279,
+        0.8307613168724279
+      ]
+    },
+    "extra": {
+      "log_charge_rmse": [
+        1.8751253904182321,
+        1.8853212064416092
+      ],
+      "log_charge_rmse_by_service": [
+        [
+          1.79607592914127,
+          1.8163387993370028
+        ],
+        [
+          1.8093852814336175,
+          1.828927764276343
+        ],
+        [
+          1.8736542055854695,
+          1.8774999923386315
+        ],
+        [
+          1.9951803870961469,
+          1.9957160620474084
+        ],
+        [
+          1.8945249525403436,
+          1.9026197784005188
+        ]
+      ],
+      "multi_transport_accuracy": [
+        0.8341049382716049,
+        0.8310185185185185,
+        0.8343621399176955,
+        0.8338477366255144
+      ]
+    }
+  },
+  "results": {
+    "random": {
+      "own": {
+        "all": {
+          "fixed": 60,
+          "harmed": 140
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 20,
+          "harmed": 64
+        },
+        "to_transport": {
+          "fixed": 40,
+          "harmed": 76
+        },
+        "test": 134,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 73
+      },
+      "ordinary_peer": {
+        "all": {
+          "fixed": 69,
+          "harmed": 150
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 24,
+          "harmed": 70
+        },
+        "to_transport": {
+          "fixed": 45,
+          "harmed": 80
+        },
+        "test": 142,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 81
+      },
+      "balance": {
+        "all": {
+          "fixed": 75,
+          "harmed": 147
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 28,
+          "harmed": 70
+        },
+        "to_transport": {
+          "fixed": 47,
+          "harmed": 77
+        },
+        "test": 148,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 83
+      },
+      "full": {
+        "all": {
+          "fixed": 77,
+          "harmed": 144
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 27,
+          "harmed": 63
+        },
+        "to_transport": {
+          "fixed": 50,
+          "harmed": 81
+        },
+        "test": 158,
+        "test512": 4,
+        "test483": 4,
+        "test_to_transport": 83
+      },
+      "cross_control": {
+        "all": {
+          "fixed": 18,
+          "harmed": 28
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "from_transport": {
+          "fixed": 8,
+          "harmed": 15
+        },
+        "to_transport": {
+          "fixed": 10,
+          "harmed": 13
+        },
+        "test": 29,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 16
+      },
+      "budget_only": {
+        "all": {
+          "fixed": 13,
+          "harmed": 17
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "from_transport": {
+          "fixed": 5,
+          "harmed": 9
+        },
+        "to_transport": {
+          "fixed": 8,
+          "harmed": 8
+        },
+        "test": 17,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 8
+      },
+      "increment": {
+        "all": {
+          "fixed": 20,
+          "harmed": 23
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 6,
+          "harmed": 5
+        },
+        "to_transport": {
+          "fixed": 14,
+          "harmed": 18
+        },
+        "test": 33,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 23
+      },
+      "both_peer_views": {
+        "all": {
+          "fixed": 5,
+          "harmed": 11
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 3,
+          "harmed": 6
+        },
+        "to_transport": {
+          "fixed": 2,
+          "harmed": 5
+        },
+        "test": 12,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 8
+      }
+    },
+    "ordered": {
+      "own": {
+        "all": {
+          "fixed": 85,
+          "harmed": 151
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 37,
+          "harmed": 73
+        },
+        "to_transport": {
+          "fixed": 48,
+          "harmed": 78
+        },
+        "test": 147,
+        "test512": 4,
+        "test483": 4,
+        "test_to_transport": 72
+      },
+      "ordinary_peer": {
+        "all": {
+          "fixed": 90,
+          "harmed": 149
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 2,
+          "harmed": 3
+        },
+        "scope483": {
+          "fixed": 2,
+          "harmed": 3
+        },
+        "from_transport": {
+          "fixed": 39,
+          "harmed": 72
+        },
+        "to_transport": {
+          "fixed": 51,
+          "harmed": 77
+        },
+        "test": 147,
+        "test512": 6,
+        "test483": 6,
+        "test_to_transport": 79
+      },
+      "balance": {
+        "all": {
+          "fixed": 94,
+          "harmed": 164
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 5
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 39,
+          "harmed": 81
+        },
+        "to_transport": {
+          "fixed": 55,
+          "harmed": 83
+        },
+        "test": 163,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 87
+      },
+      "full": {
+        "all": {
+          "fixed": 95,
+          "harmed": 161
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 2,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 2,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 40,
+          "harmed": 77
+        },
+        "to_transport": {
+          "fixed": 55,
+          "harmed": 84
+        },
+        "test": 170,
+        "test512": 5,
+        "test483": 5,
+        "test_to_transport": 86
+      },
+      "cross_control": {
+        "all": {
+          "fixed": 16,
+          "harmed": 16
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "from_transport": {
+          "fixed": 8,
+          "harmed": 9
+        },
+        "to_transport": {
+          "fixed": 8,
+          "harmed": 7
+        },
+        "test": 24,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 12
+      },
+      "budget_only": {
+        "all": {
+          "fixed": 8,
+          "harmed": 10
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "from_transport": {
+          "fixed": 6,
+          "harmed": 7
+        },
+        "to_transport": {
+          "fixed": 2,
+          "harmed": 3
+        },
+        "test": 18,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 7
+      },
+      "increment": {
+        "all": {
+          "fixed": 17,
+          "harmed": 24
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 6,
+          "harmed": 8
+        },
+        "to_transport": {
+          "fixed": 11,
+          "harmed": 16
+        },
+        "test": 22,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 17
+      },
+      "both_peer_views": {
+        "all": {
+          "fixed": 8,
+          "harmed": 6
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "to_transport": {
+          "fixed": 6,
+          "harmed": 4
+        },
+        "test": 6,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 5
+      }
+    },
+    "extra": {
+      "own": {
+        "all": {
+          "fixed": 84,
+          "harmed": 141
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "from_transport": {
+          "fixed": 33,
+          "harmed": 60
+        },
+        "to_transport": {
+          "fixed": 51,
+          "harmed": 81
+        },
+        "test": 127,
+        "test512": 2,
+        "test483": 2,
+        "test_to_transport": 69
+      },
+      "ordinary_peer": {
+        "all": {
+          "fixed": 83,
+          "harmed": 150
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "from_transport": {
+          "fixed": 32,
+          "harmed": 65
+        },
+        "to_transport": {
+          "fixed": 51,
+          "harmed": 85
+        },
+        "test": 150,
+        "test512": 2,
+        "test483": 2,
+        "test_to_transport": 86
+      },
+      "balance": {
+        "all": {
+          "fixed": 100,
+          "harmed": 150
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 42,
+          "harmed": 72
+        },
+        "to_transport": {
+          "fixed": 58,
+          "harmed": 78
+        },
+        "test": 150,
+        "test512": 4,
+        "test483": 4,
+        "test_to_transport": 87
+      },
+      "full": {
+        "all": {
+          "fixed": 95,
+          "harmed": 148
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 40,
+          "harmed": 67
+        },
+        "to_transport": {
+          "fixed": 55,
+          "harmed": 81
+        },
+        "test": 156,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 90
+      },
+      "cross_control": {
+        "all": {
+          "fixed": 20,
+          "harmed": 25
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "from_transport": {
+          "fixed": 11,
+          "harmed": 15
+        },
+        "to_transport": {
+          "fixed": 9,
+          "harmed": 10
+        },
+        "test": 32,
+        "test512": 1,
+        "test483": 1,
+        "test_to_transport": 22
+      },
+      "budget_only": {
+        "all": {
+          "fixed": 13,
+          "harmed": 13
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "from_transport": {
+          "fixed": 9,
+          "harmed": 8
+        },
+        "to_transport": {
+          "fixed": 4,
+          "harmed": 5
+        },
+        "test": 13,
+        "test512": 1,
+        "test483": 1,
+        "test_to_transport": 7
+      },
+      "increment": {
+        "all": {
+          "fixed": 21,
+          "harmed": 29
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 7,
+          "harmed": 10
+        },
+        "to_transport": {
+          "fixed": 14,
+          "harmed": 19
+        },
+        "test": 29,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 21
+      },
+      "both_peer_views": {
+        "all": {
+          "fixed": 7,
+          "harmed": 12
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 2,
+          "harmed": 7
+        },
+        "to_transport": {
+          "fixed": 5,
+          "harmed": 5
+        },
+        "test": 19,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 15
+      }
+    },
+    "replicated": {
+      "2_own": {
+        "all": {
+          "fixed": 68,
+          "harmed": 139
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "from_transport": {
+          "fixed": 26,
+          "harmed": 59
+        },
+        "to_transport": {
+          "fixed": 42,
+          "harmed": 80
+        },
+        "test": 123,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 66
+      },
+      "3_own": {
+        "all": {
+          "fixed": 44,
+          "harmed": 95
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "from_transport": {
+          "fixed": 17,
+          "harmed": 43
+        },
+        "to_transport": {
+          "fixed": 27,
+          "harmed": 52
+        },
+        "test": 80,
+        "test512": 2,
+        "test483": 2,
+        "test_to_transport": 44
+      },
+      "2_ordinary_peer": {
+        "all": {
+          "fixed": 77,
+          "harmed": 145
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "from_transport": {
+          "fixed": 27,
+          "harmed": 64
+        },
+        "to_transport": {
+          "fixed": 50,
+          "harmed": 81
+        },
+        "test": 143,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 82
+      },
+      "3_ordinary_peer": {
+        "all": {
+          "fixed": 47,
+          "harmed": 92
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "from_transport": {
+          "fixed": 19,
+          "harmed": 42
+        },
+        "to_transport": {
+          "fixed": 28,
+          "harmed": 50
+        },
+        "test": 88,
+        "test512": 2,
+        "test483": 2,
+        "test_to_transport": 54
+      },
+      "2_balance": {
+        "all": {
+          "fixed": 88,
+          "harmed": 155
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 37,
+          "harmed": 71
+        },
+        "to_transport": {
+          "fixed": 51,
+          "harmed": 84
+        },
+        "test": 152,
+        "test512": 4,
+        "test483": 4,
+        "test_to_transport": 88
+      },
+      "3_balance": {
+        "all": {
+          "fixed": 53,
+          "harmed": 91
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "from_transport": {
+          "fixed": 21,
+          "harmed": 43
+        },
+        "to_transport": {
+          "fixed": 32,
+          "harmed": 48
+        },
+        "test": 81,
+        "test512": 1,
+        "test483": 1,
+        "test_to_transport": 47
+      },
+      "2_full": {
+        "all": {
+          "fixed": 82,
+          "harmed": 149
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope512": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "scope483": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "from_transport": {
+          "fixed": 31,
+          "harmed": 64
+        },
+        "to_transport": {
+          "fixed": 51,
+          "harmed": 85
+        },
+        "test": 155,
+        "test512": 4,
+        "test483": 4,
+        "test_to_transport": 82
+      },
+      "3_full": {
+        "all": {
+          "fixed": 56,
+          "harmed": 92
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "from_transport": {
+          "fixed": 23,
+          "harmed": 40
+        },
+        "to_transport": {
+          "fixed": 33,
+          "harmed": 52
+        },
+        "test": 98,
+        "test512": 3,
+        "test483": 3,
+        "test_to_transport": 58
+      },
+      "2_cross_control": {
+        "all": {
+          "fixed": 13,
+          "harmed": 12
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "from_transport": {
+          "fixed": 6,
+          "harmed": 8
+        },
+        "to_transport": {
+          "fixed": 7,
+          "harmed": 4
+        },
+        "test": 14,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 10
+      },
+      "3_cross_control": {
+        "all": {
+          "fixed": 2,
+          "harmed": 3
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 2,
+          "harmed": 1
+        },
+        "to_transport": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "test": 3,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 2
+      },
+      "2_budget_only": {
+        "all": {
+          "fixed": 6,
+          "harmed": 9
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "from_transport": {
+          "fixed": 4,
+          "harmed": 8
+        },
+        "to_transport": {
+          "fixed": 2,
+          "harmed": 1
+        },
+        "test": 6,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 3
+      },
+      "3_budget_only": {
+        "all": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 2,
+          "harmed": 1
+        },
+        "to_transport": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "test": 0,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 0
+      },
+      "2_increment": {
+        "all": {
+          "fixed": 18,
+          "harmed": 20
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 5,
+          "harmed": 6
+        },
+        "to_transport": {
+          "fixed": 13,
+          "harmed": 14
+        },
+        "test": 18,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 14
+      },
+      "3_increment": {
+        "all": {
+          "fixed": 5,
+          "harmed": 8
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 3,
+          "harmed": 2
+        },
+        "to_transport": {
+          "fixed": 2,
+          "harmed": 6
+        },
+        "test": 4,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 4
+      },
+      "2_both_peer_views": {
+        "all": {
+          "fixed": 2,
+          "harmed": 1
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "to_transport": {
+          "fixed": 2,
+          "harmed": 1
+        },
+        "test": 3,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 3
+      },
+      "3_both_peer_views": {
+        "all": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "fresh": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope512": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "scope483": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "from_transport": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "to_transport": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 2,
+        "test512": 0,
+        "test483": 0,
+        "test_to_transport": 2
+      }
+    }
+  }
+}
