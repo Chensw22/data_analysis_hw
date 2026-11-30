@@ -1,0 +1,227 @@
+{
+  "random": {
+    "additive": {
+      "all": {
+        "fixed": 293,
+        "harmed": 579
+      },
+      "fresh": {
+        "fixed": 36,
+        "harmed": 73
+      },
+      "blind": {
+        "fixed": 26,
+        "harmed": 65
+      },
+      "silent": {
+        "fixed": 16,
+        "harmed": 37
+      },
+      "test": 495
+    },
+    "both_directions": {
+      "all": {
+        "fixed": 199,
+        "harmed": 382
+      },
+      "fresh": {
+        "fixed": 26,
+        "harmed": 49
+      },
+      "blind": {
+        "fixed": 9,
+        "harmed": 14
+      },
+      "silent": {
+        "fixed": 6,
+        "harmed": 12
+      },
+      "test": 346
+    },
+    "both_new_over_additive": {
+      "all": {
+        "fixed": 46,
+        "harmed": 62
+      },
+      "fresh": {
+        "fixed": 7,
+        "harmed": 12
+      },
+      "blind": {
+        "fixed": 5,
+        "harmed": 10
+      },
+      "silent": {
+        "fixed": 4,
+        "harmed": 8
+      },
+      "test": 48
+    },
+    "both_increment_exceeds_margin": {
+      "all": {
+        "fixed": 44,
+        "harmed": 61
+      },
+      "fresh": {
+        "fixed": 3,
+        "harmed": 9
+      },
+      "blind": {
+        "fixed": 3,
+        "harmed": 7
+      },
+      "silent": {
+        "fixed": 1,
+        "harmed": 6
+      },
+      "test": 51
+    },
+    "model_accuracy_replayable": {
+      "additive": 0.8007501172058135,
+      "positive_trigger": 0.8049695264885138,
+      "negative_trigger": 0.8047351148616971
+    }
+  },
+  "ordered": {
+    "additive": {
+      "all": {
+        "fixed": 302,
+        "harmed": 632
+      },
+      "fresh": {
+        "fixed": 43,
+        "harmed": 81
+      },
+      "blind": {
+        "fixed": 32,
+        "harmed": 97
+      },
+      "silent": {
+        "fixed": 21,
+        "harmed": 57
+      },
+      "test": 495
+    },
+    "both_directions": {
+      "all": {
+        "fixed": 216,
+        "harmed": 406
+      },
+      "fresh": {
+        "fixed": 26,
+        "harmed": 48
+      },
+      "blind": {
+        "fixed": 13,
+        "harmed": 17
+      },
+      "silent": {
+        "fixed": 7,
+        "harmed": 10
+      },
+      "test": 346
+    },
+    "both_new_over_additive": {
+      "all": {
+        "fixed": 46,
+        "harmed": 72
+      },
+      "fresh": {
+        "fixed": 7,
+        "harmed": 8
+      },
+      "blind": {
+        "fixed": 5,
+        "harmed": 12
+      },
+      "silent": {
+        "fixed": 2,
+        "harmed": 6
+      },
+      "test": 48
+    },
+    "both_increment_exceeds_margin": {
+      "all": {
+        "fixed": 49,
+        "harmed": 71
+      },
+      "fresh": {
+        "fixed": 4,
+        "harmed": 6
+      },
+      "blind": {
+        "fixed": 3,
+        "harmed": 6
+      },
+      "silent": {
+        "fixed": 1,
+        "harmed": 3
+      },
+      "test": 51
+    },
+    "model_accuracy_replayable": {
+      "additive": 0.7972339428035631,
+      "positive_trigger": 0.8049695264885138,
+      "negative_trigger": 0.8042662916080637
+    }
+  },
+  "passengers_selected_in_both": {
+    "additive": {
+      "all": {
+        "fixed": 245,
+        "harmed": 510
+      },
+      "blind": {
+        "fixed": 23,
+        "harmed": 58
+      },
+      "silent": {
+        "fixed": 15,
+        "harmed": 31
+      }
+    },
+    "both_directions": {
+      "all": {
+        "fixed": 158,
+        "harmed": 316
+      },
+      "blind": {
+        "fixed": 8,
+        "harmed": 9
+      },
+      "silent": {
+        "fixed": 5,
+        "harmed": 7
+      }
+    },
+    "both_new_over_additive": {
+      "all": {
+        "fixed": 28,
+        "harmed": 33
+      },
+      "blind": {
+        "fixed": 3,
+        "harmed": 5
+      },
+      "silent": {
+        "fixed": 2,
+        "harmed": 3
+      }
+    },
+    "both_increment_exceeds_margin": {
+      "all": {
+        "fixed": 23,
+        "harmed": 36
+      },
+      "blind": {
+        "fixed": 1,
+        "harmed": 3
+      },
+      "silent": {
+        "fixed": 1,
+        "harmed": 2
+      }
+    }
+  },
+  "method": "Four views (registration, spending, cabin, other booking members) each supply a Bernoulli trigger and blocker. Fit P(class|x) = (1-product(1-trigger)) * product(1-block) end-to-end on outer training bookings. Fit both outcome encodings, and a ridge logistic control on the same predictors. Report standalone and incumbent decisions over all replayable rows and pre-existing missed populations. The full-fit test counts are shared across validation protocols. Historical populations were selected with older models and measure adaptive development, not prospective performance."
+}
