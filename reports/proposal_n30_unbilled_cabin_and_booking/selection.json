@@ -1,0 +1,208 @@
+{
+  "version": "n30_unbilled_cabin_and_booking",
+  "chosen": "confirmed_interaction",
+  "paired": {
+    "random": {
+      "all_unbilled": {
+        "all": {
+          "fixed": 15,
+          "harmed": 13
+        },
+        "multi": {
+          "fixed": 6,
+          "harmed": 8
+        },
+        "solo": {
+          "fixed": 9,
+          "harmed": 5
+        },
+        "blind": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 9,
+        "test_multi": 8
+      },
+      "party_support": {
+        "all": {
+          "fixed": 15,
+          "harmed": 10
+        },
+        "multi": {
+          "fixed": 6,
+          "harmed": 5
+        },
+        "solo": {
+          "fixed": 9,
+          "harmed": 5
+        },
+        "blind": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 4,
+        "test_multi": 3
+      },
+      "favorable_interaction": {
+        "all": {
+          "fixed": 14,
+          "harmed": 8
+        },
+        "multi": {
+          "fixed": 5,
+          "harmed": 3
+        },
+        "solo": {
+          "fixed": 9,
+          "harmed": 5
+        },
+        "blind": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 4,
+        "test_multi": 3
+      },
+      "confirmed_interaction": {
+        "all": {
+          "fixed": 14,
+          "harmed": 7
+        },
+        "multi": {
+          "fixed": 5,
+          "harmed": 2
+        },
+        "solo": {
+          "fixed": 9,
+          "harmed": 5
+        },
+        "blind": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 3,
+        "test_multi": 2
+      }
+    },
+    "ordered": {
+      "all_unbilled": {
+        "all": {
+          "fixed": 30,
+          "harmed": 20
+        },
+        "multi": {
+          "fixed": 11,
+          "harmed": 6
+        },
+        "solo": {
+          "fixed": 19,
+          "harmed": 14
+        },
+        "blind": {
+          "fixed": 4,
+          "harmed": 5
+        },
+        "new_orders": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "test": 9,
+        "test_multi": 8
+      },
+      "party_support": {
+        "all": {
+          "fixed": 27,
+          "harmed": 18
+        },
+        "multi": {
+          "fixed": 8,
+          "harmed": 4
+        },
+        "solo": {
+          "fixed": 19,
+          "harmed": 14
+        },
+        "blind": {
+          "fixed": 3,
+          "harmed": 5
+        },
+        "new_orders": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "test": 4,
+        "test_multi": 3
+      },
+      "favorable_interaction": {
+        "all": {
+          "fixed": 27,
+          "harmed": 17
+        },
+        "multi": {
+          "fixed": 8,
+          "harmed": 3
+        },
+        "solo": {
+          "fixed": 19,
+          "harmed": 14
+        },
+        "blind": {
+          "fixed": 3,
+          "harmed": 5
+        },
+        "new_orders": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "test": 4,
+        "test_multi": 3
+      },
+      "confirmed_interaction": {
+        "all": {
+          "fixed": 27,
+          "harmed": 17
+        },
+        "multi": {
+          "fixed": 8,
+          "harmed": 3
+        },
+        "solo": {
+          "fixed": 19,
+          "harmed": 14
+        },
+        "blind": {
+          "fixed": 3,
+          "harmed": 5
+        },
+        "new_orders": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "test": 3,
+        "test_multi": 2
+      }
+    }
+  },
+  "method": "On all unbilled bookings where the three incumbents agree, check whether adding support from the joint booking outcome model lets the earlier solo geography rule extend to multi-person orders. Show the additional stratum independently. Source probabilities, passenger labels and folds are reused.",
+  "passing": [
+    "party_support",
+    "favorable_interaction",
+    "confirmed_interaction"
+  ]
+}
