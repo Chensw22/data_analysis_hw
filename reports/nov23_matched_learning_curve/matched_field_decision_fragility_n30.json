@@ -1,0 +1,195 @@
+{
+  "random": {
+    "paired": {
+      "calibrated": {
+        "all": {
+          "fixed": 258,
+          "harmed": 466
+        },
+        "six_unreached": {
+          "fixed": 25,
+          "harmed": 48
+        },
+        "fresh": {
+          "fixed": 47,
+          "harmed": 72
+        },
+        "test": 399,
+        "test_six_unreached": 37
+      },
+      "changes_original": {
+        "all": {
+          "fixed": 46,
+          "harmed": 53
+        },
+        "six_unreached": {
+          "fixed": 5,
+          "harmed": 12
+        },
+        "fresh": {
+          "fixed": 9,
+          "harmed": 7
+        },
+        "test": 99,
+        "test_six_unreached": 25
+      },
+      "matched_only": {
+        "all": {
+          "fixed": 28,
+          "harmed": 30
+        },
+        "six_unreached": {
+          "fixed": 4,
+          "harmed": 7
+        },
+        "fresh": {
+          "fixed": 6,
+          "harmed": 4
+        },
+        "test": 63,
+        "test_six_unreached": 12
+      },
+      "stable_crossing": {
+        "all": {
+          "fixed": 14,
+          "harmed": 13
+        },
+        "six_unreached": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "fresh": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "test": 16,
+        "test_six_unreached": 2
+      },
+      "added_over_both": {
+        "all": {
+          "fixed": 12,
+          "harmed": 28
+        },
+        "six_unreached": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "fresh": {
+          "fixed": 3,
+          "harmed": 3
+        },
+        "test": 29,
+        "test_six_unreached": 1
+      }
+    },
+    "brier_original_matched_shuffled": {
+      "all": [
+        0.12492900231060967,
+        0.1245739175791583,
+        0.12490531104617858
+      ],
+      "six_unreached": [
+        0.083192755403251,
+        0.08304932347259093,
+        0.08294191634115351
+      ]
+    }
+  },
+  "ordered": {
+    "paired": {
+      "calibrated": {
+        "all": {
+          "fixed": 251,
+          "harmed": 455
+        },
+        "six_unreached": {
+          "fixed": 16,
+          "harmed": 33
+        },
+        "fresh": {
+          "fixed": 37,
+          "harmed": 66
+        },
+        "test": 399,
+        "test_six_unreached": 37
+      },
+      "changes_original": {
+        "all": {
+          "fixed": 42,
+          "harmed": 66
+        },
+        "six_unreached": {
+          "fixed": 2,
+          "harmed": 4
+        },
+        "fresh": {
+          "fixed": 6,
+          "harmed": 6
+        },
+        "test": 99,
+        "test_six_unreached": 25
+      },
+      "matched_only": {
+        "all": {
+          "fixed": 23,
+          "harmed": 32
+        },
+        "six_unreached": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "fresh": {
+          "fixed": 4,
+          "harmed": 5
+        },
+        "test": 63,
+        "test_six_unreached": 12
+      },
+      "stable_crossing": {
+        "all": {
+          "fixed": 18,
+          "harmed": 23
+        },
+        "six_unreached": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "fresh": {
+          "fixed": 3,
+          "harmed": 3
+        },
+        "test": 16,
+        "test_six_unreached": 2
+      },
+      "added_over_both": {
+        "all": {
+          "fixed": 17,
+          "harmed": 30
+        },
+        "six_unreached": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "fresh": {
+          "fixed": 2,
+          "harmed": 4
+        },
+        "test": 29,
+        "test_six_unreached": 1
+      }
+    },
+    "brier_original_matched_shuffled": {
+      "all": [
+        0.1255236261354447,
+        0.12522677256113918,
+        0.12540001048466748
+      ],
+      "six_unreached": [
+        0.08370389243186957,
+        0.0839030328751388,
+        0.08379915657514814
+      ]
+    }
+  },
+  "method": "Replace one of four manifest views with observed values from eight distinct training bookings selected by proximity in the other three views. Train an outcome readout on original margin plus the range, average shift and vote fraction under each substitution. Controls use margin alone or the same donors reassigned randomly to other passengers. Rotate disjoint fit and calibration orders within each outer split. These substitutions are predictive diagnostics, not simulated true outcomes."
+}
