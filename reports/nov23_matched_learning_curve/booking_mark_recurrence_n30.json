@@ -1,0 +1,265 @@
+{
+  "random": {
+    "avg_log_loss": [
+      0.39235107983490586,
+      0.3940173164561786,
+      0.39385254594229246,
+      0.3936093044229155
+    ],
+    "rules": {
+      "direct": {
+        "all": {
+          "fixed": 232,
+          "harmed": 436
+        },
+        "new_orders": {
+          "fixed": 29,
+          "harmed": 59
+        },
+        "six_unreached": {
+          "fixed": 9,
+          "harmed": 27
+        },
+        "silent": {
+          "fixed": 6,
+          "harmed": 17
+        },
+        "test_full_fit": 369
+      },
+      "crossing": {
+        "all": {
+          "fixed": 37,
+          "harmed": 69
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 9
+        },
+        "six_unreached": {
+          "fixed": 6,
+          "harmed": 15
+        },
+        "silent": {
+          "fixed": 4,
+          "harmed": 9
+        },
+        "test_full_fit": 62
+      },
+      "exceeds_controls": {
+        "all": {
+          "fixed": 19,
+          "harmed": 39
+        },
+        "new_orders": {
+          "fixed": 2,
+          "harmed": 6
+        },
+        "six_unreached": {
+          "fixed": 3,
+          "harmed": 7
+        },
+        "silent": {
+          "fixed": 2,
+          "harmed": 6
+        },
+        "test_full_fit": 30
+      },
+      "over_parent": {
+        "all": {
+          "fixed": 47,
+          "harmed": 78
+        },
+        "new_orders": {
+          "fixed": 6,
+          "harmed": 7
+        },
+        "six_unreached": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "silent": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test_full_fit": 79
+      },
+      "both_halves": {
+        "all": {
+          "fixed": 24,
+          "harmed": 32
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "six_unreached": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "silent": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test_full_fit": 30
+      }
+    }
+  },
+  "ordered": {
+    "avg_log_loss": [
+      0.39455116017592057,
+      0.3955191213743771,
+      0.3959062440639609,
+      0.3951787446405866
+    ],
+    "rules": {
+      "direct": {
+        "all": {
+          "fixed": 253,
+          "harmed": 458
+        },
+        "new_orders": {
+          "fixed": 37,
+          "harmed": 61
+        },
+        "six_unreached": {
+          "fixed": 18,
+          "harmed": 31
+        },
+        "silent": {
+          "fixed": 10,
+          "harmed": 17
+        },
+        "test_full_fit": 369
+      },
+      "crossing": {
+        "all": {
+          "fixed": 33,
+          "harmed": 64
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 8
+        },
+        "six_unreached": {
+          "fixed": 6,
+          "harmed": 19
+        },
+        "silent": {
+          "fixed": 2,
+          "harmed": 9
+        },
+        "test_full_fit": 62
+      },
+      "exceeds_controls": {
+        "all": {
+          "fixed": 19,
+          "harmed": 37
+        },
+        "new_orders": {
+          "fixed": 3,
+          "harmed": 5
+        },
+        "six_unreached": {
+          "fixed": 5,
+          "harmed": 13
+        },
+        "silent": {
+          "fixed": 2,
+          "harmed": 7
+        },
+        "test_full_fit": 30
+      },
+      "over_parent": {
+        "all": {
+          "fixed": 42,
+          "harmed": 84
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 10
+        },
+        "six_unreached": {
+          "fixed": 5,
+          "harmed": 4
+        },
+        "silent": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "test_full_fit": 79
+      },
+      "both_halves": {
+        "all": {
+          "fixed": 18,
+          "harmed": 37
+        },
+        "new_orders": {
+          "fixed": 1,
+          "harmed": 5
+        },
+        "six_unreached": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "silent": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test_full_fit": 30
+      }
+    }
+  },
+  "same_passengers_both": {
+    "direct": {
+      "silent": {
+        "fixed": 2,
+        "harmed": 7
+      },
+      "six_unreached": {
+        "fixed": 5,
+        "harmed": 13
+      }
+    },
+    "crossing": {
+      "silent": {
+        "fixed": 0,
+        "harmed": 2
+      },
+      "six_unreached": {
+        "fixed": 2,
+        "harmed": 5
+      }
+    },
+    "exceeds_controls": {
+      "silent": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "six_unreached": {
+        "fixed": 1,
+        "harmed": 2
+      }
+    },
+    "over_parent": {
+      "silent": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "six_unreached": {
+        "fixed": 1,
+        "harmed": 2
+      }
+    },
+    "both_halves": {
+      "silent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "six_unreached": {
+        "fixed": 0,
+        "harmed": 0
+      }
+    }
+  },
+  "method": "Measure the distance to the previous and next distinct order sharing a registration mark on an opportunity clock restricted to the corresponding home planet or deck. Divide by local expected spacing. Compare the genuine sequence against two within-128-order shuffles. Fit residual log odds on separate bookings from the base classifier. All 8,693 labels are held out in turn under each split; 8,532 parent-replayable labels enter all counts. Test uses one full-training fit. No outcome is used for building recurrence features."
+}
