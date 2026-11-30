@@ -1,0 +1,740 @@
+{
+  "source_comparison": "An in-context neural learner oversamples outcomes that independent pilots predicted poorly; exact class acceptance odds are removed. Compare this with a class-matched uniform context. The second head learns a six-class joint target (Transported x service family), then conditions it on the measured retail/personal/tie family. Contrast with the same inputs and family as an ordinary binary predictor. The primary requires both neural probabilities to oppose the incumbent and each to improve upon its own binary or sampling control in that direction.",
+  "primary": "paired_increments",
+  "weight": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+  "parent": "earliest scored 0.82534 ref59109605; eligibility requires agreement with both other tied releases",
+  "limitations": "Original random whole-booking folds are unchanged for the surprise-trained model. The six-class and binary models both independently refit on random and contiguous whole-booking folds. The same labeled travelers underpin both comparisons. The test model fits the full training sample. Solo and multi were specified as descriptive strata; earlier local experiments had seen a benefit of joint targets for solo passengers.",
+  "results": {
+    "random": {
+      "both_sources_all": {
+        "all": {
+          "fixed": 83,
+          "harmed": 125
+        },
+        "new_orders": {
+          "fixed": 12,
+          "harmed": 12
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test": 122
+      },
+      "both_sources_solo": {
+        "all": {
+          "fixed": 50,
+          "harmed": 61
+        },
+        "new_orders": {
+          "fixed": 12,
+          "harmed": 12
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 61
+      },
+      "both_sources_multi": {
+        "all": {
+          "fixed": 33,
+          "harmed": 64
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test": 61
+      },
+      "paired_increments_all": {
+        "all": {
+          "fixed": 31,
+          "harmed": 48
+        },
+        "new_orders": {
+          "fixed": 8,
+          "harmed": 3
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test": 40
+      },
+      "paired_increments_solo": {
+        "all": {
+          "fixed": 23,
+          "harmed": 21
+        },
+        "new_orders": {
+          "fixed": 8,
+          "harmed": 3
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 20
+      },
+      "paired_increments_multi": {
+        "all": {
+          "fixed": 8,
+          "harmed": 27
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test": 20
+      },
+      "increments_exceed_parent_all": {
+        "all": {
+          "fixed": 26,
+          "harmed": 33
+        },
+        "new_orders": {
+          "fixed": 6,
+          "harmed": 1
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test": 31
+      },
+      "increments_exceed_parent_solo": {
+        "all": {
+          "fixed": 19,
+          "harmed": 12
+        },
+        "new_orders": {
+          "fixed": 6,
+          "harmed": 1
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 14
+      },
+      "increments_exceed_parent_multi": {
+        "all": {
+          "fixed": 7,
+          "harmed": 21
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "test": 17
+      },
+      "both_controls_keep_parent_all": {
+        "all": {
+          "fixed": 8,
+          "harmed": 4
+        },
+        "new_orders": {
+          "fixed": 6,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 9
+      },
+      "both_controls_keep_parent_solo": {
+        "all": {
+          "fixed": 7,
+          "harmed": 3
+        },
+        "new_orders": {
+          "fixed": 6,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 3
+      },
+      "both_controls_keep_parent_multi": {
+        "all": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 6
+      },
+      "correction_to_full_all": {
+        "all": {
+          "fixed": 33,
+          "harmed": 52
+        },
+        "new_orders": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "test": 54
+      },
+      "correction_to_full_solo": {
+        "all": {
+          "fixed": 17,
+          "harmed": 24
+        },
+        "new_orders": {
+          "fixed": 4,
+          "harmed": 2
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 32
+      },
+      "correction_to_full_multi": {
+        "all": {
+          "fixed": 16,
+          "harmed": 28
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "test": 22
+      }
+    },
+    "ordered": {
+      "both_sources_all": {
+        "all": {
+          "fixed": 93,
+          "harmed": 146
+        },
+        "new_orders": {
+          "fixed": 12,
+          "harmed": 23
+        },
+        "old659": {
+          "fixed": 5,
+          "harmed": 0
+        },
+        "test": 122
+      },
+      "both_sources_solo": {
+        "all": {
+          "fixed": 45,
+          "harmed": 75
+        },
+        "new_orders": {
+          "fixed": 12,
+          "harmed": 21
+        },
+        "old659": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "test": 61
+      },
+      "both_sources_multi": {
+        "all": {
+          "fixed": 48,
+          "harmed": 71
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 2
+        },
+        "old659": {
+          "fixed": 3,
+          "harmed": 0
+        },
+        "test": 61
+      },
+      "paired_increments_all": {
+        "all": {
+          "fixed": 35,
+          "harmed": 55
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 4
+        },
+        "old659": {
+          "fixed": 3,
+          "harmed": 0
+        },
+        "test": 40
+      },
+      "paired_increments_solo": {
+        "all": {
+          "fixed": 13,
+          "harmed": 20
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 4
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 20
+      },
+      "paired_increments_multi": {
+        "all": {
+          "fixed": 22,
+          "harmed": 35
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 3,
+          "harmed": 0
+        },
+        "test": 20
+      },
+      "increments_exceed_parent_all": {
+        "all": {
+          "fixed": 25,
+          "harmed": 35
+        },
+        "new_orders": {
+          "fixed": 3,
+          "harmed": 2
+        },
+        "old659": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "test": 31
+      },
+      "increments_exceed_parent_solo": {
+        "all": {
+          "fixed": 8,
+          "harmed": 10
+        },
+        "new_orders": {
+          "fixed": 3,
+          "harmed": 2
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 14
+      },
+      "increments_exceed_parent_multi": {
+        "all": {
+          "fixed": 17,
+          "harmed": 25
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "test": 17
+      },
+      "both_controls_keep_parent_all": {
+        "all": {
+          "fixed": 12,
+          "harmed": 7
+        },
+        "new_orders": {
+          "fixed": 3,
+          "harmed": 1
+        },
+        "old659": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "test": 9
+      },
+      "both_controls_keep_parent_solo": {
+        "all": {
+          "fixed": 4,
+          "harmed": 4
+        },
+        "new_orders": {
+          "fixed": 3,
+          "harmed": 1
+        },
+        "old659": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 3
+      },
+      "both_controls_keep_parent_multi": {
+        "all": {
+          "fixed": 8,
+          "harmed": 3
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "old659": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "test": 6
+      },
+      "correction_to_full_all": {
+        "all": {
+          "fixed": 41,
+          "harmed": 65
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 10
+        },
+        "old659": {
+          "fixed": 3,
+          "harmed": 0
+        },
+        "test": 54
+      },
+      "correction_to_full_solo": {
+        "all": {
+          "fixed": 18,
+          "harmed": 34
+        },
+        "new_orders": {
+          "fixed": 5,
+          "harmed": 9
+        },
+        "old659": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 32
+      },
+      "correction_to_full_multi": {
+        "all": {
+          "fixed": 23,
+          "harmed": 31
+        },
+        "new_orders": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "old659": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "test": 22
+      }
+    }
+  },
+  "repeated": {
+    "both_sources_all": {
+      "all": {
+        "fixed": 50,
+        "harmed": 88
+      },
+      "new_orders": {
+        "fixed": 7,
+        "harmed": 9
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 122
+    },
+    "both_sources_solo": {
+      "all": {
+        "fixed": 25,
+        "harmed": 44
+      },
+      "new_orders": {
+        "fixed": 7,
+        "harmed": 9
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 61
+    },
+    "both_sources_multi": {
+      "all": {
+        "fixed": 25,
+        "harmed": 44
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 61
+    },
+    "paired_increments_all": {
+      "all": {
+        "fixed": 10,
+        "harmed": 26
+      },
+      "new_orders": {
+        "fixed": 3,
+        "harmed": 3
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 40
+    },
+    "paired_increments_solo": {
+      "all": {
+        "fixed": 6,
+        "harmed": 11
+      },
+      "new_orders": {
+        "fixed": 3,
+        "harmed": 3
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 20
+    },
+    "paired_increments_multi": {
+      "all": {
+        "fixed": 4,
+        "harmed": 15
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 20
+    },
+    "increments_exceed_parent_all": {
+      "all": {
+        "fixed": 7,
+        "harmed": 14
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 31
+    },
+    "increments_exceed_parent_solo": {
+      "all": {
+        "fixed": 3,
+        "harmed": 4
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 14
+    },
+    "increments_exceed_parent_multi": {
+      "all": {
+        "fixed": 4,
+        "harmed": 10
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 17
+    },
+    "both_controls_keep_parent_all": {
+      "all": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 9
+    },
+    "both_controls_keep_parent_solo": {
+      "all": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 3
+    },
+    "both_controls_keep_parent_multi": {
+      "all": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 6
+    },
+    "correction_to_full_all": {
+      "all": {
+        "fixed": 23,
+        "harmed": 33
+      },
+      "new_orders": {
+        "fixed": 3,
+        "harmed": 2
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 54
+    },
+    "correction_to_full_solo": {
+      "all": {
+        "fixed": 10,
+        "harmed": 19
+      },
+      "new_orders": {
+        "fixed": 3,
+        "harmed": 2
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 32
+    },
+    "correction_to_full_multi": {
+      "all": {
+        "fixed": 13,
+        "harmed": 14
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 22
+    }
+  },
+  "fully_retrained_controlled_crossing": {
+    "random": {
+      "all": {
+        "fixed": 8,
+        "harmed": 4
+      },
+      "new_orders": {
+        "fixed": 6,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "test": 9,
+      "old659_test_scope": 1
+    },
+    "ordered": {
+      "all": {
+        "fixed": 6,
+        "harmed": 7
+      },
+      "new_orders": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 2
+      },
+      "test": 9,
+      "old659_test_scope": 1
+    },
+    "repeat": {
+      "all": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "old659": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 9
+    }
+  },
+  "replication_details": "Both TabICL objectives, the three nested pilot teachers and both demonstration sampling supports are now retrained on eight contiguous whole-booking folds. This follow-up was selected from five previously reported variants after comparing their local outcomes. No new identities or cutoffs were selected."
+}
