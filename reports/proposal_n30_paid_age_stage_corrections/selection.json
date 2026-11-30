@@ -1,0 +1,117 @@
+{
+  "version": "n30_paid_age_stage_corrections",
+  "partitions": {
+    "random": {
+      "all": {
+        "fixed": 11,
+        "harmed": 7
+      },
+      "blind": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 7
+    },
+    "ordered": {
+      "all": {
+        "fixed": 5,
+        "harmed": 3
+      },
+      "blind": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 6
+    },
+    "31469": {
+      "all": {
+        "fixed": 13,
+        "harmed": 6
+      },
+      "blind": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 9
+    },
+    "31517": {
+      "all": {
+        "fixed": 7,
+        "harmed": 4
+      },
+      "blind": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 3
+    }
+  },
+  "operators": {
+    "1": {
+      "all": {
+        "fixed": 11,
+        "harmed": 9
+      },
+      "six_unreached": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "new_orders": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "test": 14,
+      "test_six_unreached": 0
+    },
+    "2": {
+      "all": {
+        "fixed": 6,
+        "harmed": 3
+      },
+      "six_unreached": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "new_orders": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "test": 6,
+      "test_six_unreached": 0
+    },
+    "3": {
+      "all": {
+        "fixed": 5,
+        "harmed": 2
+      },
+      "six_unreached": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "new_orders": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "test": 4,
+      "test_six_unreached": 0
+    },
+    "4": {
+      "all": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "six_unreached": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "new_orders": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "test": 1,
+      "test_six_unreached": 0
+    }
+  },
+  "selected": true,
+  "primary": "At least two of the four differently trained estimates must support the paid, observed-age correction; calibrate deployment on the same training size. Require positive paired net and nonnegative total on the two additional refits. This is a transfer check on reused labels, not an independent estimate of final accuracy."
+}
