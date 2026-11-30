@@ -1,0 +1,114 @@
+{
+  "version": "n30_destination_and_zero_errors",
+  "results": {
+    "destination": {
+      "all": {
+        "fixed": 13,
+        "harmed": 6
+      },
+      "remaining": {
+        "fixed": 7,
+        "harmed": 2
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 3
+      },
+      "test": 11
+    },
+    "zero": {
+      "all": {
+        "fixed": 4,
+        "harmed": 1
+      },
+      "remaining": {
+        "fixed": 4,
+        "harmed": 1
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 1
+    },
+    "overlap": {
+      "all": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "remaining": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "new_orders": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 0
+    },
+    "combined": {
+      "all": {
+        "fixed": 16,
+        "harmed": 7
+      },
+      "remaining": {
+        "fixed": 10,
+        "harmed": 3
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 3
+      },
+      "test": 12
+    }
+  },
+  "per_route_fit_with_frozen_zero": {
+    "random": {
+      "all": {
+        "fixed": 15,
+        "harmed": 9
+      },
+      "remaining": {
+        "fixed": 10,
+        "harmed": 4
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 4
+      },
+      "test": 11
+    },
+    "ordered": {
+      "all": {
+        "fixed": 17,
+        "harmed": 11
+      },
+      "remaining": {
+        "fixed": 10,
+        "harmed": 5
+      },
+      "new_orders": {
+        "fixed": 2,
+        "harmed": 4
+      },
+      "test": 18
+    },
+    "replicate": {
+      "all": {
+        "fixed": 13,
+        "harmed": 7
+      },
+      "remaining": {
+        "fixed": 9,
+        "harmed": 3
+      },
+      "new_orders": {
+        "fixed": 1,
+        "harmed": 3
+      },
+      "test": 13
+    }
+  },
+  "selected": true,
+  "method": "Take the majority of three held-booking destination likelihood ratios conditioned on receipts, each exceeding the incumbent margin in the opposing direction. Also accept the separately replicated zero-receipt repairs. Both rules overturn the same parent prediction when they overlap. The three routing fits and historical region are adaptive local validation on the same passengers."
+}

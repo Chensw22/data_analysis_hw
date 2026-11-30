@@ -31,8 +31,7 @@ def replay(z):
     return np.where(selection(z),np.where(p==.5,np.nextafter(.5,0),1-p),p)
 
 
-def run():
-    f,y,_,ids,folds,conf,base,masks,solo,same=data()
+def evaluate(f,y,ids,folds,conf,base,masks,solo,same):
     n=len(y)
     g=f.PassengerId.str[:4].to_numpy()
     b=base['random']
@@ -82,9 +81,18 @@ def run():
                 'if the receipt contrast objects on both original allocations and at least one of two extra fits; or if '
                 'the peer posterior objects in both originals and at least two of three extra fits. All decisions and '
                 'matched training-size test votes are saved. These labels and populations were examined during development.')
+    return repeat,packet,report
+
+
+def run():
+    f,y,_,ids,folds,conf,base,masks,solo,same=data()
+    n=len(y)
+    repeat,packet,report=evaluate(f,y,ids,folds,conf,base,masks,solo,same)
+    _,_,digest=source(PARENT,f.iloc[n:])
     write(ROOT/'reports/nov23_matched_learning_curve/corroborate_untouched_zero_orders_n30.json',report)
     print(report,flush=True)
-    if not select:return
+    if not report['selected']:return
+    result=report['results']['combined']
     dst=ART/NAME;dst.mkdir(exist_ok=True);model=dst/'inputs.npz'
     np.savez_compressed(model,**packet)
     pred=replay(packet)
