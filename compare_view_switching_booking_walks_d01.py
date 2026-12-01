@@ -43,13 +43,34 @@ def graph(view, groups):
     return diags(1/degree)@matrix
 
 
+def pooled_graph(view, groups, matrix):
+    """Include all distinct orders when more rows tie than the entire search cap."""
+    _, profile, size = np.unique(view, axis=0, return_inverse=True, return_counts=True)
+    _, profile_order, members = np.unique(np.c_[profile, groups], axis=0, return_inverse=True, return_counts=True)
+    large = size[profile] > 80
+    rows = np.arange(len(groups))
+    booking_weight = 1 / members[profile_order]
+    profile_sum = csr_matrix((booking_weight, (profile, rows)), shape=(len(size), len(rows)))
+    order_sum = csr_matrix((booking_weight, (profile_order, rows)), shape=(len(members), len(rows)))
+    available = np.asarray(profile_sum.sum(1)).ravel()[profile[large]] - 1
+    assert (available > 0).all()
+    def propagate(values):
+        out = matrix @ values
+        pooled = (profile_sum @ values)[profile[large]]
+        same_booking = (order_sum @ values)[profile_order[large]]
+        out[large] = (pooled - same_booking) / available[:,None]
+        return out
+    np.testing.assert_allclose(propagate(np.ones((len(groups),1))),1.)
+    return propagate, int(large.sum())
+
+
 def maps(graphs, anchors, permutation):
     """Two-step controls share the first graph and donor quantities."""
-    one=[graph@anchors for graph in graphs]
+    one=[propagate(anchors) for propagate in graphs]
     direct=sum(one)/len(graphs)
-    repeated=sum(graph@signal for graph,signal in zip(graphs,one,strict=True))/len(graphs)
-    switched=(graphs[0]@one[1]+graphs[1]@one[0])/2
-    rotated=(graphs[0]@one[1][permutation]+graphs[1]@one[0][permutation])/2
+    repeated=sum(propagate(signal) for propagate,signal in zip(graphs,one,strict=True))/len(graphs)
+    switched=(graphs[0](one[1])+graphs[1](one[0]))/2
+    rotated=(graphs[0](one[1][permutation])+graphs[1](one[0][permutation]))/2
     fields=np.stack([direct,repeated,switched,rotated],axis=1)
     # Each bank includes residual, estimated logistic variance and available mass.
     residual,variance,mass=fields.reshape(len(anchors),len(PATHS),3,3).transpose(3,0,1,2)
@@ -59,7 +80,7 @@ def maps(graphs, anchors, permutation):
                            np.max(nudges,axis=2,keepdims=True), mass.sum(2,keepdims=True)],axis=2)
 
 
-def run():
+def run(pool_identical=False):
     ids,y,base,known,later,common,quiet,_=load()
     n=len(y)
     frame=pd.concat([pd.read_csv(ROOT/'data/raw'/f) for f in ('train.csv','test.csv')],ignore_index=True)
@@ -67,7 +88,13 @@ def run():
     groups=frame.PassengerId.str[:4].astype(int).to_numpy()
     views=matrices(frame)
     a,fees,berth,party=views
-    graphs=[graph(x,groups) for x in (np.column_stack([a,berth,party]),fees)]
+    matrices_by_view=[graph(x,groups) for x in (np.column_stack([a,berth,party]),fees)]
+    graphs=[matrix.dot for matrix in matrices_by_view]
+    pooled = 0
+    if pool_identical:
+        graphs[1],pooled=pooled_graph(fees,groups,matrices_by_view[1])
+    output = OUT.with_name('dec01_pool_identical_booking_walks') if pool_identical else OUT
+    report = REPORT.with_name('pool_identical_booking_walks_d01.json') if pool_identical else REPORT
     no_pay=~frame[FEES].gt(0).any(axis=1).to_numpy()
     plan_order=np.argsort(groups,kind='stable')
     # Offset the second leg with a whole-manifest rotation. This placebo
@@ -86,7 +113,7 @@ def run():
         scopes=dict(all=known,common=known&common[:n],persistent=known&quiet[:n],
                     late=later,zero=known&no_pay[:n])
         return {key:count(flag[:n],m,wrong) for key,m in scopes.items()}|{'test':int(flag[n:].sum())}
-    OUT.mkdir(exist_ok=True)
+    output.mkdir(exist_ok=True)
     results={}
     masks=[]
     for tag in TAGS:
@@ -134,22 +161,28 @@ def run():
         masks.append(rules)
         results[tag]=dict(coverage=geometry_summaries,actions={key:stats(v) for key,v in rules.items()},
                           brier=np.square(expit(scores[:n][known])-wrong[known,None]).mean(0).tolist())
-        np.savez_compressed(OUT/f'{tag}.npz',ids=ids,y=y,scores=scores,path_logits=raw_votes,fold=fold,**rules)
+        np.savez_compressed(output/f'{tag}.npz',ids=ids,y=y,scores=scores,path_logits=raw_votes,fold=fold,**rules)
         print(tag,results[tag]['actions']['specific_switch'],flush=True)
     rule_set={key:np.stack([m[key] for m in masks]).sum(0)>=2 for key in masks[0]}
     results['repeated']={key:stats(mask) for key,mask in rule_set.items()}
-    np.savez_compressed(OUT/'actions.npz',ids=ids,y=y,parent=base,**rule_set)
-    REPORT.write_text(json.dumps(dict(reference=59199611,models=MODELS,results=results,method=
+    np.savez_compressed(output/'actions.npz',ids=ids,y=y,parent=base,**rule_set)
+    report.write_text(json.dumps(dict(reference=59199611,models=MODELS,results=results,
+        pooled_identical_charge_rows=pooled,method=
         'Create separate nearest-booking graphs for charges and for registration, cabins and companions. '
         'Compare one step, two steps in the same view, or two steps switching view. Every edge uses a '
         'different booking. Three disjoint source banks receive residuals from independent fits and all '
         'query and reserved late bookings are unlabeled for propagation. A rotated second leg preserves '
         'source fields but breaks the geographic link. The readout sees only other early orders within the '
-        'same out-of-fold graph. The historical public incumbent was previously selected on local labels.'
+        'same out-of-fold graph. The historical public incumbent was previously selected on local labels. '
+        'The pooling arm gives one vote to every other booking for charge profiles with over 80 exact matches.'
     ),indent=2)+'\n')
     print(results['repeated'])
 
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pool-identical',action='store_true')
+    args=parser.parse_args()
     with threadpool_limits(1):
-        run()
+        run(args.pool_identical)
