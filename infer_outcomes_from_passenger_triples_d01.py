@@ -52,6 +52,9 @@ def run():
         part=fold[tri[:,0]]
         np.testing.assert_array_equal(np.repeat(part,3),fold[members])
         scores=np.zeros((len(ids),3))
+        learned_counts=np.empty((len(tri),4))
+        unique_member=np.empty((len(tri),3,2))
+        direct_member=np.empty((len(tri),3))
         for k in range(4):
             t=np.flatnonzero((part!=k)&(tri[:,0]<n))
             q=np.flatnonzero(part==k)
@@ -72,6 +75,9 @@ def run():
                 ranking=learner.predict(local[tq],raw_score=True).reshape(-1,3)
                 unique.append(softmax(ranking,axis=1))
             options=np.stack([np.zeros_like(plain),unique[0],1-unique[1],np.ones_like(plain)],axis=2)
+            learned_counts[q]=mass
+            unique_member[q]=np.stack(unique,axis=2)
+            direct_member[q]=plain
             marginal=np.einsum('nrc,nc->nr',options,mass)
             np.testing.assert_allclose(marginal.sum(1),mass@np.arange(4),atol=1e-7)
             # Retrospective diagnostic only. No counts for unseen competition orders are available.
@@ -90,6 +96,8 @@ def run():
                     correct_known=[int(((s[:n]==y)&known&active[:n]).sum()) for s in (p,structured,oracle)],
                     oracle_count_shared=count(active[:n]&(oracle[:n]!=ref[:n]),known&six[:n],wrong))
         np.savez_compressed(OUT/f'{tag}.npz',ids=ids,y=y,scores=scores[:,:2],count_specific=unique_change)
+        np.savez_compressed(OUT/f'{tag}_triples.npz',ids=ids,triples=tri,counts=learned_counts,
+                            unique=unique_member,direct=direct_member)
     result['repeated_count_specific']=stats(np.stack(changing).sum(0)>=2)
     result['eligible']=stats(size>=3)
     REPORT.write_text(json.dumps(dict(reference=59194640,results=result,method=
