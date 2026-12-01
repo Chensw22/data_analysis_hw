@@ -1,0 +1,257 @@
+{
+  "reference": 59194640,
+  "results": {
+    "d01-blocks-57881": {
+      "linear": {
+        "all": {
+          "fixed": 66,
+          "harmed": 139
+        },
+        "shared": {
+          "fixed": 66,
+          "harmed": 139
+        },
+        "quiet": {
+          "fixed": 1,
+          "harmed": 1
+        },
+        "late": {
+          "fixed": 6,
+          "harmed": 20
+        },
+        "solo": {
+          "fixed": 35,
+          "harmed": 86
+        },
+        "multi": {
+          "fixed": 31,
+          "harmed": 53
+        },
+        "test": 122
+      },
+      "class_covariance": {
+        "all": {
+          "fixed": 57,
+          "harmed": 123
+        },
+        "shared": {
+          "fixed": 57,
+          "harmed": 123
+        },
+        "quiet": {
+          "fixed": 15,
+          "harmed": 41
+        },
+        "late": {
+          "fixed": 7,
+          "harmed": 19
+        },
+        "solo": {
+          "fixed": 29,
+          "harmed": 64
+        },
+        "multi": {
+          "fixed": 28,
+          "harmed": 59
+        },
+        "test": 96
+      }
+    },
+    "d01-blocks-27103": {
+      "linear": {
+        "all": {
+          "fixed": 71,
+          "harmed": 154
+        },
+        "shared": {
+          "fixed": 71,
+          "harmed": 154
+        },
+        "quiet": {
+          "fixed": 4,
+          "harmed": 7
+        },
+        "late": {
+          "fixed": 13,
+          "harmed": 20
+        },
+        "solo": {
+          "fixed": 45,
+          "harmed": 98
+        },
+        "multi": {
+          "fixed": 26,
+          "harmed": 56
+        },
+        "test": 125
+      },
+      "class_covariance": {
+        "all": {
+          "fixed": 63,
+          "harmed": 108
+        },
+        "shared": {
+          "fixed": 63,
+          "harmed": 108
+        },
+        "quiet": {
+          "fixed": 12,
+          "harmed": 25
+        },
+        "late": {
+          "fixed": 9,
+          "harmed": 15
+        },
+        "solo": {
+          "fixed": 32,
+          "harmed": 61
+        },
+        "multi": {
+          "fixed": 31,
+          "harmed": 47
+        },
+        "test": 106
+      }
+    },
+    "contiguous": {
+      "linear": {
+        "all": {
+          "fixed": 53,
+          "harmed": 121
+        },
+        "shared": {
+          "fixed": 53,
+          "harmed": 121
+        },
+        "quiet": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "late": {
+          "fixed": 10,
+          "harmed": 14
+        },
+        "solo": {
+          "fixed": 34,
+          "harmed": 76
+        },
+        "multi": {
+          "fixed": 19,
+          "harmed": 45
+        },
+        "test": 91
+      },
+      "class_covariance": {
+        "all": {
+          "fixed": 38,
+          "harmed": 76
+        },
+        "shared": {
+          "fixed": 38,
+          "harmed": 76
+        },
+        "quiet": {
+          "fixed": 6,
+          "harmed": 23
+        },
+        "late": {
+          "fixed": 10,
+          "harmed": 11
+        },
+        "solo": {
+          "fixed": 23,
+          "harmed": 39
+        },
+        "multi": {
+          "fixed": 15,
+          "harmed": 37
+        },
+        "test": 72
+      }
+    },
+    "repeated": {
+      "linear": {
+        "all": {
+          "fixed": 41,
+          "harmed": 110
+        },
+        "shared": {
+          "fixed": 41,
+          "harmed": 110
+        },
+        "quiet": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "late": {
+          "fixed": 5,
+          "harmed": 11
+        },
+        "solo": {
+          "fixed": 24,
+          "harmed": 71
+        },
+        "multi": {
+          "fixed": 17,
+          "harmed": 39
+        },
+        "test": 76
+      },
+      "class_covariance": {
+        "all": {
+          "fixed": 20,
+          "harmed": 39
+        },
+        "shared": {
+          "fixed": 20,
+          "harmed": 39
+        },
+        "quiet": {
+          "fixed": 1,
+          "harmed": 5
+        },
+        "late": {
+          "fixed": 3,
+          "harmed": 6
+        },
+        "solo": {
+          "fixed": 10,
+          "harmed": 19
+        },
+        "multi": {
+          "fixed": 10,
+          "harmed": 20
+        },
+        "test": 39
+      },
+      "both": {
+        "all": {
+          "fixed": 4,
+          "harmed": 3
+        },
+        "shared": {
+          "fixed": 4,
+          "harmed": 3
+        },
+        "quiet": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "late": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "solo": {
+          "fixed": 3,
+          "harmed": 1
+        },
+        "multi": {
+          "fixed": 1,
+          "harmed": 2
+        },
+        "test": 5
+      }
+    }
+  },
+  "method": "In each outer holdout and release decision direction, train on two disjoint sets of earlier orders, calibrate on a third set, and apply only to the fourth set. Compare linear log odds with two class-dependent shrinkage Gaussian distributions, after mapping each base score to training ranks. All six released decisions are required to match. Their historical development reused local labels."
+}
