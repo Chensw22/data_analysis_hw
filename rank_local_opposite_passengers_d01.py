@@ -54,13 +54,13 @@ def permute_pairs(pos, neg, booking, seed):
     return shuffled
 
 
-def derivatives(scores, y, pos, neg):
+def derivatives(scores, y, pos, neg, comparisons=None):
     p = expit(scores)
     gradient = p - y
     curvature = p*(1-p)
     if len(pos):
         violation = expit(scores[neg]-scores[pos])
-        weight = len(y)/len(pos)
+        weight = len(y)/(len(pos) if comparisons is None else comparisons)
         gradient += weight*(np.bincount(neg,violation,len(y))-np.bincount(pos,violation,len(y)))
         # Twice the diagonal of the pair Hessian bounds its full graph Laplacian.
         h = 2*weight*violation*(1-violation)
@@ -68,9 +68,9 @@ def derivatives(scores, y, pos, neg):
     return gradient,curvature
 
 
-def fit(dataset, x, pos, neg):
+def fit(dataset, x, pos, neg, comparisons=None):
     def objective(pred, data):
-        return derivatives(pred,data.get_label(),pos,neg)
+        return derivatives(pred,data.get_label(),pos,neg,comparisons)
     params = dict(objective=objective,verbosity=-1,num_leaves=13,min_data_in_leaf=40,
                   learning_rate=.065,lambda_l2=4,num_threads=1,deterministic=True,force_col_wise=True)
     return lgb.train(params,dataset,num_boost_round=100).predict(x,raw_score=True,num_threads=1)
