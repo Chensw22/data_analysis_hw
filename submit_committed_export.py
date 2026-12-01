@@ -60,6 +60,9 @@ def submit(name, model_filename, notice):
         for file in ["manifest.json","selection.json"]:
             if (base/file).read_bytes() != (frozen/file).read_bytes():
                 raise ValueError(f"Uncommitted change to exported {file}")
+        selection = json.loads((frozen/"selection.json").read_text())
+        if selection.get("version") != m["version"]:
+            raise ValueError("Export selection and manifest must name the same version.")
         p = pd.read_csv(base/"test_probabilities.csv")
         csv = pd.read_csv(base/"submission.csv")
         if not (p.PassengerId.equals(csv.PassengerId) and p.probability.between(0,1).all()

@@ -70,7 +70,7 @@ def run():
     for folder in (out,ROOT/'reports'/NAME):
         write(folder/'manifest.json',dict(**check,version=version,parents={PARENT:digest},training_rows=n,
             model_sha256=sha256(model),reload_difference=0,changed=result['test']))
-        write(folder/'selection.json',dict(local=result,
+        write(folder/'selection.json',dict(version=version,local=result,
             baseline_accuracy=float(np.mean((b[:n]==y)[known])),
             local_accuracy=float(np.mean(((b[:n]^selected[:n])==y)[known])),
             protocol_counts={tag:count(v[:n],known,wrong) for tag,v in zip(ORIGINAL+REPEAT,votes,strict=True)},
