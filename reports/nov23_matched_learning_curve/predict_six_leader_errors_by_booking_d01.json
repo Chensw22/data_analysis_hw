@@ -1,0 +1,58 @@
+{
+  "reference": 59194640,
+  "partitions": {
+    "early_1": {
+      "train": 378,
+      "evaluated": 361,
+      "errors": 120,
+      "votes_only": {
+        "fixed": 4,
+        "harmed": 7
+      },
+      "votes_and_manifest": {
+        "fixed": 23,
+        "harmed": 43
+      }
+    },
+    "early_2": {
+      "train": 739,
+      "evaluated": 365,
+      "errors": 129,
+      "votes_only": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "votes_and_manifest": {
+        "fixed": 13,
+        "harmed": 16
+      }
+    },
+    "early_3": {
+      "train": 1104,
+      "evaluated": 336,
+      "errors": 126,
+      "votes_only": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "votes_and_manifest": {
+        "fixed": 7,
+        "harmed": 15
+      }
+    },
+    "reserved_late": {
+      "train": 1440,
+      "evaluated": 224,
+      "errors": 81,
+      "votes_only": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "votes_and_manifest": {
+        "fixed": 6,
+        "harmed": 8
+      }
+    }
+  },
+  "method": "Accept a challenge when regularized logistic regression predicts the incumbent is wrong. Evaluate cached out-of-fold base decisions; booking separation applies to the second-stage estimator. Earlier replay is in increasing booking order. Late orders never train any estimator here. This is not a fully nested refit of the six historical releases."
+}
