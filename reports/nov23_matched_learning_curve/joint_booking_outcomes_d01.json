@@ -1,0 +1,701 @@
+{
+  "coverage": {
+    "1": {
+      "historical": 3757,
+      "previously_unseen_order_passengers": 978,
+      "test": 2340,
+      "known_wrong": 849
+    },
+    "2": {
+      "historical": 1597,
+      "previously_unseen_order_passengers": 55,
+      "test": 908,
+      "known_wrong": 206
+    },
+    "3": {
+      "historical": 988,
+      "previously_unseen_order_passengers": 0,
+      "test": 486,
+      "known_wrong": 148
+    },
+    "4": {
+      "historical": 407,
+      "previously_unseen_order_passengers": 0,
+      "test": 204,
+      "known_wrong": 48
+    },
+    "5": {
+      "historical": 259,
+      "previously_unseen_order_passengers": 0,
+      "test": 115,
+      "known_wrong": 39
+    },
+    "6": {
+      "historical": 166,
+      "previously_unseen_order_passengers": 0,
+      "test": 78,
+      "known_wrong": 31
+    },
+    "7": {
+      "historical": 224,
+      "previously_unseen_order_passengers": 0,
+      "test": 98,
+      "known_wrong": 50
+    },
+    "8": {
+      "historical": 101,
+      "previously_unseen_order_passengers": 0,
+      "test": 48,
+      "known_wrong": 30
+    }
+  },
+  "partitions": {
+    "d01-booking-4523": {
+      "accuracy_by_scope": {
+        "all": {
+          "n": 3888,
+          "accuracy": [
+            0.8341049382716049,
+            0.8335905349794238,
+            0.8328189300411523
+          ],
+          "brier": [
+            0.11189869439730166,
+            0.11171605550276414,
+            0.11180464161819322
+          ]
+        },
+        "multi": {
+          "n": 3888,
+          "accuracy": [
+            0.8341049382716049,
+            0.8335905349794238,
+            0.8328189300411523
+          ],
+          "brier": [
+            0.11189869439730166,
+            0.11171605550276414,
+            0.11180464161819322
+          ]
+        },
+        "triple_or_larger": {
+          "n": 2206,
+          "accuracy": [
+            0.8173164097914778,
+            0.8186763372620127,
+            0.8177697189483227
+          ],
+          "brier": [
+            0.11910437088002392,
+            0.11897743762178747,
+            0.11901759214363195
+          ]
+        },
+        "common_five": {
+          "n": 3809,
+          "accuracy": [
+            0.8411656602782883,
+            0.8409031241795747,
+            0.8398529797847204
+          ],
+          "brier": [
+            0.10835408242471992,
+            0.10810352165030769,
+            0.10816757447751014
+          ]
+        },
+        "common_fourteen": {
+          "n": 2668,
+          "accuracy": [
+            0.9096701649175413,
+            0.9104197901049476,
+            0.9100449775112444
+          ],
+          "brier": [
+            0.07080906900282825,
+            0.07015062758668238,
+            0.07020348721733621
+          ]
+        }
+      },
+      "changes": {
+        "joint": {
+          "all": {
+            "fixed": 105,
+            "harmed": 163,
+            "test": 156
+          },
+          "multi": {
+            "fixed": 105,
+            "harmed": 163,
+            "test": 156
+          },
+          "triple_or_larger": {
+            "fixed": 72,
+            "harmed": 102,
+            "test": 94
+          },
+          "common_five": {
+            "fixed": 83,
+            "harmed": 143,
+            "test": 148
+          },
+          "common_fourteen": {
+            "fixed": 5,
+            "harmed": 8,
+            "test": 4
+          }
+        },
+        "unary": {
+          "all": {
+            "fixed": 105,
+            "harmed": 160,
+            "test": 150
+          },
+          "multi": {
+            "fixed": 105,
+            "harmed": 160,
+            "test": 150
+          },
+          "triple_or_larger": {
+            "fixed": 72,
+            "harmed": 100,
+            "test": 88
+          },
+          "common_five": {
+            "fixed": 84,
+            "harmed": 140,
+            "test": 142
+          },
+          "common_fourteen": {
+            "fixed": 5,
+            "harmed": 7,
+            "test": 3
+          }
+        },
+        "pair_changes_unary": {
+          "all": {
+            "fixed": 2,
+            "harmed": 5,
+            "test": 7
+          },
+          "multi": {
+            "fixed": 2,
+            "harmed": 5,
+            "test": 7
+          },
+          "triple_or_larger": {
+            "fixed": 2,
+            "harmed": 2,
+            "test": 6
+          },
+          "common_five": {
+            "fixed": 1,
+            "harmed": 5,
+            "test": 7
+          },
+          "common_fourteen": {
+            "fixed": 0,
+            "harmed": 1,
+            "test": 1
+          }
+        },
+        "ensemble_of_both": {
+          "all": {
+            "fixed": 103,
+            "harmed": 158,
+            "test": 149
+          },
+          "multi": {
+            "fixed": 103,
+            "harmed": 158,
+            "test": 149
+          },
+          "triple_or_larger": {
+            "fixed": 70,
+            "harmed": 100,
+            "test": 88
+          },
+          "common_five": {
+            "fixed": 82,
+            "harmed": 138,
+            "test": 141
+          },
+          "common_fourteen": {
+            "fixed": 5,
+            "harmed": 7,
+            "test": 3
+          }
+        }
+      }
+    },
+    "d01-booking-1087": {
+      "accuracy_by_scope": {
+        "all": {
+          "n": 3888,
+          "accuracy": [
+            0.8320473251028807,
+            0.8279320987654321,
+            0.8294753086419753
+          ],
+          "brier": [
+            0.11198475562832438,
+            0.11200681589862144,
+            0.1120747282125642
+          ]
+        },
+        "multi": {
+          "n": 3888,
+          "accuracy": [
+            0.8320473251028807,
+            0.8279320987654321,
+            0.8294753086419753
+          ],
+          "brier": [
+            0.11198475562832438,
+            0.11200681589862144,
+            0.1120747282125642
+          ]
+        },
+        "triple_or_larger": {
+          "n": 2206,
+          "accuracy": [
+            0.8182230281051677,
+            0.8127833182230281,
+            0.814143245693563
+          ],
+          "brier": [
+            0.11959063499174802,
+            0.11992703983263969,
+            0.11996166637514
+          ]
+        },
+        "common_five": {
+          "n": 3809,
+          "accuracy": [
+            0.8406405880808612,
+            0.8356524022053032,
+            0.836965082698871
+          ],
+          "brier": [
+            0.10818216495896589,
+            0.10805670890047687,
+            0.10810759474778187
+          ]
+        },
+        "common_fourteen": {
+          "n": 2668,
+          "accuracy": [
+            0.9096701649175413,
+            0.9081709145427287,
+            0.9081709145427287
+          ],
+          "brier": [
+            0.07034213709814696,
+            0.06981411053508477,
+            0.0698400886440634
+          ]
+        }
+      },
+      "changes": {
+        "joint": {
+          "all": {
+            "fixed": 105,
+            "harmed": 175,
+            "test": 154
+          },
+          "multi": {
+            "fixed": 105,
+            "harmed": 175,
+            "test": 154
+          },
+          "triple_or_larger": {
+            "fixed": 72,
+            "harmed": 109,
+            "test": 101
+          },
+          "common_five": {
+            "fixed": 85,
+            "harmed": 155,
+            "test": 146
+          },
+          "common_fourteen": {
+            "fixed": 3,
+            "harmed": 10,
+            "test": 3
+          }
+        },
+        "unary": {
+          "all": {
+            "fixed": 104,
+            "harmed": 181,
+            "test": 154
+          },
+          "multi": {
+            "fixed": 104,
+            "harmed": 181,
+            "test": 154
+          },
+          "triple_or_larger": {
+            "fixed": 71,
+            "harmed": 112,
+            "test": 100
+          },
+          "common_five": {
+            "fixed": 84,
+            "harmed": 160,
+            "test": 146
+          },
+          "common_fourteen": {
+            "fixed": 3,
+            "harmed": 10,
+            "test": 3
+          }
+        },
+        "pair_changes_unary": {
+          "all": {
+            "fixed": 2,
+            "harmed": 1,
+            "test": 3
+          },
+          "multi": {
+            "fixed": 2,
+            "harmed": 1,
+            "test": 3
+          },
+          "triple_or_larger": {
+            "fixed": 1,
+            "harmed": 0,
+            "test": 2
+          },
+          "common_five": {
+            "fixed": 2,
+            "harmed": 1,
+            "test": 3
+          },
+          "common_fourteen": {
+            "fixed": 0,
+            "harmed": 0,
+            "test": 0
+          }
+        },
+        "ensemble_of_both": {
+          "all": {
+            "fixed": 103,
+            "harmed": 174,
+            "test": 151
+          },
+          "multi": {
+            "fixed": 103,
+            "harmed": 174,
+            "test": 151
+          },
+          "triple_or_larger": {
+            "fixed": 71,
+            "harmed": 109,
+            "test": 99
+          },
+          "common_five": {
+            "fixed": 83,
+            "harmed": 154,
+            "test": 143
+          },
+          "common_fourteen": {
+            "fixed": 3,
+            "harmed": 10,
+            "test": 3
+          }
+        }
+      }
+    },
+    "contiguous": {
+      "accuracy_by_scope": {
+        "all": {
+          "n": 3888,
+          "accuracy": [
+            0.8281893004115226,
+            0.8276748971193416,
+            0.8292181069958847
+          ],
+          "brier": [
+            0.11453233308636525,
+            0.11455298924279525,
+            0.11461733442319663
+          ]
+        },
+        "multi": {
+          "n": 3888,
+          "accuracy": [
+            0.8281893004115226,
+            0.8276748971193416,
+            0.8292181069958847
+          ],
+          "brier": [
+            0.11453233308636525,
+            0.11455298924279525,
+            0.11461733442319663
+          ]
+        },
+        "triple_or_larger": {
+          "n": 2206,
+          "accuracy": [
+            0.8132366273798731,
+            0.8123300090661831,
+            0.8145965548504079
+          ],
+          "brier": [
+            0.1226098111694095,
+            0.12279258511337635,
+            0.12287637728548144
+          ]
+        },
+        "common_five": {
+          "n": 3809,
+          "accuracy": [
+            0.8356524022053032,
+            0.8348647939091625,
+            0.8364400105014439
+          ],
+          "brier": [
+            0.1107799422156203,
+            0.11069874469140681,
+            0.1107746670186902
+          ]
+        },
+        "common_fourteen": {
+          "n": 2668,
+          "accuracy": [
+            0.9100449775112444,
+            0.9111694152923538,
+            0.9111694152923538
+          ],
+          "brier": [
+            0.07187480533745491,
+            0.07117413203468484,
+            0.07120653407391729
+          ]
+        }
+      },
+      "changes": {
+        "joint": {
+          "all": {
+            "fixed": 112,
+            "harmed": 189,
+            "test": 191
+          },
+          "multi": {
+            "fixed": 112,
+            "harmed": 189,
+            "test": 191
+          },
+          "triple_or_larger": {
+            "fixed": 77,
+            "harmed": 115,
+            "test": 116
+          },
+          "common_five": {
+            "fixed": 92,
+            "harmed": 168,
+            "test": 183
+          },
+          "common_fourteen": {
+            "fixed": 7,
+            "harmed": 9,
+            "test": 7
+          }
+        },
+        "unary": {
+          "all": {
+            "fixed": 113,
+            "harmed": 195,
+            "test": 188
+          },
+          "multi": {
+            "fixed": 113,
+            "harmed": 195,
+            "test": 188
+          },
+          "triple_or_larger": {
+            "fixed": 78,
+            "harmed": 119,
+            "test": 115
+          },
+          "common_five": {
+            "fixed": 93,
+            "harmed": 175,
+            "test": 180
+          },
+          "common_fourteen": {
+            "fixed": 7,
+            "harmed": 9,
+            "test": 7
+          }
+        },
+        "pair_changes_unary": {
+          "all": {
+            "fixed": 0,
+            "harmed": 2,
+            "test": 5
+          },
+          "multi": {
+            "fixed": 0,
+            "harmed": 2,
+            "test": 5
+          },
+          "triple_or_larger": {
+            "fixed": 0,
+            "harmed": 1,
+            "test": 2
+          },
+          "common_five": {
+            "fixed": 0,
+            "harmed": 1,
+            "test": 5
+          },
+          "common_fourteen": {
+            "fixed": 0,
+            "harmed": 0,
+            "test": 0
+          }
+        },
+        "ensemble_of_both": {
+          "all": {
+            "fixed": 112,
+            "harmed": 187,
+            "test": 186
+          },
+          "multi": {
+            "fixed": 112,
+            "harmed": 187,
+            "test": 186
+          },
+          "triple_or_larger": {
+            "fixed": 77,
+            "harmed": 114,
+            "test": 114
+          },
+          "common_five": {
+            "fixed": 92,
+            "harmed": 167,
+            "test": 178
+          },
+          "common_fourteen": {
+            "fixed": 7,
+            "harmed": 9,
+            "test": 7
+          }
+        }
+      }
+    }
+  },
+  "replicated": {
+    "joint": {
+      "all": {
+        "fixed": 99,
+        "harmed": 165,
+        "test": 153
+      },
+      "multi": {
+        "fixed": 99,
+        "harmed": 165,
+        "test": 153
+      },
+      "triple_or_larger": {
+        "fixed": 68,
+        "harmed": 105,
+        "test": 98
+      },
+      "common_five": {
+        "fixed": 80,
+        "harmed": 145,
+        "test": 145
+      },
+      "common_fourteen": {
+        "fixed": 4,
+        "harmed": 6,
+        "test": 3
+      }
+    },
+    "unary": {
+      "all": {
+        "fixed": 99,
+        "harmed": 169,
+        "test": 152
+      },
+      "multi": {
+        "fixed": 99,
+        "harmed": 169,
+        "test": 152
+      },
+      "triple_or_larger": {
+        "fixed": 69,
+        "harmed": 107,
+        "test": 97
+      },
+      "common_five": {
+        "fixed": 80,
+        "harmed": 150,
+        "test": 144
+      },
+      "common_fourteen": {
+        "fixed": 4,
+        "harmed": 6,
+        "test": 3
+      }
+    },
+    "pair_changes_unary": {
+      "all": {
+        "fixed": 0,
+        "harmed": 1,
+        "test": 1
+      },
+      "multi": {
+        "fixed": 0,
+        "harmed": 1,
+        "test": 1
+      },
+      "triple_or_larger": {
+        "fixed": 0,
+        "harmed": 0,
+        "test": 0
+      },
+      "common_five": {
+        "fixed": 0,
+        "harmed": 1,
+        "test": 1
+      },
+      "common_fourteen": {
+        "fixed": 0,
+        "harmed": 0,
+        "test": 0
+      }
+    },
+    "ensemble_of_both": {
+      "all": {
+        "fixed": 97,
+        "harmed": 161,
+        "test": 149
+      },
+      "multi": {
+        "fixed": 97,
+        "harmed": 161,
+        "test": 149
+      },
+      "triple_or_larger": {
+        "fixed": 67,
+        "harmed": 103,
+        "test": 96
+      },
+      "common_five": {
+        "fixed": 78,
+        "harmed": 142,
+        "test": 141
+      },
+      "common_fourteen": {
+        "fixed": 4,
+        "harmed": 6,
+        "test": 3
+      }
+    }
+  }
+}
