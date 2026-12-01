@@ -65,13 +65,7 @@ def fit_fold(views, strata, group, y, train, query, pool, seed):
     return np.column_stack((*result, calibrated[np.searchsorted(target, query)])), int(eligible.sum())
 
 
-def run():
-    ids, y, parent, known, later, common, persistent, _ = load()
-    n = len(y)
-    frame = pd.concat([pd.read_csv(ROOT / 'data/raw' / f'{name}.csv') for name in ('train', 'test')], ignore_index=True)
-    np.testing.assert_array_equal(frame.PassengerId, ids)
-    np.testing.assert_array_equal(frame.Transported.iloc[:n], y)
-    group = frame.PassengerId.str[:4].to_numpy()
+def designs(frame):
     registration, bills, cabin, booking = matrices(frame)
     views = (np.column_stack((registration, bills, cabin, booking)), bills,
              np.column_stack((registration, cabin)), booking)
@@ -79,6 +73,17 @@ def run():
     strata = np.column_stack((fees.gt(0).any(axis=1), fees.isna().any(axis=1),
                              frame.CryoSleep.eq(True), frame.CryoSleep.isna(),
                              frame.PassengerId.str[:4].duplicated(keep=False))).astype(float)
+    return views, strata
+
+
+def run():
+    ids, y, parent, known, later, common, persistent, _ = load()
+    n = len(y)
+    frame = pd.concat([pd.read_csv(ROOT / 'data/raw' / f'{name}.csv') for name in ('train', 'test')], ignore_index=True)
+    np.testing.assert_array_equal(frame.PassengerId, ids)
+    np.testing.assert_array_equal(frame.Transported.iloc[:n], y)
+    group = frame.PassengerId.str[:4].to_numpy()
+    views, strata = designs(frame)
     early = ~np.isin(group[:n], np.unique(group[:n][later]))
     test = np.arange(n, len(ids))
     orders = np.unique(group[:n])

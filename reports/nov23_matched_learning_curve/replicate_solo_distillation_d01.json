@@ -1,0 +1,164 @@
+{
+  "reference": 59199611,
+  "replications": {
+    "solo-distill-73037": {
+      "new": {
+        "solo": {
+          "fixed": 10,
+          "harmed": 17
+        },
+        "common": {
+          "fixed": 7,
+          "harmed": 15
+        },
+        "persistent": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "later": {
+          "fixed": 2,
+          "harmed": 7
+        },
+        "test": 11
+      },
+      "on_original": {
+        "solo": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "common": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "persistent": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "later": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 1
+      }
+    },
+    "solo-distill-62503": {
+      "new": {
+        "solo": {
+          "fixed": 15,
+          "harmed": 28
+        },
+        "common": {
+          "fixed": 13,
+          "harmed": 26
+        },
+        "persistent": {
+          "fixed": 1,
+          "harmed": 3
+        },
+        "later": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "test": 8
+      },
+      "on_original": {
+        "solo": {
+          "fixed": 2,
+          "harmed": 0
+        },
+        "common": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "persistent": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "later": {
+          "fixed": 1,
+          "harmed": 0
+        },
+        "test": 3
+      }
+    }
+  },
+  "policies": {
+    "original": {
+      "solo": {
+        "fixed": 4,
+        "harmed": 0
+      },
+      "common": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "persistent": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "later": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "test": 7
+    },
+    "original_and_one": {
+      "solo": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "later": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "test": 4
+    },
+    "original_and_both": {
+      "solo": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "later": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 0
+    },
+    "majority_of_five": {
+      "solo": {
+        "fixed": 3,
+        "harmed": 1
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "later": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "test": 7
+    }
+  },
+  "method": "Repeat the fixed calibration-specific rule in two six-fold partitions on all solo passengers. Student and teacher feature views, unlabeled pool composition, sample weights, and four decisions match the original scheme. Later booking outcomes remain excluded from fitting. The new whole-booking partitions change early training support for local rows; test models vary the calibration split and model seed and continue to use the same early labeled training pool."
+}
