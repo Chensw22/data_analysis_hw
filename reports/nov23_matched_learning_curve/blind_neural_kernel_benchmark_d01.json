@@ -1,0 +1,279 @@
+{
+  "raw": {
+    "all": {
+      "rows": 8693,
+      "correct": [
+        6982,
+        6965,
+        6953,
+        6992,
+        6988
+      ],
+      "accuracy": [
+        0.8031749683653514,
+        0.8012193719084321,
+        0.7998389508800184,
+        0.8043253192223628,
+        0.8038651788795582
+      ],
+      "brier": [
+        0.12738904112987645,
+        0.13248236504424188,
+        0.13683049263548633,
+        0.1272598787162158,
+        0.1273138086834803
+      ]
+    },
+    "0": {
+      "rows": 2848,
+      "correct": [
+        2301,
+        2285,
+        2290,
+        2302,
+        2301
+      ],
+      "accuracy": [
+        0.807935393258427,
+        0.8023174157303371,
+        0.8040730337078652,
+        0.8082865168539326,
+        0.807935393258427
+      ],
+      "brier": [
+        0.1285251298064097,
+        0.13096655430873502,
+        0.13572058350912483,
+        0.128229414177655,
+        0.12833724807642777
+      ]
+    },
+    "1": {
+      "rows": 2964,
+      "correct": [
+        2368,
+        2370,
+        2355,
+        2371,
+        2374
+      ],
+      "accuracy": [
+        0.7989203778677463,
+        0.7995951417004049,
+        0.7945344129554656,
+        0.7999325236167342,
+        0.800944669365722
+      ],
+      "brier": [
+        0.12793936201439654,
+        0.13449829168325558,
+        0.13924493487061565,
+        0.12779922057540433,
+        0.1279176325714872
+      ]
+    },
+    "2": {
+      "rows": 2881,
+      "correct": [
+        2313,
+        2310,
+        2308,
+        2319,
+        2313
+      ],
+      "accuracy": [
+        0.8028462339465463,
+        0.8018049288441513,
+        0.8011107254425547,
+        0.8049288441513364,
+        0.8028462339465463
+      ],
+      "brier": [
+        0.12569979029596917,
+        0.1319068087848493,
+        0.13544368750079352,
+        0.12574656866247824,
+        0.12568087241302933
+      ]
+    }
+  },
+  "transfer": {
+    "blend": {
+      "all": {
+        "all": {
+          "fixed": 9,
+          "harmed": 26
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "test": 14
+      },
+      "five": {
+        "all": {
+          "fixed": 8,
+          "harmed": 25
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "test": 13
+      },
+      "shared": {
+        "all": {
+          "fixed": 1,
+          "harmed": 8
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 2
+      }
+    },
+    "additive": {
+      "all": {
+        "all": {
+          "fixed": 17,
+          "harmed": 33
+        },
+        "later": {
+          "fixed": 2,
+          "harmed": 3
+        },
+        "test": 23
+      },
+      "five": {
+        "all": {
+          "fixed": 16,
+          "harmed": 31
+        },
+        "later": {
+          "fixed": 2,
+          "harmed": 2
+        },
+        "test": 22
+      },
+      "shared": {
+        "all": {
+          "fixed": 2,
+          "harmed": 7
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "test": 3
+      }
+    },
+    "joint_specific": {
+      "all": {
+        "all": {
+          "fixed": 5,
+          "harmed": 12
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "test": 6
+      },
+      "five": {
+        "all": {
+          "fixed": 4,
+          "harmed": 12
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "test": 6
+      },
+      "shared": {
+        "all": {
+          "fixed": 1,
+          "harmed": 4
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 2
+      }
+    },
+    "both": {
+      "all": {
+        "all": {
+          "fixed": 4,
+          "harmed": 14
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 8
+      },
+      "five": {
+        "all": {
+          "fixed": 4,
+          "harmed": 13
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 7
+      },
+      "shared": {
+        "all": {
+          "fixed": 0,
+          "harmed": 4
+        },
+        "later": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 0
+      }
+    }
+  },
+  "weights": {
+    "0": {
+      "coefficients": [
+        0.05,
+        0.05
+      ],
+      "training": 5845,
+      "inner_calibration": 1155,
+      "heldout": 2848
+    },
+    "1": {
+      "coefficients": [
+        0.2,
+        0.1
+      ],
+      "training": 5729,
+      "inner_calibration": 1159,
+      "heldout": 2964
+    },
+    "2": {
+      "coefficients": [
+        0.25,
+        0.15000000000000002
+      ],
+      "training": 5812,
+      "inner_calibration": 1086,
+      "heldout": 2881
+    }
+  },
+  "columns": [
+    "boost",
+    "additive_kernel",
+    "joint_kernel",
+    "additive_blend",
+    "joint_blend"
+  ],
+  "method": "One fixed three-way booking partition, one prediction per passenger. Every supervised stage including the inner blend choice excludes the held-out booking fold. Compare two-layer ReLU neural tangent kernels over four feature views, trained using a Nystrom approximation with 384 label-blind anchors. Unlabelled booking aggregates use the full manifest. The methods and splits were frozen before running. This tests current algorithm generalization, not the history of previous study design, which reused these labels."
+}
