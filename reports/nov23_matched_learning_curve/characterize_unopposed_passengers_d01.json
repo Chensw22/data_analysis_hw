@@ -1,0 +1,195 @@
+{
+  "reference": 59194640,
+  "population": {
+    "errors": 630,
+    "correct": 5757,
+    "late_errors": 96,
+    "test": 3152
+  },
+  "spending_and_prediction": {
+    "zero": {
+      "False": {
+        "errors": 16,
+        "correct": 30,
+        "late_errors": 3,
+        "test": 24
+      },
+      "True": {
+        "errors": 251,
+        "correct": 2324,
+        "late_errors": 34,
+        "test": 1317
+      }
+    },
+    "retail_only": {
+      "False": {
+        "errors": 0,
+        "correct": 4,
+        "late_errors": 0,
+        "test": 1
+      },
+      "True": {
+        "errors": 11,
+        "correct": 75,
+        "late_errors": 3,
+        "test": 40
+      }
+    },
+    "personal_only": {
+      "False": {
+        "errors": 47,
+        "correct": 496,
+        "late_errors": 10,
+        "test": 259
+      },
+      "True": {
+        "errors": 0,
+        "correct": 1,
+        "late_errors": 0,
+        "test": 0
+      }
+    },
+    "both": {
+      "False": {
+        "errors": 260,
+        "correct": 2383,
+        "late_errors": 40,
+        "test": 1297
+      },
+      "True": {
+        "errors": 45,
+        "correct": 444,
+        "late_errors": 6,
+        "test": 214
+      }
+    }
+  },
+  "party_sizes": {
+    "solo": {
+      "errors": 411,
+      "correct": 3141,
+      "late_errors": 92,
+      "test": 1741
+    },
+    "pair": {
+      "errors": 91,
+      "correct": 1211,
+      "late_errors": 4,
+      "test": 683
+    },
+    "larger": {
+      "errors": 128,
+      "correct": 1405,
+      "late_errors": 0,
+      "test": 728
+    }
+  },
+  "exact_fields": {
+    "personal_and_bills": {
+      "fields": [
+        "HomePlanet",
+        "Destination",
+        "CryoSleep",
+        "VIP",
+        "Age",
+        "RoomService",
+        "FoodCourt",
+        "ShoppingMall",
+        "Spa",
+        "VRDeck",
+        "release_prediction"
+      ],
+      "optimistic_minimum_errors_for_identical_keys": 175,
+      "other_order_match": {
+        "fixed": 197,
+        "harmed": 1867
+      },
+      "other_order_opposite_outcome": {
+        "fixed": 185,
+        "harmed": 501
+      },
+      "repeated_majority_with_shrinkage": {
+        "fixed": 0,
+        "harmed": 1,
+        "late": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 1
+      }
+    },
+    "plus_deck_side": {
+      "fields": [
+        "HomePlanet",
+        "Destination",
+        "CryoSleep",
+        "VIP",
+        "Age",
+        "RoomService",
+        "FoodCourt",
+        "ShoppingMall",
+        "Spa",
+        "VRDeck",
+        "release_prediction",
+        "deck",
+        "side"
+      ],
+      "optimistic_minimum_errors_for_identical_keys": 121,
+      "other_order_match": {
+        "fixed": 157,
+        "harmed": 1405
+      },
+      "other_order_opposite_outcome": {
+        "fixed": 132,
+        "harmed": 301
+      },
+      "repeated_majority_with_shrinkage": {
+        "fixed": 0,
+        "harmed": 2,
+        "late": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 3
+      }
+    },
+    "plus_room_number_and_party_size": {
+      "fields": [
+        "HomePlanet",
+        "Destination",
+        "CryoSleep",
+        "VIP",
+        "Age",
+        "RoomService",
+        "FoodCourt",
+        "ShoppingMall",
+        "Spa",
+        "VRDeck",
+        "release_prediction",
+        "deck",
+        "side",
+        "room_number",
+        "party_size"
+      ],
+      "optimistic_minimum_errors_for_identical_keys": 0,
+      "other_order_match": {
+        "fixed": 0,
+        "harmed": 2
+      },
+      "other_order_opposite_outcome": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "repeated_majority_with_shrinkage": {
+        "fixed": 0,
+        "harmed": 0,
+        "late": {
+          "fixed": 0,
+          "harmed": 0
+        },
+        "test": 0
+      }
+    }
+  },
+  "method": "Analyze only passengers whom six scored files and all applicable old/new challengers agree on. Include all known correct controls. Exact keys preserve missingness and include the incumbent decision. The empirical error floor is specific to each key and this local population, not a competition limit. Descriptive opposite outcomes require another booking. For the replay use only other early bookings, one fractional vote per matching booking; require at least two and the lower 10th percentile of a Beta(1+errors,1+correct) distribution above 0.5."
+}
