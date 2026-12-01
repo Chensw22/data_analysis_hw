@@ -1,0 +1,241 @@
+{
+  "partitions": {
+    "d01-blocks-57881": {
+      "correct": [
+        6935,
+        6945,
+        6934
+      ],
+      "auxiliary_balanced_accuracy": [
+        0.19749182168973406,
+        0.4445909089541521,
+        0.2
+      ],
+      "actions": {
+        "joint": {
+          "all": {
+            "fixed": 305,
+            "harmed": 576
+          },
+          "later": {
+            "fixed": 39,
+            "harmed": 81
+          },
+          "unresolved": {
+            "fixed": 20,
+            "harmed": 63
+          },
+          "test": 447,
+          "test_unresolved": 41
+        },
+        "new": {
+          "all": {
+            "fixed": 48,
+            "harmed": 79
+          },
+          "later": {
+            "fixed": 6,
+            "harmed": 14
+          },
+          "unresolved": {
+            "fixed": 4,
+            "harmed": 17
+          },
+          "test": 55,
+          "test_unresolved": 12
+        },
+        "control_excluded": {
+          "all": {
+            "fixed": 36,
+            "harmed": 56
+          },
+          "later": {
+            "fixed": 5,
+            "harmed": 11
+          },
+          "unresolved": {
+            "fixed": 4,
+            "harmed": 14
+          },
+          "test": 41,
+          "test_unresolved": 10
+        }
+      }
+    },
+    "d01-blocks-27103": {
+      "correct": [
+        6971,
+        6968,
+        6966
+      ],
+      "auxiliary_balanced_accuracy": [
+        0.2066568345941906,
+        0.45431952507532963,
+        0.2
+      ],
+      "actions": {
+        "joint": {
+          "all": {
+            "fixed": 315,
+            "harmed": 561
+          },
+          "later": {
+            "fixed": 51,
+            "harmed": 69
+          },
+          "unresolved": {
+            "fixed": 30,
+            "harmed": 67
+          },
+          "test": 474,
+          "test_unresolved": 52
+        },
+        "new": {
+          "all": {
+            "fixed": 37,
+            "harmed": 71
+          },
+          "later": {
+            "fixed": 8,
+            "harmed": 7
+          },
+          "unresolved": {
+            "fixed": 8,
+            "harmed": 16
+          },
+          "test": 61,
+          "test_unresolved": 10
+        },
+        "control_excluded": {
+          "all": {
+            "fixed": 26,
+            "harmed": 52
+          },
+          "later": {
+            "fixed": 5,
+            "harmed": 5
+          },
+          "unresolved": {
+            "fixed": 5,
+            "harmed": 15
+          },
+          "test": 41,
+          "test_unresolved": 8
+        }
+      }
+    },
+    "contiguous": {
+      "correct": [
+        6716,
+        6704,
+        6729
+      ],
+      "auxiliary_balanced_accuracy": [
+        0.19881389115618667,
+        0.4450920644880988,
+        0.2
+      ],
+      "actions": {
+        "joint": {
+          "all": {
+            "fixed": 351,
+            "harmed": 853
+          },
+          "later": {
+            "fixed": 56,
+            "harmed": 121
+          },
+          "unresolved": {
+            "fixed": 41,
+            "harmed": 238
+          },
+          "test": 633,
+          "test_unresolved": 137
+        },
+        "new": {
+          "all": {
+            "fixed": 36,
+            "harmed": 81
+          },
+          "later": {
+            "fixed": 6,
+            "harmed": 15
+          },
+          "unresolved": {
+            "fixed": 8,
+            "harmed": 37
+          },
+          "test": 49,
+          "test_unresolved": 18
+        },
+        "control_excluded": {
+          "all": {
+            "fixed": 31,
+            "harmed": 70
+          },
+          "later": {
+            "fixed": 5,
+            "harmed": 14
+          },
+          "unresolved": {
+            "fixed": 7,
+            "harmed": 31
+          },
+          "test": 42,
+          "test_unresolved": 16
+        }
+      }
+    }
+  },
+  "repeated": {
+    "joint": {
+      "all": {
+        "fixed": 288,
+        "harmed": 557
+      },
+      "later": {
+        "fixed": 48,
+        "harmed": 72
+      },
+      "unresolved": {
+        "fixed": 16,
+        "harmed": 52
+      },
+      "test": 451,
+      "test_unresolved": 36
+    },
+    "new": {
+      "all": {
+        "fixed": 9,
+        "harmed": 20
+      },
+      "later": {
+        "fixed": 2,
+        "harmed": 2
+      },
+      "unresolved": {
+        "fixed": 2,
+        "harmed": 5
+      },
+      "test": 12,
+      "test_unresolved": 4
+    },
+    "control_excluded": {
+      "all": {
+        "fixed": 7,
+        "harmed": 11
+      },
+      "later": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "unresolved": {
+        "fixed": 2,
+        "harmed": 3
+      },
+      "test": 9,
+      "test_unresolved": 3
+    }
+  },
+  "method": "Use the same supervised MLP and paired optimization budget with a second head identifying which block was replaced by a different booking. Donors match sleep, any spend and solo status. Auxiliary samples use only bookings outside the outer evaluation fold, including their unlabelled members. Compare supervised only and shuffled auxiliary targets with identical inputs. A swap that leaves a block identical is treated as intact."
+}
