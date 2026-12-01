@@ -7,13 +7,27 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 from kaggle.api.kaggle_api_extended import KaggleApi
 import pandas as pd
+from requests.exceptions import ConnectionError, Timeout
 
 import kaggle_workflow as workflow
 
 ROOT = Path(__file__).resolve().parent
+
+
+def submission_limits():
+    api = KaggleApi()
+    api.authenticate()
+    for attempt in range(3):
+        try:
+            return json.loads(str(api.competition_get_submission_limits(workflow.COMPETITION)))
+        except (ConnectionError, Timeout):
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
 
 
 def submit(name, model_filename, notice):
@@ -32,6 +46,10 @@ def submit(name, model_filename, notice):
                 raise ValueError("Duplicate competition export: " + str(record))
         if stage.exists():
             raise FileExistsError(f"Previous release exists; reconcile its attempt before reuse: {stage}")
+        limits = submission_limits()
+        print(limits,flush=True)
+        if limits["numAllowedNow"] <= 0:
+            raise ValueError("Official submission allowance exhausted.")
         revision = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
         subprocess.run(["git","clone","--quiet","--shared","--no-checkout",str(ROOT),str(stage)],check=True)
         subprocess.run(["git","checkout","--quiet","--detach",revision],cwd=stage,check=True)
@@ -50,13 +68,6 @@ def submit(name, model_filename, notice):
         (stage/"artifacts").mkdir()
         (stage/"artifacts"/name).symlink_to(base, target_is_directory=True)
         (stage/"data/raw/test.csv").symlink_to(ROOT/"data/raw/test.csv")
-        api = KaggleApi()
-        api.authenticate()
-        limits = json.loads(str(api.competition_get_submission_limits(workflow.COMPETITION)))
-        print(limits,flush=True)
-        if limits["numAllowedNow"] <= 0:
-            shutil.rmtree(stage)
-            raise ValueError("Official submission allowance exhausted.")
         subprocess.Popen(["osascript",str(stage/"remind_online_first_submission.applescript"),notice],
                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         result = subprocess.run([sys.executable,str(stage/"kaggle_workflow.py"),"submit","--run",name,"--wait","120"],cwd=stage)
