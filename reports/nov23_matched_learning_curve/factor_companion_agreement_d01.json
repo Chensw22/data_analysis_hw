@@ -1,0 +1,179 @@
+{
+  "results": {
+    "peer-51083": {
+      "direct": {
+        "all": {
+          "fixed": 135,
+          "harmed": 259
+        },
+        "shared": {
+          "fixed": 111,
+          "harmed": 231
+        },
+        "unreached": {
+          "fixed": 5,
+          "harmed": 48
+        },
+        "late": {
+          "fixed": 0,
+          "harmed": 6
+        },
+        "test": 217
+      },
+      "factor_only": {
+        "all": {
+          "fixed": 32,
+          "harmed": 84
+        },
+        "shared": {
+          "fixed": 28,
+          "harmed": 81
+        },
+        "unreached": {
+          "fixed": 1,
+          "harmed": 38
+        },
+        "late": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "test": 54
+      },
+      "known_peer_oracle_shared": {
+        "fixed": 134,
+        "harmed": 240
+      },
+      "factor_vs_plain": {
+        "fixed": 84,
+        "harmed": 122
+      }
+    },
+    "peer-74093": {
+      "direct": {
+        "all": {
+          "fixed": 145,
+          "harmed": 253
+        },
+        "shared": {
+          "fixed": 120,
+          "harmed": 231
+        },
+        "unreached": {
+          "fixed": 8,
+          "harmed": 53
+        },
+        "late": {
+          "fixed": 0,
+          "harmed": 6
+        },
+        "test": 225
+      },
+      "factor_only": {
+        "all": {
+          "fixed": 35,
+          "harmed": 90
+        },
+        "shared": {
+          "fixed": 30,
+          "harmed": 88
+        },
+        "unreached": {
+          "fixed": 2,
+          "harmed": 41
+        },
+        "late": {
+          "fixed": 0,
+          "harmed": 1
+        },
+        "test": 65
+      },
+      "known_peer_oracle_shared": {
+        "fixed": 121,
+        "harmed": 257
+      },
+      "factor_vs_plain": {
+        "fixed": 93,
+        "harmed": 119
+      }
+    },
+    "contiguous": {
+      "direct": {
+        "all": {
+          "fixed": 147,
+          "harmed": 287
+        },
+        "shared": {
+          "fixed": 127,
+          "harmed": 265
+        },
+        "unreached": {
+          "fixed": 9,
+          "harmed": 74
+        },
+        "late": {
+          "fixed": 0,
+          "harmed": 7
+        },
+        "test": 250
+      },
+      "factor_only": {
+        "all": {
+          "fixed": 31,
+          "harmed": 112
+        },
+        "shared": {
+          "fixed": 28,
+          "harmed": 110
+        },
+        "unreached": {
+          "fixed": 2,
+          "harmed": 46
+        },
+        "late": {
+          "fixed": 0,
+          "harmed": 3
+        },
+        "test": 80
+      },
+      "known_peer_oracle_shared": {
+        "fixed": 133,
+        "harmed": 291
+      },
+      "factor_vs_plain": {
+        "fixed": 88,
+        "harmed": 139
+      }
+    },
+    "two_of_three_factor_only": {
+      "all": {
+        "fixed": 24,
+        "harmed": 79
+      },
+      "shared": {
+        "fixed": 21,
+        "harmed": 77
+      },
+      "unreached": {
+        "fixed": 0,
+        "harmed": 35
+      },
+      "late": {
+        "fixed": 0,
+        "harmed": 3
+      },
+      "test": 47
+    },
+    "cohort": {
+      "shared_multi": {
+        "errors": 504,
+        "correct": 3209
+      },
+      "unreached_multi": {
+        "errors": 241,
+        "correct": 2735
+      }
+    }
+  },
+  "reference": 59194640,
+  "method": "Average the two mutually exclusive paths to transport: both companions transported, or only the focal passenger transported. Train same-outcome, both-within-same, orientation-within-different, and matched direct classifiers leaving out whole bookings. The oracle additionally reveals each true peer outcome only to diagnose potential information on labeled rows."
+}
