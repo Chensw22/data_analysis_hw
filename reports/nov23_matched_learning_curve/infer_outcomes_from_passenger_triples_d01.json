@@ -1,0 +1,159 @@
+{
+  "reference": 59194640,
+  "results": {
+    "trio-74279": {
+      "direct": {
+        "all": {
+          "fixed": 109,
+          "harmed": 166
+        },
+        "shared": {
+          "fixed": 94,
+          "harmed": 157
+        },
+        "previously_unreached": {
+          "fixed": 13,
+          "harmed": 36
+        },
+        "test": 139
+      },
+      "count_specific": {
+        "all": {
+          "fixed": 42,
+          "harmed": 80
+        },
+        "shared": {
+          "fixed": 39,
+          "harmed": 79
+        },
+        "previously_unreached": {
+          "fixed": 9,
+          "harmed": 28
+        },
+        "test": 49
+      },
+      "correct_known": [
+        1759,
+        1742,
+        2007
+      ],
+      "oracle_count_shared": {
+        "fixed": 239,
+        "harmed": 54
+      }
+    },
+    "trio-61927": {
+      "direct": {
+        "all": {
+          "fixed": 98,
+          "harmed": 169
+        },
+        "shared": {
+          "fixed": 86,
+          "harmed": 159
+        },
+        "previously_unreached": {
+          "fixed": 3,
+          "harmed": 37
+        },
+        "test": 139
+      },
+      "count_specific": {
+        "all": {
+          "fixed": 41,
+          "harmed": 77
+        },
+        "shared": {
+          "fixed": 37,
+          "harmed": 77
+        },
+        "previously_unreached": {
+          "fixed": 1,
+          "harmed": 25
+        },
+        "test": 65
+      },
+      "correct_known": [
+        1740,
+        1728,
+        2009
+      ],
+      "oracle_count_shared": {
+        "fixed": 240,
+        "harmed": 56
+      }
+    },
+    "contiguous": {
+      "direct": {
+        "all": {
+          "fixed": 104,
+          "harmed": 185
+        },
+        "shared": {
+          "fixed": 87,
+          "harmed": 174
+        },
+        "previously_unreached": {
+          "fixed": 9,
+          "harmed": 55
+        },
+        "test": 147
+      },
+      "count_specific": {
+        "all": {
+          "fixed": 34,
+          "harmed": 69
+        },
+        "shared": {
+          "fixed": 29,
+          "harmed": 68
+        },
+        "previously_unreached": {
+          "fixed": 5,
+          "harmed": 28
+        },
+        "test": 46
+      },
+      "correct_known": [
+        1742,
+        1718,
+        2014
+      ],
+      "oracle_count_shared": {
+        "fixed": 243,
+        "harmed": 53
+      }
+    },
+    "repeated_count_specific": {
+      "all": {
+        "fixed": 30,
+        "harmed": 59
+      },
+      "shared": {
+        "fixed": 27,
+        "harmed": 59
+      },
+      "previously_unreached": {
+        "fixed": 3,
+        "harmed": 20
+      },
+      "test": 45
+    },
+    "eligible": {
+      "all": {
+        "fixed": 346,
+        "harmed": 1799
+      },
+      "shared": {
+        "fixed": 318,
+        "harmed": 1779
+      },
+      "previously_unreached": {
+        "fixed": 142,
+        "harmed": 1477
+      },
+      "test": 1029
+    }
+  },
+  "method": "Each size-3+ booking supplies all unordered triples. Predict the number transported (0..3) from symmetric triple features, then predict which unique traveler moved or stayed conditional on counts 1 or 2. Marginalize the count and average across all triples containing the focal passenger. Weights give every passenger equal total weight across triples. Native supervised control sees the same raw fields; oracle count is a labeled-only retrospective diagnostic."
+}
