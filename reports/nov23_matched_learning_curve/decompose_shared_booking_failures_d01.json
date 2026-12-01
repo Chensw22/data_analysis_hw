@@ -1,0 +1,242 @@
+{
+  "reference": 59199611,
+  "scopes": {
+    "known": {
+      "errors": 1384,
+      "error_count_by_party_size": [
+        841,
+        200,
+        146,
+        47,
+        39,
+        31,
+        50,
+        30
+      ],
+      "solo": 841,
+      "multi_known": 496,
+      "multi_partially_known": 47,
+      "multi_correct_count": 46,
+      "multi_wrong_count": 450,
+      "multi_all_members_wrong": 41,
+      "multi_single_member_wrong": 296,
+      "multi_multiple_wrong_one_direction": 102,
+      "multi_opposite_direction_errors": 98,
+      "oracle_fixed_count_maximum": 80,
+      "oracle_requires_count_change_at_least": 416,
+      "clustering": {
+        "columns": [
+          "bookings_with_multiple_errors",
+          "same_booking_error_pairs",
+          "errors_with_error_peer"
+        ],
+        "observed": [
+          81,
+          172,
+          200
+        ],
+        "conditional_null_mean": [
+          82.10025062656642,
+          151.16040100250626,
+          193.2982456140351
+        ],
+        "conditional_null_interval": [
+          [
+            72.0,
+            130.95,
+            175.95
+          ],
+          [
+            92.0,
+            174.0,
+            213.05
+          ]
+        ],
+        "upper_tail": [
+          0.59,
+          0.0525,
+          0.27
+        ],
+        "shuffleable_rows": 3555
+      }
+    },
+    "common": {
+      "errors": 1281,
+      "error_count_by_party_size": [
+        782,
+        184,
+        136,
+        45,
+        34,
+        28,
+        45,
+        27
+      ],
+      "solo": 782,
+      "multi_known": 455,
+      "multi_partially_known": 44,
+      "multi_correct_count": 44,
+      "multi_wrong_count": 411,
+      "multi_all_members_wrong": 40,
+      "multi_single_member_wrong": 272,
+      "multi_multiple_wrong_one_direction": 94,
+      "multi_opposite_direction_errors": 89,
+      "oracle_fixed_count_maximum": 75,
+      "oracle_requires_count_change_at_least": 380,
+      "clustering": {
+        "columns": [
+          "bookings_with_multiple_errors",
+          "same_booking_error_pairs",
+          "errors_with_error_peer"
+        ],
+        "observed": [
+          73,
+          142,
+          175
+        ],
+        "conditional_null_mean": [
+          72.11027568922306,
+          122.19799498746868,
+          166.16040100250626
+        ],
+        "conditional_null_interval": [
+          [
+            62.0,
+            105.0,
+            148.0
+          ],
+          [
+            82.0,
+            142.0,
+            185.0
+          ]
+        ],
+        "upper_tail": [
+          0.4625,
+          0.035,
+          0.1975
+        ],
+        "shuffleable_rows": 3478
+      }
+    },
+    "persistent": {
+      "errors": 623,
+      "error_count_by_party_size": [
+        406,
+        90,
+        56,
+        22,
+        15,
+        8,
+        14,
+        12
+      ],
+      "solo": 406,
+      "multi_known": 201,
+      "multi_partially_known": 16,
+      "multi_correct_count": 17,
+      "multi_wrong_count": 184,
+      "multi_all_members_wrong": 23,
+      "multi_single_member_wrong": 129,
+      "multi_multiple_wrong_one_direction": 41,
+      "multi_opposite_direction_errors": 31,
+      "oracle_fixed_count_maximum": 27,
+      "oracle_requires_count_change_at_least": 174,
+      "clustering": {
+        "columns": [
+          "bookings_with_multiple_errors",
+          "same_booking_error_pairs",
+          "errors_with_error_peer"
+        ],
+        "observed": [
+          22,
+          26,
+          46
+        ],
+        "conditional_null_mean": [
+          15.734335839598998,
+          20.729323308270676,
+          33.83709273182957
+        ],
+        "conditional_null_interval": [
+          [
+            10.950000000000001,
+            13.0,
+            22.950000000000003
+          ],
+          [
+            23.0,
+            28.05000000000001,
+            47.0
+          ]
+        ],
+        "upper_tail": [
+          0.04,
+          0.125,
+          0.0425
+        ],
+        "shuffleable_rows": 2694
+      }
+    },
+    "later": {
+      "errors": 193,
+      "error_count_by_party_size": [
+        189,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solo": 189,
+      "multi_known": 4,
+      "multi_partially_known": 0,
+      "multi_correct_count": 0,
+      "multi_wrong_count": 4,
+      "multi_all_members_wrong": 0,
+      "multi_single_member_wrong": 4,
+      "multi_multiple_wrong_one_direction": 0,
+      "multi_opposite_direction_errors": 0,
+      "oracle_fixed_count_maximum": 0,
+      "oracle_requires_count_change_at_least": 4,
+      "clustering": {
+        "columns": [
+          "bookings_with_multiple_errors",
+          "same_booking_error_pairs",
+          "errors_with_error_peer"
+        ],
+        "observed": [
+          0,
+          0,
+          0
+        ],
+        "conditional_null_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "conditional_null_interval": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "upper_tail": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shuffleable_rows": 36
+      }
+    }
+  },
+  "method": "Count failures in complete locally comparable bookings, across all passenger sizes. Compare the number of bookings and pairs with same-booking errors to a conditional permutation baseline which preserves booking-size band, region of observed spending, charge missingness, cryosleep, parent decision and confidence bin. The oracle measures fixed-count reallocation headroom under exact knowledge of the outcomes."
+}
