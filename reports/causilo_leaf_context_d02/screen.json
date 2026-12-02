@@ -1,0 +1,326 @@
+{
+  "reference": "59254610",
+  "settings": {
+    "trees": 160,
+    "depth": 4,
+    "learning_rate": 0.05,
+    "seed": 441,
+    "k": 6,
+    "support_rows": 2048,
+    "fields": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "Age",
+      "VIP",
+      "RoomService",
+      "FoodCourt",
+      "ShoppingMall",
+      "Spa",
+      "VRDeck",
+      "Deck",
+      "CabinNumber",
+      "Side",
+      "BookingSize",
+      "TotalPaid"
+    ],
+    "device": "mps",
+    "half_delta_weight": 0.5
+  },
+  "fingerprint": "58dcea802c9b3ea2d40c75a2760cdd7177044d64d05100da8c37beee7f010e23",
+  "stage": "screen",
+  "folds": {
+    "4": {
+      "leaf_vs_raw": {
+        "rows": 1033,
+        "fixed": 60,
+        "damaged": 37,
+        "net": 23,
+        "correct_before": 818,
+        "correct_after": 841
+      },
+      "leaf_vs_unsupervised": {
+        "rows": 1033,
+        "fixed": 17,
+        "damaged": 20,
+        "net": -3,
+        "correct_before": 844,
+        "correct_after": 841
+      },
+      "unsupervised_vs_raw": {
+        "rows": 1033,
+        "fixed": 59,
+        "damaged": 33,
+        "net": 26,
+        "correct_before": 818,
+        "correct_after": 844
+      },
+      "leaf_half_vs_champion": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 2,
+        "net": 1,
+        "correct_before": 844,
+        "correct_after": 845
+      },
+      "existing_unsupervised_half_vs_champion": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 2,
+        "net": 1,
+        "correct_before": 844,
+        "correct_after": 845
+      },
+      "leaf_half_vs_unsupervised_half": {
+        "rows": 1033,
+        "fixed": 1,
+        "damaged": 1,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "leaf_minus_unsupervised_half_vs_champion": {
+        "rows": 1033,
+        "fixed": 0,
+        "damaged": 1,
+        "net": -1,
+        "correct_before": 844,
+        "correct_after": 843
+      }
+    },
+    "0": {
+      "leaf_vs_raw": {
+        "rows": 1844,
+        "fixed": 81,
+        "damaged": 62,
+        "net": 19,
+        "correct_before": 1512,
+        "correct_after": 1531
+      },
+      "leaf_vs_unsupervised": {
+        "rows": 1844,
+        "fixed": 37,
+        "damaged": 48,
+        "net": -11,
+        "correct_before": 1542,
+        "correct_after": 1531
+      },
+      "unsupervised_vs_raw": {
+        "rows": 1844,
+        "fixed": 82,
+        "damaged": 52,
+        "net": 30,
+        "correct_before": 1512,
+        "correct_after": 1542
+      },
+      "leaf_half_vs_champion": {
+        "rows": 1844,
+        "fixed": 6,
+        "damaged": 5,
+        "net": 1,
+        "correct_before": 1540,
+        "correct_after": 1541
+      },
+      "existing_unsupervised_half_vs_champion": {
+        "rows": 1844,
+        "fixed": 9,
+        "damaged": 8,
+        "net": 1,
+        "correct_before": 1540,
+        "correct_after": 1541
+      },
+      "leaf_half_vs_unsupervised_half": {
+        "rows": 1844,
+        "fixed": 4,
+        "damaged": 4,
+        "net": 0,
+        "correct_before": 1541,
+        "correct_after": 1541
+      },
+      "leaf_minus_unsupervised_half_vs_champion": {
+        "rows": 1844,
+        "fixed": 2,
+        "damaged": 7,
+        "net": -5,
+        "correct_before": 1540,
+        "correct_after": 1535
+      }
+    }
+  },
+  "cohorts": {
+    "known": {
+      "leaf_vs_raw": {
+        "rows": 2877,
+        "fixed": 141,
+        "damaged": 99,
+        "net": 42,
+        "correct_before": 2330,
+        "correct_after": 2372
+      },
+      "leaf_vs_unsupervised": {
+        "rows": 2877,
+        "fixed": 54,
+        "damaged": 68,
+        "net": -14,
+        "correct_before": 2386,
+        "correct_after": 2372
+      },
+      "unsupervised_vs_raw": {
+        "rows": 2877,
+        "fixed": 141,
+        "damaged": 85,
+        "net": 56,
+        "correct_before": 2330,
+        "correct_after": 2386
+      },
+      "leaf_half_vs_champion": {
+        "rows": 2877,
+        "fixed": 9,
+        "damaged": 7,
+        "net": 2,
+        "correct_before": 2384,
+        "correct_after": 2386
+      },
+      "existing_unsupervised_half_vs_champion": {
+        "rows": 2877,
+        "fixed": 12,
+        "damaged": 10,
+        "net": 2,
+        "correct_before": 2384,
+        "correct_after": 2386
+      },
+      "leaf_half_vs_unsupervised_half": {
+        "rows": 2877,
+        "fixed": 5,
+        "damaged": 5,
+        "net": 0,
+        "correct_before": 2386,
+        "correct_after": 2386
+      },
+      "leaf_minus_unsupervised_half_vs_champion": {
+        "rows": 2877,
+        "fixed": 2,
+        "damaged": 8,
+        "net": -6,
+        "correct_before": 2384,
+        "correct_after": 2378
+      }
+    },
+    "earlier": {
+      "leaf_vs_raw": {
+        "rows": 1844,
+        "fixed": 81,
+        "damaged": 62,
+        "net": 19,
+        "correct_before": 1512,
+        "correct_after": 1531
+      },
+      "leaf_vs_unsupervised": {
+        "rows": 1844,
+        "fixed": 37,
+        "damaged": 48,
+        "net": -11,
+        "correct_before": 1542,
+        "correct_after": 1531
+      },
+      "unsupervised_vs_raw": {
+        "rows": 1844,
+        "fixed": 82,
+        "damaged": 52,
+        "net": 30,
+        "correct_before": 1512,
+        "correct_after": 1542
+      },
+      "leaf_half_vs_champion": {
+        "rows": 1844,
+        "fixed": 6,
+        "damaged": 5,
+        "net": 1,
+        "correct_before": 1540,
+        "correct_after": 1541
+      },
+      "existing_unsupervised_half_vs_champion": {
+        "rows": 1844,
+        "fixed": 9,
+        "damaged": 8,
+        "net": 1,
+        "correct_before": 1540,
+        "correct_after": 1541
+      },
+      "leaf_half_vs_unsupervised_half": {
+        "rows": 1844,
+        "fixed": 4,
+        "damaged": 4,
+        "net": 0,
+        "correct_before": 1541,
+        "correct_after": 1541
+      },
+      "leaf_minus_unsupervised_half_vs_champion": {
+        "rows": 1844,
+        "fixed": 2,
+        "damaged": 7,
+        "net": -5,
+        "correct_before": 1540,
+        "correct_after": 1535
+      }
+    },
+    "later": {
+      "leaf_vs_raw": {
+        "rows": 1033,
+        "fixed": 60,
+        "damaged": 37,
+        "net": 23,
+        "correct_before": 818,
+        "correct_after": 841
+      },
+      "leaf_vs_unsupervised": {
+        "rows": 1033,
+        "fixed": 17,
+        "damaged": 20,
+        "net": -3,
+        "correct_before": 844,
+        "correct_after": 841
+      },
+      "unsupervised_vs_raw": {
+        "rows": 1033,
+        "fixed": 59,
+        "damaged": 33,
+        "net": 26,
+        "correct_before": 818,
+        "correct_after": 844
+      },
+      "leaf_half_vs_champion": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 2,
+        "net": 1,
+        "correct_before": 844,
+        "correct_after": 845
+      },
+      "existing_unsupervised_half_vs_champion": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 2,
+        "net": 1,
+        "correct_before": 844,
+        "correct_after": 845
+      },
+      "leaf_half_vs_unsupervised_half": {
+        "rows": 1033,
+        "fixed": 1,
+        "damaged": 1,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "leaf_minus_unsupervised_half_vs_champion": {
+        "rows": 1033,
+        "fixed": 0,
+        "damaged": 1,
+        "net": -1,
+        "correct_before": 844,
+        "correct_after": 843
+      }
+    }
+  }
+}
