@@ -1,0 +1,80 @@
+{
+  "reference": 59258194,
+  "design": "All three inputs contain the same log1p charge values and explicit missing indicators. The structured orthonormal coordinates compare retail/dining vs personal services, then services within each branch. The placebo rotates the four contrasts while keeping the same total log component. Training rows, model, seed, original total charge, and all other fields are matched.",
+  "results": {
+    "4": {
+      "baseline": {
+        "rows": 1033,
+        "correct": 845,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3854528751626148
+      },
+      "balance_vs_components": {
+        "rows": 1033,
+        "correct": 811,
+        "fixed": 24,
+        "harmed": 28,
+        "log_loss": 0.41806691884994507
+      },
+      "half_vs_components": {
+        "rows": 1033,
+        "correct": 846,
+        "fixed": 4,
+        "harmed": 3,
+        "log_loss": 0.3889467278448722
+      },
+      "balance_vs_random_balances": {
+        "rows": 1033,
+        "correct": 811,
+        "fixed": 21,
+        "harmed": 22,
+        "log_loss": 0.41806691884994507
+      },
+      "half_vs_random_balances": {
+        "rows": 1033,
+        "correct": 846,
+        "fixed": 3,
+        "harmed": 2,
+        "log_loss": 0.3836894603722835
+      }
+    },
+    "0": {
+      "baseline": {
+        "rows": 1844,
+        "correct": 1541,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3514564546640444
+      },
+      "balance_vs_components": {
+        "rows": 1844,
+        "correct": 1511,
+        "fixed": 31,
+        "harmed": 32,
+        "log_loss": 0.3751298189163208
+      },
+      "half_vs_components": {
+        "rows": 1844,
+        "correct": 1542,
+        "fixed": 7,
+        "harmed": 6,
+        "log_loss": 0.3543616984842785
+      },
+      "balance_vs_random_balances": {
+        "rows": 1844,
+        "correct": 1511,
+        "fixed": 23,
+        "harmed": 24,
+        "log_loss": 0.3751298189163208
+      },
+      "half_vs_random_balances": {
+        "rows": 1844,
+        "correct": 1538,
+        "fixed": 4,
+        "harmed": 7,
+        "log_loss": 0.3525181890766045
+      }
+    }
+  }
+}

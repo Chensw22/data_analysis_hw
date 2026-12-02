@@ -1,0 +1,96 @@
+{
+  "reference": 59258194,
+  "design": "Use a Causilo light classifier on 2048 matched context rows. Split each true outcome into three KMeans subtypes using only the context rows and unlabelled fields; at prediction sum native probabilities within each outcome. Controls use ordinary binary labels or matched random subclass assignment within each outcome. Folds leave entire bookings out.",
+  "results": {
+    "4": {
+      "context_subclass_counts": [
+        324,
+        477,
+        192,
+        402,
+        304,
+        349
+      ],
+      "binary": {
+        "rows": 1033,
+        "correct": 818,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.4080929160118103
+      },
+      "clusters_vs_binary": {
+        "rows": 1033,
+        "correct": 816,
+        "fixed": 38,
+        "harmed": 40,
+        "log_loss": 0.42434796690940857
+      },
+      "clusters_vs_shuffle": {
+        "rows": 1033,
+        "correct": 816,
+        "fixed": 39,
+        "harmed": 41,
+        "log_loss": 0.42434796690940857
+      },
+      "half_vs_binary": {
+        "rows": 1033,
+        "correct": 845,
+        "fixed": 4,
+        "harmed": 4,
+        "log_loss": 0.39308922799086793
+      },
+      "half_vs_shuffle": {
+        "rows": 1033,
+        "correct": 846,
+        "fixed": 3,
+        "harmed": 2,
+        "log_loss": 0.3884626329151117
+      }
+    },
+    "0": {
+      "context_subclass_counts": [
+        542,
+        312,
+        175,
+        343,
+        311,
+        365
+      ],
+      "binary": {
+        "rows": 1844,
+        "correct": 1512,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3692772686481476
+      },
+      "clusters_vs_binary": {
+        "rows": 1844,
+        "correct": 1488,
+        "fixed": 31,
+        "harmed": 55,
+        "log_loss": 0.3813765048980713
+      },
+      "clusters_vs_shuffle": {
+        "rows": 1844,
+        "correct": 1488,
+        "fixed": 32,
+        "harmed": 63,
+        "log_loss": 0.3813765048980713
+      },
+      "half_vs_binary": {
+        "rows": 1844,
+        "correct": 1538,
+        "fixed": 9,
+        "harmed": 12,
+        "log_loss": 0.36162658248411367
+      },
+      "half_vs_shuffle": {
+        "rows": 1844,
+        "correct": 1539,
+        "fixed": 7,
+        "harmed": 9,
+        "log_loss": 0.36013237897332984
+      }
+    }
+  }
+}

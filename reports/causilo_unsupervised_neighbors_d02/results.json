@@ -1,0 +1,195 @@
+{
+  "reference": 59258194,
+  "folds": {
+    "4": {
+      "trace": {
+        "fold": 4,
+        "pca_explained": 0.8638588190078735,
+        "label_bit_flips": 252,
+        "label_invariance_rows": 47,
+        "max_difference_after_changed_labels": 0.0,
+        "encoder_reference_rows": 512,
+        "clusters": [
+          354,
+          228,
+          96,
+          91,
+          21,
+          243
+        ]
+      },
+      "retrieval": {
+        "rows": 1033,
+        "old_correct": 844,
+        "new_correct": 840,
+        "fixed": 22,
+        "harmed": 26,
+        "net": -4,
+        "log_loss": 0.3655675772375213
+      },
+      "champion": {
+        "rows": 1033,
+        "old_correct": 845,
+        "new_correct": 844,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "log_loss": 0.38786948562881207
+      }
+    },
+    "0": {
+      "trace": {
+        "fold": 0,
+        "pca_explained": 0.8648989796638489,
+        "label_bit_flips": 262,
+        "label_invariance_rows": 47,
+        "max_difference_after_changed_labels": 0.0,
+        "encoder_reference_rows": 512,
+        "clusters": [
+          278,
+          442,
+          313,
+          234,
+          366,
+          211
+        ]
+      },
+      "retrieval": {
+        "rows": 1844,
+        "old_correct": 1542,
+        "new_correct": 1536,
+        "fixed": 30,
+        "harmed": 36,
+        "net": -6,
+        "log_loss": 0.3328447616934624
+      },
+      "champion": {
+        "rows": 1844,
+        "old_correct": 1541,
+        "new_correct": 1543,
+        "fixed": 4,
+        "harmed": 2,
+        "net": 2,
+        "log_loss": 0.35170637517621045
+      }
+    },
+    "1": {
+      "trace": {
+        "fold": 1,
+        "pca_explained": 0.8774609565734863,
+        "label_bit_flips": 266,
+        "label_invariance_rows": 47,
+        "max_difference_after_changed_labels": 0.0,
+        "encoder_reference_rows": 512,
+        "clusters": [
+          471,
+          261,
+          295,
+          317,
+          322,
+          211
+        ]
+      },
+      "retrieval": {
+        "rows": 1877,
+        "old_correct": 1597,
+        "new_correct": 1596,
+        "fixed": 30,
+        "harmed": 31,
+        "net": -1,
+        "log_loss": 0.3238807735435129
+      },
+      "champion": {
+        "rows": 1877,
+        "old_correct": 1620,
+        "new_correct": 1618,
+        "fixed": 2,
+        "harmed": 4,
+        "net": -2,
+        "log_loss": 0.33163553325479117
+      }
+    },
+    "2": {
+      "trace": {
+        "fold": 2,
+        "pca_explained": 0.8500019311904907,
+        "label_bit_flips": 262,
+        "label_invariance_rows": 47,
+        "max_difference_after_changed_labels": 0.0,
+        "encoder_reference_rows": 512,
+        "clusters": [
+          250,
+          401,
+          435,
+          289,
+          227,
+          307
+        ]
+      },
+      "retrieval": {
+        "rows": 1909,
+        "old_correct": 1593,
+        "new_correct": 1594,
+        "fixed": 30,
+        "harmed": 29,
+        "net": 1,
+        "log_loss": 0.33713731587432594
+      },
+      "champion": {
+        "rows": 1909,
+        "old_correct": 1610,
+        "new_correct": 1607,
+        "fixed": 3,
+        "harmed": 6,
+        "net": -3,
+        "log_loss": 0.3518149605035467
+      }
+    },
+    "3": {
+      "trace": {
+        "fold": 3,
+        "pca_explained": 0.8575466871261597,
+        "label_bit_flips": 260,
+        "label_invariance_rows": 47,
+        "max_difference_after_changed_labels": 0.0,
+        "encoder_reference_rows": 512,
+        "clusters": [
+          377,
+          289,
+          420,
+          277,
+          281,
+          225
+        ]
+      },
+      "retrieval": {
+        "rows": 1869,
+        "old_correct": 1560,
+        "new_correct": 1571,
+        "fixed": 43,
+        "harmed": 32,
+        "net": 11,
+        "log_loss": 0.33086611075579136
+      },
+      "champion": {
+        "rows": 1869,
+        "old_correct": 1562,
+        "new_correct": 1561,
+        "fixed": 4,
+        "harmed": 5,
+        "net": -1,
+        "log_loss": 0.34582976721774544
+      }
+    }
+  },
+  "method": "Replace the raw-field six-center retrieval logits by a half-step towards row-embedding retrieval. The geometry encoder has both target injection steps removed; only dummy class IDs enter it. PCA and six centers are fitted on the fold's training rows. Predictions use Causilo Light, actual labels, original 15 columns and 2048 nearest training rows.",
+  "all": {
+    "rows": 8532,
+    "old_correct": 7178,
+    "new_correct": 7173,
+    "fixed": 14,
+    "harmed": 19,
+    "net": -5,
+    "log_loss": 0.35040626171237393
+  }
+}

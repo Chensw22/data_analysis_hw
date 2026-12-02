@@ -1,0 +1,82 @@
+{
+  "reference": 59258194,
+  "design": "Same fixed 2,048 eligible support passengers, integer frequency counts. A training passenger gets a second demonstration if the mean of two inner out-of-booking tree probabilities misclassifies them. The control permutes the frequency within outcome and payment status. Labels in the outer query never define weights.",
+  "results": {
+    "4": {
+      "extra_demonstrations": 401,
+      "uniform": {
+        "rows": 1033,
+        "correct": 818,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.4080929160118103
+      },
+      "hard_vs_uniform": {
+        "rows": 1033,
+        "correct": 818,
+        "fixed": 40,
+        "harmed": 40,
+        "log_loss": 0.44593119621276855
+      },
+      "hard_vs_matched": {
+        "rows": 1033,
+        "correct": 818,
+        "fixed": 33,
+        "harmed": 30,
+        "log_loss": 0.44593119621276855
+      },
+      "half_raw": {
+        "rows": 1033,
+        "correct": 843,
+        "fixed": 3,
+        "harmed": 5,
+        "log_loss": 0.40328739900427474
+      },
+      "half_controlled": {
+        "rows": 1033,
+        "correct": 844,
+        "fixed": 2,
+        "harmed": 3,
+        "log_loss": 0.3973623964753994
+      }
+    },
+    "0": {
+      "extra_demonstrations": 391,
+      "uniform": {
+        "rows": 1844,
+        "correct": 1512,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3692772686481476
+      },
+      "hard_vs_uniform": {
+        "rows": 1844,
+        "correct": 1513,
+        "fixed": 74,
+        "harmed": 73,
+        "log_loss": 0.377462774515152
+      },
+      "hard_vs_matched": {
+        "rows": 1844,
+        "correct": 1513,
+        "fixed": 53,
+        "harmed": 49,
+        "log_loss": 0.377462774515152
+      },
+      "half_raw": {
+        "rows": 1844,
+        "correct": 1551,
+        "fixed": 16,
+        "harmed": 6,
+        "log_loss": 0.35302108554726747
+      },
+      "half_controlled": {
+        "rows": 1844,
+        "correct": 1544,
+        "fixed": 10,
+        "harmed": 7,
+        "log_loss": 0.3499980513529407
+      }
+    }
+  }
+}
