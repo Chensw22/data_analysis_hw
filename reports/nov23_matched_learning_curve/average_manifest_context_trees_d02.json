@@ -1,0 +1,2031 @@
+{
+  "reference": 59199611,
+  "paper": "https://doi.org/10.1109/18.382012",
+  "modes": [
+    "deepest",
+    "fixed_backoff",
+    "bayesian",
+    "clean_tree",
+    "blend_deepest",
+    "blend_fixed_backoff",
+    "blend_bayesian"
+  ],
+  "base_correct": 7148,
+  "cohort_rows": {
+    "all": 8532,
+    "late": 1033,
+    "common": 8319,
+    "persistent": 6373,
+    "uncovered": 5866,
+    "late_uncovered": 678,
+    "uncovered_g_sleep": 601,
+    "uncovered_f_mixed": 1001
+  },
+  "cohort_errors": {
+    "all": 1384,
+    "late": 193,
+    "common": 1281,
+    "persistent": 623,
+    "uncovered": 482,
+    "late_uncovered": 68,
+    "uncovered_g_sleep": 135,
+    "uncovered_f_mixed": 116
+  },
+  "splits": {
+    "reserved-raw-80971": {
+      "correct": {
+        "deepest": 6876,
+        "fixed_backoff": 6761,
+        "bayesian": 6824,
+        "clean_tree": 6975,
+        "blend_deepest": 6964,
+        "blend_fixed_backoff": 6967,
+        "blend_bayesian": 6948
+      },
+      "late_correct": {
+        "deepest": 809,
+        "fixed_backoff": 781,
+        "bayesian": 799,
+        "clean_tree": 822,
+        "blend_deepest": 824,
+        "blend_fixed_backoff": 819,
+        "blend_bayesian": 814
+      },
+      "log_loss": {
+        "deepest": 0.432524426660464,
+        "fixed_backoff": 0.5313642073802933,
+        "bayesian": 0.41030273745253315,
+        "clean_tree": 0.38053099867899026,
+        "blend_deepest": 0.3997686438217061,
+        "blend_fixed_backoff": 0.43856600944578306,
+        "blend_bayesian": 0.38618638310291936
+      },
+      "late_log_loss": {
+        "deepest": 0.466808490743583,
+        "fixed_backoff": 0.5519704245205589,
+        "bayesian": 0.4485781896922143,
+        "clean_tree": 0.4126736974415025,
+        "blend_deepest": 0.43360248409886537,
+        "blend_fixed_backoff": 0.4673907056770308,
+        "blend_bayesian": 0.42138623714259527
+      },
+      "moves": {
+        "deepest": {
+          "all": {
+            "fixed": 307,
+            "harmed": 579
+          },
+          "late": {
+            "fixed": 46,
+            "harmed": 77
+          },
+          "common": {
+            "fixed": 251,
+            "harmed": 512
+          },
+          "persistent": {
+            "fixed": 17,
+            "harmed": 51
+          },
+          "uncovered": {
+            "fixed": 11,
+            "harmed": 30
+          },
+          "late_uncovered": {
+            "fixed": 3,
+            "harmed": 7
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 454
+        },
+        "fixed_backoff": {
+          "all": {
+            "fixed": 332,
+            "harmed": 719
+          },
+          "late": {
+            "fixed": 46,
+            "harmed": 105
+          },
+          "common": {
+            "fixed": 277,
+            "harmed": 653
+          },
+          "persistent": {
+            "fixed": 21,
+            "harmed": 118
+          },
+          "uncovered": {
+            "fixed": 12,
+            "harmed": 85
+          },
+          "late_uncovered": {
+            "fixed": 2,
+            "harmed": 18
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 522
+        },
+        "bayesian": {
+          "all": {
+            "fixed": 338,
+            "harmed": 662
+          },
+          "late": {
+            "fixed": 43,
+            "harmed": 84
+          },
+          "common": {
+            "fixed": 289,
+            "harmed": 595
+          },
+          "persistent": {
+            "fixed": 40,
+            "harmed": 108
+          },
+          "uncovered": {
+            "fixed": 24,
+            "harmed": 74
+          },
+          "late_uncovered": {
+            "fixed": 4,
+            "harmed": 13
+          },
+          "uncovered_g_sleep": {
+            "fixed": 7,
+            "harmed": 5
+          },
+          "uncovered_f_mixed": {
+            "fixed": 1,
+            "harmed": 12
+          },
+          "test": 459
+        },
+        "clean_tree": {
+          "all": {
+            "fixed": 256,
+            "harmed": 429
+          },
+          "late": {
+            "fixed": 32,
+            "harmed": 50
+          },
+          "common": {
+            "fixed": 199,
+            "harmed": 360
+          },
+          "persistent": {
+            "fixed": 6,
+            "harmed": 7
+          },
+          "uncovered": {
+            "fixed": 3,
+            "harmed": 0
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_g_sleep": {
+            "fixed": 2,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 350
+        },
+        "blend_deepest": {
+          "all": {
+            "fixed": 269,
+            "harmed": 453
+          },
+          "late": {
+            "fixed": 40,
+            "harmed": 56
+          },
+          "common": {
+            "fixed": 205,
+            "harmed": 382
+          },
+          "persistent": {
+            "fixed": 3,
+            "harmed": 3
+          },
+          "uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 362
+        },
+        "blend_fixed_backoff": {
+          "all": {
+            "fixed": 265,
+            "harmed": 446
+          },
+          "late": {
+            "fixed": 37,
+            "harmed": 58
+          },
+          "common": {
+            "fixed": 199,
+            "harmed": 374
+          },
+          "persistent": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 356
+        },
+        "blend_bayesian": {
+          "all": {
+            "fixed": 268,
+            "harmed": 468
+          },
+          "late": {
+            "fixed": 39,
+            "harmed": 65
+          },
+          "common": {
+            "fixed": 212,
+            "harmed": 402
+          },
+          "persistent": {
+            "fixed": 13,
+            "harmed": 10
+          },
+          "uncovered": {
+            "fixed": 7,
+            "harmed": 6
+          },
+          "late_uncovered": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "uncovered_g_sleep": {
+            "fixed": 2,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "test": 355
+        },
+        "bayesian_only": {
+          "all": {
+            "fixed": 87,
+            "harmed": 185
+          },
+          "late": {
+            "fixed": 8,
+            "harmed": 18
+          },
+          "common": {
+            "fixed": 82,
+            "harmed": 172
+          },
+          "persistent": {
+            "fixed": 28,
+            "harmed": 70
+          },
+          "uncovered": {
+            "fixed": 17,
+            "harmed": 50
+          },
+          "late_uncovered": {
+            "fixed": 2,
+            "harmed": 6
+          },
+          "uncovered_g_sleep": {
+            "fixed": 7,
+            "harmed": 5
+          },
+          "uncovered_f_mixed": {
+            "fixed": 1,
+            "harmed": 11
+          },
+          "test": 95
+        },
+        "blend_bayesian_only": {
+          "all": {
+            "fixed": 48,
+            "harmed": 72
+          },
+          "late": {
+            "fixed": 7,
+            "harmed": 12
+          },
+          "common": {
+            "fixed": 46,
+            "harmed": 67
+          },
+          "persistent": {
+            "fixed": 12,
+            "harmed": 7
+          },
+          "uncovered": {
+            "fixed": 7,
+            "harmed": 5
+          },
+          "late_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "uncovered_g_sleep": {
+            "fixed": 2,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "test": 48
+        }
+      },
+      "matched_net": {
+        "bayesian_over_deepest": {
+          "all": -52,
+          "late": -10,
+          "common": -45,
+          "persistent": -34,
+          "uncovered": -31,
+          "late_uncovered": -5,
+          "uncovered_g_sleep": 2,
+          "uncovered_f_mixed": -10
+        },
+        "bayesian_over_fixed_backoff": {
+          "all": 63,
+          "late": 18,
+          "common": 70,
+          "persistent": 29,
+          "uncovered": 23,
+          "late_uncovered": 7,
+          "uncovered_g_sleep": 2,
+          "uncovered_f_mixed": -11
+        },
+        "blend_bayesian_over_blend_deepest": {
+          "all": -16,
+          "late": -10,
+          "common": -13,
+          "persistent": 3,
+          "uncovered": 1,
+          "late_uncovered": 0,
+          "uncovered_g_sleep": 2,
+          "uncovered_f_mixed": -2
+        },
+        "blend_bayesian_over_blend_fixed_backoff": {
+          "all": -19,
+          "late": -5,
+          "common": -15,
+          "persistent": 5,
+          "uncovered": 1,
+          "late_uncovered": 0,
+          "uncovered_g_sleep": 2,
+          "uncovered_f_mixed": -2
+        },
+        "blend_bayesian_over_clean_tree": {
+          "all": -27,
+          "late": -8,
+          "common": -29,
+          "persistent": 4,
+          "uncovered": -2,
+          "late_uncovered": -1,
+          "uncovered_g_sleep": 0,
+          "uncovered_f_mixed": -2
+        }
+      },
+      "fit": [
+        {
+          "fold": 0,
+          "training": 5769,
+          "queried": 1890,
+          "nodes": 440316,
+          "evaluated_splits": 146100,
+          "log_marginal": -2455.186328040442,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.04366769257681383
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.16264720007254846
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.4498250167298892
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5190977728969451
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "training": 5747,
+          "queried": 1912,
+          "nodes": 431965,
+          "evaluated_splits": 143858,
+          "log_marginal": -2487.2550296734935,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.04883746889182325
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.1767846862796276
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.43924800209273535
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5418699495465823
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "training": 5710,
+          "queried": 1949,
+          "nodes": 429346,
+          "evaluated_splits": 142407,
+          "log_marginal": -2458.613043263179,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.03547452926948473
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.13528707618197047
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.38662388127670666
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5114867201792749
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "training": 5751,
+          "queried": 1908,
+          "nodes": 441391,
+          "evaluated_splits": 146462,
+          "log_marginal": -2449.6476008938184,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.04282136016411925
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.1605020262991678
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.44188578293553904
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5355611687310207
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "training": 7659,
+          "queried": 5311,
+          "nodes": 556762,
+          "evaluated_splits": 183127,
+          "log_marginal": -3248.0935113857763,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.02856991700676795
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.13068205309854533
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.40983321306405773
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5243509486738527
+            }
+          ]
+        }
+      ]
+    },
+    "booking_contiguous": {
+      "correct": {
+        "deepest": 6856,
+        "fixed_backoff": 6760,
+        "bayesian": 6758,
+        "clean_tree": 6914,
+        "blend_deepest": 6914,
+        "blend_fixed_backoff": 6920,
+        "blend_bayesian": 6890
+      },
+      "late_correct": {
+        "deepest": 809,
+        "fixed_backoff": 781,
+        "bayesian": 799,
+        "clean_tree": 832,
+        "blend_deepest": 823,
+        "blend_fixed_backoff": 821,
+        "blend_bayesian": 817
+      },
+      "log_loss": {
+        "deepest": 0.4441654700659798,
+        "fixed_backoff": 0.5352883860222034,
+        "bayesian": 0.4436538446359687,
+        "clean_tree": 0.400920204389181,
+        "blend_deepest": 0.41483109099140514,
+        "blend_fixed_backoff": 0.44974122975016223,
+        "blend_bayesian": 0.40863340487466476
+      },
+      "late_log_loss": {
+        "deepest": 0.466808490743583,
+        "fixed_backoff": 0.5519704245205589,
+        "bayesian": 0.4485781896922143,
+        "clean_tree": 0.41073988510225207,
+        "blend_deepest": 0.4324274477954534,
+        "blend_fixed_backoff": 0.46631413371447233,
+        "blend_bayesian": 0.42019322707263496
+      },
+      "moves": {
+        "deepest": {
+          "all": {
+            "fixed": 331,
+            "harmed": 623
+          },
+          "late": {
+            "fixed": 46,
+            "harmed": 77
+          },
+          "common": {
+            "fixed": 270,
+            "harmed": 554
+          },
+          "persistent": {
+            "fixed": 20,
+            "harmed": 68
+          },
+          "uncovered": {
+            "fixed": 11,
+            "harmed": 43
+          },
+          "late_uncovered": {
+            "fixed": 3,
+            "harmed": 7
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 454
+        },
+        "fixed_backoff": {
+          "all": {
+            "fixed": 338,
+            "harmed": 726
+          },
+          "late": {
+            "fixed": 46,
+            "harmed": 105
+          },
+          "common": {
+            "fixed": 278,
+            "harmed": 657
+          },
+          "persistent": {
+            "fixed": 23,
+            "harmed": 131
+          },
+          "uncovered": {
+            "fixed": 14,
+            "harmed": 100
+          },
+          "late_uncovered": {
+            "fixed": 2,
+            "harmed": 18
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 522
+        },
+        "bayesian": {
+          "all": {
+            "fixed": 357,
+            "harmed": 747
+          },
+          "late": {
+            "fixed": 43,
+            "harmed": 84
+          },
+          "common": {
+            "fixed": 302,
+            "harmed": 675
+          },
+          "persistent": {
+            "fixed": 45,
+            "harmed": 182
+          },
+          "uncovered": {
+            "fixed": 26,
+            "harmed": 133
+          },
+          "late_uncovered": {
+            "fixed": 4,
+            "harmed": 13
+          },
+          "uncovered_g_sleep": {
+            "fixed": 9,
+            "harmed": 33
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 8
+          },
+          "test": 459
+        },
+        "clean_tree": {
+          "all": {
+            "fixed": 279,
+            "harmed": 513
+          },
+          "late": {
+            "fixed": 38,
+            "harmed": 46
+          },
+          "common": {
+            "fixed": 219,
+            "harmed": 438
+          },
+          "persistent": {
+            "fixed": 2,
+            "harmed": 17
+          },
+          "uncovered": {
+            "fixed": 0,
+            "harmed": 4
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 348
+        },
+        "blend_deepest": {
+          "all": {
+            "fixed": 274,
+            "harmed": 508
+          },
+          "late": {
+            "fixed": 39,
+            "harmed": 56
+          },
+          "common": {
+            "fixed": 212,
+            "harmed": 433
+          },
+          "persistent": {
+            "fixed": 4,
+            "harmed": 12
+          },
+          "uncovered": {
+            "fixed": 0,
+            "harmed": 6
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 361
+        },
+        "blend_fixed_backoff": {
+          "all": {
+            "fixed": 278,
+            "harmed": 506
+          },
+          "late": {
+            "fixed": 38,
+            "harmed": 57
+          },
+          "common": {
+            "fixed": 215,
+            "harmed": 428
+          },
+          "persistent": {
+            "fixed": 2,
+            "harmed": 11
+          },
+          "uncovered": {
+            "fixed": 0,
+            "harmed": 3
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 356
+        },
+        "blend_bayesian": {
+          "all": {
+            "fixed": 278,
+            "harmed": 536
+          },
+          "late": {
+            "fixed": 38,
+            "harmed": 61
+          },
+          "common": {
+            "fixed": 221,
+            "harmed": 461
+          },
+          "persistent": {
+            "fixed": 9,
+            "harmed": 27
+          },
+          "uncovered": {
+            "fixed": 4,
+            "harmed": 17
+          },
+          "late_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 358
+        },
+        "bayesian_only": {
+          "all": {
+            "fixed": 81,
+            "harmed": 217
+          },
+          "late": {
+            "fixed": 8,
+            "harmed": 18
+          },
+          "common": {
+            "fixed": 75,
+            "harmed": 209
+          },
+          "persistent": {
+            "fixed": 31,
+            "harmed": 119
+          },
+          "uncovered": {
+            "fixed": 17,
+            "harmed": 86
+          },
+          "late_uncovered": {
+            "fixed": 2,
+            "harmed": 6
+          },
+          "uncovered_g_sleep": {
+            "fixed": 9,
+            "harmed": 33
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 8
+          },
+          "test": 95
+        },
+        "blend_bayesian_only": {
+          "all": {
+            "fixed": 38,
+            "harmed": 86
+          },
+          "late": {
+            "fixed": 6,
+            "harmed": 10
+          },
+          "common": {
+            "fixed": 34,
+            "harmed": 82
+          },
+          "persistent": {
+            "fixed": 7,
+            "harmed": 20
+          },
+          "uncovered": {
+            "fixed": 4,
+            "harmed": 14
+          },
+          "late_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 51
+        }
+      },
+      "matched_net": {
+        "bayesian_over_deepest": {
+          "all": -98,
+          "late": -10,
+          "common": -89,
+          "persistent": -89,
+          "uncovered": -75,
+          "late_uncovered": -5,
+          "uncovered_g_sleep": -24,
+          "uncovered_f_mixed": -7
+        },
+        "bayesian_over_fixed_backoff": {
+          "all": -2,
+          "late": 18,
+          "common": 6,
+          "persistent": -29,
+          "uncovered": -21,
+          "late_uncovered": 7,
+          "uncovered_g_sleep": -24,
+          "uncovered_f_mixed": -8
+        },
+        "blend_bayesian_over_blend_deepest": {
+          "all": -24,
+          "late": -6,
+          "common": -19,
+          "persistent": -10,
+          "uncovered": -7,
+          "late_uncovered": 0,
+          "uncovered_g_sleep": 0,
+          "uncovered_f_mixed": -1
+        },
+        "blend_bayesian_over_blend_fixed_backoff": {
+          "all": -30,
+          "late": -4,
+          "common": -27,
+          "persistent": -9,
+          "uncovered": -10,
+          "late_uncovered": 0,
+          "uncovered_g_sleep": 0,
+          "uncovered_f_mixed": -1
+        },
+        "blend_bayesian_over_clean_tree": {
+          "all": -24,
+          "late": -15,
+          "common": -21,
+          "persistent": -3,
+          "uncovered": -9,
+          "late_uncovered": 0,
+          "uncovered_g_sleep": 0,
+          "uncovered_f_mixed": 0
+        }
+      },
+      "fit": [
+        {
+          "fold": 0,
+          "training": 5716,
+          "queried": 1943,
+          "nodes": 427512,
+          "evaluated_splits": 144495,
+          "log_marginal": -2425.68932861217,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.044266884462361294
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.1559466440438302
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.4026446378016957
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5104735505071167
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "training": 5719,
+          "queried": 1940,
+          "nodes": 435020,
+          "evaluated_splits": 144105,
+          "log_marginal": -2438.0095762941446,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.0344380442725664
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.15868675075078498
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.44282767978874504
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5239434787880894
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "training": 5693,
+          "queried": 1966,
+          "nodes": 430182,
+          "evaluated_splits": 143219,
+          "log_marginal": -2431.173519842742,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.05171464360791654
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.24885075738432397
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.5687095477893083
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5734907360331782
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "training": 5849,
+          "queried": 1810,
+          "nodes": 433599,
+          "evaluated_splits": 146265,
+          "log_marginal": -2519.9762387448677,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.0420657071204412
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.15955997441756004
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.380086936062309
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5129028216526185
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "training": 7659,
+          "queried": 5311,
+          "nodes": 556762,
+          "evaluated_splits": 183127,
+          "log_marginal": -3248.0935113857763,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.02856991700676795
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.13068205309854533
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.40983321306405773
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5243509486738527
+            }
+          ]
+        }
+      ]
+    },
+    "berth_contiguous": {
+      "correct": {
+        "deepest": 6848,
+        "fixed_backoff": 6746,
+        "bayesian": 6761,
+        "clean_tree": 6909,
+        "blend_deepest": 6910,
+        "blend_fixed_backoff": 6923,
+        "blend_bayesian": 6910
+      },
+      "late_correct": {
+        "deepest": 809,
+        "fixed_backoff": 781,
+        "bayesian": 799,
+        "clean_tree": 828,
+        "blend_deepest": 823,
+        "blend_fixed_backoff": 817,
+        "blend_bayesian": 819
+      },
+      "log_loss": {
+        "deepest": 0.4439132954939283,
+        "fixed_backoff": 0.5353536764593513,
+        "bayesian": 0.443579747275534,
+        "clean_tree": 0.40123115446805935,
+        "blend_deepest": 0.4141669467616867,
+        "blend_fixed_backoff": 0.44903454857944375,
+        "blend_bayesian": 0.40843466551394314
+      },
+      "late_log_loss": {
+        "deepest": 0.466808490743583,
+        "fixed_backoff": 0.5519704245205589,
+        "bayesian": 0.4485781896922143,
+        "clean_tree": 0.41109937109088573,
+        "blend_deepest": 0.43251537209340923,
+        "blend_fixed_backoff": 0.4663898379652342,
+        "blend_bayesian": 0.42039150304051603
+      },
+      "moves": {
+        "deepest": {
+          "all": {
+            "fixed": 329,
+            "harmed": 629
+          },
+          "late": {
+            "fixed": 46,
+            "harmed": 77
+          },
+          "common": {
+            "fixed": 269,
+            "harmed": 559
+          },
+          "persistent": {
+            "fixed": 19,
+            "harmed": 66
+          },
+          "uncovered": {
+            "fixed": 10,
+            "harmed": 43
+          },
+          "late_uncovered": {
+            "fixed": 3,
+            "harmed": 7
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 454
+        },
+        "fixed_backoff": {
+          "all": {
+            "fixed": 336,
+            "harmed": 738
+          },
+          "late": {
+            "fixed": 46,
+            "harmed": 105
+          },
+          "common": {
+            "fixed": 276,
+            "harmed": 669
+          },
+          "persistent": {
+            "fixed": 22,
+            "harmed": 137
+          },
+          "uncovered": {
+            "fixed": 13,
+            "harmed": 105
+          },
+          "late_uncovered": {
+            "fixed": 2,
+            "harmed": 18
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 522
+        },
+        "bayesian": {
+          "all": {
+            "fixed": 350,
+            "harmed": 737
+          },
+          "late": {
+            "fixed": 43,
+            "harmed": 84
+          },
+          "common": {
+            "fixed": 295,
+            "harmed": 666
+          },
+          "persistent": {
+            "fixed": 41,
+            "harmed": 176
+          },
+          "uncovered": {
+            "fixed": 25,
+            "harmed": 128
+          },
+          "late_uncovered": {
+            "fixed": 4,
+            "harmed": 13
+          },
+          "uncovered_g_sleep": {
+            "fixed": 9,
+            "harmed": 33
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 9
+          },
+          "test": 459
+        },
+        "clean_tree": {
+          "all": {
+            "fixed": 281,
+            "harmed": 520
+          },
+          "late": {
+            "fixed": 36,
+            "harmed": 48
+          },
+          "common": {
+            "fixed": 224,
+            "harmed": 442
+          },
+          "persistent": {
+            "fixed": 6,
+            "harmed": 13
+          },
+          "uncovered": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_g_sleep": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 340
+        },
+        "blend_deepest": {
+          "all": {
+            "fixed": 274,
+            "harmed": 512
+          },
+          "late": {
+            "fixed": 39,
+            "harmed": 56
+          },
+          "common": {
+            "fixed": 215,
+            "harmed": 434
+          },
+          "persistent": {
+            "fixed": 3,
+            "harmed": 12
+          },
+          "uncovered": {
+            "fixed": 0,
+            "harmed": 4
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 360
+        },
+        "blend_fixed_backoff": {
+          "all": {
+            "fixed": 275,
+            "harmed": 500
+          },
+          "late": {
+            "fixed": 37,
+            "harmed": 60
+          },
+          "common": {
+            "fixed": 216,
+            "harmed": 421
+          },
+          "persistent": {
+            "fixed": 1,
+            "harmed": 10
+          },
+          "uncovered": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "late_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 355
+        },
+        "blend_bayesian": {
+          "all": {
+            "fixed": 279,
+            "harmed": 517
+          },
+          "late": {
+            "fixed": 40,
+            "harmed": 61
+          },
+          "common": {
+            "fixed": 221,
+            "harmed": 443
+          },
+          "persistent": {
+            "fixed": 6,
+            "harmed": 29
+          },
+          "uncovered": {
+            "fixed": 3,
+            "harmed": 18
+          },
+          "late_uncovered": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 359
+        },
+        "bayesian_only": {
+          "all": {
+            "fixed": 81,
+            "harmed": 205
+          },
+          "late": {
+            "fixed": 8,
+            "harmed": 18
+          },
+          "common": {
+            "fixed": 74,
+            "harmed": 197
+          },
+          "persistent": {
+            "fixed": 29,
+            "harmed": 114
+          },
+          "uncovered": {
+            "fixed": 18,
+            "harmed": 82
+          },
+          "late_uncovered": {
+            "fixed": 2,
+            "harmed": 6
+          },
+          "uncovered_g_sleep": {
+            "fixed": 9,
+            "harmed": 33
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 9
+          },
+          "test": 95
+        },
+        "blend_bayesian_only": {
+          "all": {
+            "fixed": 40,
+            "harmed": 84
+          },
+          "late": {
+            "fixed": 7,
+            "harmed": 9
+          },
+          "common": {
+            "fixed": 33,
+            "harmed": 80
+          },
+          "persistent": {
+            "fixed": 5,
+            "harmed": 22
+          },
+          "uncovered": {
+            "fixed": 3,
+            "harmed": 16
+          },
+          "late_uncovered": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "uncovered_g_sleep": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "uncovered_f_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 50
+        }
+      },
+      "matched_net": {
+        "bayesian_over_deepest": {
+          "all": -87,
+          "late": -10,
+          "common": -81,
+          "persistent": -88,
+          "uncovered": -70,
+          "late_uncovered": -5,
+          "uncovered_g_sleep": -24,
+          "uncovered_f_mixed": -8
+        },
+        "bayesian_over_fixed_backoff": {
+          "all": 15,
+          "late": 18,
+          "common": 22,
+          "persistent": -20,
+          "uncovered": -11,
+          "late_uncovered": 7,
+          "uncovered_g_sleep": -24,
+          "uncovered_f_mixed": -9
+        },
+        "blend_bayesian_over_blend_deepest": {
+          "all": 0,
+          "late": -4,
+          "common": -3,
+          "persistent": -14,
+          "uncovered": -11,
+          "late_uncovered": -1,
+          "uncovered_g_sleep": 0,
+          "uncovered_f_mixed": -1
+        },
+        "blend_bayesian_over_blend_fixed_backoff": {
+          "all": -13,
+          "late": 2,
+          "common": -17,
+          "persistent": -14,
+          "uncovered": -13,
+          "late_uncovered": -1,
+          "uncovered_g_sleep": 0,
+          "uncovered_f_mixed": -1
+        },
+        "blend_bayesian_over_clean_tree": {
+          "all": 1,
+          "late": -9,
+          "common": -4,
+          "persistent": -16,
+          "uncovered": -15,
+          "late_uncovered": -1,
+          "uncovered_g_sleep": -1,
+          "uncovered_f_mixed": 0
+        }
+      },
+      "fit": [
+        {
+          "fold": 0,
+          "training": 5725,
+          "queried": 1934,
+          "nodes": 429575,
+          "evaluated_splits": 144871,
+          "log_marginal": -2422.8671256454254,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.046881632729813376
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.15739821376808488
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.3997536799861393
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5116508719614532
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "training": 5728,
+          "queried": 1931,
+          "nodes": 435066,
+          "evaluated_splits": 144171,
+          "log_marginal": -2448.88597256353,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.03433313088698151
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.15671653259839122
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.4376645423815376
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5216541781734452
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "training": 5689,
+          "queried": 1970,
+          "nodes": 426793,
+          "evaluated_splits": 141924,
+          "log_marginal": -2429.33611231002,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.05165443127535364
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.24850782859787646
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.5612708586271287
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5713342694719942
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "training": 5835,
+          "queried": 1824,
+          "nodes": 433865,
+          "evaluated_splits": 146380,
+          "log_marginal": -2516.2059488204545,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.04450488710997368
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.16035659769788607
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.37773074504177395
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5120419267431416
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "training": 7659,
+          "queried": 5311,
+          "nodes": 556762,
+          "evaluated_splits": 183127,
+          "log_marginal": -3248.0935113857763,
+          "pruning": [
+            {
+              "depth": 0,
+              "posterior_stop": 0.0
+            },
+            {
+              "depth": 1,
+              "posterior_stop": 0.02856991700676795
+            },
+            {
+              "depth": 2,
+              "posterior_stop": 0.13068205309854533
+            },
+            {
+              "depth": 3,
+              "posterior_stop": 0.40983321306405773
+            },
+            {
+              "depth": 4,
+              "posterior_stop": 0.5243509486738527
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "repeated": {
+    "deepest": {
+      "all": {
+        "fixed": 327,
+        "harmed": 624
+      },
+      "late": {
+        "fixed": 46,
+        "harmed": 77
+      },
+      "common": {
+        "fixed": 266,
+        "harmed": 554
+      },
+      "persistent": {
+        "fixed": 20,
+        "harmed": 63
+      },
+      "uncovered": {
+        "fixed": 11,
+        "harmed": 40
+      },
+      "late_uncovered": {
+        "fixed": 3,
+        "harmed": 7
+      },
+      "uncovered_g_sleep": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "test": 454
+    },
+    "fixed_backoff": {
+      "all": {
+        "fixed": 337,
+        "harmed": 733
+      },
+      "late": {
+        "fixed": 46,
+        "harmed": 105
+      },
+      "common": {
+        "fixed": 277,
+        "harmed": 664
+      },
+      "persistent": {
+        "fixed": 22,
+        "harmed": 133
+      },
+      "uncovered": {
+        "fixed": 13,
+        "harmed": 102
+      },
+      "late_uncovered": {
+        "fixed": 2,
+        "harmed": 18
+      },
+      "uncovered_g_sleep": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 522
+    },
+    "bayesian": {
+      "all": {
+        "fixed": 353,
+        "harmed": 732
+      },
+      "late": {
+        "fixed": 43,
+        "harmed": 84
+      },
+      "common": {
+        "fixed": 298,
+        "harmed": 660
+      },
+      "persistent": {
+        "fixed": 43,
+        "harmed": 174
+      },
+      "uncovered": {
+        "fixed": 25,
+        "harmed": 127
+      },
+      "late_uncovered": {
+        "fixed": 4,
+        "harmed": 13
+      },
+      "uncovered_g_sleep": {
+        "fixed": 9,
+        "harmed": 33
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 8
+      },
+      "test": 459
+    },
+    "clean_tree": {
+      "all": {
+        "fixed": 277,
+        "harmed": 503
+      },
+      "late": {
+        "fixed": 36,
+        "harmed": 49
+      },
+      "common": {
+        "fixed": 218,
+        "harmed": 424
+      },
+      "persistent": {
+        "fixed": 3,
+        "harmed": 10
+      },
+      "uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "late_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_g_sleep": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 345
+    },
+    "blend_deepest": {
+      "all": {
+        "fixed": 275,
+        "harmed": 495
+      },
+      "late": {
+        "fixed": 40,
+        "harmed": 54
+      },
+      "common": {
+        "fixed": 212,
+        "harmed": 419
+      },
+      "persistent": {
+        "fixed": 3,
+        "harmed": 8
+      },
+      "uncovered": {
+        "fixed": 0,
+        "harmed": 3
+      },
+      "late_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_g_sleep": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 358
+    },
+    "blend_fixed_backoff": {
+      "all": {
+        "fixed": 277,
+        "harmed": 488
+      },
+      "late": {
+        "fixed": 38,
+        "harmed": 58
+      },
+      "common": {
+        "fixed": 213,
+        "harmed": 409
+      },
+      "persistent": {
+        "fixed": 1,
+        "harmed": 8
+      },
+      "uncovered": {
+        "fixed": 0,
+        "harmed": 2
+      },
+      "late_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_g_sleep": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 358
+    },
+    "blend_bayesian": {
+      "all": {
+        "fixed": 281,
+        "harmed": 509
+      },
+      "late": {
+        "fixed": 41,
+        "harmed": 62
+      },
+      "common": {
+        "fixed": 224,
+        "harmed": 434
+      },
+      "persistent": {
+        "fixed": 8,
+        "harmed": 23
+      },
+      "uncovered": {
+        "fixed": 4,
+        "harmed": 15
+      },
+      "late_uncovered": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "uncovered_g_sleep": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "test": 355
+    },
+    "bayesian_only": {
+      "all": {
+        "fixed": 80,
+        "harmed": 203
+      },
+      "late": {
+        "fixed": 8,
+        "harmed": 18
+      },
+      "common": {
+        "fixed": 74,
+        "harmed": 195
+      },
+      "persistent": {
+        "fixed": 30,
+        "harmed": 113
+      },
+      "uncovered": {
+        "fixed": 17,
+        "harmed": 81
+      },
+      "late_uncovered": {
+        "fixed": 2,
+        "harmed": 6
+      },
+      "uncovered_g_sleep": {
+        "fixed": 9,
+        "harmed": 33
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 8
+      },
+      "test": 95
+    },
+    "blend_bayesian_only": {
+      "all": {
+        "fixed": 30,
+        "harmed": 58
+      },
+      "late": {
+        "fixed": 7,
+        "harmed": 9
+      },
+      "common": {
+        "fixed": 27,
+        "harmed": 54
+      },
+      "persistent": {
+        "fixed": 7,
+        "harmed": 15
+      },
+      "uncovered": {
+        "fixed": 4,
+        "harmed": 11
+      },
+      "late_uncovered": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "uncovered_g_sleep": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "uncovered_f_mixed": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "test": 49
+    }
+  },
+  "method": "Generalize context-tree weighting to fixed ordered sets of multiway manifest splits. Each stopping node integrates a Bernoulli likelihood against a Jeffreys beta prior. At each level, recursively combine the stop option and multiple allowable splits by posterior probability. The fixed backoff and deepest controls use the same split options, support restrictions and leaf posteriors, with label-independent weights. Fit berth cutpoints against observed training bookings only. All models exclude whole query and reserved bookings and receive only the current fitting labels. The clean tree blend uses a fixed 50/50 probability mean with already rebuilt nested raw tree models. No old confidence or passenger name enters the model. The scored parent and archived correction bank are used only in evaluation. The native context model uses the same full early training population for reserved predictions in each protocol. Prior experiments observed aggregate results from the late cohort."
+}
