@@ -1,0 +1,163 @@
+{
+  "reference": 59257434,
+  "support_passengers": 2048,
+  "opposite_label_pairs": 1024,
+  "ordered_training_rows": 2048,
+  "calibration_rows": 611,
+  "anchor_pool": 632,
+  "anchors": [
+    "8381_01",
+    "0036_01",
+    "8573_02",
+    "6099_01"
+  ],
+  "anchor_probabilities": [
+    0.08963903039693832,
+    0.3060609698295593,
+    0.6041368842124939,
+    0.9883437156677246
+  ],
+  "anchor_labels_for_evaluation_only": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "swap_error": [
+    0.041275810450315475,
+    0.03115951083600521,
+    0.022146446630358696,
+    0.025290777906775475
+  ],
+  "results": {
+    "early": {
+      "ranking": {
+        "pairwise_queries": {
+          "discordant_pairs": 1202,
+          "correct": 1108,
+          "auroc": 0.9815491910606094
+        },
+        "ordinary_logit_difference": {
+          "discordant_pairs": 1202,
+          "correct": 1145,
+          "auroc": 0.9888895670121397
+        }
+      },
+      "passenger": {
+        "pair_uncalibrated": {
+          "rows": 601,
+          "correct": 492,
+          "fixed": 22,
+          "harmed": 31,
+          "auroc": 0.8976453094831223,
+          "log_loss": 0.4143053396592296
+        },
+        "ordinary_native": {
+          "rows": 601,
+          "correct": 490,
+          "fixed": 15,
+          "harmed": 26,
+          "auroc": 0.9068887458665307,
+          "log_loss": 0.3823181202743076
+        },
+        "champion": {
+          "rows": 601,
+          "correct": 501,
+          "fixed": 0,
+          "harmed": 0,
+          "auroc": 0.9186621984509199,
+          "log_loss": 0.3754050497372246
+        },
+        "pair": {
+          "rows": 601,
+          "correct": 488,
+          "fixed": 21,
+          "harmed": 34,
+          "auroc": 0.8976453094831223,
+          "log_loss": 0.4072941714195941
+        },
+        "ordinary": {
+          "rows": 601,
+          "correct": 488,
+          "fixed": 14,
+          "harmed": 27,
+          "auroc": 0.9068887458665307,
+          "log_loss": 0.3828808164466571
+        },
+        "pair_transfer_to_champion": {
+          "rows": 601,
+          "correct": 499,
+          "fixed": 1,
+          "harmed": 3,
+          "auroc": 0.9173195144144345,
+          "log_loss": 0.3800777025553185
+        }
+      }
+    },
+    "later": {
+      "ranking": {
+        "pairwise_queries": {
+          "discordant_pairs": 2066,
+          "correct": 1908,
+          "auroc": 0.9828596802841919
+        },
+        "ordinary_logit_difference": {
+          "discordant_pairs": 2066,
+          "correct": 1968,
+          "auroc": 0.9902507463814672
+        }
+      },
+      "passenger": {
+        "pair_uncalibrated": {
+          "rows": 1033,
+          "correct": 817,
+          "fixed": 49,
+          "harmed": 79,
+          "auroc": 0.8759646271871812,
+          "log_loss": 0.429942072395833
+        },
+        "ordinary_native": {
+          "rows": 1033,
+          "correct": 816,
+          "fixed": 29,
+          "harmed": 60,
+          "auroc": 0.8834511167378405,
+          "log_loss": 0.406920726731516
+        },
+        "champion": {
+          "rows": 1033,
+          "correct": 847,
+          "fixed": 0,
+          "harmed": 0,
+          "auroc": 0.9145761687011074,
+          "log_loss": 0.3824659794133344
+        },
+        "pair": {
+          "rows": 1033,
+          "correct": 819,
+          "fixed": 45,
+          "harmed": 73,
+          "auroc": 0.8759646271871812,
+          "log_loss": 0.42743053319935687
+        },
+        "ordinary": {
+          "rows": 1033,
+          "correct": 820,
+          "fixed": 29,
+          "harmed": 56,
+          "auroc": 0.8834511167378405,
+          "log_loss": 0.40665807390282815
+        },
+        "pair_transfer_to_champion": {
+          "rows": 1033,
+          "correct": 844,
+          "fixed": 2,
+          "harmed": 5,
+          "auroc": 0.9136540569139489,
+          "log_loss": 0.38236613130268093
+        }
+      }
+    }
+  },
+  "method": "One randomly oriented pair per positive-negative booking-disjoint passenger pair plus its reverse. Four anchors from entirely unseen early bookings cover the pointwise model's risk quantiles. Antisymmetrized duel probabilities are converted to a person score by moment-matching the Bradley-Terry win rate at fixed anchor logits. Pointwise and pairwise models use identical labeled support. Both are calibrated on a separate early booking set. Ranking is measured on unseen discordant pairs; pairs share passengers."
+}

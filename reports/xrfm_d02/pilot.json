@@ -1,0 +1,83 @@
+{
+  "package": "xrfm==0.4.5",
+  "wheel_sha256": "a75ed05f6be72e76d22546fa6594e4aa2d27734763a7155111a89c4d27ccb604",
+  "implementation": "https://github.com/dmbeaglehole/xRFM",
+  "reference": 59257434,
+  "design": "Use a separate inner 15% of whole bookings for native RFM tuning. Numerical scaling, imputation and one-hot encodings fit on the inner training bookings. Same tree setup and split seed for frozen-kernel and 3-iteration gradient-metric regimes. The later cohort is historically reused.",
+  "results": {
+    "4": {
+      "original": {
+        "rows": 1033,
+        "correct": 847,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3824659794133344
+      },
+      "fixed": {
+        "rows": 1033,
+        "correct": 783,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.4771037697792053
+      },
+      "learned": {
+        "rows": 1033,
+        "correct": 781,
+        "fixed": 48,
+        "harmed": 50,
+        "log_loss": 0.49110841751098633
+      },
+      "quarter_mix": {
+        "rows": 1033,
+        "correct": 844,
+        "fixed": 0,
+        "harmed": 3,
+        "log_loss": 0.37696312344786154
+      },
+      "half_metric_update": {
+        "rows": 1033,
+        "correct": 847,
+        "fixed": 1,
+        "harmed": 1,
+        "log_loss": 0.39164168556452056
+      }
+    },
+    "0": {
+      "original": {
+        "rows": 1844,
+        "correct": 1546,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.34961751994051293
+      },
+      "fixed": {
+        "rows": 1844,
+        "correct": 1453,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.4531630277633667
+      },
+      "learned": {
+        "rows": 1844,
+        "correct": 1459,
+        "fixed": 33,
+        "harmed": 27,
+        "log_loss": 0.44905292987823486
+      },
+      "quarter_mix": {
+        "rows": 1844,
+        "correct": 1546,
+        "fixed": 4,
+        "harmed": 4,
+        "log_loss": 0.3413379525139083
+      },
+      "half_metric_update": {
+        "rows": 1844,
+        "correct": 1548,
+        "fixed": 4,
+        "harmed": 2,
+        "log_loss": 0.34912561555790955
+      }
+    }
+  }
+}

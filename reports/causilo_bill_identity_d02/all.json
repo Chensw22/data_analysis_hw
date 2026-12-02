@@ -1,0 +1,193 @@
+{
+  "reference": 59257434,
+  "train_applicable": 4052,
+  "test_applicable": 1996,
+  "design": "For two unequal observed charges, retain their unordered amounts and other passenger data. Use a Causilo prior on the unordered row and the likelihood for which service got the larger bill under each hypothesized transport outcome. Compare with a discriminative Causilo using exactly the same training passengers, fields and observed charge assignment. Test a prespecified one-half odds adjustment.",
+  "folds": {
+    "4": {
+      "prior": {
+        "n": 537,
+        "correct": 420,
+        "fixed": 33,
+        "harmed": 47,
+        "log_loss": 0.48362892866134644
+      },
+      "discriminative": {
+        "n": 537,
+        "correct": 434,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.4046279489994049
+      },
+      "bayes": {
+        "n": 537,
+        "correct": 439,
+        "fixed": 19,
+        "harmed": 14,
+        "log_loss": 0.39435914158821106
+      },
+      "incumbent": {
+        "n": 537,
+        "correct": 451,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3722694323046377
+      },
+      "half_increment": {
+        "n": 537,
+        "correct": 450,
+        "fixed": 1,
+        "harmed": 2,
+        "log_loss": 0.37330416787803455
+      }
+    },
+    "0": {
+      "prior": {
+        "n": 837,
+        "correct": 623,
+        "fixed": 39,
+        "harmed": 100,
+        "log_loss": 0.5006781220436096
+      },
+      "discriminative": {
+        "n": 837,
+        "correct": 684,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3947700262069702
+      },
+      "bayes": {
+        "n": 837,
+        "correct": 686,
+        "fixed": 24,
+        "harmed": 22,
+        "log_loss": 0.3771011531352997
+      },
+      "incumbent": {
+        "n": 837,
+        "correct": 710,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.342424593257598
+      },
+      "half_increment": {
+        "n": 837,
+        "correct": 710,
+        "fixed": 2,
+        "harmed": 2,
+        "log_loss": 0.3393700696860404
+      }
+    },
+    "1": {
+      "prior": {
+        "n": 891,
+        "correct": 700,
+        "fixed": 35,
+        "harmed": 86,
+        "log_loss": 0.47541844844818115
+      },
+      "discriminative": {
+        "n": 891,
+        "correct": 751,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.36869680881500244
+      },
+      "bayes": {
+        "n": 891,
+        "correct": 749,
+        "fixed": 18,
+        "harmed": 20,
+        "log_loss": 0.37705472111701965
+      },
+      "incumbent": {
+        "n": 891,
+        "correct": 764,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.36441694349662185
+      },
+      "half_increment": {
+        "n": 891,
+        "correct": 757,
+        "fixed": 2,
+        "harmed": 9,
+        "log_loss": 0.3732525070765559
+      }
+    },
+    "2": {
+      "prior": {
+        "n": 904,
+        "correct": 726,
+        "fixed": 50,
+        "harmed": 82,
+        "log_loss": 0.44561767578125
+      },
+      "discriminative": {
+        "n": 904,
+        "correct": 758,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3660680949687958
+      },
+      "bayes": {
+        "n": 904,
+        "correct": 763,
+        "fixed": 22,
+        "harmed": 17,
+        "log_loss": 0.3575255274772644
+      },
+      "incumbent": {
+        "n": 904,
+        "correct": 778,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3339091550808193
+      },
+      "half_increment": {
+        "n": 904,
+        "correct": 776,
+        "fixed": 2,
+        "harmed": 4,
+        "log_loss": 0.33368503463511234
+      }
+    },
+    "3": {
+      "prior": {
+        "n": 872,
+        "correct": 700,
+        "fixed": 36,
+        "harmed": 70,
+        "log_loss": 0.44647035002708435
+      },
+      "discriminative": {
+        "n": 872,
+        "correct": 734,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3568967282772064
+      },
+      "bayes": {
+        "n": 872,
+        "correct": 738,
+        "fixed": 19,
+        "harmed": 15,
+        "log_loss": 0.36006850004196167
+      },
+      "incumbent": {
+        "n": 872,
+        "correct": 754,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.30918572123526356
+      },
+      "half_increment": {
+        "n": 872,
+        "correct": 755,
+        "fixed": 2,
+        "harmed": 1,
+        "log_loss": 0.30922162004892256
+      }
+    }
+  }
+}
