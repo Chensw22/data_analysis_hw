@@ -39,9 +39,7 @@ def crossed_donors(cells, group, train, query, rng):
     return donors
 
 
-def fit_readout(raw, y, signed_prior, split, train, query, train_evidence, query_evidence):
-    from sklearn.linear_model import LogisticRegression
-
+def forward_basis(raw, y, signed_prior, split, train, query):
     from nested_consensus_error_students_n30 import boost
 
     native, query_models = np.full(len(train), np.nan), []
@@ -51,7 +49,13 @@ def fit_readout(raw, y, signed_prior, split, train, query, train_evidence, query
         model = boost().fit(raw[t], y[t])
         native[selected] = model.predict(raw[h], raw_score=True)
         query_models.append(model.predict(raw[query], raw_score=True))
-    base = np.column_stack((np.r_[native, np.mean(query_models, axis=0)], signed_prior[np.r_[train, query]]))
+    return np.column_stack((np.r_[native, np.mean(query_models, axis=0)], signed_prior[np.r_[train, query]]))
+
+
+def fit_readout(raw, y, signed_prior, split, train, query, train_evidence, query_evidence):
+    from sklearn.linear_model import LogisticRegression
+
+    base = forward_basis(raw, y, signed_prior, split, train, query)
     independent, joint, placebo = np.moveaxis(np.concatenate((train_evidence, query_evidence)), 2, 0)
     designs = (base, np.c_[base, independent], np.c_[base, independent, joint - independent],
                np.c_[base, independent, placebo - independent])
