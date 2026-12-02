@@ -1,0 +1,366 @@
+{
+  "mode": "light",
+  "weights": "b378d856b0d4cf894426b5d2023db186c44b5e0d1b9261046ccb1f433bc99bf2",
+  "original": [
+    "HomePlanet",
+    "CryoSleep",
+    "Destination",
+    "Age",
+    "VIP",
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck",
+    "Deck",
+    "CabinNumber",
+    "Side",
+    "BookingSize",
+    "TotalPaid"
+  ],
+  "added": [
+    "PersonalPaid",
+    "RetailDiningPaid",
+    "PersonalShare",
+    "RetailDiningShare",
+    "OtherMemberMeanAge",
+    "OtherMemberMeanCryoSleep",
+    "OtherMemberMeanTotalPaid",
+    "OtherMemberMeanPersonalPaid",
+    "OtherMemberMeanRetailDiningPaid",
+    "LaneRelativeCabin",
+    "DeckPlanetTotalPaidRank"
+  ],
+  "test_differences": 204,
+  "metrics": {
+    "engineered_vs_original": {
+      "all": {
+        "rows": 8693,
+        "corrected": 179,
+        "damaged": 172,
+        "net": 7,
+        "correct_after": 7105,
+        "correct_before": 7098
+      },
+      "known": {
+        "rows": 8532,
+        "corrected": 165,
+        "damaged": 163,
+        "net": 2,
+        "correct_after": 7018,
+        "correct_before": 7016
+      },
+      "later": {
+        "rows": 1033,
+        "corrected": 32,
+        "damaged": 28,
+        "net": 4,
+        "correct_after": 822,
+        "correct_before": 818
+      },
+      "g_sleep": {
+        "rows": 1238,
+        "corrected": 27,
+        "damaged": 12,
+        "net": 15,
+        "correct_after": 843,
+        "correct_before": 828
+      },
+      "f_mixed": {
+        "rows": 1696,
+        "corrected": 38,
+        "damaged": 46,
+        "net": -8,
+        "correct_after": 1341,
+        "correct_before": 1349
+      },
+      "fold0": {
+        "rows": 1890,
+        "corrected": 30,
+        "damaged": 29,
+        "net": 1,
+        "correct_after": 1535,
+        "correct_before": 1534
+      },
+      "fold1": {
+        "rows": 1912,
+        "corrected": 40,
+        "damaged": 32,
+        "net": 8,
+        "correct_after": 1579,
+        "correct_before": 1571
+      },
+      "fold2": {
+        "rows": 1949,
+        "corrected": 33,
+        "damaged": 43,
+        "net": -10,
+        "correct_after": 1588,
+        "correct_before": 1598
+      },
+      "fold3": {
+        "rows": 1908,
+        "corrected": 44,
+        "damaged": 39,
+        "net": 5,
+        "correct_after": 1581,
+        "correct_before": 1576
+      },
+      "fold4": {
+        "rows": 1034,
+        "corrected": 32,
+        "damaged": 29,
+        "net": 3,
+        "correct_after": 822,
+        "correct_before": 819
+      }
+    },
+    "engineered_vs_public_replay": {
+      "all": {
+        "rows": 8693,
+        "corrected": 347,
+        "damaged": 481,
+        "net": -134,
+        "correct_after": 7105,
+        "correct_before": 7239
+      },
+      "known": {
+        "rows": 8532,
+        "corrected": 313,
+        "damaged": 443,
+        "net": -130,
+        "correct_after": 7018,
+        "correct_before": 7148
+      },
+      "later": {
+        "rows": 1033,
+        "corrected": 38,
+        "damaged": 56,
+        "net": -18,
+        "correct_after": 822,
+        "correct_before": 840
+      },
+      "g_sleep": {
+        "rows": 1238,
+        "corrected": 65,
+        "damaged": 87,
+        "net": -22,
+        "correct_after": 843,
+        "correct_before": 865
+      },
+      "f_mixed": {
+        "rows": 1696,
+        "corrected": 59,
+        "damaged": 104,
+        "net": -45,
+        "correct_after": 1341,
+        "correct_before": 1386
+      },
+      "fold0": {
+        "rows": 1890,
+        "corrected": 75,
+        "damaged": 110,
+        "net": -35,
+        "correct_after": 1535,
+        "correct_before": 1570
+      },
+      "fold1": {
+        "rows": 1912,
+        "corrected": 59,
+        "damaged": 104,
+        "net": -45,
+        "correct_after": 1579,
+        "correct_before": 1624
+      },
+      "fold2": {
+        "rows": 1949,
+        "corrected": 75,
+        "damaged": 122,
+        "net": -47,
+        "correct_after": 1588,
+        "correct_before": 1635
+      },
+      "fold3": {
+        "rows": 1908,
+        "corrected": 100,
+        "damaged": 89,
+        "net": 11,
+        "correct_after": 1581,
+        "correct_before": 1570
+      },
+      "fold4": {
+        "rows": 1034,
+        "corrected": 38,
+        "damaged": 56,
+        "net": -18,
+        "correct_after": 822,
+        "correct_before": 840
+      }
+    },
+    "unique_changes_vs_public_replay": {
+      "all": {
+        "rows": 8693,
+        "corrected": 77,
+        "damaged": 104,
+        "net": -27,
+        "correct_after": 7212,
+        "correct_before": 7239
+      },
+      "known": {
+        "rows": 8532,
+        "corrected": 70,
+        "damaged": 97,
+        "net": -27,
+        "correct_after": 7121,
+        "correct_before": 7148
+      },
+      "later": {
+        "rows": 1033,
+        "corrected": 11,
+        "damaged": 14,
+        "net": -3,
+        "correct_after": 837,
+        "correct_before": 840
+      },
+      "g_sleep": {
+        "rows": 1238,
+        "corrected": 14,
+        "damaged": 10,
+        "net": 4,
+        "correct_after": 869,
+        "correct_before": 865
+      },
+      "f_mixed": {
+        "rows": 1696,
+        "corrected": 10,
+        "damaged": 26,
+        "net": -16,
+        "correct_after": 1370,
+        "correct_before": 1386
+      },
+      "fold0": {
+        "rows": 1890,
+        "corrected": 10,
+        "damaged": 15,
+        "net": -5,
+        "correct_after": 1565,
+        "correct_before": 1570
+      },
+      "fold1": {
+        "rows": 1912,
+        "corrected": 12,
+        "damaged": 21,
+        "net": -9,
+        "correct_after": 1615,
+        "correct_before": 1624
+      },
+      "fold2": {
+        "rows": 1949,
+        "corrected": 18,
+        "damaged": 31,
+        "net": -13,
+        "correct_after": 1622,
+        "correct_before": 1635
+      },
+      "fold3": {
+        "rows": 1908,
+        "corrected": 26,
+        "damaged": 23,
+        "net": 3,
+        "correct_after": 1573,
+        "correct_before": 1570
+      },
+      "fold4": {
+        "rows": 1034,
+        "corrected": 11,
+        "damaged": 14,
+        "net": -3,
+        "correct_after": 837,
+        "correct_before": 840
+      }
+    },
+    "engineered_vs_original_halfmix": {
+      "all": {
+        "rows": 8693,
+        "corrected": 88,
+        "damaged": 96,
+        "net": -8,
+        "correct_after": 7082,
+        "correct_before": 7090
+      },
+      "known": {
+        "rows": 8532,
+        "corrected": 82,
+        "damaged": 90,
+        "net": -8,
+        "correct_after": 7006,
+        "correct_before": 7014
+      },
+      "later": {
+        "rows": 1033,
+        "corrected": 20,
+        "damaged": 18,
+        "net": 2,
+        "correct_after": 826,
+        "correct_before": 824
+      },
+      "g_sleep": {
+        "rows": 1238,
+        "corrected": 8,
+        "damaged": 10,
+        "net": -2,
+        "correct_after": 837,
+        "correct_before": 839
+      },
+      "f_mixed": {
+        "rows": 1696,
+        "corrected": 23,
+        "damaged": 24,
+        "net": -1,
+        "correct_after": 1348,
+        "correct_before": 1349
+      },
+      "fold0": {
+        "rows": 1890,
+        "corrected": 17,
+        "damaged": 13,
+        "net": 4,
+        "correct_after": 1537,
+        "correct_before": 1533
+      },
+      "fold1": {
+        "rows": 1912,
+        "corrected": 17,
+        "damaged": 22,
+        "net": -5,
+        "correct_after": 1578,
+        "correct_before": 1583
+      },
+      "fold2": {
+        "rows": 1949,
+        "corrected": 16,
+        "damaged": 21,
+        "net": -5,
+        "correct_after": 1591,
+        "correct_before": 1596
+      },
+      "fold3": {
+        "rows": 1908,
+        "corrected": 18,
+        "damaged": 22,
+        "net": -4,
+        "correct_after": 1550,
+        "correct_before": 1554
+      },
+      "fold4": {
+        "rows": 1034,
+        "corrected": 20,
+        "damaged": 18,
+        "net": 2,
+        "correct_after": 826,
+        "correct_before": 824
+      }
+    }
+  },
+  "note": "Unlabelled train and test features supply manifest ranks and peer aggregates. Same fixed model, training bookings, seed and scoring rows on both sides. Later is a reused reserved set."
+}
