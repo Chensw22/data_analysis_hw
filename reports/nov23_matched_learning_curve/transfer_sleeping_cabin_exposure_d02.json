@@ -1,0 +1,835 @@
+{
+  "reference": 59199611,
+  "replay_correct": 7148,
+  "method": "Transfer a sleeper-only spatial risk map through an activity-dependent two-state mixture.",
+  "splits": {
+    "reserved-raw-80971": {
+      "scopes": {
+        "all": {
+          "tree": {
+            "rows": 8532,
+            "correct": 6960,
+            "fixed": 255,
+            "harmed": 443,
+            "log_loss": 0.383019445362561
+          },
+          "permuted": {
+            "rows": 8532,
+            "correct": 6898,
+            "fixed": 300,
+            "harmed": 550,
+            "log_loss": 0.4134783025297563
+          },
+          "direct_permuted": {
+            "rows": 8532,
+            "correct": 6896,
+            "fixed": 330,
+            "harmed": 582,
+            "log_loss": 0.4170247064695159
+          },
+          "physical": {
+            "rows": 8532,
+            "correct": 6915,
+            "fixed": 321,
+            "harmed": 554,
+            "log_loss": 0.4034187116152558
+          },
+          "direct_physical": {
+            "rows": 8532,
+            "correct": 6920,
+            "fixed": 322,
+            "harmed": 550,
+            "log_loss": 0.4049331271942408
+          },
+          "champion_spatial_increment": {
+            "rows": 8532,
+            "correct": 7121,
+            "fixed": 137,
+            "harmed": 164,
+            "log_loss": 0.37173987601839703
+          }
+        },
+        "later": {
+          "tree": {
+            "rows": 1033,
+            "correct": 822,
+            "fixed": 34,
+            "harmed": 52,
+            "log_loss": 0.4197464483079711
+          },
+          "permuted": {
+            "rows": 1033,
+            "correct": 807,
+            "fixed": 40,
+            "harmed": 73,
+            "log_loss": 0.4593554837256034
+          },
+          "direct_permuted": {
+            "rows": 1033,
+            "correct": 816,
+            "fixed": 45,
+            "harmed": 69,
+            "log_loss": 0.4546337398571375
+          },
+          "physical": {
+            "rows": 1033,
+            "correct": 812,
+            "fixed": 40,
+            "harmed": 68,
+            "log_loss": 0.4452515336397264
+          },
+          "direct_physical": {
+            "rows": 1033,
+            "correct": 825,
+            "fixed": 47,
+            "harmed": 62,
+            "log_loss": 0.43911204415381405
+          },
+          "champion_spatial_increment": {
+            "rows": 1033,
+            "correct": 843,
+            "fixed": 17,
+            "harmed": 14,
+            "log_loss": 0.40719385812106473
+          }
+        },
+        "sleep": {
+          "tree": {
+            "rows": 2925,
+            "correct": 2441,
+            "fixed": 76,
+            "harmed": 110,
+            "log_loss": 0.3181815431761229
+          },
+          "permuted": {
+            "rows": 2925,
+            "correct": 2446,
+            "fixed": 63,
+            "harmed": 92,
+            "log_loss": 0.3351458689581193
+          },
+          "direct_permuted": {
+            "rows": 2925,
+            "correct": 2435,
+            "fixed": 71,
+            "harmed": 111,
+            "log_loss": 0.3357260130630532
+          },
+          "physical": {
+            "rows": 2925,
+            "correct": 2437,
+            "fixed": 81,
+            "harmed": 119,
+            "log_loss": 0.3158639588147134
+          },
+          "direct_physical": {
+            "rows": 2925,
+            "correct": 2439,
+            "fixed": 73,
+            "harmed": 109,
+            "log_loss": 0.3153260994441463
+          },
+          "champion_spatial_increment": {
+            "rows": 2925,
+            "correct": 2472,
+            "fixed": 68,
+            "harmed": 71,
+            "log_loss": 0.3149461332080215
+          }
+        },
+        "awake": {
+          "tree": {
+            "rows": 5392,
+            "correct": 4340,
+            "fixed": 175,
+            "harmed": 323,
+            "log_loss": 0.4191407646126835
+          },
+          "permuted": {
+            "rows": 5392,
+            "correct": 4279,
+            "fixed": 229,
+            "harmed": 438,
+            "log_loss": 0.45536473858820187
+          },
+          "direct_permuted": {
+            "rows": 5392,
+            "correct": 4287,
+            "fixed": 251,
+            "harmed": 452,
+            "log_loss": 0.4600900282937349
+          },
+          "physical": {
+            "rows": 5392,
+            "correct": 4306,
+            "fixed": 234,
+            "harmed": 416,
+            "log_loss": 0.45017936409330106
+          },
+          "direct_physical": {
+            "rows": 5392,
+            "correct": 4304,
+            "fixed": 241,
+            "harmed": 425,
+            "log_loss": 0.45291274365919
+          },
+          "champion_spatial_increment": {
+            "rows": 5392,
+            "correct": 4468,
+            "fixed": 67,
+            "harmed": 87,
+            "log_loss": 0.4027590632465978
+          }
+        },
+        "earth_g_awake": {
+          "tree": {
+            "rows": 1085,
+            "correct": 835,
+            "fixed": 43,
+            "harmed": 63,
+            "log_loss": 0.457962463607661
+          },
+          "permuted": {
+            "rows": 1085,
+            "correct": 806,
+            "fixed": 67,
+            "harmed": 116,
+            "log_loss": 0.5274162116102705
+          },
+          "direct_permuted": {
+            "rows": 1085,
+            "correct": 811,
+            "fixed": 70,
+            "harmed": 114,
+            "log_loss": 0.5288653789040042
+          },
+          "physical": {
+            "rows": 1085,
+            "correct": 827,
+            "fixed": 71,
+            "harmed": 99,
+            "log_loss": 0.502183691457698
+          },
+          "direct_physical": {
+            "rows": 1085,
+            "correct": 831,
+            "fixed": 62,
+            "harmed": 86,
+            "log_loss": 0.48995906643292914
+          },
+          "champion_spatial_increment": {
+            "rows": 1085,
+            "correct": 846,
+            "fixed": 26,
+            "harmed": 35,
+            "log_loss": 0.4525386317114931
+          }
+        },
+        "awake_hot_area": {
+          "tree": {
+            "rows": 178,
+            "correct": 132,
+            "fixed": 8,
+            "harmed": 19,
+            "log_loss": 0.46328673001496445
+          },
+          "permuted": {
+            "rows": 178,
+            "correct": 114,
+            "fixed": 11,
+            "harmed": 40,
+            "log_loss": 0.7031556041679768
+          },
+          "direct_permuted": {
+            "rows": 178,
+            "correct": 117,
+            "fixed": 13,
+            "harmed": 39,
+            "log_loss": 0.781438471173999
+          },
+          "physical": {
+            "rows": 178,
+            "correct": 124,
+            "fixed": 12,
+            "harmed": 31,
+            "log_loss": 0.5580528390884588
+          },
+          "direct_physical": {
+            "rows": 178,
+            "correct": 130,
+            "fixed": 11,
+            "harmed": 24,
+            "log_loss": 0.5689444532186461
+          },
+          "champion_spatial_increment": {
+            "rows": 178,
+            "correct": 144,
+            "fixed": 6,
+            "harmed": 5,
+            "log_loss": 0.4199495141424012
+          }
+        }
+      },
+      "test_changes": {
+        "tree": 359,
+        "permuted": 447,
+        "direct_permuted": 467,
+        "physical": 430,
+        "direct_physical": 456,
+        "champion_spatial_increment": 113
+      }
+    },
+    "booking_contiguous": {
+      "scopes": {
+        "all": {
+          "tree": {
+            "rows": 8532,
+            "correct": 6898,
+            "fixed": 271,
+            "harmed": 521,
+            "log_loss": 0.4012652278884692
+          },
+          "permuted": {
+            "rows": 8532,
+            "correct": 6864,
+            "fixed": 297,
+            "harmed": 581,
+            "log_loss": 0.4275445342074493
+          },
+          "direct_permuted": {
+            "rows": 8532,
+            "correct": 6843,
+            "fixed": 330,
+            "harmed": 635,
+            "log_loss": 0.4296707491302391
+          },
+          "physical": {
+            "rows": 8532,
+            "correct": 6855,
+            "fixed": 299,
+            "harmed": 592,
+            "log_loss": 0.42745839803878377
+          },
+          "direct_physical": {
+            "rows": 8532,
+            "correct": 6838,
+            "fixed": 329,
+            "harmed": 639,
+            "log_loss": 0.42983438367465043
+          },
+          "champion_spatial_increment": {
+            "rows": 8532,
+            "correct": 7126,
+            "fixed": 75,
+            "harmed": 97,
+            "log_loss": 0.3899201084472408
+          }
+        },
+        "later": {
+          "tree": {
+            "rows": 1033,
+            "correct": 819,
+            "fixed": 30,
+            "harmed": 51,
+            "log_loss": 0.41769211586603666
+          },
+          "permuted": {
+            "rows": 1033,
+            "correct": 806,
+            "fixed": 40,
+            "harmed": 74,
+            "log_loss": 0.45920529946433053
+          },
+          "direct_permuted": {
+            "rows": 1033,
+            "correct": 816,
+            "fixed": 46,
+            "harmed": 70,
+            "log_loss": 0.4544759273187159
+          },
+          "physical": {
+            "rows": 1033,
+            "correct": 809,
+            "fixed": 39,
+            "harmed": 70,
+            "log_loss": 0.44517428654275226
+          },
+          "direct_physical": {
+            "rows": 1033,
+            "correct": 821,
+            "fixed": 46,
+            "harmed": 65,
+            "log_loss": 0.43843040313039294
+          },
+          "champion_spatial_increment": {
+            "rows": 1033,
+            "correct": 840,
+            "fixed": 15,
+            "harmed": 15,
+            "log_loss": 0.40601335830235086
+          }
+        },
+        "sleep": {
+          "tree": {
+            "rows": 2925,
+            "correct": 2419,
+            "fixed": 74,
+            "harmed": 130,
+            "log_loss": 0.33929543610438273
+          },
+          "permuted": {
+            "rows": 2925,
+            "correct": 2446,
+            "fixed": 63,
+            "harmed": 92,
+            "log_loss": 0.34880904845560945
+          },
+          "direct_permuted": {
+            "rows": 2925,
+            "correct": 2419,
+            "fixed": 70,
+            "harmed": 126,
+            "log_loss": 0.3538299377022471
+          },
+          "physical": {
+            "rows": 2925,
+            "correct": 2445,
+            "fixed": 63,
+            "harmed": 93,
+            "log_loss": 0.3495574025045064
+          },
+          "direct_physical": {
+            "rows": 2925,
+            "correct": 2428,
+            "fixed": 76,
+            "harmed": 123,
+            "log_loss": 0.3572873710696294
+          },
+          "champion_spatial_increment": {
+            "rows": 2925,
+            "correct": 2478,
+            "fixed": 43,
+            "harmed": 40,
+            "log_loss": 0.350331404452278
+          }
+        },
+        "awake": {
+          "tree": {
+            "rows": 5392,
+            "correct": 4306,
+            "fixed": 190,
+            "harmed": 372,
+            "log_loss": 0.43465372179569317
+          },
+          "permuted": {
+            "rows": 5392,
+            "correct": 4254,
+            "fixed": 226,
+            "harmed": 460,
+            "log_loss": 0.46902814012743765
+          },
+          "direct_permuted": {
+            "rows": 5392,
+            "correct": 4256,
+            "fixed": 252,
+            "harmed": 484,
+            "log_loss": 0.46982584544513495
+          },
+          "physical": {
+            "rows": 5392,
+            "correct": 4246,
+            "fixed": 229,
+            "harmed": 471,
+            "log_loss": 0.46861772541889196
+          },
+          "direct_physical": {
+            "rows": 5392,
+            "correct": 4235,
+            "fixed": 245,
+            "harmed": 498,
+            "log_loss": 0.46845228327162963
+          },
+          "champion_spatial_increment": {
+            "rows": 5392,
+            "correct": 4464,
+            "fixed": 30,
+            "harmed": 54,
+            "log_loss": 0.4113548042331377
+          }
+        },
+        "earth_g_awake": {
+          "tree": {
+            "rows": 1085,
+            "correct": 817,
+            "fixed": 54,
+            "harmed": 92,
+            "log_loss": 0.5108855069690474
+          },
+          "permuted": {
+            "rows": 1085,
+            "correct": 785,
+            "fixed": 63,
+            "harmed": 133,
+            "log_loss": 0.5755134032620268
+          },
+          "direct_permuted": {
+            "rows": 1085,
+            "correct": 785,
+            "fixed": 72,
+            "harmed": 142,
+            "log_loss": 0.5658732874543757
+          },
+          "physical": {
+            "rows": 1085,
+            "correct": 780,
+            "fixed": 67,
+            "harmed": 142,
+            "log_loss": 0.5705632423870343
+          },
+          "direct_physical": {
+            "rows": 1085,
+            "correct": 780,
+            "fixed": 64,
+            "harmed": 139,
+            "log_loss": 0.5533715059833344
+          },
+          "champion_spatial_increment": {
+            "rows": 1085,
+            "correct": 845,
+            "fixed": 19,
+            "harmed": 29,
+            "log_loss": 0.4922617982224649
+          }
+        },
+        "awake_hot_area": {
+          "tree": {
+            "rows": 178,
+            "correct": 120,
+            "fixed": 10,
+            "harmed": 33,
+            "log_loss": 0.6689753501854511
+          },
+          "permuted": {
+            "rows": 178,
+            "correct": 99,
+            "fixed": 12,
+            "harmed": 56,
+            "log_loss": 0.9296581090015245
+          },
+          "direct_permuted": {
+            "rows": 178,
+            "correct": 93,
+            "fixed": 13,
+            "harmed": 63,
+            "log_loss": 0.9498789638514318
+          },
+          "physical": {
+            "rows": 178,
+            "correct": 104,
+            "fixed": 13,
+            "harmed": 52,
+            "log_loss": 0.8850332611510064
+          },
+          "direct_physical": {
+            "rows": 178,
+            "correct": 95,
+            "fixed": 11,
+            "harmed": 59,
+            "log_loss": 0.8933467825163858
+          },
+          "champion_spatial_increment": {
+            "rows": 178,
+            "correct": 145,
+            "fixed": 2,
+            "harmed": 0,
+            "log_loss": 0.5234201624985654
+          }
+        }
+      },
+      "test_changes": {
+        "tree": 349,
+        "permuted": 441,
+        "direct_permuted": 461,
+        "physical": 424,
+        "direct_physical": 455,
+        "champion_spatial_increment": 107
+      }
+    },
+    "berth_contiguous": {
+      "scopes": {
+        "all": {
+          "tree": {
+            "rows": 8532,
+            "correct": 6922,
+            "fixed": 271,
+            "harmed": 497,
+            "log_loss": 0.4033437330202651
+          },
+          "permuted": {
+            "rows": 8532,
+            "correct": 6873,
+            "fixed": 303,
+            "harmed": 578,
+            "log_loss": 0.42719473000437147
+          },
+          "direct_permuted": {
+            "rows": 8532,
+            "correct": 6844,
+            "fixed": 335,
+            "harmed": 639,
+            "log_loss": 0.429525505090496
+          },
+          "physical": {
+            "rows": 8532,
+            "correct": 6864,
+            "fixed": 304,
+            "harmed": 588,
+            "log_loss": 0.4257650676597157
+          },
+          "direct_physical": {
+            "rows": 8532,
+            "correct": 6842,
+            "fixed": 333,
+            "harmed": 639,
+            "log_loss": 0.4283762725306853
+          },
+          "champion_spatial_increment": {
+            "rows": 8532,
+            "correct": 7129,
+            "fixed": 87,
+            "harmed": 106,
+            "log_loss": 0.391193283430085
+          }
+        },
+        "later": {
+          "tree": {
+            "rows": 1033,
+            "correct": 823,
+            "fixed": 33,
+            "harmed": 50,
+            "log_loss": 0.4169597328989793
+          },
+          "permuted": {
+            "rows": 1033,
+            "correct": 808,
+            "fixed": 40,
+            "harmed": 72,
+            "log_loss": 0.45951673935065834
+          },
+          "direct_permuted": {
+            "rows": 1033,
+            "correct": 814,
+            "fixed": 46,
+            "harmed": 72,
+            "log_loss": 0.45418149032487126
+          },
+          "physical": {
+            "rows": 1033,
+            "correct": 811,
+            "fixed": 39,
+            "harmed": 68,
+            "log_loss": 0.44541722965960934
+          },
+          "direct_physical": {
+            "rows": 1033,
+            "correct": 820,
+            "fixed": 47,
+            "harmed": 67,
+            "log_loss": 0.438223224996506
+          },
+          "champion_spatial_increment": {
+            "rows": 1033,
+            "correct": 834,
+            "fixed": 14,
+            "harmed": 20,
+            "log_loss": 0.4077419797797886
+          }
+        },
+        "sleep": {
+          "tree": {
+            "rows": 2925,
+            "correct": 2426,
+            "fixed": 67,
+            "harmed": 116,
+            "log_loss": 0.3396294915108391
+          },
+          "permuted": {
+            "rows": 2925,
+            "correct": 2446,
+            "fixed": 63,
+            "harmed": 92,
+            "log_loss": 0.3477593632221207
+          },
+          "direct_permuted": {
+            "rows": 2925,
+            "correct": 2423,
+            "fixed": 72,
+            "harmed": 124,
+            "log_loss": 0.35277170708573075
+          },
+          "physical": {
+            "rows": 2925,
+            "correct": 2444,
+            "fixed": 63,
+            "harmed": 94,
+            "log_loss": 0.34307381039214907
+          },
+          "direct_physical": {
+            "rows": 2925,
+            "correct": 2430,
+            "fixed": 76,
+            "harmed": 121,
+            "log_loss": 0.35168949967767926
+          },
+          "champion_spatial_increment": {
+            "rows": 2925,
+            "correct": 2485,
+            "fixed": 53,
+            "harmed": 43,
+            "log_loss": 0.34414080841136313
+          }
+        },
+        "awake": {
+          "tree": {
+            "rows": 5392,
+            "correct": 4322,
+            "fixed": 198,
+            "harmed": 364,
+            "log_loss": 0.4376637301518568
+          },
+          "permuted": {
+            "rows": 5392,
+            "correct": 4263,
+            "fixed": 233,
+            "harmed": 458,
+            "log_loss": 0.46891903910285476
+          },
+          "direct_permuted": {
+            "rows": 5392,
+            "correct": 4256,
+            "fixed": 256,
+            "harmed": 488,
+            "log_loss": 0.4700938167693088
+          },
+          "physical": {
+            "rows": 5392,
+            "correct": 4256,
+            "fixed": 234,
+            "harmed": 466,
+            "log_loss": 0.4692774424164248
+          },
+          "direct_physical": {
+            "rows": 5392,
+            "correct": 4238,
+            "fixed": 250,
+            "harmed": 500,
+            "log_loss": 0.46914624313782577
+          },
+          "champion_spatial_increment": {
+            "rows": 5392,
+            "correct": 4460,
+            "fixed": 31,
+            "harmed": 59,
+            "log_loss": 0.41647993830219276
+          }
+        },
+        "earth_g_awake": {
+          "tree": {
+            "rows": 1085,
+            "correct": 825,
+            "fixed": 62,
+            "harmed": 92,
+            "log_loss": 0.5203542665974471
+          },
+          "permuted": {
+            "rows": 1085,
+            "correct": 788,
+            "fixed": 65,
+            "harmed": 132,
+            "log_loss": 0.5776156438646373
+          },
+          "direct_permuted": {
+            "rows": 1085,
+            "correct": 783,
+            "fixed": 74,
+            "harmed": 146,
+            "log_loss": 0.5683836869980894
+          },
+          "physical": {
+            "rows": 1085,
+            "correct": 787,
+            "fixed": 67,
+            "harmed": 135,
+            "log_loss": 0.5737029022189677
+          },
+          "direct_physical": {
+            "rows": 1085,
+            "correct": 782,
+            "fixed": 67,
+            "harmed": 140,
+            "log_loss": 0.5571505927603015
+          },
+          "champion_spatial_increment": {
+            "rows": 1085,
+            "correct": 841,
+            "fixed": 17,
+            "harmed": 31,
+            "log_loss": 0.5044890699923972
+          }
+        },
+        "awake_hot_area": {
+          "tree": {
+            "rows": 178,
+            "correct": 120,
+            "fixed": 10,
+            "harmed": 33,
+            "log_loss": 0.6880654369555372
+          },
+          "permuted": {
+            "rows": 178,
+            "correct": 98,
+            "fixed": 12,
+            "harmed": 57,
+            "log_loss": 0.9462498939400741
+          },
+          "direct_permuted": {
+            "rows": 178,
+            "correct": 91,
+            "fixed": 13,
+            "harmed": 65,
+            "log_loss": 0.964506372163603
+          },
+          "physical": {
+            "rows": 178,
+            "correct": 105,
+            "fixed": 12,
+            "harmed": 50,
+            "log_loss": 0.9002658295902641
+          },
+          "direct_physical": {
+            "rows": 178,
+            "correct": 92,
+            "fixed": 11,
+            "harmed": 62,
+            "log_loss": 0.921691391980771
+          },
+          "champion_spatial_increment": {
+            "rows": 178,
+            "correct": 143,
+            "fixed": 0,
+            "harmed": 0,
+            "log_loss": 0.5489816684479413
+          }
+        }
+      },
+      "test_changes": {
+        "tree": 338,
+        "permuted": 441,
+        "direct_permuted": 461,
+        "physical": 424,
+        "direct_physical": 459,
+        "champion_spatial_increment": 115
+      }
+    }
+  }
+}

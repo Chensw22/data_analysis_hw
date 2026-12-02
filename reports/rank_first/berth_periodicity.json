@@ -1,0 +1,70 @@
+{
+  "arms": [
+    "base",
+    "actual_period",
+    "shuffled_period"
+  ],
+  "periods": [
+    2,
+    64
+  ],
+  "selection": "One period per deck/side/sleep stratum with at least 100 calibration passengers.",
+  "validation": "Four held-out booking folds. Within each fit, each half calibrates predictions from a tree fit on the other half. Both predictions are averaged.",
+  "comparable_public_parent": 59199611,
+  "accuracy": [
+    0.8108823191073278,
+    0.8080064419647993,
+    0.8104221787645232
+  ],
+  "log_loss": [
+    0.38892201939002824,
+    0.39064476602117026,
+    0.3906130865535943
+  ],
+  "per_fold_correct": [
+    [
+      1817,
+      1808,
+      1817
+    ],
+    [
+      1692,
+      1690,
+      1692
+    ],
+    [
+      1807,
+      1798,
+      1795
+    ],
+    [
+      1733,
+      1728,
+      1741
+    ]
+  ],
+  "standalone_test_differences_from_parent": [
+    355,
+    384,
+    372
+  ],
+  "control_excluded_test_changes": 52,
+  "paired": {
+    "all_comparable": {
+      "fixed": 29,
+      "harmed": 59
+    },
+    "previously_used_late": {
+      "fixed": 4,
+      "harmed": 8
+    },
+    "common": {
+      "fixed": 27,
+      "harmed": 56
+    },
+    "persistent": {
+      "fixed": 3,
+      "harmed": 12
+    }
+  }
+}
