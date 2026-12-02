@@ -1,5 +1,7 @@
 # 项目约定
 
+- 北京时间 12 月 2 日 22:28，已在联合版评分前冻结的六簇版本 `59258194` 将公开榜从 83.282% 提高到 83.329%，排名第 13 / 2,259，第三名 84.662%，第一名 96.539%，当日余 5 次。用 `.venv/bin/python scored_context_incumbent.py --cluster` 核验逐行预测。从此基准比较候选时使用 `scored_context_incumbent.load_cluster()`。Google TabFM 1.1 经整单评测和适配对照后已淘汰，保留了全部预测和实验报告，移除 820,550,772 字节权重。如重新研究，从 `google/tabfm-1.1.0-pytorch@d7cfd3b8d184d7c8fed4210aeba9e1c967d45f2a` 恢复 `classification/model.safetensors`，校验值见 `experiments/google_tabfm_d02/evaluate.py`。
+
 - 北京时间 12 月 2 日 22:07，主账号正式提交 `59257434` 把公开榜从 83.235% 提高到 83.282%，第 13 / 2,259 名，第三名 84.662%，第一名 96.539%，当日余 6 次。新版同时采用有无正额消费分组的四成员 Causilo 与六簇检索的单成员 Causilo，两项各加半份对数赔率增量，改变了 30 名测试乘客的判断。运行 `.venv/bin/python scored_context_incumbent.py` 可重放正式的 4,277 条预测及 8,532 名可比训练乘客的整单折外结果，其中 7,186 人判断正确。
 
 - 用户要求仅在主账号公开榜准确率严格刷新最高纪录或当天的官方提交次数用完时汇报。日常训练与线上回执保存在仓库。当前统一提交入口 `submit_committed_export.py` 在正式评分后比较主账号最高分与剩余额度，仅在上述两种情况下通知。
