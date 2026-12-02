@@ -39,6 +39,29 @@ def crossed_donors(cells, group, train, query, rng):
     return donors
 
 
+def fit_readout(raw, y, signed_prior, split, train, query, train_evidence, query_evidence):
+    from sklearn.linear_model import LogisticRegression
+
+    from nested_consensus_error_students_n30 import boost
+
+    native, query_models = np.full(len(train), np.nan), []
+    for g in range(3):
+        selected = split[train] == g
+        t, h = train[~selected], train[selected]
+        model = boost().fit(raw[t], y[t])
+        native[selected] = model.predict(raw[h], raw_score=True)
+        query_models.append(model.predict(raw[query], raw_score=True))
+    base = np.column_stack((np.r_[native, np.mean(query_models, axis=0)], signed_prior[np.r_[train, query]]))
+    independent, joint, placebo = np.moveaxis(np.concatenate((train_evidence, query_evidence)), 2, 0)
+    designs = (base, np.c_[base, independent], np.c_[base, independent, joint - independent],
+               np.c_[base, independent, placebo - independent])
+    scores = []
+    for x in designs:
+        model = LogisticRegression(C=.28, max_iter=450).fit(x[:len(train)], y[train])
+        scores.append(model.predict_proba(x[len(train):])[:, 1])
+    return np.column_stack(scores)
+
+
 def worker():
     import torch
     from torch import nn
@@ -136,11 +159,9 @@ def worker():
 
 def run():
     import pandas as pd
-    from sklearn.linear_model import LogisticRegression
 
     from age_hazard_evidence_n29 import ART, FEES, count
     from blind_neural_kernel_benchmark_d01 import allocation
-    from nested_consensus_error_students_n30 import boost
     from paired_view_interactions_n28 import matrices
     from scored_missing_receipts_d01 import load
 
@@ -208,19 +229,7 @@ def run():
                     np.testing.assert_array_equal(z[key], expected)
                 tr, ts = z['training'], z['query']
                 fit_support.append(z['support'].tolist())
-            native, query_models = np.full(len(t), np.nan), []
-            for g in range(3):
-                sel = inner[i][t] == g
-                model = boost().fit(raw[t[~sel]], y[t[~sel]])
-                native[sel] = model.predict(raw[t[sel]], raw_score=True)
-                query_models.append(model.predict(raw[q], raw_score=True))
-            base = np.column_stack((np.r_[native, np.mean(query_models, axis=0)], signed_prior[np.r_[t, q]]))
-            densities = np.concatenate((tr, ts))
-            independent, joint, placebo = np.moveaxis(densities, 2, 0)
-            for j, design in enumerate((base, np.c_[base, independent], np.c_[base, independent, joint - independent],
-                                        np.c_[base, independent, placebo - independent])):
-                calibrated = LogisticRegression(C=.28, max_iter=450).fit(design[:len(t)], y[t])
-                p[q, j] = calibrated.predict_proba(design[len(t):])[:, 1]
+            p[q] = fit_readout(raw, y, signed_prior, inner[i], t, q, tr, ts)
         assert np.isfinite(p).all()
         direct, product, joint, placebo = ((p >= .5) != parent[:, None]).T
         flags = dict(direct=direct, product=product, joint=joint, placebo=placebo,
