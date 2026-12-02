@@ -14,6 +14,7 @@ import pandas as pd
 from requests.exceptions import ConnectionError, Timeout
 
 import kaggle_workflow as workflow
+from rank_first_status import scored_history
 
 ROOT = Path(__file__).resolve().parent
 
@@ -30,7 +31,16 @@ def submission_limits():
             time.sleep(2**attempt)
 
 
-def submit(name, model_filename, notice):
+def result_notice(previous_best, score, remaining):
+    lines = []
+    if score > previous_best:
+        lines.append(f"公开榜新高 {score:.3%}，上次最高 {previous_best:.3%}。")
+    if remaining == 0:
+        lines.append(f"今日提交次数已用完，主账号最高 {max(previous_best, score):.3%}。")
+    return " ".join(lines)
+
+
+def submit(name, model_filename, notice=None):
     if not re.fullmatch(r"proposal_[a-zA-Z0-9_]+", name) or Path(model_filename).name != model_filename:
         raise ValueError("Expected a proposal directory and local model filename.")
     base = ROOT / "artifacts" / name
@@ -50,6 +60,9 @@ def submit(name, model_filename, notice):
         print(limits,flush=True)
         if limits["numAllowedNow"] <= 0:
             raise ValueError("Official submission allowance exhausted.")
+        api = KaggleApi()
+        api.authenticate()
+        previous_best = max(scored_history(api).values(), default=0.)
         revision = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
         subprocess.run(["git","clone","--quiet","--shared","--no-checkout",str(ROOT),str(stage)],check=True)
         subprocess.run(["git","checkout","--quiet","--detach",revision],cwd=stage,check=True)
@@ -71,8 +84,6 @@ def submit(name, model_filename, notice):
         (stage/"artifacts").mkdir()
         (stage/"artifacts"/name).symlink_to(base, target_is_directory=True)
         (stage/"data/raw/test.csv").symlink_to(ROOT/"data/raw/test.csv")
-        subprocess.Popen(["osascript",str(stage/"remind_online_first_submission.applescript"),notice],
-                         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         result = subprocess.run([sys.executable,str(stage/"kaggle_workflow.py"),"submit","--run",name,"--wait","120"],cwd=stage)
         attempts = list((frozen/"online_attempts").glob("*.json"))
         if len(attempts) != 1:
@@ -86,12 +97,18 @@ def submit(name, model_filename, notice):
         if result.returncode or record.get("evaluation",{}).get("Status") != "COMPLETE":
             raise RuntimeError(f"Preserved release in {stage}; reconcile via official status.")
         shutil.rmtree(stage)
+        score = float(record["evaluation"]["Public Score"])
+        remaining = submission_limits()["numAllowedNow"]
+        message = result_notice(previous_best, score, remaining)
+        if message:
+            script = 'on run argv\n display notification (item 1 of argv) with title "Spaceship Titanic"\nend run'
+            subprocess.run(["osascript", "-e", script, message], check=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("proposal")
     parser.add_argument("model_filename")
-    parser.add_argument("notice")
+    parser.add_argument("notice", nargs="?", help=argparse.SUPPRESS)
     args = parser.parse_args()
     submit(args.proposal,args.model_filename,args.notice)
