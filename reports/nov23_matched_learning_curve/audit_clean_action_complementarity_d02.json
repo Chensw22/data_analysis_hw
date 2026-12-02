@@ -1,0 +1,3436 @@
+{
+  "reference": 59199611,
+  "fixed_primary": {
+    "baseline": "stacked",
+    "foundation": "trees_matched",
+    "policy": "cohort_robust_gain",
+    "ledger": "full_prefix"
+  },
+  "controls_excluded": {
+    "baseline": "joint_only",
+    "foundation": "added_by_matching",
+    "policy": "actual_only",
+    "ledger": "amount_prefix_only"
+  },
+  "population": {
+    "all": {
+      "known": [
+        1384,
+        7148
+      ],
+      "early": [
+        1191,
+        6308
+      ],
+      "later": [
+        193,
+        840
+      ],
+      "test": 4277
+    },
+    "uncovered": {
+      "known": [
+        482,
+        5384
+      ],
+      "early": [
+        414,
+        4774
+      ],
+      "later": [
+        68,
+        610
+      ],
+      "test": 2927
+    },
+    "uncovered_mixed": {
+      "known": [
+        246,
+        2633
+      ],
+      "early": [
+        210,
+        2311
+      ],
+      "later": [
+        36,
+        322
+      ],
+      "test": 1401
+    },
+    "uncovered_sleep": {
+      "known": [
+        162,
+        1982
+      ],
+      "early": [
+        142,
+        1794
+      ],
+      "later": [
+        20,
+        188
+      ],
+      "test": 1123
+    },
+    "uncovered_g_sleep_transport": {
+      "known": [
+        135,
+        466
+      ],
+      "early": [
+        117,
+        400
+      ],
+      "later": [
+        18,
+        66
+      ],
+      "test": 317
+    },
+    "uncovered_f_mixed_stay": {
+      "known": [
+        119,
+        910
+      ],
+      "early": [
+        102,
+        770
+      ],
+      "later": [
+        17,
+        140
+      ],
+      "test": 541
+    }
+  },
+  "fitting_packets": [
+    {
+      "split": "reserved-raw-80971",
+      "outer_fold": 0,
+      "train": 5769,
+      "query": 1890
+    },
+    {
+      "split": "reserved-raw-80971",
+      "outer_fold": 1,
+      "train": 5747,
+      "query": 1912
+    },
+    {
+      "split": "reserved-raw-80971",
+      "outer_fold": 2,
+      "train": 5710,
+      "query": 1949
+    },
+    {
+      "split": "reserved-raw-80971",
+      "outer_fold": 3,
+      "train": 5751,
+      "query": 1908
+    },
+    {
+      "split": "reserved-raw-80971",
+      "outer_fold": 4,
+      "train": 7659,
+      "query": 5311
+    },
+    {
+      "split": "booking_contiguous",
+      "outer_fold": 0,
+      "train": 5716,
+      "query": 1943
+    },
+    {
+      "split": "booking_contiguous",
+      "outer_fold": 1,
+      "train": 5719,
+      "query": 1940
+    },
+    {
+      "split": "booking_contiguous",
+      "outer_fold": 2,
+      "train": 5693,
+      "query": 1966
+    },
+    {
+      "split": "booking_contiguous",
+      "outer_fold": 3,
+      "train": 5849,
+      "query": 1810
+    },
+    {
+      "split": "booking_contiguous",
+      "outer_fold": 4,
+      "train": 7659,
+      "query": 5311
+    },
+    {
+      "split": "berth_contiguous",
+      "outer_fold": 0,
+      "train": 5725,
+      "query": 1934
+    },
+    {
+      "split": "berth_contiguous",
+      "outer_fold": 1,
+      "train": 5728,
+      "query": 1931
+    },
+    {
+      "split": "berth_contiguous",
+      "outer_fold": 2,
+      "train": 5689,
+      "query": 1970
+    },
+    {
+      "split": "berth_contiguous",
+      "outer_fold": 3,
+      "train": 5835,
+      "query": 1824
+    },
+    {
+      "split": "berth_contiguous",
+      "outer_fold": 4,
+      "train": 7659,
+      "query": 5311
+    }
+  ],
+  "pooled_all_arms": 31,
+  "primary": {
+    "baseline": {
+      "all": {
+        "known": [
+          282,
+          491
+        ],
+        "early": [
+          247,
+          445
+        ],
+        "later": [
+          35,
+          46
+        ],
+        "test": 335
+      },
+      "uncovered": {
+        "known": [
+          2,
+          2
+        ],
+        "early": [
+          2,
+          2
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          1,
+          2
+        ],
+        "early": [
+          1,
+          2
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "foundation": {
+      "all": {
+        "known": [
+          254,
+          480
+        ],
+        "early": [
+          227,
+          435
+        ],
+        "later": [
+          27,
+          45
+        ],
+        "test": 297
+      },
+      "uncovered": {
+        "known": [
+          1,
+          5
+        ],
+        "early": [
+          1,
+          5
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          4
+        ],
+        "early": [
+          0,
+          4
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "policy": {
+      "all": {
+        "known": [
+          144,
+          266
+        ],
+        "early": [
+          129,
+          242
+        ],
+        "later": [
+          15,
+          24
+        ],
+        "test": 173
+      },
+      "uncovered": {
+        "known": [
+          5,
+          25
+        ],
+        "early": [
+          4,
+          25
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 4
+      },
+      "uncovered_mixed": {
+        "known": [
+          1,
+          17
+        ],
+        "early": [
+          1,
+          17
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 2
+      },
+      "uncovered_sleep": {
+        "known": [
+          2,
+          6
+        ],
+        "early": [
+          1,
+          6
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          4
+        ],
+        "early": [
+          0,
+          4
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "ledger": {
+      "all": {
+        "known": [
+          265,
+          494
+        ],
+        "early": [
+          235,
+          443
+        ],
+        "later": [
+          30,
+          51
+        ],
+        "test": 352
+      },
+      "uncovered": {
+        "known": [
+          0,
+          2
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    }
+  },
+  "primary_exclusive": {
+    "baseline": {
+      "all": {
+        "known": [
+          24,
+          27
+        ],
+        "early": [
+          16,
+          26
+        ],
+        "later": [
+          8,
+          1
+        ],
+        "test": 28
+      },
+      "uncovered": {
+        "known": [
+          1,
+          1
+        ],
+        "early": [
+          1,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          1,
+          1
+        ],
+        "early": [
+          1,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "foundation": {
+      "all": {
+        "known": [
+          14,
+          26
+        ],
+        "early": [
+          9,
+          22
+        ],
+        "later": [
+          5,
+          4
+        ],
+        "test": 12
+      },
+      "uncovered": {
+        "known": [
+          0,
+          2
+        ],
+        "early": [
+          0,
+          2
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "policy": {
+      "all": {
+        "known": [
+          65,
+          134
+        ],
+        "early": [
+          58,
+          117
+        ],
+        "later": [
+          7,
+          17
+        ],
+        "test": 94
+      },
+      "uncovered": {
+        "known": [
+          5,
+          22
+        ],
+        "early": [
+          4,
+          22
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 4
+      },
+      "uncovered_mixed": {
+        "known": [
+          1,
+          14
+        ],
+        "early": [
+          1,
+          14
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 2
+      },
+      "uncovered_sleep": {
+        "known": [
+          2,
+          6
+        ],
+        "early": [
+          1,
+          6
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          4
+        ],
+        "early": [
+          0,
+          4
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "ledger": {
+      "all": {
+        "known": [
+          17,
+          30
+        ],
+        "early": [
+          12,
+          26
+        ],
+        "later": [
+          5,
+          4
+        ],
+        "test": 40
+      },
+      "uncovered": {
+        "known": [
+          0,
+          2
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    }
+  },
+  "distinct": {
+    "baseline": {
+      "all": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "foundation": {
+      "all": {
+        "known": [
+          2,
+          0
+        ],
+        "early": [
+          2,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 2
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "policy": {
+      "all": {
+        "known": [
+          2,
+          2
+        ],
+        "early": [
+          1,
+          2
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "ledger": {
+      "all": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    }
+  },
+  "pairwise_primary": {
+    "baseline_with_foundation": {
+      "all": {
+        "known": [
+          225,
+          421
+        ],
+        "early": [
+          203,
+          385
+        ],
+        "later": [
+          22,
+          36
+        ],
+        "test": 253
+      },
+      "uncovered": {
+        "known": [
+          1,
+          1
+        ],
+        "early": [
+          1,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "baseline_with_policy": {
+      "all": {
+        "known": [
+          71,
+          115
+        ],
+        "early": [
+          64,
+          108
+        ],
+        "later": [
+          7,
+          7
+        ],
+        "test": 66
+      },
+      "uncovered": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "baseline_with_ledger": {
+      "all": {
+        "known": [
+          234,
+          430
+        ],
+        "early": [
+          210,
+          388
+        ],
+        "later": [
+          24,
+          42
+        ],
+        "test": 282
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "foundation_with_policy": {
+      "all": {
+        "known": [
+          64,
+          112
+        ],
+        "early": [
+          58,
+          106
+        ],
+        "later": [
+          6,
+          6
+        ],
+        "test": 62
+      },
+      "uncovered": {
+        "known": [
+          0,
+          3
+        ],
+        "early": [
+          0,
+          3
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          3
+        ],
+        "early": [
+          0,
+          3
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "foundation_with_ledger": {
+      "all": {
+        "known": [
+          217,
+          421
+        ],
+        "early": [
+          198,
+          383
+        ],
+        "later": [
+          19,
+          38
+        ],
+        "test": 259
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "policy_with_ledger": {
+      "all": {
+        "known": [
+          66,
+          111
+        ],
+        "early": [
+          59,
+          104
+        ],
+        "later": [
+          7,
+          7
+        ],
+        "test": 62
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    }
+  },
+  "every_arm_within_family": {
+    "baseline": {
+      "all": {
+        "known": [
+          485,
+          924
+        ],
+        "early": [
+          415,
+          814
+        ],
+        "later": [
+          70,
+          110
+        ],
+        "test": 718
+      },
+      "uncovered": {
+        "known": [
+          12,
+          80
+        ],
+        "early": [
+          11,
+          75
+        ],
+        "later": [
+          1,
+          5
+        ],
+        "test": 30
+      },
+      "uncovered_mixed": {
+        "known": [
+          10,
+          58
+        ],
+        "early": [
+          9,
+          53
+        ],
+        "later": [
+          1,
+          5
+        ],
+        "test": 22
+      },
+      "uncovered_sleep": {
+        "known": [
+          1,
+          1
+        ],
+        "early": [
+          1,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          1
+        ],
+        "early": [
+          1,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          7,
+          20
+        ],
+        "early": [
+          7,
+          16
+        ],
+        "later": [
+          0,
+          4
+        ],
+        "test": 16
+      }
+    },
+    "foundation": {
+      "all": {
+        "known": [
+          434,
+          821
+        ],
+        "early": [
+          370,
+          725
+        ],
+        "later": [
+          64,
+          96
+        ],
+        "test": 642
+      },
+      "uncovered": {
+        "known": [
+          7,
+          56
+        ],
+        "early": [
+          7,
+          55
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 11
+      },
+      "uncovered_mixed": {
+        "known": [
+          4,
+          41
+        ],
+        "early": [
+          4,
+          40
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 8
+      },
+      "uncovered_sleep": {
+        "known": [
+          1,
+          6
+        ],
+        "early": [
+          1,
+          6
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          5
+        ],
+        "early": [
+          1,
+          5
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          3
+        ],
+        "early": [
+          0,
+          3
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      }
+    },
+    "policy": {
+      "all": {
+        "known": [
+          336,
+          837
+        ],
+        "early": [
+          304,
+          767
+        ],
+        "later": [
+          32,
+          70
+        ],
+        "test": 440
+      },
+      "uncovered": {
+        "known": [
+          29,
+          181
+        ],
+        "early": [
+          27,
+          176
+        ],
+        "later": [
+          2,
+          5
+        ],
+        "test": 37
+      },
+      "uncovered_mixed": {
+        "known": [
+          17,
+          123
+        ],
+        "early": [
+          16,
+          120
+        ],
+        "later": [
+          1,
+          3
+        ],
+        "test": 17
+      },
+      "uncovered_sleep": {
+        "known": [
+          6,
+          31
+        ],
+        "early": [
+          5,
+          30
+        ],
+        "later": [
+          1,
+          1
+        ],
+        "test": 8
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          3,
+          25
+        ],
+        "early": [
+          3,
+          25
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 7
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          11,
+          58
+        ],
+        "early": [
+          11,
+          55
+        ],
+        "later": [
+          0,
+          3
+        ],
+        "test": 5
+      }
+    },
+    "ledger": {
+      "all": {
+        "known": [
+          518,
+          1423
+        ],
+        "early": [
+          447,
+          1251
+        ],
+        "later": [
+          71,
+          172
+        ],
+        "test": 974
+      },
+      "uncovered": {
+        "known": [
+          52,
+          547
+        ],
+        "early": [
+          47,
+          489
+        ],
+        "later": [
+          5,
+          58
+        ],
+        "test": 251
+      },
+      "uncovered_mixed": {
+        "known": [
+          39,
+          433
+        ],
+        "early": [
+          35,
+          389
+        ],
+        "later": [
+          4,
+          44
+        ],
+        "test": 197
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          5,
+          32
+        ],
+        "early": [
+          5,
+          30
+        ],
+        "later": [
+          0,
+          2
+        ],
+        "test": 6
+      }
+    }
+  },
+  "combinations": {
+    "one_primary": {
+      "all": {
+        "known": [
+          396,
+          721
+        ],
+        "early": [
+          343,
+          645
+        ],
+        "later": [
+          53,
+          76
+        ],
+        "test": 518
+      },
+      "uncovered": {
+        "known": [
+          7,
+          30
+        ],
+        "early": [
+          6,
+          29
+        ],
+        "later": [
+          1,
+          1
+        ],
+        "test": 4
+      },
+      "uncovered_mixed": {
+        "known": [
+          2,
+          20
+        ],
+        "early": [
+          2,
+          19
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 2
+      },
+      "uncovered_sleep": {
+        "known": [
+          3,
+          6
+        ],
+        "early": [
+          2,
+          6
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          4
+        ],
+        "early": [
+          1,
+          4
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          2
+        ],
+        "early": [
+          0,
+          2
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "two_primary": {
+      "all": {
+        "known": [
+          276,
+          504
+        ],
+        "early": [
+          248,
+          454
+        ],
+        "later": [
+          28,
+          50
+        ],
+        "test": 344
+      },
+      "uncovered": {
+        "known": [
+          1,
+          3
+        ],
+        "early": [
+          1,
+          3
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          3
+        ],
+        "early": [
+          0,
+          3
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          0
+        ],
+        "early": [
+          1,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "one_distinct": {
+      "all": {
+        "known": [
+          4,
+          2
+        ],
+        "early": [
+          3,
+          2
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 3
+      },
+      "uncovered": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "two_distinct": {
+      "all": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "any_repeated": {
+      "all": {
+        "known": [
+          749,
+          2009
+        ],
+        "early": [
+          649,
+          1777
+        ],
+        "later": [
+          100,
+          232
+        ],
+        "test": 1324
+      },
+      "uncovered": {
+        "known": [
+          83,
+          722
+        ],
+        "early": [
+          76,
+          656
+        ],
+        "later": [
+          7,
+          66
+        ],
+        "test": 305
+      },
+      "uncovered_mixed": {
+        "known": [
+          57,
+          540
+        ],
+        "early": [
+          52,
+          490
+        ],
+        "later": [
+          5,
+          50
+        ],
+        "test": 226
+      },
+      "uncovered_sleep": {
+        "known": [
+          7,
+          38
+        ],
+        "early": [
+          6,
+          37
+        ],
+        "later": [
+          1,
+          1
+        ],
+        "test": 9
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          4,
+          31
+        ],
+        "early": [
+          4,
+          31
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 8
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          18,
+          96
+        ],
+        "early": [
+          18,
+          88
+        ],
+        "later": [
+          0,
+          8
+        ],
+        "test": 25
+      }
+    },
+    "any_single": {
+      "all": {
+        "known": [
+          956,
+          2734
+        ],
+        "early": [
+          837,
+          2462
+        ],
+        "later": [
+          119,
+          272
+        ],
+        "test": 1594
+      },
+      "uncovered": {
+        "known": [
+          159,
+          1174
+        ],
+        "early": [
+          143,
+          1093
+        ],
+        "later": [
+          16,
+          81
+        ],
+        "test": 428
+      },
+      "uncovered_mixed": {
+        "known": [
+          90,
+          823
+        ],
+        "early": [
+          81,
+          764
+        ],
+        "later": [
+          9,
+          59
+        ],
+        "test": 290
+      },
+      "uncovered_sleep": {
+        "known": [
+          37,
+          120
+        ],
+        "early": [
+          35,
+          115
+        ],
+        "later": [
+          2,
+          5
+        ],
+        "test": 51
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          30,
+          92
+        ],
+        "early": [
+          29,
+          90
+        ],
+        "later": [
+          1,
+          2
+        ],
+        "test": 32
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          34,
+          223
+        ],
+        "early": [
+          33,
+          211
+        ],
+        "later": [
+          1,
+          12
+        ],
+        "test": 47
+      }
+    },
+    "policy_and_ledger": {
+      "all": {
+        "known": [
+          66,
+          111
+        ],
+        "early": [
+          59,
+          104
+        ],
+        "later": [
+          7,
+          7
+        ],
+        "test": 62
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "policy_only_beyond_reference": {
+      "all": {
+        "known": [
+          65,
+          134
+        ],
+        "early": [
+          58,
+          117
+        ],
+        "later": [
+          7,
+          17
+        ],
+        "test": 94
+      },
+      "uncovered": {
+        "known": [
+          5,
+          22
+        ],
+        "early": [
+          4,
+          22
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 4
+      },
+      "uncovered_mixed": {
+        "known": [
+          1,
+          14
+        ],
+        "early": [
+          1,
+          14
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 2
+      },
+      "uncovered_sleep": {
+        "known": [
+          2,
+          6
+        ],
+        "early": [
+          1,
+          6
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          4
+        ],
+        "early": [
+          0,
+          4
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 1
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "ledger_only_beyond_reference": {
+      "all": {
+        "known": [
+          17,
+          30
+        ],
+        "early": [
+          12,
+          26
+        ],
+        "later": [
+          5,
+          4
+        ],
+        "test": 40
+      },
+      "uncovered": {
+        "known": [
+          0,
+          2
+        ],
+        "early": [
+          0,
+          1
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          1
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          1
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    },
+    "both_beyond_reference": {
+      "all": {
+        "known": [
+          3,
+          7
+        ],
+        "early": [
+          2,
+          7
+        ],
+        "later": [
+          1,
+          0
+        ],
+        "test": 5
+      },
+      "uncovered": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_mixed": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_sleep": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          0,
+          0
+        ],
+        "early": [
+          0,
+          0
+        ],
+        "later": [
+          0,
+          0
+        ],
+        "test": 0
+      }
+    }
+  },
+  "aligned_clean_stack_probability_floor": {
+    "minimum_0.5": {
+      "all": {
+        "known": [
+          1000,
+          6480
+        ],
+        "early": [
+          853,
+          5701
+        ],
+        "later": [
+          147,
+          779
+        ],
+        "test": 3865
+      },
+      "uncovered": {
+        "known": [
+          478,
+          5375
+        ],
+        "early": [
+          410,
+          4766
+        ],
+        "later": [
+          68,
+          609
+        ],
+        "test": 2927
+      },
+      "uncovered_mixed": {
+        "known": [
+          244,
+          2625
+        ],
+        "early": [
+          208,
+          2304
+        ],
+        "later": [
+          36,
+          321
+        ],
+        "test": 1401
+      },
+      "uncovered_sleep": {
+        "known": [
+          160,
+          1982
+        ],
+        "early": [
+          140,
+          1794
+        ],
+        "later": [
+          20,
+          188
+        ],
+        "test": 1123
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          133,
+          466
+        ],
+        "early": [
+          115,
+          400
+        ],
+        "later": [
+          18,
+          66
+        ],
+        "test": 317
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          119,
+          906
+        ],
+        "early": [
+          102,
+          767
+        ],
+        "later": [
+          17,
+          139
+        ],
+        "test": 541
+      }
+    },
+    "minimum_0.75": {
+      "all": {
+        "known": [
+          307,
+          4801
+        ],
+        "early": [
+          262,
+          4226
+        ],
+        "later": [
+          45,
+          575
+        ],
+        "test": 2717
+      },
+      "uncovered": {
+        "known": [
+          269,
+          4609
+        ],
+        "early": [
+          230,
+          4060
+        ],
+        "later": [
+          39,
+          549
+        ],
+        "test": 2582
+      },
+      "uncovered_mixed": {
+        "known": [
+          174,
+          2264
+        ],
+        "early": [
+          150,
+          1966
+        ],
+        "later": [
+          24,
+          298
+        ],
+        "test": 1283
+      },
+      "uncovered_sleep": {
+        "known": [
+          48,
+          1712
+        ],
+        "early": [
+          43,
+          1552
+        ],
+        "later": [
+          5,
+          160
+        ],
+        "test": 950
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          26,
+          206
+        ],
+        "early": [
+          23,
+          167
+        ],
+        "later": [
+          3,
+          39
+        ],
+        "test": 154
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          91,
+          766
+        ],
+        "early": [
+          76,
+          634
+        ],
+        "later": [
+          15,
+          132
+        ],
+        "test": 501
+      }
+    },
+    "minimum_0.9": {
+      "all": {
+        "known": [
+          73,
+          2790
+        ],
+        "early": [
+          67,
+          2464
+        ],
+        "later": [
+          6,
+          326
+        ],
+        "test": 1712
+      },
+      "uncovered": {
+        "known": [
+          67,
+          2777
+        ],
+        "early": [
+          61,
+          2453
+        ],
+        "later": [
+          6,
+          324
+        ],
+        "test": 1687
+      },
+      "uncovered_mixed": {
+        "known": [
+          39,
+          1063
+        ],
+        "early": [
+          34,
+          927
+        ],
+        "later": [
+          5,
+          136
+        ],
+        "test": 663
+      },
+      "uncovered_sleep": {
+        "known": [
+          16,
+          1444
+        ],
+        "early": [
+          16,
+          1305
+        ],
+        "later": [
+          0,
+          139
+        ],
+        "test": 829
+      },
+      "uncovered_g_sleep_transport": {
+        "known": [
+          1,
+          24
+        ],
+        "early": [
+          1,
+          2
+        ],
+        "later": [
+          0,
+          22
+        ],
+        "test": 68
+      },
+      "uncovered_f_mixed_stay": {
+        "known": [
+          19,
+          216
+        ],
+        "early": [
+          15,
+          175
+        ],
+        "later": [
+          4,
+          41
+        ],
+        "test": 185
+      }
+    }
+  },
+  "format": "Labeled rows report [number corrected, number newly wrong]; test counts have no labels.",
+  "method": "Verify actions against stored score packets on each booking partition, then rebuild the original at-least-two-of-three rule. The primary variants are the baseline stack, the matching blend, the robust cohort objective and the full-prefix ledger model, defined by each experiment role without a threshold search. A simple two-primary vote is tested without fit. A row counterfactual is credited once even if multiple variants would change it. The coverage across all variants is an upper bound within these saved decisions if true labels were known. Foundation partly reuses the baseline stack. Policy and ledger share reference inputs. Their votes are distinct methods with shared inputs. Earlier values describe held-booking outputs of those models on an overlapping development cohort. Later booking labels are excluded from all new components. Historically selected reference decisions and cohort membership still limit how far to extrapolate this retrospective check."
+}
