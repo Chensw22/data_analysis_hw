@@ -1,4 +1,4 @@
-"""Reproduce the scored combined and cluster-only Causilo context predictions."""
+"""Reproduce scored Causilo context predictions from their validation and competition exports."""
 import argparse
 import json
 
@@ -72,10 +72,62 @@ def load_cluster():
     return ids, y, np.r_[local, out], known, later
 
 
+def load_four_member():
+    ids, y, parent, known, later = load_cluster()
+    n = len(y)
+    name = "proposal_rank_first_four_member_cluster_exploratory"
+    packet, submitted = verified_packet(name, "prediction_packet.npz", "59260190", "0.83376")
+
+    def adjust(previous, cluster4, ordinary4, cluster1, ordinary1, weight, clip):
+        lp, lc4, lo4, lc1, lo1 = (logit(np.clip(p, clip, 1 - clip))
+                                   for p in (previous, cluster4, ordinary4, cluster1, ordinary1))
+        return expit(lp + weight * ((lc4 - lo4) - (lc1 - lo1)))
+
+    with np.load(packet) as full:
+        np.testing.assert_array_equal(full["ids"], ids[n:])
+        np.testing.assert_array_equal(full["parent"], parent[n:])
+        weight, clip = full["weight"].item(), full["clip"].item()
+        out = adjust(parent[n:], full["cluster4"], full["ordinary4"], full["cluster1"], full["ordinary1"],
+                     weight, clip)
+    np.testing.assert_array_equal(submitted.PassengerId, ids[n:])
+    np.testing.assert_array_equal(submitted.Transported, out >= .5)
+    probabilities = pd.read_csv(ART / name / "test_probabilities.csv",
+                                converters={"probability": float, "reload_probability": float})
+    np.testing.assert_array_equal(probabilities.PassengerId, ids[n:])
+    np.testing.assert_array_equal(probabilities.probability, out)
+    np.testing.assert_array_equal(probabilities.reload_probability, out)
+    with np.load(ART / "causilo_cluster_context_d02/aligned.npz") as one, np.load(
+            ART / "causilo_four_member_context_d02/aligned.npz") as four:
+        for key, expected in (("ids", ids[:n]), ("y", y), ("known", known), ("observed", known),
+                              ("later", later), ("top", parent[:n])):
+            np.testing.assert_array_equal(four[key], expected)
+        np.testing.assert_array_equal(one["ids"], ids[:n])
+        np.testing.assert_array_equal(one["evaluated"], known)
+        local = adjust(parent[:n], four["cluster4"], four["ordinary4"], one["conditioned"], one["original"],
+                       weight, clip)
+        np.testing.assert_array_equal(local, four["updated"])
+        np.testing.assert_array_equal(np.isfinite(local), known)
+    return ids, y, np.r_[local, out], known, later
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cluster", action="store_true", help="Replay the scored six-cluster release 59258194")
-    ids, y, probability, known, later = load_cluster() if parser.parse_args().cluster else load()
+    versions = parser.add_mutually_exclusive_group()
+    versions.add_argument("--cluster", action="store_const", const=load_cluster, dest="loader",
+                          help="Replay the scored six-cluster release 59258194")
+    versions.add_argument("--four-member", action="store_const", const=load_four_member, dest="loader",
+                          help="Replay the scored four-member replacement 59260190")
+    parser.set_defaults(loader=load)
+    loader = parser.parse_args().loader
+    ids, y, probability, known, later = loader()
     right = (probability[:len(y)] >= .5) == y
-    print(dict(known=int(known.sum()), known_correct=int(right[known].sum()),
-               later=int(later.sum()), later_correct=int(right[later].sum()), verified_test=len(ids)-len(y)))
+    summary = dict(known=int(known.sum()), known_correct=int(right[known].sum()),
+                   later=int(later.sum()), later_correct=int(right[later].sum()), verified_test=len(ids)-len(y))
+    if loader is load_four_member:
+        with np.load(ART / "causilo_four_member_context_d02/aligned.npz") as four:
+            changed = (probability[:len(y)] >= .5) != (four["top"] >= .5)
+        with np.load(ART / "proposal_rank_first_four_member_cluster_exploratory/prediction_packet.npz") as full:
+            test_changed = (probability[len(y):] >= .5) != (full["parent"] >= .5)
+        summary.update(changed_known=int(changed[known].sum()), changed_later=int(changed[later].sum()),
+                       changed_test=int(test_changed.sum()))
+    print(summary)

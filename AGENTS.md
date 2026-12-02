@@ -1,5 +1,7 @@
 # 项目约定
 
+- 北京时间 12 月 2 日 23:27，四成员检索版本 `59260190` 将主账号公榜从 83.329% 提高到 **83.376%**，排名从第 13 升到第 11 / 2,260。今日 10 次已用完，榜首 96.539%。四成员和原单成员使用相同的六簇及每簇 2,048 人的支持集。新版在正式测试集改判 12 人，整单折外验证纠正 26 人、误改 14 人；五折中两折净提升，按探索性版本提交。对应文件见 `reports/proposal_rank_first_four_member_cluster_exploratory/` 与 `reports/rank_first/official.json`。
+
 - 北京时间 12 月 2 日 22:28，已在联合版评分前冻结的六簇版本 `59258194` 将公开榜从 83.282% 提高到 83.329%，排名第 13 / 2,259，第三名 84.662%，第一名 96.539%，当日余 5 次。用 `.venv/bin/python scored_context_incumbent.py --cluster` 核验逐行预测。从此基准比较候选时使用 `scored_context_incumbent.load_cluster()`。Google TabFM 1.1 经整单评测和适配对照后已淘汰，保留了全部预测和实验报告，移除 820,550,772 字节权重。如重新研究，从 `google/tabfm-1.1.0-pytorch@d7cfd3b8d184d7c8fed4210aeba9e1c967d45f2a` 恢复 `classification/model.safetensors`，校验值见 `experiments/google_tabfm_d02/evaluate.py`。
 
 - 北京时间 12 月 2 日 22:07，主账号正式提交 `59257434` 把公开榜从 83.235% 提高到 83.282%，第 13 / 2,259 名，第三名 84.662%，第一名 96.539%，当日余 6 次。新版同时采用有无正额消费分组的四成员 Causilo 与六簇检索的单成员 Causilo，两项各加半份对数赔率增量，改变了 30 名测试乘客的判断。运行 `.venv/bin/python scored_context_incumbent.py` 可重放正式的 4,277 条预测及 8,532 名可比训练乘客的整单折外结果，其中 7,186 人判断正确。
