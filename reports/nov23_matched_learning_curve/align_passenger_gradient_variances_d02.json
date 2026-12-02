@@ -1,0 +1,2254 @@
+{
+  "reference": 59199611,
+  "paper": "https://proceedings.mlr.press/v162/rame22a.html",
+  "compared": 8532,
+  "reference_correct": 7148,
+  "reference_later_correct": 840,
+  "cohort_rows": {
+    "known": 8532,
+    "common": 8319,
+    "persistent": 6373,
+    "later": 1033,
+    "uncovered": 5866,
+    "later_uncovered": 678,
+    "awake_mixed": 4120,
+    "sleep_no_positive": 2925,
+    "awake_mixed_uncovered": 2803,
+    "sleep_no_positive_uncovered": 2144
+  },
+  "cohort_errors": {
+    "known": 1384,
+    "common": 1281,
+    "persistent": 623,
+    "later": 193,
+    "uncovered": 482,
+    "later_uncovered": 68,
+    "awake_mixed": 655,
+    "sleep_no_positive": 450,
+    "awake_mixed_uncovered": 240,
+    "sleep_no_positive_uncovered": 162
+  },
+  "splits": {
+    "reserved-raw-80971": {
+      "correct": {
+        "plain": 6725,
+        "shuffled_period": 6737,
+        "true_period": 6738,
+        "clean_tree_mean": 6975,
+        "blend_plain": 6860,
+        "blend_shuffled_period": 6863,
+        "blend_true_period": 6851
+      },
+      "late_correct": {
+        "plain": 796,
+        "shuffled_period": 798,
+        "true_period": 796,
+        "clean_tree_mean": 822,
+        "blend_plain": 811,
+        "blend_shuffled_period": 810,
+        "blend_true_period": 812
+      },
+      "late_log_loss": {
+        "plain": 0.49870191543363857,
+        "shuffled_period": 0.4985852672500564,
+        "true_period": 0.499415306344835,
+        "clean_tree_mean": 0.4126736974415025,
+        "blend_plain": 0.4245588082149494,
+        "blend_shuffled_period": 0.4249735309546579,
+        "blend_true_period": 0.4257573966837245
+      },
+      "moves": {
+        "plain": {
+          "known": {
+            "fixed": 349,
+            "harmed": 772
+          },
+          "common": {
+            "fixed": 302,
+            "harmed": 713
+          },
+          "persistent": {
+            "fixed": 54,
+            "harmed": 213
+          },
+          "later": {
+            "fixed": 36,
+            "harmed": 80
+          },
+          "uncovered": {
+            "fixed": 26,
+            "harmed": 129
+          },
+          "later_uncovered": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "awake_mixed": {
+            "fixed": 167,
+            "harmed": 401
+          },
+          "sleep_no_positive": {
+            "fixed": 108,
+            "harmed": 216
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 8,
+            "harmed": 68
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 14,
+            "harmed": 42
+          },
+          "test": 555
+        },
+        "shuffled_period": {
+          "known": {
+            "fixed": 354,
+            "harmed": 765
+          },
+          "common": {
+            "fixed": 306,
+            "harmed": 707
+          },
+          "persistent": {
+            "fixed": 55,
+            "harmed": 204
+          },
+          "later": {
+            "fixed": 36,
+            "harmed": 78
+          },
+          "uncovered": {
+            "fixed": 25,
+            "harmed": 127
+          },
+          "later_uncovered": {
+            "fixed": 2,
+            "harmed": 5
+          },
+          "awake_mixed": {
+            "fixed": 169,
+            "harmed": 397
+          },
+          "sleep_no_positive": {
+            "fixed": 112,
+            "harmed": 216
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 8,
+            "harmed": 67
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 13,
+            "harmed": 41
+          },
+          "test": 556
+        },
+        "true_period": {
+          "known": {
+            "fixed": 350,
+            "harmed": 760
+          },
+          "common": {
+            "fixed": 303,
+            "harmed": 701
+          },
+          "persistent": {
+            "fixed": 55,
+            "harmed": 196
+          },
+          "later": {
+            "fixed": 37,
+            "harmed": 81
+          },
+          "uncovered": {
+            "fixed": 28,
+            "harmed": 117
+          },
+          "later_uncovered": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "awake_mixed": {
+            "fixed": 164,
+            "harmed": 393
+          },
+          "sleep_no_positive": {
+            "fixed": 112,
+            "harmed": 216
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 8,
+            "harmed": 61
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 16,
+            "harmed": 39
+          },
+          "test": 561
+        },
+        "clean_tree_mean": {
+          "known": {
+            "fixed": 256,
+            "harmed": 429
+          },
+          "common": {
+            "fixed": 199,
+            "harmed": 360
+          },
+          "persistent": {
+            "fixed": 6,
+            "harmed": 7
+          },
+          "later": {
+            "fixed": 32,
+            "harmed": 50
+          },
+          "uncovered": {
+            "fixed": 3,
+            "harmed": 0
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 127,
+            "harmed": 224
+          },
+          "sleep_no_positive": {
+            "fixed": 74,
+            "harmed": 107
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 2,
+            "harmed": 0
+          },
+          "test": 350
+        },
+        "blend_plain": {
+          "known": {
+            "fixed": 300,
+            "harmed": 588
+          },
+          "common": {
+            "fixed": 250,
+            "harmed": 529
+          },
+          "persistent": {
+            "fixed": 24,
+            "harmed": 90
+          },
+          "later": {
+            "fixed": 34,
+            "harmed": 63
+          },
+          "uncovered": {
+            "fixed": 13,
+            "harmed": 48
+          },
+          "later_uncovered": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "awake_mixed": {
+            "fixed": 142,
+            "harmed": 303
+          },
+          "sleep_no_positive": {
+            "fixed": 86,
+            "harmed": 163
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 3,
+            "harmed": 21
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 8,
+            "harmed": 22
+          },
+          "test": 451
+        },
+        "blend_shuffled_period": {
+          "known": {
+            "fixed": 300,
+            "harmed": 585
+          },
+          "common": {
+            "fixed": 250,
+            "harmed": 527
+          },
+          "persistent": {
+            "fixed": 23,
+            "harmed": 87
+          },
+          "later": {
+            "fixed": 33,
+            "harmed": 63
+          },
+          "uncovered": {
+            "fixed": 12,
+            "harmed": 47
+          },
+          "later_uncovered": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "awake_mixed": {
+            "fixed": 143,
+            "harmed": 303
+          },
+          "sleep_no_positive": {
+            "fixed": 87,
+            "harmed": 163
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 3,
+            "harmed": 20
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 8,
+            "harmed": 22
+          },
+          "test": 453
+        },
+        "blend_true_period": {
+          "known": {
+            "fixed": 299,
+            "harmed": 596
+          },
+          "common": {
+            "fixed": 248,
+            "harmed": 533
+          },
+          "persistent": {
+            "fixed": 24,
+            "harmed": 84
+          },
+          "later": {
+            "fixed": 35,
+            "harmed": 63
+          },
+          "uncovered": {
+            "fixed": 12,
+            "harmed": 43
+          },
+          "later_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "awake_mixed": {
+            "fixed": 142,
+            "harmed": 308
+          },
+          "sleep_no_positive": {
+            "fixed": 88,
+            "harmed": 163
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 3,
+            "harmed": 19
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 7,
+            "harmed": 18
+          },
+          "test": 455
+        },
+        "true_only": {
+          "known": {
+            "fixed": 16,
+            "harmed": 21
+          },
+          "common": {
+            "fixed": 14,
+            "harmed": 20
+          },
+          "persistent": {
+            "fixed": 3,
+            "harmed": 6
+          },
+          "later": {
+            "fixed": 2,
+            "harmed": 3
+          },
+          "uncovered": {
+            "fixed": 3,
+            "harmed": 2
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 4,
+            "harmed": 8
+          },
+          "sleep_no_positive": {
+            "fixed": 9,
+            "harmed": 9
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 2,
+            "harmed": 1
+          },
+          "test": 19
+        },
+        "blend_true_only": {
+          "known": {
+            "fixed": 10,
+            "harmed": 22
+          },
+          "common": {
+            "fixed": 6,
+            "harmed": 15
+          },
+          "persistent": {
+            "fixed": 1,
+            "harmed": 4
+          },
+          "later": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "uncovered": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 4,
+            "harmed": 9
+          },
+          "sleep_no_positive": {
+            "fixed": 5,
+            "harmed": 8
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 19
+        }
+      },
+      "improvements": {
+        "true_period_over_plain": {
+          "known": 13,
+          "common": 13,
+          "persistent": 18,
+          "later": 0,
+          "uncovered": 14,
+          "later_uncovered": 0,
+          "awake_mixed": 5,
+          "sleep_no_positive": 4,
+          "awake_mixed_uncovered": 7,
+          "sleep_no_positive_uncovered": 5
+        },
+        "true_period_over_shuffled_period": {
+          "known": 1,
+          "common": 3,
+          "persistent": 8,
+          "later": -2,
+          "uncovered": 13,
+          "later_uncovered": 1,
+          "awake_mixed": -1,
+          "sleep_no_positive": 0,
+          "awake_mixed_uncovered": 6,
+          "sleep_no_positive_uncovered": 5
+        },
+        "blend_true_period_over_blend_plain": {
+          "known": -9,
+          "common": -6,
+          "persistent": 6,
+          "later": 1,
+          "uncovered": 4,
+          "later_uncovered": 1,
+          "awake_mixed": -5,
+          "sleep_no_positive": 2,
+          "awake_mixed_uncovered": 2,
+          "sleep_no_positive_uncovered": 3
+        },
+        "blend_true_period_over_blend_shuffled_period": {
+          "known": -12,
+          "common": -8,
+          "persistent": 4,
+          "later": 2,
+          "uncovered": 4,
+          "later_uncovered": 1,
+          "awake_mixed": -6,
+          "sleep_no_positive": 1,
+          "awake_mixed_uncovered": 1,
+          "sleep_no_positive_uncovered": 3
+        }
+      },
+      "fitting": [
+        {
+          "fold": 0,
+          "train": 5769,
+          "query": 1890,
+          "shuffled": 4090,
+          "environments": [
+            4,
+            4,
+            4
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.23744268715381622,
+              "real_gap": 0.0019026454538106918,
+              "sham_gap": 0.00014754313451703638
+            },
+            "shuffled_period": {
+              "loss": 0.2379116266965866,
+              "real_gap": 0.0012454986572265625,
+              "sham_gap": 4.962140883435495e-05
+            },
+            "true_period": {
+              "loss": 0.24003466963768005,
+              "real_gap": 0.00011548412294359878,
+              "sham_gap": 6.909293733770028e-05
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train": 5747,
+          "query": 1912,
+          "shuffled": 3929,
+          "environments": [
+            4,
+            4,
+            4
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.23250964283943176,
+              "real_gap": 0.0012674530735239387,
+              "sham_gap": 0.00015453041123691946
+            },
+            "shuffled_period": {
+              "loss": 0.23300480842590332,
+              "real_gap": 0.00092360470443964,
+              "sham_gap": 6.791108899051324e-05
+            },
+            "true_period": {
+              "loss": 0.23528605699539185,
+              "real_gap": 0.0001493727759225294,
+              "sham_gap": 8.176900882972404e-05
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train": 5710,
+          "query": 1949,
+          "shuffled": 3869,
+          "environments": [
+            4,
+            4,
+            4
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.22970490157604218,
+              "real_gap": 0.000962615420576185,
+              "sham_gap": 0.00019722220895346254
+            },
+            "shuffled_period": {
+              "loss": 0.23059312999248505,
+              "real_gap": 0.0004743219760712236,
+              "sham_gap": 7.950901635922492e-05
+            },
+            "true_period": {
+              "loss": 0.2320626825094223,
+              "real_gap": 0.00010856703738681972,
+              "sham_gap": 0.00011154756066389382
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train": 5751,
+          "query": 1908,
+          "shuffled": 4017,
+          "environments": [
+            4,
+            4,
+            4
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.246048703789711,
+              "real_gap": 0.0019857187289744616,
+              "sham_gap": 0.00023199951101560146
+            },
+            "shuffled_period": {
+              "loss": 0.2468925416469574,
+              "real_gap": 0.0014697881415486336,
+              "sham_gap": 6.617324106628075e-05
+            },
+            "true_period": {
+              "loss": 0.2506895959377289,
+              "real_gap": 0.00012559459719341248,
+              "sham_gap": 8.859260560711846e-05
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train": 7659,
+          "query": 5311,
+          "shuffled": 5342,
+          "environments": [
+            4,
+            4,
+            4
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.2720809280872345,
+              "real_gap": 0.0017030521994456649,
+              "sham_gap": 0.0001639589900150895
+            },
+            "shuffled_period": {
+              "loss": 0.2723858654499054,
+              "real_gap": 0.0009389691986143589,
+              "sham_gap": 6.07094079896342e-05
+            },
+            "true_period": {
+              "loss": 0.2759210765361786,
+              "real_gap": 9.400327689945698e-05,
+              "sham_gap": 6.259632209548727e-05
+            }
+          }
+        }
+      ]
+    },
+    "booking_contiguous": {
+      "correct": {
+        "plain": 6445,
+        "shuffled_period": 6444,
+        "true_period": 6449,
+        "clean_tree_mean": 6914,
+        "blend_plain": 6627,
+        "blend_shuffled_period": 6622,
+        "blend_true_period": 6624
+      },
+      "late_correct": {
+        "plain": 804,
+        "shuffled_period": 802,
+        "true_period": 802,
+        "clean_tree_mean": 832,
+        "blend_plain": 817,
+        "blend_shuffled_period": 815,
+        "blend_true_period": 819
+      },
+      "late_log_loss": {
+        "plain": 0.4833811935464413,
+        "shuffled_period": 0.4836351725239347,
+        "true_period": 0.4854871674141964,
+        "clean_tree_mean": 0.41073988510225207,
+        "blend_plain": 0.417854846075447,
+        "blend_shuffled_period": 0.41820082632608996,
+        "blend_true_period": 0.41887507663778845
+      },
+      "moves": {
+        "plain": {
+          "known": {
+            "fixed": 370,
+            "harmed": 1073
+          },
+          "common": {
+            "fixed": 331,
+            "harmed": 1014
+          },
+          "persistent": {
+            "fixed": 66,
+            "harmed": 445
+          },
+          "later": {
+            "fixed": 47,
+            "harmed": 83
+          },
+          "uncovered": {
+            "fixed": 43,
+            "harmed": 338
+          },
+          "later_uncovered": {
+            "fixed": 3,
+            "harmed": 9
+          },
+          "awake_mixed": {
+            "fixed": 191,
+            "harmed": 657
+          },
+          "sleep_no_positive": {
+            "fixed": 103,
+            "harmed": 189
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 29,
+            "harmed": 239
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 6,
+            "harmed": 29
+          },
+          "test": 573
+        },
+        "shuffled_period": {
+          "known": {
+            "fixed": 370,
+            "harmed": 1074
+          },
+          "common": {
+            "fixed": 330,
+            "harmed": 1015
+          },
+          "persistent": {
+            "fixed": 64,
+            "harmed": 443
+          },
+          "later": {
+            "fixed": 45,
+            "harmed": 83
+          },
+          "uncovered": {
+            "fixed": 43,
+            "harmed": 337
+          },
+          "later_uncovered": {
+            "fixed": 3,
+            "harmed": 8
+          },
+          "awake_mixed": {
+            "fixed": 193,
+            "harmed": 660
+          },
+          "sleep_no_positive": {
+            "fixed": 101,
+            "harmed": 188
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 29,
+            "harmed": 239
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 6,
+            "harmed": 29
+          },
+          "test": 569
+        },
+        "true_period": {
+          "known": {
+            "fixed": 370,
+            "harmed": 1069
+          },
+          "common": {
+            "fixed": 331,
+            "harmed": 1006
+          },
+          "persistent": {
+            "fixed": 67,
+            "harmed": 439
+          },
+          "later": {
+            "fixed": 43,
+            "harmed": 81
+          },
+          "uncovered": {
+            "fixed": 43,
+            "harmed": 331
+          },
+          "later_uncovered": {
+            "fixed": 2,
+            "harmed": 6
+          },
+          "awake_mixed": {
+            "fixed": 189,
+            "harmed": 651
+          },
+          "sleep_no_positive": {
+            "fixed": 104,
+            "harmed": 195
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 27,
+            "harmed": 230
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 8,
+            "harmed": 32
+          },
+          "test": 558
+        },
+        "clean_tree_mean": {
+          "known": {
+            "fixed": 279,
+            "harmed": 513
+          },
+          "common": {
+            "fixed": 219,
+            "harmed": 438
+          },
+          "persistent": {
+            "fixed": 2,
+            "harmed": 17
+          },
+          "later": {
+            "fixed": 38,
+            "harmed": 46
+          },
+          "uncovered": {
+            "fixed": 0,
+            "harmed": 4
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 144,
+            "harmed": 277
+          },
+          "sleep_no_positive": {
+            "fixed": 77,
+            "harmed": 131
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 0,
+            "harmed": 4
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 348
+        },
+        "blend_plain": {
+          "known": {
+            "fixed": 332,
+            "harmed": 853
+          },
+          "common": {
+            "fixed": 290,
+            "harmed": 788
+          },
+          "persistent": {
+            "fixed": 46,
+            "harmed": 282
+          },
+          "later": {
+            "fixed": 37,
+            "harmed": 60
+          },
+          "uncovered": {
+            "fixed": 31,
+            "harmed": 200
+          },
+          "later_uncovered": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 177,
+            "harmed": 514
+          },
+          "sleep_no_positive": {
+            "fixed": 80,
+            "harmed": 158
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 21,
+            "harmed": 142
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 4,
+            "harmed": 10
+          },
+          "test": 459
+        },
+        "blend_shuffled_period": {
+          "known": {
+            "fixed": 332,
+            "harmed": 858
+          },
+          "common": {
+            "fixed": 289,
+            "harmed": 792
+          },
+          "persistent": {
+            "fixed": 47,
+            "harmed": 284
+          },
+          "later": {
+            "fixed": 36,
+            "harmed": 61
+          },
+          "uncovered": {
+            "fixed": 32,
+            "harmed": 201
+          },
+          "later_uncovered": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 177,
+            "harmed": 519
+          },
+          "sleep_no_positive": {
+            "fixed": 83,
+            "harmed": 156
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 22,
+            "harmed": 143
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 4,
+            "harmed": 10
+          },
+          "test": 457
+        },
+        "blend_true_period": {
+          "known": {
+            "fixed": 336,
+            "harmed": 860
+          },
+          "common": {
+            "fixed": 295,
+            "harmed": 794
+          },
+          "persistent": {
+            "fixed": 44,
+            "harmed": 281
+          },
+          "later": {
+            "fixed": 38,
+            "harmed": 59
+          },
+          "uncovered": {
+            "fixed": 29,
+            "harmed": 203
+          },
+          "later_uncovered": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 179,
+            "harmed": 517
+          },
+          "sleep_no_positive": {
+            "fixed": 85,
+            "harmed": 160
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 20,
+            "harmed": 144
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 4,
+            "harmed": 12
+          },
+          "test": 449
+        },
+        "true_only": {
+          "known": {
+            "fixed": 12,
+            "harmed": 44
+          },
+          "common": {
+            "fixed": 12,
+            "harmed": 39
+          },
+          "persistent": {
+            "fixed": 8,
+            "harmed": 16
+          },
+          "later": {
+            "fixed": 3,
+            "harmed": 6
+          },
+          "uncovered": {
+            "fixed": 5,
+            "harmed": 9
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "awake_mixed": {
+            "fixed": 3,
+            "harmed": 13
+          },
+          "sleep_no_positive": {
+            "fixed": 8,
+            "harmed": 23
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 4,
+            "harmed": 6
+          },
+          "test": 20
+        },
+        "blend_true_only": {
+          "known": {
+            "fixed": 19,
+            "harmed": 32
+          },
+          "common": {
+            "fixed": 19,
+            "harmed": 31
+          },
+          "persistent": {
+            "fixed": 3,
+            "harmed": 8
+          },
+          "later": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "uncovered": {
+            "fixed": 1,
+            "harmed": 8
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 6,
+            "harmed": 14
+          },
+          "sleep_no_positive": {
+            "fixed": 12,
+            "harmed": 12
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 1,
+            "harmed": 6
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "test": 8
+        }
+      },
+      "improvements": {
+        "true_period_over_plain": {
+          "known": 4,
+          "common": 8,
+          "persistent": 7,
+          "later": -2,
+          "uncovered": 7,
+          "later_uncovered": 2,
+          "awake_mixed": 4,
+          "sleep_no_positive": -5,
+          "awake_mixed_uncovered": 7,
+          "sleep_no_positive_uncovered": -1
+        },
+        "true_period_over_shuffled_period": {
+          "known": 5,
+          "common": 10,
+          "persistent": 7,
+          "later": 0,
+          "uncovered": 6,
+          "later_uncovered": 1,
+          "awake_mixed": 5,
+          "sleep_no_positive": -4,
+          "awake_mixed_uncovered": 7,
+          "sleep_no_positive_uncovered": -1
+        },
+        "blend_true_period_over_blend_plain": {
+          "known": -3,
+          "common": -1,
+          "persistent": -1,
+          "later": 2,
+          "uncovered": -5,
+          "later_uncovered": 0,
+          "awake_mixed": -1,
+          "sleep_no_positive": 3,
+          "awake_mixed_uncovered": -3,
+          "sleep_no_positive_uncovered": -2
+        },
+        "blend_true_period_over_blend_shuffled_period": {
+          "known": 2,
+          "common": 4,
+          "persistent": 0,
+          "later": 4,
+          "uncovered": -5,
+          "later_uncovered": 0,
+          "awake_mixed": 4,
+          "sleep_no_positive": -2,
+          "awake_mixed_uncovered": -3,
+          "sleep_no_positive_uncovered": -2
+        }
+      },
+      "fitting": [
+        {
+          "fold": 0,
+          "train": 5716,
+          "query": 1943,
+          "shuffled": 3506,
+          "environments": [
+            3,
+            3,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.19224797189235687,
+              "real_gap": 0.0025666479486972094,
+              "sham_gap": 8.75582845765166e-05
+            },
+            "shuffled_period": {
+              "loss": 0.19251449406147003,
+              "real_gap": 0.0021908057387918234,
+              "sham_gap": 3.563098653103225e-05
+            },
+            "true_period": {
+              "loss": 0.19292499125003815,
+              "real_gap": 0.00010401065810583532,
+              "sham_gap": 5.439187589217909e-05
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train": 5719,
+          "query": 1940,
+          "shuffled": 3451,
+          "environments": [
+            3,
+            3,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.24132147431373596,
+              "real_gap": 0.0007315087714232504,
+              "sham_gap": 7.562909013358876e-05
+            },
+            "shuffled_period": {
+              "loss": 0.2417481690645218,
+              "real_gap": 0.00045995888649486005,
+              "sham_gap": 2.8547694455482997e-05
+            },
+            "true_period": {
+              "loss": 0.24414512515068054,
+              "real_gap": 7.035606540739536e-05,
+              "sham_gap": 2.4803484848234802e-05
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train": 5693,
+          "query": 1966,
+          "shuffled": 3484,
+          "environments": [
+            3,
+            3,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.24605612456798553,
+              "real_gap": 0.00048704250366427004,
+              "sham_gap": 0.00012184728984721005
+            },
+            "shuffled_period": {
+              "loss": 0.24647919833660126,
+              "real_gap": 0.0004119572986382991,
+              "sham_gap": 3.736579674296081e-05
+            },
+            "true_period": {
+              "loss": 0.24821944534778595,
+              "real_gap": 4.8979418352246284e-05,
+              "sham_gap": 9.787169983610511e-05
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train": 5849,
+          "query": 1810,
+          "shuffled": 3690,
+          "environments": [
+            3,
+            3,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.23480947315692902,
+              "real_gap": 0.0006217793561518192,
+              "sham_gap": 6.868704076623544e-05
+            },
+            "shuffled_period": {
+              "loss": 0.23508262634277344,
+              "real_gap": 0.0004689584020525217,
+              "sham_gap": 2.9002556402701885e-05
+            },
+            "true_period": {
+              "loss": 0.23677170276641846,
+              "real_gap": 7.397629815386608e-05,
+              "sham_gap": 4.890308991889469e-05
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train": 7659,
+          "query": 5311,
+          "shuffled": 5341,
+          "environments": [
+            4,
+            4,
+            4
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.2643943130970001,
+              "real_gap": 0.0011483151465654373,
+              "sham_gap": 0.00011549622286111116
+            },
+            "shuffled_period": {
+              "loss": 0.2647797763347626,
+              "real_gap": 0.0006984118954278529,
+              "sham_gap": 5.03561896039173e-05
+            },
+            "true_period": {
+              "loss": 0.2668279707431793,
+              "real_gap": 9.803782450035214e-05,
+              "sham_gap": 6.109012610977516e-05
+            }
+          }
+        }
+      ]
+    },
+    "berth_contiguous": {
+      "correct": {
+        "plain": 6462,
+        "shuffled_period": 6453,
+        "true_period": 6483,
+        "clean_tree_mean": 6909,
+        "blend_plain": 6677,
+        "blend_shuffled_period": 6674,
+        "blend_true_period": 6683
+      },
+      "late_correct": {
+        "plain": 788,
+        "shuffled_period": 787,
+        "true_period": 790,
+        "clean_tree_mean": 828,
+        "blend_plain": 806,
+        "blend_shuffled_period": 807,
+        "blend_true_period": 807
+      },
+      "late_log_loss": {
+        "plain": 0.49629291301885425,
+        "shuffled_period": 0.4949048794120892,
+        "true_period": 0.49947986834346525,
+        "clean_tree_mean": 0.41109937109088573,
+        "blend_plain": 0.42335432362881387,
+        "blend_shuffled_period": 0.42317241157346586,
+        "blend_true_period": 0.425408590206194
+      },
+      "moves": {
+        "plain": {
+          "known": {
+            "fixed": 394,
+            "harmed": 1080
+          },
+          "common": {
+            "fixed": 355,
+            "harmed": 1021
+          },
+          "persistent": {
+            "fixed": 74,
+            "harmed": 453
+          },
+          "later": {
+            "fixed": 37,
+            "harmed": 89
+          },
+          "uncovered": {
+            "fixed": 49,
+            "harmed": 341
+          },
+          "later_uncovered": {
+            "fixed": 3,
+            "harmed": 6
+          },
+          "awake_mixed": {
+            "fixed": 211,
+            "harmed": 619
+          },
+          "sleep_no_positive": {
+            "fixed": 106,
+            "harmed": 225
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 31,
+            "harmed": 208
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 10,
+            "harmed": 43
+          },
+          "test": 533
+        },
+        "shuffled_period": {
+          "known": {
+            "fixed": 390,
+            "harmed": 1085
+          },
+          "common": {
+            "fixed": 352,
+            "harmed": 1026
+          },
+          "persistent": {
+            "fixed": 75,
+            "harmed": 458
+          },
+          "later": {
+            "fixed": 36,
+            "harmed": 89
+          },
+          "uncovered": {
+            "fixed": 49,
+            "harmed": 346
+          },
+          "later_uncovered": {
+            "fixed": 3,
+            "harmed": 6
+          },
+          "awake_mixed": {
+            "fixed": 208,
+            "harmed": 625
+          },
+          "sleep_no_positive": {
+            "fixed": 105,
+            "harmed": 223
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 31,
+            "harmed": 211
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 10,
+            "harmed": 45
+          },
+          "test": 537
+        },
+        "true_period": {
+          "known": {
+            "fixed": 391,
+            "harmed": 1056
+          },
+          "common": {
+            "fixed": 352,
+            "harmed": 996
+          },
+          "persistent": {
+            "fixed": 72,
+            "harmed": 429
+          },
+          "later": {
+            "fixed": 36,
+            "harmed": 86
+          },
+          "uncovered": {
+            "fixed": 46,
+            "harmed": 318
+          },
+          "later_uncovered": {
+            "fixed": 3,
+            "harmed": 5
+          },
+          "awake_mixed": {
+            "fixed": 206,
+            "harmed": 601
+          },
+          "sleep_no_positive": {
+            "fixed": 111,
+            "harmed": 227
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 28,
+            "harmed": 192
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 11,
+            "harmed": 45
+          },
+          "test": 513
+        },
+        "clean_tree_mean": {
+          "known": {
+            "fixed": 281,
+            "harmed": 520
+          },
+          "common": {
+            "fixed": 224,
+            "harmed": 442
+          },
+          "persistent": {
+            "fixed": 6,
+            "harmed": 13
+          },
+          "later": {
+            "fixed": 36,
+            "harmed": 48
+          },
+          "uncovered": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 140,
+            "harmed": 283
+          },
+          "sleep_no_positive": {
+            "fixed": 84,
+            "harmed": 130
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "test": 340
+        },
+        "blend_plain": {
+          "known": {
+            "fixed": 341,
+            "harmed": 812
+          },
+          "common": {
+            "fixed": 302,
+            "harmed": 751
+          },
+          "persistent": {
+            "fixed": 46,
+            "harmed": 235
+          },
+          "later": {
+            "fixed": 31,
+            "harmed": 65
+          },
+          "uncovered": {
+            "fixed": 27,
+            "harmed": 155
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 186,
+            "harmed": 465
+          },
+          "sleep_no_positive": {
+            "fixed": 86,
+            "harmed": 173
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 18,
+            "harmed": 97
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 4,
+            "harmed": 17
+          },
+          "test": 428
+        },
+        "blend_shuffled_period": {
+          "known": {
+            "fixed": 337,
+            "harmed": 811
+          },
+          "common": {
+            "fixed": 299,
+            "harmed": 749
+          },
+          "persistent": {
+            "fixed": 45,
+            "harmed": 237
+          },
+          "later": {
+            "fixed": 32,
+            "harmed": 65
+          },
+          "uncovered": {
+            "fixed": 27,
+            "harmed": 158
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 182,
+            "harmed": 466
+          },
+          "sleep_no_positive": {
+            "fixed": 85,
+            "harmed": 170
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 18,
+            "harmed": 99
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 4,
+            "harmed": 17
+          },
+          "test": 423
+        },
+        "blend_true_period": {
+          "known": {
+            "fixed": 334,
+            "harmed": 799
+          },
+          "common": {
+            "fixed": 293,
+            "harmed": 736
+          },
+          "persistent": {
+            "fixed": 38,
+            "harmed": 215
+          },
+          "later": {
+            "fixed": 33,
+            "harmed": 66
+          },
+          "uncovered": {
+            "fixed": 22,
+            "harmed": 138
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 181,
+            "harmed": 459
+          },
+          "sleep_no_positive": {
+            "fixed": 85,
+            "harmed": 178
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 14,
+            "harmed": 88
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 4,
+            "harmed": 18
+          },
+          "test": 420
+        },
+        "true_only": {
+          "known": {
+            "fixed": 14,
+            "harmed": 25
+          },
+          "common": {
+            "fixed": 13,
+            "harmed": 23
+          },
+          "persistent": {
+            "fixed": 3,
+            "harmed": 11
+          },
+          "later": {
+            "fixed": 3,
+            "harmed": 1
+          },
+          "uncovered": {
+            "fixed": 2,
+            "harmed": 10
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 5,
+            "harmed": 10
+          },
+          "sleep_no_positive": {
+            "fixed": 8,
+            "harmed": 9
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 1,
+            "harmed": 6
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "test": 6
+        },
+        "blend_true_only": {
+          "known": {
+            "fixed": 7,
+            "harmed": 22
+          },
+          "common": {
+            "fixed": 5,
+            "harmed": 20
+          },
+          "persistent": {
+            "fixed": 1,
+            "harmed": 5
+          },
+          "later": {
+            "fixed": 2,
+            "harmed": 1
+          },
+          "uncovered": {
+            "fixed": 1,
+            "harmed": 3
+          },
+          "later_uncovered": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "awake_mixed": {
+            "fixed": 5,
+            "harmed": 11
+          },
+          "sleep_no_positive": {
+            "fixed": 2,
+            "harmed": 8
+          },
+          "awake_mixed_uncovered": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "sleep_no_positive_uncovered": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 9
+        }
+      },
+      "improvements": {
+        "true_period_over_plain": {
+          "known": 21,
+          "common": 22,
+          "persistent": 22,
+          "later": 2,
+          "uncovered": 20,
+          "later_uncovered": 1,
+          "awake_mixed": 13,
+          "sleep_no_positive": 3,
+          "awake_mixed_uncovered": 13,
+          "sleep_no_positive_uncovered": -1
+        },
+        "true_period_over_shuffled_period": {
+          "known": 30,
+          "common": 30,
+          "persistent": 26,
+          "later": 3,
+          "uncovered": 25,
+          "later_uncovered": 1,
+          "awake_mixed": 22,
+          "sleep_no_positive": 2,
+          "awake_mixed_uncovered": 16,
+          "sleep_no_positive_uncovered": 1
+        },
+        "blend_true_period_over_blend_plain": {
+          "known": 6,
+          "common": 6,
+          "persistent": 12,
+          "later": 1,
+          "uncovered": 12,
+          "later_uncovered": 0,
+          "awake_mixed": 1,
+          "sleep_no_positive": -6,
+          "awake_mixed_uncovered": 5,
+          "sleep_no_positive_uncovered": -1
+        },
+        "blend_true_period_over_blend_shuffled_period": {
+          "known": 9,
+          "common": 7,
+          "persistent": 15,
+          "later": 0,
+          "uncovered": 15,
+          "later_uncovered": 0,
+          "awake_mixed": 6,
+          "sleep_no_positive": -8,
+          "awake_mixed_uncovered": 7,
+          "sleep_no_positive_uncovered": -1
+        }
+      },
+      "fitting": [
+        {
+          "fold": 0,
+          "train": 5725,
+          "query": 1934,
+          "shuffled": 3592,
+          "environments": [
+            4,
+            3,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.2114749252796173,
+              "real_gap": 0.004430084489285946,
+              "sham_gap": 0.00021204307267908007
+            },
+            "shuffled_period": {
+              "loss": 0.2123546451330185,
+              "real_gap": 0.003979947883635759,
+              "sham_gap": 5.715594670618884e-05
+            },
+            "true_period": {
+              "loss": 0.21682271361351013,
+              "real_gap": 0.00012171742127975449,
+              "sham_gap": 0.0001260269054910168
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train": 5728,
+          "query": 1931,
+          "shuffled": 3549,
+          "environments": [
+            4,
+            4,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.24425779283046722,
+              "real_gap": 0.0011102734133601189,
+              "sham_gap": 0.0002084459993056953
+            },
+            "shuffled_period": {
+              "loss": 0.24510759115219116,
+              "real_gap": 0.0007204827852547169,
+              "sham_gap": 5.485266956384294e-05
+            },
+            "true_period": {
+              "loss": 0.24704362452030182,
+              "real_gap": 6.825541640864685e-05,
+              "sham_gap": 0.00012655729369726032
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train": 5689,
+          "query": 1970,
+          "shuffled": 3575,
+          "environments": [
+            4,
+            3,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.2595318555831909,
+              "real_gap": 0.0007156595238484442,
+              "sham_gap": 0.00012064915063092485
+            },
+            "shuffled_period": {
+              "loss": 0.2600536346435547,
+              "real_gap": 0.0005611503729596734,
+              "sham_gap": 5.298461110214703e-05
+            },
+            "true_period": {
+              "loss": 0.26231518387794495,
+              "real_gap": 8.016260107979178e-05,
+              "sham_gap": 9.190201672026888e-05
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train": 5835,
+          "query": 1824,
+          "shuffled": 3602,
+          "environments": [
+            3,
+            3,
+            3
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.2351638376712799,
+              "real_gap": 0.001317772432230413,
+              "sham_gap": 7.722037844359875e-05
+            },
+            "shuffled_period": {
+              "loss": 0.2354079633951187,
+              "real_gap": 0.0009755251812748611,
+              "sham_gap": 3.755577563424595e-05
+            },
+            "true_period": {
+              "loss": 0.23793341219425201,
+              "real_gap": 0.00011294356227153912,
+              "sham_gap": 5.057599628344178e-05
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train": 7659,
+          "query": 5311,
+          "shuffled": 5374,
+          "environments": [
+            4,
+            4,
+            4
+          ],
+          "arms": {
+            "plain": {
+              "loss": 0.276123970746994,
+              "real_gap": 0.0010067550465464592,
+              "sham_gap": 0.0001778142323018983
+            },
+            "shuffled_period": {
+              "loss": 0.276745080947876,
+              "real_gap": 0.0007614719797857106,
+              "sham_gap": 4.601461114361882e-05
+            },
+            "true_period": {
+              "loss": 0.2787306606769562,
+              "real_gap": 7.970940350787714e-05,
+              "sham_gap": 0.00011835816985694692
+            }
+          }
+        }
+      ]
+    }
+  },
+  "repeated": {
+    "plain": {
+      "known": {
+        "fixed": 358,
+        "harmed": 951
+      },
+      "common": {
+        "fixed": 319,
+        "harmed": 892
+      },
+      "persistent": {
+        "fixed": 57,
+        "harmed": 344
+      },
+      "later": {
+        "fixed": 35,
+        "harmed": 78
+      },
+      "uncovered": {
+        "fixed": 34,
+        "harmed": 242
+      },
+      "later_uncovered": {
+        "fixed": 1,
+        "harmed": 6
+      },
+      "awake_mixed": {
+        "fixed": 188,
+        "harmed": 566
+      },
+      "sleep_no_positive": {
+        "fixed": 95,
+        "harmed": 184
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 22,
+        "harmed": 164
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 5,
+        "harmed": 22
+      },
+      "test": 514
+    },
+    "shuffled_period": {
+      "known": {
+        "fixed": 359,
+        "harmed": 950
+      },
+      "common": {
+        "fixed": 319,
+        "harmed": 891
+      },
+      "persistent": {
+        "fixed": 58,
+        "harmed": 346
+      },
+      "later": {
+        "fixed": 36,
+        "harmed": 78
+      },
+      "uncovered": {
+        "fixed": 34,
+        "harmed": 244
+      },
+      "later_uncovered": {
+        "fixed": 1,
+        "harmed": 6
+      },
+      "awake_mixed": {
+        "fixed": 189,
+        "harmed": 567
+      },
+      "sleep_no_positive": {
+        "fixed": 96,
+        "harmed": 182
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 22,
+        "harmed": 166
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 5,
+        "harmed": 22
+      },
+      "test": 521
+    },
+    "true_period": {
+      "known": {
+        "fixed": 356,
+        "harmed": 944
+      },
+      "common": {
+        "fixed": 316,
+        "harmed": 883
+      },
+      "persistent": {
+        "fixed": 57,
+        "harmed": 339
+      },
+      "later": {
+        "fixed": 36,
+        "harmed": 80
+      },
+      "uncovered": {
+        "fixed": 32,
+        "harmed": 235
+      },
+      "later_uncovered": {
+        "fixed": 1,
+        "harmed": 5
+      },
+      "awake_mixed": {
+        "fixed": 186,
+        "harmed": 559
+      },
+      "sleep_no_positive": {
+        "fixed": 98,
+        "harmed": 184
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 19,
+        "harmed": 158
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 7,
+        "harmed": 24
+      },
+      "test": 517
+    },
+    "clean_tree_mean": {
+      "known": {
+        "fixed": 277,
+        "harmed": 503
+      },
+      "common": {
+        "fixed": 218,
+        "harmed": 424
+      },
+      "persistent": {
+        "fixed": 3,
+        "harmed": 10
+      },
+      "later": {
+        "fixed": 36,
+        "harmed": 49
+      },
+      "uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "later_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "awake_mixed": {
+        "fixed": 141,
+        "harmed": 273
+      },
+      "sleep_no_positive": {
+        "fixed": 79,
+        "harmed": 124
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 345
+    },
+    "blend_plain": {
+      "known": {
+        "fixed": 309,
+        "harmed": 750
+      },
+      "common": {
+        "fixed": 267,
+        "harmed": 687
+      },
+      "persistent": {
+        "fixed": 33,
+        "harmed": 196
+      },
+      "later": {
+        "fixed": 33,
+        "harmed": 62
+      },
+      "uncovered": {
+        "fixed": 20,
+        "harmed": 126
+      },
+      "later_uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "awake_mixed": {
+        "fixed": 162,
+        "harmed": 438
+      },
+      "sleep_no_positive": {
+        "fixed": 76,
+        "harmed": 151
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 13,
+        "harmed": 86
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 3,
+        "harmed": 9
+      },
+      "test": 432
+    },
+    "blend_shuffled_period": {
+      "known": {
+        "fixed": 310,
+        "harmed": 755
+      },
+      "common": {
+        "fixed": 269,
+        "harmed": 691
+      },
+      "persistent": {
+        "fixed": 33,
+        "harmed": 199
+      },
+      "later": {
+        "fixed": 33,
+        "harmed": 61
+      },
+      "uncovered": {
+        "fixed": 20,
+        "harmed": 128
+      },
+      "later_uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "awake_mixed": {
+        "fixed": 160,
+        "harmed": 440
+      },
+      "sleep_no_positive": {
+        "fixed": 80,
+        "harmed": 155
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 13,
+        "harmed": 87
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 3,
+        "harmed": 9
+      },
+      "test": 428
+    },
+    "blend_true_period": {
+      "known": {
+        "fixed": 311,
+        "harmed": 741
+      },
+      "common": {
+        "fixed": 268,
+        "harmed": 676
+      },
+      "persistent": {
+        "fixed": 31,
+        "harmed": 181
+      },
+      "later": {
+        "fixed": 37,
+        "harmed": 62
+      },
+      "uncovered": {
+        "fixed": 18,
+        "harmed": 115
+      },
+      "later_uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "awake_mixed": {
+        "fixed": 163,
+        "harmed": 436
+      },
+      "sleep_no_positive": {
+        "fixed": 79,
+        "harmed": 153
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 11,
+        "harmed": 79
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 3,
+        "harmed": 9
+      },
+      "test": 428
+    },
+    "true_only": {
+      "known": {
+        "fixed": 2,
+        "harmed": 2
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 2
+      },
+      "persistent": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "later": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "later_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "awake_mixed": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "sleep_no_positive": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "test": 3
+    },
+    "blend_true_only": {
+      "known": {
+        "fixed": 3,
+        "harmed": 2
+      },
+      "common": {
+        "fixed": 3,
+        "harmed": 2
+      },
+      "persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "later": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "later_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "awake_mixed": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "sleep_no_positive": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "awake_mixed_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "sleep_no_positive_uncovered": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 1
+    }
+  },
+  "variance_weight": 18.0,
+  "method": "Fit a full-roster neural classifier under random whole-booking, contiguous booking and contiguous berth holdouts. After shared warmup, the Fishr-style objective aligns componentwise variances of per-passenger logistic readout gradients across chronological eras within three fixed spending/sleep regimes. Compare with ordinary optimization and the same penalty applied to shuffled eras. Shuffle whole bookings within identical counts of the three regimes. All three arms see identical actual features. Evaluate a fixed 50/50 blend with the mean of the two clean nested tree forecasts from rebuild_reserved_order_models_d02. No historical confidence enters any fit or blend. The actual scored parent and 28 archived action arrays enter only post-prediction comparisons. No later outcomes enter optimization or model selection. Previous experiments used aggregate comparisons on this historical late evaluation set."
+}
