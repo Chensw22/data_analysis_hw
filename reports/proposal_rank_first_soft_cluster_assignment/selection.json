@@ -1,0 +1,135 @@
+{
+  "version": "rank_first_soft_cluster_assignment",
+  "reference": 59258194,
+  "results": {
+    "reference": 59258194,
+    "folds": {
+      "4": {
+        "temperature": 3.169378336084614,
+        "second_weight_mean": 0.2235306910676034,
+        "expert": {
+          "rows": 1033,
+          "correct": 843,
+          "previous_correct": 844,
+          "fixed": 7,
+          "harmed": 8,
+          "net": -1,
+          "log_loss": 0.35953196592919767
+        },
+        "transfer": {
+          "rows": 1033,
+          "correct": 846,
+          "previous_correct": 845,
+          "fixed": 1,
+          "harmed": 0,
+          "net": 1,
+          "log_loss": 0.385326544056006
+        }
+      },
+      "0": {
+        "temperature": 3.2473631682178565,
+        "second_weight_mean": 0.22142605415386127,
+        "expert": {
+          "rows": 1844,
+          "correct": 1544,
+          "previous_correct": 1542,
+          "fixed": 13,
+          "harmed": 11,
+          "net": 2,
+          "log_loss": 0.3344795309819116
+        },
+        "transfer": {
+          "rows": 1844,
+          "correct": 1541,
+          "previous_correct": 1541,
+          "fixed": 1,
+          "harmed": 1,
+          "net": 0,
+          "log_loss": 0.3521502938382473
+        }
+      },
+      "1": {
+        "temperature": 3.196297192003926,
+        "second_weight_mean": 0.21475096523484336,
+        "expert": {
+          "rows": 1877,
+          "correct": 1602,
+          "previous_correct": 1597,
+          "fixed": 12,
+          "harmed": 7,
+          "net": 5,
+          "log_loss": 0.32427776224698673
+        },
+        "transfer": {
+          "rows": 1877,
+          "correct": 1621,
+          "previous_correct": 1620,
+          "fixed": 1,
+          "harmed": 0,
+          "net": 1,
+          "log_loss": 0.3300499030722674
+        }
+      },
+      "2": {
+        "temperature": 3.1551770065028726,
+        "second_weight_mean": 0.21566846855672725,
+        "expert": {
+          "rows": 1909,
+          "correct": 1599,
+          "previous_correct": 1593,
+          "fixed": 9,
+          "harmed": 3,
+          "net": 6,
+          "log_loss": 0.3363257173581796
+        },
+        "transfer": {
+          "rows": 1909,
+          "correct": 1610,
+          "previous_correct": 1610,
+          "fixed": 2,
+          "harmed": 2,
+          "net": 0,
+          "log_loss": 0.35028763994847917
+        }
+      },
+      "3": {
+        "temperature": 3.182845639467467,
+        "second_weight_mean": 0.2185007409334027,
+        "expert": {
+          "rows": 1869,
+          "correct": 1561,
+          "previous_correct": 1560,
+          "fixed": 9,
+          "harmed": 8,
+          "net": 1,
+          "log_loss": 0.3294013638837603
+        },
+        "transfer": {
+          "rows": 1869,
+          "correct": 1566,
+          "previous_correct": 1562,
+          "fixed": 4,
+          "harmed": 0,
+          "net": 4,
+          "log_loss": 0.3452446263171601
+        }
+      }
+    },
+    "method": "Original six centers, 2,048 training passengers per expert. Second expert actually scores rows assigned to the second-nearest center. Temperature = median training squared-distance gap divided by log(4). No labels enter gate selection.",
+    "overall": {
+      "rows": 8532,
+      "correct": 7184,
+      "previous_correct": 7178,
+      "fixed": 9,
+      "harmed": 3,
+      "net": 6,
+      "log_loss": 0.3493755791329872
+    },
+    "actual_test": {
+      "rows": 4277,
+      "changed": 6,
+      "temperature": 3.192403482814253
+    }
+  },
+  "method": "Actual second-nearest 2048-member support specialist. Second expert weight is sigmoid(-squared distance gap / temperature), with the median training gap at weight .2. Transfer half the logit difference between the soft and original closest experts."
+}
