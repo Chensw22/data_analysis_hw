@@ -1,0 +1,254 @@
+{
+  "reference": "59199611",
+  "comparator": "59254610",
+  "n_train": 8693,
+  "n_matched": 8532,
+  "n_unmatched": 161,
+  "n_test": 4277,
+  "matched_layers": {
+    "hard_nine": 8243,
+    "fare_expert": 189,
+    "six_experts": 27,
+    "three_foundation_median": 73
+  },
+  "test_layers": {
+    "hard_nine": 4151,
+    "fare_expert": 90,
+    "six_experts": 20,
+    "three_foundation_median": 16
+  },
+  "matched_reflected_after_foundation": 209,
+  "test_reflected_after_foundation": 130,
+  "matched_exactly_zero_or_one": 8243,
+  "test_exactly_zero_or_one": 4151,
+  "verified_test_chain": [
+    {
+      "stage": "proposal_n28_tied_raw_crosscheck",
+      "changed": 42,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_n28_profile_and_bill_review",
+      "changed": 26,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_n29_zero_receipt_density",
+      "changed": 25,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_n29_coupled_service_families",
+      "changed": 15,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_n29_cabin_basket_concordance",
+      "changed": 13,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_n30_destination_and_zero_errors",
+      "changed": 12,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_n30_receipt_and_consensus_review",
+      "changed": 12,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_d01_supported_context_and_consensus",
+      "changed": 18,
+      "max_error": 0.0
+    },
+    {
+      "stage": "proposal_d01_replicated_missing_receipts",
+      "changed": 7,
+      "max_error": 0.0
+    }
+  ],
+  "methods": {
+    "equal_probability_average": {
+      "known": {
+        "rows": 8532,
+        "fixed": 43,
+        "damaged": 51,
+        "net": -8
+      },
+      "later": {
+        "rows": 1033,
+        "fixed": 4,
+        "damaged": 5,
+        "net": -1
+      },
+      "fold0": {
+        "rows": 1844,
+        "fixed": 9,
+        "damaged": 14,
+        "net": -5
+      },
+      "fold1": {
+        "rows": 1877,
+        "fixed": 6,
+        "damaged": 13,
+        "net": -7
+      },
+      "fold2": {
+        "rows": 1909,
+        "fixed": 15,
+        "damaged": 6,
+        "net": 9
+      },
+      "fold3": {
+        "rows": 1869,
+        "fixed": 9,
+        "damaged": 13,
+        "net": -4
+      },
+      "fold4": {
+        "rows": 1033,
+        "fixed": 4,
+        "damaged": 5,
+        "net": -1
+      },
+      "test_changed": 50
+    },
+    "amplitude_scaled_fixed_odds": {
+      "known": {
+        "rows": 8532,
+        "fixed": 23,
+        "damaged": 36,
+        "net": -13
+      },
+      "later": {
+        "rows": 1033,
+        "fixed": 4,
+        "damaged": 8,
+        "net": -4
+      },
+      "fold0": {
+        "rows": 1844,
+        "fixed": 2,
+        "damaged": 5,
+        "net": -3
+      },
+      "fold1": {
+        "rows": 1877,
+        "fixed": 4,
+        "damaged": 11,
+        "net": -7
+      },
+      "fold2": {
+        "rows": 1909,
+        "fixed": 5,
+        "damaged": 5,
+        "net": 0
+      },
+      "fold3": {
+        "rows": 1869,
+        "fixed": 8,
+        "damaged": 7,
+        "net": 1
+      },
+      "fold4": {
+        "rows": 1033,
+        "fixed": 4,
+        "damaged": 8,
+        "net": -4
+      },
+      "test_changed": 30
+    },
+    "bounded_incumbent_log_odds": {
+      "known": {
+        "rows": 8532,
+        "fixed": 16,
+        "damaged": 17,
+        "net": -1
+      },
+      "later": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 2,
+        "net": 1
+      },
+      "fold0": {
+        "rows": 1844,
+        "fixed": 2,
+        "damaged": 4,
+        "net": -2
+      },
+      "fold1": {
+        "rows": 1877,
+        "fixed": 2,
+        "damaged": 5,
+        "net": -3
+      },
+      "fold2": {
+        "rows": 1909,
+        "fixed": 4,
+        "damaged": 2,
+        "net": 2
+      },
+      "fold3": {
+        "rows": 1869,
+        "fixed": 5,
+        "damaged": 4,
+        "net": 1
+      },
+      "fold4": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 2,
+        "net": 1
+      },
+      "test_changed": 19
+    },
+    "foundation_proxy_fixed_odds": {
+      "known": {
+        "rows": 8532,
+        "fixed": 131,
+        "damaged": 164,
+        "net": -33
+      },
+      "later": {
+        "rows": 1033,
+        "fixed": 15,
+        "damaged": 22,
+        "net": -7
+      },
+      "fold0": {
+        "rows": 1844,
+        "fixed": 26,
+        "damaged": 33,
+        "net": -7
+      },
+      "fold1": {
+        "rows": 1877,
+        "fixed": 27,
+        "damaged": 43,
+        "net": -16
+      },
+      "fold2": {
+        "rows": 1909,
+        "fixed": 26,
+        "damaged": 33,
+        "net": -7
+      },
+      "fold3": {
+        "rows": 1869,
+        "fixed": 37,
+        "damaged": 33,
+        "net": 4
+      },
+      "fold4": {
+        "rows": 1033,
+        "fixed": 15,
+        "damaged": 22,
+        "net": -7
+      },
+      "test_changed": 168
+    }
+  },
+  "limits": "Matched OOF replays archived eight-fold and nested policy decisions; the 161 unmatched training rows are excluded from every comparison. Known and later are historical development rows. Test amplitude verified across all stages; most values encode binary decisions. Three-foundation median is a comparison proxy, not exported confidence on hard rows."
+}

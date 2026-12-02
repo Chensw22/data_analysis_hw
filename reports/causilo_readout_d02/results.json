@@ -1,0 +1,58 @@
+{
+  "checkpoint": "nums-ai/causilo-1.5",
+  "mode": "light, 1 member, 2048 context",
+  "frozen_head": "prediction.head.output",
+  "adaptation_rows": 7659,
+  "test_rows": 1033,
+  "native_class_order": [
+    0,
+    1
+  ],
+  "design": "Fit a binary output row difference and intercept against frozen GELU head activations with an L2 anchor of 0.025. Extraction and adaptation exclude all later bookings. Earlier output features use four out-of-booking contexts. Baseline Causilo and its native probabilities were reconstructed in all five folds; the two-parameter calibration uses exactly the same training rows and penalty. The late set is historically reused.",
+  "smoke": {
+    "parameters": 2049,
+    "initial_gradient": 1.9549424099494574,
+    "initial_objective": 0.5347122065867155,
+    "final_objective": 0.4865062929188861,
+    "update_norm": 0.6872385802718679
+  },
+  "checks": {
+    "calibrated": {
+      "parameters": 2,
+      "initial_gradient": 0.00629262065525146,
+      "initial_objective": 0.3703313420186268,
+      "final_objective": 0.3702342699880989,
+      "update_norm": 0.03191882815299975
+    },
+    "adapted_last_layer": {
+      "parameters": 2049,
+      "initial_gradient": 0.11491454998389711,
+      "initial_objective": 0.3703313420186268,
+      "final_objective": 0.37014299093340847,
+      "update_norm": 0.04662051022378615
+    }
+  },
+  "results": {
+    "frozen": {
+      "correct": 818,
+      "log_loss": 0.40809289786372116
+    },
+    "published_blend": {
+      "correct": 844,
+      "log_loss": 0.3844617473266739
+    },
+    "calibrated": {
+      "correct": 819,
+      "log_loss": 0.4084061101969632
+    },
+    "adapted_last_layer": {
+      "correct": 817,
+      "log_loss": 0.40869043613840056
+    },
+    "transferred_update_to_public_blend": {
+      "correct": 844,
+      "log_loss": 0.3849860876078976
+    }
+  },
+  "peak_rss_bytes_macos": 3169304576
+}
