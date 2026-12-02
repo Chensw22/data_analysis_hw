@@ -1,0 +1,120 @@
+{
+  "version": "rank_first_cluster_context",
+  "weight": 0.5,
+  "clip": 1e-07,
+  "raw_columns": 15,
+  "seed": 441,
+  "clusters": 6,
+  "max_context": 2048,
+  "ordinary_device": "cpu",
+  "conditional_device": "mps",
+  "test_cluster_sizes": [
+    285,
+    741,
+    927,
+    972,
+    523,
+    829
+  ],
+  "false_to_true": 17,
+  "true_to_false": 11,
+  "validation": {
+    "known": {
+      "vs_original": {
+        "rows": 8532,
+        "fixed": 385,
+        "damaged": 265,
+        "net": 120,
+        "correct_before": 7016,
+        "correct_after": 7136
+      },
+      "half_delta_vs_59254610": {
+        "rows": 8532,
+        "fixed": 49,
+        "damaged": 28,
+        "net": 21,
+        "correct_before": 7157,
+        "correct_after": 7178
+      }
+    },
+    "later": {
+      "vs_original": {
+        "rows": 1033,
+        "fixed": 59,
+        "damaged": 33,
+        "net": 26,
+        "correct_before": 818,
+        "correct_after": 844
+      },
+      "half_delta_vs_59254610": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 2,
+        "net": 1,
+        "correct_before": 844,
+        "correct_after": 845
+      }
+    },
+    "early": {
+      "vs_original": {
+        "rows": 7499,
+        "fixed": 326,
+        "damaged": 232,
+        "net": 94,
+        "correct_before": 6198,
+        "correct_after": 6292
+      },
+      "half_delta_vs_59254610": {
+        "rows": 7499,
+        "fixed": 46,
+        "damaged": 26,
+        "net": 20,
+        "correct_before": 6313,
+        "correct_after": 6333
+      }
+    }
+  },
+  "validation_by_fold": {
+    "4": {
+      "rows": 1033,
+      "fixed": 3,
+      "damaged": 2,
+      "net": 1,
+      "correct_before": 844,
+      "correct_after": 845
+    },
+    "0": {
+      "rows": 1844,
+      "fixed": 9,
+      "damaged": 8,
+      "net": 1,
+      "correct_before": 1540,
+      "correct_after": 1541
+    },
+    "1": {
+      "rows": 1877,
+      "fixed": 15,
+      "damaged": 6,
+      "net": 9,
+      "correct_before": 1611,
+      "correct_after": 1620
+    },
+    "2": {
+      "rows": 1909,
+      "fixed": 14,
+      "damaged": 5,
+      "net": 9,
+      "correct_before": 1601,
+      "correct_after": 1610
+    },
+    "3": {
+      "rows": 1869,
+      "fixed": 8,
+      "damaged": 7,
+      "net": 1,
+      "correct_before": 1561,
+      "correct_after": 1562
+    }
+  },
+  "method": "All 8693 official training rows refit preprocessing, clustering and the ordinary light baseline. Six cluster-specific contexts use the nearest 2048 training passengers to each center. Full-fit ordinary/conditioned probabilities from these seven fresh fits are applied to the scored full-fit parent probability."
+}

@@ -1,0 +1,107 @@
+{
+  "version": "rank_first_spending_context",
+  "reference": 59254610,
+  "historical_public_accuracy": 0.83235,
+  "validation": {
+    "all": {
+      "rows": 8532,
+      "fixed": 24,
+      "harmed": 8,
+      "correct": 7173,
+      "previous_correct": 7157
+    },
+    "early": {
+      "rows": 7499,
+      "fixed": 24,
+      "harmed": 8,
+      "correct": 6329,
+      "previous_correct": 6313
+    },
+    "later": {
+      "rows": 1033,
+      "fixed": 0,
+      "harmed": 0,
+      "correct": 844,
+      "previous_correct": 844
+    },
+    "positive": {
+      "rows": 5024,
+      "fixed": 24,
+      "harmed": 8,
+      "correct": 4267,
+      "previous_correct": 4251
+    },
+    "no_positive": {
+      "rows": 3508,
+      "fixed": 0,
+      "harmed": 0,
+      "correct": 2906,
+      "previous_correct": 2906
+    },
+    "fold0": {
+      "rows": 1844,
+      "fixed": 3,
+      "harmed": 1,
+      "correct": 1542,
+      "previous_correct": 1540
+    },
+    "fold1": {
+      "rows": 1877,
+      "fixed": 8,
+      "harmed": 3,
+      "correct": 1616,
+      "previous_correct": 1611
+    },
+    "fold2": {
+      "rows": 1909,
+      "fixed": 10,
+      "harmed": 2,
+      "correct": 1609,
+      "previous_correct": 1601
+    },
+    "fold3": {
+      "rows": 1869,
+      "fixed": 3,
+      "harmed": 2,
+      "correct": 1562,
+      "previous_correct": 1561
+    },
+    "fold4": {
+      "rows": 1033,
+      "fixed": 0,
+      "harmed": 0,
+      "correct": 844,
+      "previous_correct": 844
+    }
+  },
+  "full_training": [
+    {
+      "observed_positive": false,
+      "train": 3653,
+      "test": 1804,
+      "seconds": 118.66192058403976,
+      "repeated_query_rows": 13,
+      "max_repeated_query_difference": 2.384185791015625e-07
+    },
+    {
+      "observed_positive": true,
+      "train": 5040,
+      "test": 2473,
+      "seconds": 284.96704799996223,
+      "repeated_query_rows": 13,
+      "max_repeated_query_difference": 4.917383193969727e-07
+    }
+  ],
+  "submitted": false,
+  "source_files_sha256": {
+    "parent_model": "e92ad946450fe08faf0ae875f266f493fbc81a44007a70e118428f03a74ea6b3",
+    "pooled_full_probabilities": "ad2336985d9be6b002152e9006bfce8775b4e5c30d8b86152225ab021507df7b",
+    "full_validation_packet": "cf3ed1955d5893f796976002f0f169f0cf788fb167ea9fee3d6c6b5db1f2165b"
+  },
+  "transfer": "Add exactly half the difference of specialist and pooled logits to the actual deployed champion logit. All three probabilities are clipped to [0.001, 0.999]. Two four-member CPU classifiers use the original seed 441 and 15 features with disjoint support by any observed positive service bill.",
+  "official_test_changes": {
+    "all": 11,
+    "positive": 11,
+    "no_positive": 0
+  }
+}
