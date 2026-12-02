@@ -1,0 +1,176 @@
+{
+  "settings": {
+    "package": "causilo==1.5.1",
+    "mode": "default",
+    "members": 4,
+    "context": "all eligible",
+    "device": "cpu",
+    "seed": 17771,
+    "columns": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "Age",
+      "VIP",
+      "RoomService",
+      "FoodCourt",
+      "ShoppingMall",
+      "Spa",
+      "VRDeck",
+      "Deck",
+      "CabinNumber",
+      "Side",
+      "BookingSize",
+      "TotalPaid"
+    ],
+    "inputs_sha256": {
+      "data/official/train.csv": "17336d553f49ebdf6ecb266d2b5d3746e5dd308445f7c7864141c4f28d2a88d0",
+      "data/official/test.csv": "3c02b0703423d27d51a657a111b15a37b8d03b3c1de325e3a1e6b26f6572fc88",
+      "data/official/sample_submission.csv": "c77c0a5ed1f3d2728d6add6079266a543d12755aebaf00f230ff1966b364ebed",
+      "artifacts/dec02_three_action_repair_policy/design.npz": "e812087e5014d761b1ff76f40df86d089fa75b6dc13530296ca1229670d93b1a",
+      "experiments/lightpfn_d02/causilo_second_seed.py": "3575cb848ad68957e0edcc6d2a9bee2091250b2caa7f5f72e703ff9fd25fa315",
+      "experiments/lightpfn_d02/run.py": "848b840351ebeadfc9484f39ae2333d46fccb10093c79fdcaf3c5ea616d663ef",
+      "artifacts/causilo_d02/config.json": "900b2bbbab73ae8e681bab2e418ce8a38143785706e092505b691544cea68764",
+      "artifacts/causilo_d02/model.safetensors": "b378d856b0d4cf894426b5d2023db186c44b5e0d1b9261046ccb1f433bc99bf2"
+    }
+  },
+  "signature": "be0ee524ce1496d0c97ea2daf62fea38964f1711c79f2bf1b6ae558dcc4bb57f",
+  "baseline_path": "artifacts/causilo_full_d02/aligned.npz",
+  "baseline_sha256": "30e58a372d19deee877b5ece5382e1ee5e88270ad441769fc6d5e313018dbec7",
+  "results": {
+    "seed17771": {
+      "all": {
+        "rows": 8693,
+        "baseline_accuracy": 0.8294029679052111,
+        "accuracy": 0.8290578626481077,
+        "repairs": 34,
+        "damage": 37
+      },
+      "known": {
+        "rows": 8532,
+        "baseline_accuracy": 0.8356774496015003,
+        "accuracy": 0.8353258321612752,
+        "repairs": 33,
+        "damage": 36
+      },
+      "later_known": {
+        "rows": 1033,
+        "baseline_accuracy": 0.8102613746369797,
+        "accuracy": 0.8112294288480155,
+        "repairs": 5,
+        "damage": 4
+      },
+      "early_known": {
+        "rows": 7499,
+        "baseline_accuracy": 0.8391785571409521,
+        "accuracy": 0.8386451526870249,
+        "repairs": 28,
+        "damage": 32
+      },
+      "per_fold": [
+        {
+          "rows": 1890,
+          "baseline_accuracy": 0.8285714285714286,
+          "accuracy": 0.8264550264550264,
+          "repairs": 4,
+          "damage": 8
+        },
+        {
+          "rows": 1912,
+          "baseline_accuracy": 0.8394351464435147,
+          "accuracy": 0.8410041841004184,
+          "repairs": 6,
+          "damage": 3
+        },
+        {
+          "rows": 1949,
+          "baseline_accuracy": 0.8281169830682401,
+          "accuracy": 0.8270908158029758,
+          "repairs": 7,
+          "damage": 9
+        },
+        {
+          "rows": 1908,
+          "baseline_accuracy": 0.8317610062893082,
+          "accuracy": 0.8312368972746331,
+          "repairs": 12,
+          "damage": 13
+        },
+        {
+          "rows": 1034,
+          "baseline_accuracy": 0.8104448742746615,
+          "accuracy": 0.811411992263056,
+          "repairs": 5,
+          "damage": 4
+        }
+      ]
+    },
+    "mean_441_17771": {
+      "all": {
+        "rows": 8693,
+        "baseline_accuracy": 0.8294029679052111,
+        "accuracy": 0.8295180029909123,
+        "repairs": 23,
+        "damage": 22
+      },
+      "known": {
+        "rows": 8532,
+        "baseline_accuracy": 0.8356774496015003,
+        "accuracy": 0.8357946554149086,
+        "repairs": 22,
+        "damage": 21
+      },
+      "later_known": {
+        "rows": 1033,
+        "baseline_accuracy": 0.8102613746369797,
+        "accuracy": 0.8112294288480155,
+        "repairs": 5,
+        "damage": 4
+      },
+      "early_known": {
+        "rows": 7499,
+        "baseline_accuracy": 0.8391785571409521,
+        "accuracy": 0.8391785571409521,
+        "repairs": 17,
+        "damage": 17
+      },
+      "per_fold": [
+        {
+          "rows": 1890,
+          "baseline_accuracy": 0.8285714285714286,
+          "accuracy": 0.8275132275132275,
+          "repairs": 2,
+          "damage": 4
+        },
+        {
+          "rows": 1912,
+          "baseline_accuracy": 0.8394351464435147,
+          "accuracy": 0.8404811715481172,
+          "repairs": 5,
+          "damage": 3
+        },
+        {
+          "rows": 1949,
+          "baseline_accuracy": 0.8281169830682401,
+          "accuracy": 0.8270908158029758,
+          "repairs": 5,
+          "damage": 7
+        },
+        {
+          "rows": 1908,
+          "baseline_accuracy": 0.8317610062893082,
+          "accuracy": 0.8328092243186582,
+          "repairs": 6,
+          "damage": 4
+        },
+        {
+          "rows": 1034,
+          "baseline_accuracy": 0.8104448742746615,
+          "accuracy": 0.811411992263056,
+          "repairs": 5,
+          "damage": 4
+        }
+      ]
+    }
+  }
+}
