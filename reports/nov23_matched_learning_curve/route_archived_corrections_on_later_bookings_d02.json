@@ -1,0 +1,3121 @@
+{
+  "reference": 59199611,
+  "local_correct": 7148,
+  "local_rows": 8532,
+  "extra_correct_for_strict_85": 105,
+  "source_count": 28,
+  "sources": [
+    {
+      "approach": "neighbor",
+      "path": "artifacts/dec02_cross_view_passenger_graph/actions.npz",
+      "full": "actual_second_hop",
+      "beyond_controls": "distinct"
+    },
+    {
+      "approach": "neighbor",
+      "path": "artifacts/dec02_learn_ordered_manifest_convolutions/actions.npz",
+      "full": "ordered",
+      "beyond_controls": "distinct"
+    },
+    {
+      "approach": "neighbor",
+      "path": "artifacts/dec01_estimate_directional_booking_context/actions.npz",
+      "full": "real",
+      "beyond_controls": "real_only"
+    },
+    {
+      "approach": "neighbor",
+      "path": "artifacts/dec01_learn_cross_view_retrieval_residuals/actions.npz",
+      "full": "separate",
+      "beyond_controls": "separate_only"
+    },
+    {
+      "approach": "receipt",
+      "path": "artifacts/dec02_condition_receipt_encoder_on_manifest/actions.npz",
+      "full": "conditioned",
+      "beyond_controls": "distinct"
+    },
+    {
+      "approach": "receipt",
+      "path": "artifacts/dec02_fit_joint_hurdle_with_partial_amounts/actions.npz",
+      "full": "joint",
+      "beyond_controls": "only_dependence"
+    },
+    {
+      "approach": "receipt",
+      "path": "artifacts/dec02_score_full_tuple_mixtures/actions.npz",
+      "full": "mixture",
+      "beyond_controls": "distinct"
+    },
+    {
+      "approach": "receipt",
+      "path": "artifacts/dec02_score_joint_manifest_blocks/actions.npz",
+      "full": "joint",
+      "beyond_controls": "fitted_blocks_only"
+    },
+    {
+      "approach": "receipt",
+      "path": "artifacts/dec01_learn_receipt_token_relations/actions.npz",
+      "full": "linked",
+      "beyond_controls": "linked_only"
+    },
+    {
+      "approach": "receipt",
+      "path": "artifacts/dec01_constrain_receipt_allocation_at_fixed_budget/actions.npz",
+      "full": "ordered",
+      "beyond_controls": "unique_order"
+    },
+    {
+      "approach": "receipt",
+      "path": "artifacts/dec01_integrate_conditional_bill_distributions/actions.npz",
+      "full": "conditional",
+      "beyond_controls": "unique"
+    },
+    {
+      "approach": "behavior",
+      "path": "artifacts/dec01_orthogonalize_sleep_and_spending/aligned.npz",
+      "full": "partial",
+      "beyond_controls": "two_adjustments"
+    },
+    {
+      "approach": "behavior",
+      "path": "artifacts/dec01_marginalize_joint_behavior_states/actions.npz",
+      "full": "joint",
+      "beyond_controls": "joint_only"
+    },
+    {
+      "approach": "behavior",
+      "path": "artifacts/dec01_infer_registration_absence_odds/actions.npz",
+      "full": "interaction",
+      "beyond_controls": "distinct"
+    },
+    {
+      "approach": "objective",
+      "path": "artifacts/dec02_value_training_cohorts_by_finite_perturbations/actions.npz",
+      "full": "real",
+      "beyond_controls": "distinct"
+    },
+    {
+      "approach": "objective",
+      "path": "artifacts/dec01_boost_accuracy_with_cohort_constraints/actions.npz",
+      "full": "real",
+      "beyond_controls": "real_only"
+    },
+    {
+      "approach": "objective",
+      "path": "artifacts/dec01_train_accuracy_with_cohort_constraints/actions.npz",
+      "full": "constrained",
+      "beyond_controls": "constrained_only"
+    },
+    {
+      "approach": "objective",
+      "path": "artifacts/dec01_train_manifest_mixture_likelihood/actions.npz",
+      "full": "mixture",
+      "beyond_controls": "mixture_only"
+    },
+    {
+      "approach": "objective",
+      "path": "artifacts/dec01_compare_matched_error_pairs_with_context/actions.npz",
+      "full": "contextual",
+      "beyond_controls": "contextual_only"
+    },
+    {
+      "approach": "interaction",
+      "path": "artifacts/dec01_transfer_aligned_booking_gradients/actions.npz",
+      "full": "projected",
+      "beyond_controls": "added_projection"
+    },
+    {
+      "approach": "interaction",
+      "path": "artifacts/dec01_transfer_companion_targets_to_solo/actions.npz",
+      "full": "observed",
+      "beyond_controls": "real_only"
+    },
+    {
+      "approach": "interaction",
+      "path": "artifacts/dec01_train_booking_fields_for_accuracy/aligned.npz",
+      "full": "joint_accuracy",
+      "beyond_controls": "accuracy_and_edges"
+    },
+    {
+      "approach": "interaction",
+      "path": "artifacts/dec01_measure_peer_charge_covariance/actions.npz",
+      "full": "coupled",
+      "beyond_controls": "only_real"
+    },
+    {
+      "approach": "readout",
+      "path": "artifacts/dec01_boost_residual_projections/actions.npz",
+      "full": "adaptive",
+      "beyond_controls": "adaptive_only"
+    },
+    {
+      "approach": "readout",
+      "path": "artifacts/dec01_solo_variance_components/actions.npz",
+      "full": "adaptive",
+      "beyond_controls": "adaptive_only"
+    },
+    {
+      "approach": "readout",
+      "path": "artifacts/dec01_calibrate_disjoint_model_uncertainty/actions.npz",
+      "full": "real",
+      "beyond_controls": "real_only"
+    },
+    {
+      "approach": "readout",
+      "path": "artifacts/dec01_sparse_manifest_kernels/actions.npz",
+      "full": "sparse",
+      "beyond_controls": "sparse_only"
+    },
+    {
+      "approach": "readout",
+      "path": "artifacts/dec01_distill_disagreement_between_manifest_views/aligned.npz",
+      "full": "independent",
+      "beyond_controls": "calibration_specific"
+    }
+  ],
+  "population": {
+    "known": {
+      "errors": 1384,
+      "correct": 7148
+    },
+    "early": {
+      "errors": 1191,
+      "correct": 6308
+    },
+    "later": {
+      "errors": 193,
+      "correct": 840
+    },
+    "common": {
+      "errors": 1281,
+      "correct": 7038
+    },
+    "persistent": {
+      "errors": 623,
+      "correct": 5750
+    },
+    "later_common": {
+      "errors": 182,
+      "correct": 828
+    },
+    "later_persistent": {
+      "errors": 95,
+      "correct": 661
+    },
+    "common_solo_awake_mixed": {
+      "errors": 417,
+      "correct": 2076
+    },
+    "persistent_solo_awake_mixed": {
+      "errors": 207,
+      "correct": 1661
+    },
+    "common_solo_sleep_zero": {
+      "errors": 253,
+      "correct": 1129
+    },
+    "persistent_solo_sleep_zero": {
+      "errors": 143,
+      "correct": 953
+    },
+    "common_companions": {
+      "errors": 499,
+      "correct": 3209
+    },
+    "persistent_companions": {
+      "errors": 217,
+      "correct": 2614
+    },
+    "common_other_solos": {
+      "errors": 112,
+      "correct": 624
+    },
+    "persistent_other_solos": {
+      "errors": 56,
+      "correct": 522
+    }
+  },
+  "frozen_coverage": {
+    "full": {
+      "number_of_models": {
+        "1": {
+          "known": {
+            "fixed": 767,
+            "harmed": 1469
+          },
+          "early": {
+            "fixed": 663,
+            "harmed": 1274
+          },
+          "later": {
+            "fixed": 104,
+            "harmed": 195
+          },
+          "common": {
+            "fixed": 668,
+            "harmed": 1362
+          },
+          "persistent": {
+            "fixed": 141,
+            "harmed": 366
+          },
+          "later_common": {
+            "fixed": 93,
+            "harmed": 183
+          },
+          "later_persistent": {
+            "fixed": 27,
+            "harmed": 51
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 209,
+            "harmed": 475
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 37,
+            "harmed": 129
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 127,
+            "harmed": 222
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 41,
+            "harmed": 77
+          },
+          "common_companions": {
+            "fixed": 279,
+            "harmed": 549
+          },
+          "persistent_companions": {
+            "fixed": 53,
+            "harmed": 125
+          },
+          "common_other_solos": {
+            "fixed": 53,
+            "harmed": 116
+          },
+          "persistent_other_solos": {
+            "fixed": 10,
+            "harmed": 35
+          },
+          "test": 1120
+        },
+        "2": {
+          "known": {
+            "fixed": 565,
+            "harmed": 1060
+          },
+          "early": {
+            "fixed": 493,
+            "harmed": 913
+          },
+          "later": {
+            "fixed": 72,
+            "harmed": 147
+          },
+          "common": {
+            "fixed": 476,
+            "harmed": 960
+          },
+          "persistent": {
+            "fixed": 52,
+            "harmed": 141
+          },
+          "later_common": {
+            "fixed": 62,
+            "harmed": 136
+          },
+          "later_persistent": {
+            "fixed": 9,
+            "harmed": 25
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 157,
+            "harmed": 342
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 15,
+            "harmed": 50
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 73,
+            "harmed": 139
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 9,
+            "harmed": 26
+          },
+          "common_companions": {
+            "fixed": 209,
+            "harmed": 395
+          },
+          "persistent_companions": {
+            "fixed": 24,
+            "harmed": 50
+          },
+          "common_other_solos": {
+            "fixed": 37,
+            "harmed": 84
+          },
+          "persistent_other_solos": {
+            "fixed": 4,
+            "harmed": 15
+          },
+          "test": 827
+        },
+        "3": {
+          "known": {
+            "fixed": 454,
+            "harmed": 822
+          },
+          "early": {
+            "fixed": 394,
+            "harmed": 711
+          },
+          "later": {
+            "fixed": 60,
+            "harmed": 111
+          },
+          "common": {
+            "fixed": 370,
+            "harmed": 725
+          },
+          "persistent": {
+            "fixed": 19,
+            "harmed": 63
+          },
+          "later_common": {
+            "fixed": 51,
+            "harmed": 101
+          },
+          "later_persistent": {
+            "fixed": 3,
+            "harmed": 15
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 126,
+            "harmed": 267
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 4,
+            "harmed": 23
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 48,
+            "harmed": 102
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 13
+          },
+          "common_companions": {
+            "fixed": 163,
+            "harmed": 294
+          },
+          "persistent_companions": {
+            "fixed": 12,
+            "harmed": 21
+          },
+          "common_other_solos": {
+            "fixed": 33,
+            "harmed": 62
+          },
+          "persistent_other_solos": {
+            "fixed": 2,
+            "harmed": 6
+          },
+          "test": 669
+        },
+        "5": {
+          "known": {
+            "fixed": 311,
+            "harmed": 568
+          },
+          "early": {
+            "fixed": 272,
+            "harmed": 500
+          },
+          "later": {
+            "fixed": 39,
+            "harmed": 68
+          },
+          "common": {
+            "fixed": 234,
+            "harmed": 482
+          },
+          "persistent": {
+            "fixed": 2,
+            "harmed": 15
+          },
+          "later_common": {
+            "fixed": 31,
+            "harmed": 59
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 3
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 81,
+            "harmed": 177
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 8
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 26,
+            "harmed": 63
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "common_companions": {
+            "fixed": 107,
+            "harmed": 196
+          },
+          "persistent_companions": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "common_other_solos": {
+            "fixed": 20,
+            "harmed": 46
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 3
+          },
+          "test": 449
+        }
+      },
+      "number_of_approaches": {
+        "1": {
+          "known": {
+            "fixed": 767,
+            "harmed": 1469
+          },
+          "early": {
+            "fixed": 663,
+            "harmed": 1274
+          },
+          "later": {
+            "fixed": 104,
+            "harmed": 195
+          },
+          "common": {
+            "fixed": 668,
+            "harmed": 1362
+          },
+          "persistent": {
+            "fixed": 141,
+            "harmed": 366
+          },
+          "later_common": {
+            "fixed": 93,
+            "harmed": 183
+          },
+          "later_persistent": {
+            "fixed": 27,
+            "harmed": 51
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 209,
+            "harmed": 475
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 37,
+            "harmed": 129
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 127,
+            "harmed": 222
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 41,
+            "harmed": 77
+          },
+          "common_companions": {
+            "fixed": 279,
+            "harmed": 549
+          },
+          "persistent_companions": {
+            "fixed": 53,
+            "harmed": 125
+          },
+          "common_other_solos": {
+            "fixed": 53,
+            "harmed": 116
+          },
+          "persistent_other_solos": {
+            "fixed": 10,
+            "harmed": 35
+          },
+          "test": 1120
+        },
+        "2": {
+          "known": {
+            "fixed": 533,
+            "harmed": 1007
+          },
+          "early": {
+            "fixed": 466,
+            "harmed": 870
+          },
+          "later": {
+            "fixed": 67,
+            "harmed": 137
+          },
+          "common": {
+            "fixed": 446,
+            "harmed": 907
+          },
+          "persistent": {
+            "fixed": 40,
+            "harmed": 115
+          },
+          "later_common": {
+            "fixed": 58,
+            "harmed": 126
+          },
+          "later_persistent": {
+            "fixed": 6,
+            "harmed": 21
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 151,
+            "harmed": 325
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 11,
+            "harmed": 40
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 61,
+            "harmed": 124
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 4,
+            "harmed": 19
+          },
+          "common_companions": {
+            "fixed": 198,
+            "harmed": 376
+          },
+          "persistent_companions": {
+            "fixed": 22,
+            "harmed": 43
+          },
+          "common_other_solos": {
+            "fixed": 36,
+            "harmed": 82
+          },
+          "persistent_other_solos": {
+            "fixed": 3,
+            "harmed": 13
+          },
+          "test": 793
+        },
+        "3": {
+          "known": {
+            "fixed": 400,
+            "harmed": 732
+          },
+          "early": {
+            "fixed": 346,
+            "harmed": 636
+          },
+          "later": {
+            "fixed": 54,
+            "harmed": 96
+          },
+          "common": {
+            "fixed": 318,
+            "harmed": 641
+          },
+          "persistent": {
+            "fixed": 13,
+            "harmed": 44
+          },
+          "later_common": {
+            "fixed": 47,
+            "harmed": 87
+          },
+          "later_persistent": {
+            "fixed": 2,
+            "harmed": 10
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 109,
+            "harmed": 234
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 4,
+            "harmed": 16
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 38,
+            "harmed": 84
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 8
+          },
+          "common_companions": {
+            "fixed": 144,
+            "harmed": 266
+          },
+          "persistent_companions": {
+            "fixed": 7,
+            "harmed": 15
+          },
+          "common_other_solos": {
+            "fixed": 27,
+            "harmed": 57
+          },
+          "persistent_other_solos": {
+            "fixed": 1,
+            "harmed": 5
+          },
+          "test": 589
+        },
+        "4": {
+          "known": {
+            "fixed": 278,
+            "harmed": 528
+          },
+          "early": {
+            "fixed": 242,
+            "harmed": 467
+          },
+          "later": {
+            "fixed": 36,
+            "harmed": 61
+          },
+          "common": {
+            "fixed": 207,
+            "harmed": 446
+          },
+          "persistent": {
+            "fixed": 2,
+            "harmed": 13
+          },
+          "later_common": {
+            "fixed": 30,
+            "harmed": 53
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 66,
+            "harmed": 163
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 1,
+            "harmed": 7
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 29,
+            "harmed": 64
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "common_companions": {
+            "fixed": 93,
+            "harmed": 176
+          },
+          "persistent_companions": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "common_other_solos": {
+            "fixed": 19,
+            "harmed": 43
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 3
+          },
+          "test": 423
+        }
+      },
+      "per_approach": {
+        "behavior": {
+          "known": {
+            "fixed": 335,
+            "harmed": 590
+          },
+          "early": {
+            "fixed": 294,
+            "harmed": 518
+          },
+          "later": {
+            "fixed": 41,
+            "harmed": 72
+          },
+          "common": {
+            "fixed": 265,
+            "harmed": 512
+          },
+          "persistent": {
+            "fixed": 13,
+            "harmed": 38
+          },
+          "later_common": {
+            "fixed": 34,
+            "harmed": 63
+          },
+          "later_persistent": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 104,
+            "harmed": 196
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 7,
+            "harmed": 14
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 28,
+            "harmed": 58
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "common_companions": {
+            "fixed": 114,
+            "harmed": 198
+          },
+          "persistent_companions": {
+            "fixed": 5,
+            "harmed": 15
+          },
+          "common_other_solos": {
+            "fixed": 19,
+            "harmed": 60
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 8
+          },
+          "test": 474
+        },
+        "interaction": {
+          "known": {
+            "fixed": 220,
+            "harmed": 409
+          },
+          "early": {
+            "fixed": 189,
+            "harmed": 352
+          },
+          "later": {
+            "fixed": 31,
+            "harmed": 57
+          },
+          "common": {
+            "fixed": 166,
+            "harmed": 348
+          },
+          "persistent": {
+            "fixed": 4,
+            "harmed": 40
+          },
+          "later_common": {
+            "fixed": 24,
+            "harmed": 52
+          },
+          "later_persistent": {
+            "fixed": 1,
+            "harmed": 11
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 51,
+            "harmed": 131
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 1,
+            "harmed": 21
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 32,
+            "harmed": 68
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 3,
+            "harmed": 10
+          },
+          "common_companions": {
+            "fixed": 71,
+            "harmed": 121
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 3
+          },
+          "common_other_solos": {
+            "fixed": 12,
+            "harmed": 28
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 6
+          },
+          "test": 365
+        },
+        "neighbor": {
+          "known": {
+            "fixed": 615,
+            "harmed": 1155
+          },
+          "early": {
+            "fixed": 532,
+            "harmed": 994
+          },
+          "later": {
+            "fixed": 83,
+            "harmed": 161
+          },
+          "common": {
+            "fixed": 526,
+            "harmed": 1059
+          },
+          "persistent": {
+            "fixed": 107,
+            "harmed": 274
+          },
+          "later_common": {
+            "fixed": 75,
+            "harmed": 150
+          },
+          "later_persistent": {
+            "fixed": 20,
+            "harmed": 41
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 161,
+            "harmed": 362
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 25,
+            "harmed": 89
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 112,
+            "harmed": 190
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 35,
+            "harmed": 71
+          },
+          "common_companions": {
+            "fixed": 214,
+            "harmed": 416
+          },
+          "persistent_companions": {
+            "fixed": 42,
+            "harmed": 88
+          },
+          "common_other_solos": {
+            "fixed": 39,
+            "harmed": 91
+          },
+          "persistent_other_solos": {
+            "fixed": 5,
+            "harmed": 26
+          },
+          "test": 877
+        },
+        "objective": {
+          "known": {
+            "fixed": 360,
+            "harmed": 686
+          },
+          "early": {
+            "fixed": 316,
+            "harmed": 610
+          },
+          "later": {
+            "fixed": 44,
+            "harmed": 76
+          },
+          "common": {
+            "fixed": 296,
+            "harmed": 607
+          },
+          "persistent": {
+            "fixed": 28,
+            "harmed": 73
+          },
+          "later_common": {
+            "fixed": 39,
+            "harmed": 70
+          },
+          "later_persistent": {
+            "fixed": 5,
+            "harmed": 11
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 81,
+            "harmed": 200
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 5,
+            "harmed": 31
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 38,
+            "harmed": 76
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 4,
+            "harmed": 7
+          },
+          "common_companions": {
+            "fixed": 153,
+            "harmed": 283
+          },
+          "persistent_companions": {
+            "fixed": 17,
+            "harmed": 31
+          },
+          "common_other_solos": {
+            "fixed": 24,
+            "harmed": 48
+          },
+          "persistent_other_solos": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "test": 532
+        },
+        "readout": {
+          "known": {
+            "fixed": 449,
+            "harmed": 836
+          },
+          "early": {
+            "fixed": 386,
+            "harmed": 732
+          },
+          "later": {
+            "fixed": 63,
+            "harmed": 104
+          },
+          "common": {
+            "fixed": 369,
+            "harmed": 739
+          },
+          "persistent": {
+            "fixed": 30,
+            "harmed": 62
+          },
+          "later_common": {
+            "fixed": 54,
+            "harmed": 94
+          },
+          "later_persistent": {
+            "fixed": 5,
+            "harmed": 7
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 138,
+            "harmed": 291
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 13,
+            "harmed": 23
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 39,
+            "harmed": 82
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 2,
+            "harmed": 8
+          },
+          "common_companions": {
+            "fixed": 156,
+            "harmed": 294
+          },
+          "persistent_companions": {
+            "fixed": 10,
+            "harmed": 22
+          },
+          "common_other_solos": {
+            "fixed": 36,
+            "harmed": 72
+          },
+          "persistent_other_solos": {
+            "fixed": 5,
+            "harmed": 9
+          },
+          "test": 681
+        },
+        "receipt": {
+          "known": {
+            "fixed": 249,
+            "harmed": 489
+          },
+          "early": {
+            "fixed": 218,
+            "harmed": 434
+          },
+          "later": {
+            "fixed": 31,
+            "harmed": 55
+          },
+          "common": {
+            "fixed": 189,
+            "harmed": 428
+          },
+          "persistent": {
+            "fixed": 14,
+            "harmed": 57
+          },
+          "later_common": {
+            "fixed": 25,
+            "harmed": 49
+          },
+          "later_persistent": {
+            "fixed": 2,
+            "harmed": 12
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 48,
+            "harmed": 120
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 2,
+            "harmed": 16
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 26,
+            "harmed": 68
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 8
+          },
+          "common_companions": {
+            "fixed": 97,
+            "harmed": 212
+          },
+          "persistent_companions": {
+            "fixed": 9,
+            "harmed": 27
+          },
+          "common_other_solos": {
+            "fixed": 18,
+            "harmed": 28
+          },
+          "persistent_other_solos": {
+            "fixed": 2,
+            "harmed": 6
+          },
+          "test": 346
+        }
+      }
+    },
+    "beyond_controls": {
+      "number_of_models": {
+        "1": {
+          "known": {
+            "fixed": 128,
+            "harmed": 247
+          },
+          "early": {
+            "fixed": 114,
+            "harmed": 213
+          },
+          "later": {
+            "fixed": 14,
+            "harmed": 34
+          },
+          "common": {
+            "fixed": 113,
+            "harmed": 233
+          },
+          "persistent": {
+            "fixed": 25,
+            "harmed": 72
+          },
+          "later_common": {
+            "fixed": 12,
+            "harmed": 33
+          },
+          "later_persistent": {
+            "fixed": 4,
+            "harmed": 12
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 31,
+            "harmed": 72
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 8,
+            "harmed": 19
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 11,
+            "harmed": 43
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 2,
+            "harmed": 22
+          },
+          "common_companions": {
+            "fixed": 60,
+            "harmed": 104
+          },
+          "persistent_companions": {
+            "fixed": 15,
+            "harmed": 25
+          },
+          "common_other_solos": {
+            "fixed": 11,
+            "harmed": 14
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 6
+          },
+          "test": 256
+        },
+        "2": {
+          "known": {
+            "fixed": 6,
+            "harmed": 10
+          },
+          "early": {
+            "fixed": 5,
+            "harmed": 8
+          },
+          "later": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "common": {
+            "fixed": 6,
+            "harmed": 10
+          },
+          "persistent": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "later_common": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "later_persistent": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 1,
+            "harmed": 4
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "test": 21
+        },
+        "3": {
+          "known": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "early": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "later": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 0
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 2
+        },
+        "5": {
+          "known": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "early": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 0
+        }
+      },
+      "number_of_approaches": {
+        "1": {
+          "known": {
+            "fixed": 128,
+            "harmed": 247
+          },
+          "early": {
+            "fixed": 114,
+            "harmed": 213
+          },
+          "later": {
+            "fixed": 14,
+            "harmed": 34
+          },
+          "common": {
+            "fixed": 113,
+            "harmed": 233
+          },
+          "persistent": {
+            "fixed": 25,
+            "harmed": 72
+          },
+          "later_common": {
+            "fixed": 12,
+            "harmed": 33
+          },
+          "later_persistent": {
+            "fixed": 4,
+            "harmed": 12
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 31,
+            "harmed": 72
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 8,
+            "harmed": 19
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 11,
+            "harmed": 43
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 2,
+            "harmed": 22
+          },
+          "common_companions": {
+            "fixed": 60,
+            "harmed": 104
+          },
+          "persistent_companions": {
+            "fixed": 15,
+            "harmed": 25
+          },
+          "common_other_solos": {
+            "fixed": 11,
+            "harmed": 14
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 6
+          },
+          "test": 256
+        },
+        "2": {
+          "known": {
+            "fixed": 4,
+            "harmed": 10
+          },
+          "early": {
+            "fixed": 4,
+            "harmed": 8
+          },
+          "later": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "common": {
+            "fixed": 4,
+            "harmed": 10
+          },
+          "persistent": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "later_common": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 1,
+            "harmed": 4
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 2,
+            "harmed": 2
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "test": 17
+        },
+        "3": {
+          "known": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "early": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 2
+        },
+        "4": {
+          "known": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "early": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 0
+        }
+      },
+      "per_approach": {
+        "behavior": {
+          "known": {
+            "fixed": 1,
+            "harmed": 8
+          },
+          "early": {
+            "fixed": 1,
+            "harmed": 8
+          },
+          "later": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common": {
+            "fixed": 1,
+            "harmed": 8
+          },
+          "persistent": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "later_common": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 0,
+            "harmed": 4
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 5
+        },
+        "interaction": {
+          "known": {
+            "fixed": 1,
+            "harmed": 13
+          },
+          "early": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "later": {
+            "fixed": 1,
+            "harmed": 11
+          },
+          "common": {
+            "fixed": 1,
+            "harmed": 13
+          },
+          "persistent": {
+            "fixed": 1,
+            "harmed": 6
+          },
+          "later_common": {
+            "fixed": 1,
+            "harmed": 11
+          },
+          "later_persistent": {
+            "fixed": 1,
+            "harmed": 5
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 6
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 4
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 3
+          },
+          "common_companions": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "persistent_companions": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "test": 26
+        },
+        "neighbor": {
+          "known": {
+            "fixed": 38,
+            "harmed": 76
+          },
+          "early": {
+            "fixed": 34,
+            "harmed": 64
+          },
+          "later": {
+            "fixed": 4,
+            "harmed": 12
+          },
+          "common": {
+            "fixed": 35,
+            "harmed": 74
+          },
+          "persistent": {
+            "fixed": 9,
+            "harmed": 40
+          },
+          "later_common": {
+            "fixed": 4,
+            "harmed": 11
+          },
+          "later_persistent": {
+            "fixed": 1,
+            "harmed": 5
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 13,
+            "harmed": 25
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 4,
+            "harmed": 11
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 5,
+            "harmed": 22
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 14
+          },
+          "common_companions": {
+            "fixed": 13,
+            "harmed": 23
+          },
+          "persistent_companions": {
+            "fixed": 5,
+            "harmed": 12
+          },
+          "common_other_solos": {
+            "fixed": 4,
+            "harmed": 4
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 3
+          },
+          "test": 89
+        },
+        "objective": {
+          "known": {
+            "fixed": 29,
+            "harmed": 47
+          },
+          "early": {
+            "fixed": 29,
+            "harmed": 43
+          },
+          "later": {
+            "fixed": 0,
+            "harmed": 4
+          },
+          "common": {
+            "fixed": 27,
+            "harmed": 43
+          },
+          "persistent": {
+            "fixed": 3,
+            "harmed": 0
+          },
+          "later_common": {
+            "fixed": 0,
+            "harmed": 4
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 3,
+            "harmed": 14
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 1
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "common_companions": {
+            "fixed": 23,
+            "harmed": 28
+          },
+          "persistent_companions": {
+            "fixed": 3,
+            "harmed": 0
+          },
+          "common_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 0
+          },
+          "test": 55
+        },
+        "readout": {
+          "known": {
+            "fixed": 42,
+            "harmed": 76
+          },
+          "early": {
+            "fixed": 36,
+            "harmed": 71
+          },
+          "later": {
+            "fixed": 6,
+            "harmed": 5
+          },
+          "common": {
+            "fixed": 37,
+            "harmed": 73
+          },
+          "persistent": {
+            "fixed": 7,
+            "harmed": 19
+          },
+          "later_common": {
+            "fixed": 5,
+            "harmed": 5
+          },
+          "later_persistent": {
+            "fixed": 2,
+            "harmed": 1
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 11,
+            "harmed": 17
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 3,
+            "harmed": 4
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 3,
+            "harmed": 11
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 4
+          },
+          "common_companions": {
+            "fixed": 17,
+            "harmed": 39
+          },
+          "persistent_companions": {
+            "fixed": 3,
+            "harmed": 9
+          },
+          "common_other_solos": {
+            "fixed": 6,
+            "harmed": 6
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "test": 67
+        },
+        "receipt": {
+          "known": {
+            "fixed": 21,
+            "harmed": 37
+          },
+          "early": {
+            "fixed": 18,
+            "harmed": 33
+          },
+          "later": {
+            "fixed": 3,
+            "harmed": 4
+          },
+          "common": {
+            "fixed": 16,
+            "harmed": 32
+          },
+          "persistent": {
+            "fixed": 5,
+            "harmed": 8
+          },
+          "later_common": {
+            "fixed": 2,
+            "harmed": 4
+          },
+          "later_persistent": {
+            "fixed": 0,
+            "harmed": 2
+          },
+          "common_solo_awake_mixed": {
+            "fixed": 4,
+            "harmed": 10
+          },
+          "persistent_solo_awake_mixed": {
+            "fixed": 1,
+            "harmed": 2
+          },
+          "common_solo_sleep_zero": {
+            "fixed": 1,
+            "harmed": 6
+          },
+          "persistent_solo_sleep_zero": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "common_companions": {
+            "fixed": 8,
+            "harmed": 13
+          },
+          "persistent_companions": {
+            "fixed": 4,
+            "harmed": 4
+          },
+          "common_other_solos": {
+            "fixed": 3,
+            "harmed": 3
+          },
+          "persistent_other_solos": {
+            "fixed": 0,
+            "harmed": 1
+          },
+          "test": 33
+        }
+      }
+    }
+  },
+  "earliest_fit_rows": [
+    1937,
+    957,
+    980
+  ],
+  "reserved_metrics": {
+    "raw": {
+      "covered": 299,
+      "brier": 0.22961422281120533,
+      "log_loss": 0.6533637277169924
+    },
+    "votes_only": {
+      "covered": 299,
+      "brier": 0.21451804665198698,
+      "log_loss": 0.6167356993838498
+    },
+    "raw_and_summary": {
+      "covered": 299,
+      "brier": 0.22538007472760369,
+      "log_loss": 0.6452376833297212
+    },
+    "raw_and_sources": {
+      "covered": 299,
+      "brier": 0.22207263327548826,
+      "log_loss": 0.6384319621897047
+    },
+    "tree_with_corrections": {
+      "covered": 299,
+      "brier": 0.22653798555932828,
+      "log_loss": 0.6458200931199422
+    }
+  },
+  "routing": {
+    "any": {
+      "known": {
+        "fixed": 767,
+        "harmed": 1469
+      },
+      "early": {
+        "fixed": 663,
+        "harmed": 1274
+      },
+      "later": {
+        "fixed": 104,
+        "harmed": 195
+      },
+      "common": {
+        "fixed": 668,
+        "harmed": 1362
+      },
+      "persistent": {
+        "fixed": 141,
+        "harmed": 366
+      },
+      "later_common": {
+        "fixed": 93,
+        "harmed": 183
+      },
+      "later_persistent": {
+        "fixed": 27,
+        "harmed": 51
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 209,
+        "harmed": 475
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 37,
+        "harmed": 129
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 127,
+        "harmed": 222
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 41,
+        "harmed": 77
+      },
+      "common_companions": {
+        "fixed": 279,
+        "harmed": 549
+      },
+      "persistent_companions": {
+        "fixed": 53,
+        "harmed": 125
+      },
+      "common_other_solos": {
+        "fixed": 53,
+        "harmed": 116
+      },
+      "persistent_other_solos": {
+        "fixed": 10,
+        "harmed": 35
+      },
+      "test": 1120,
+      "later_uncertainty": {
+        "point": -91,
+        "sampling_interval": [
+          -124.0,
+          -57.47499999999991
+        ],
+        "bookings": 1006
+      }
+    },
+    "at_least_two": {
+      "known": {
+        "fixed": 565,
+        "harmed": 1060
+      },
+      "early": {
+        "fixed": 493,
+        "harmed": 913
+      },
+      "later": {
+        "fixed": 72,
+        "harmed": 147
+      },
+      "common": {
+        "fixed": 476,
+        "harmed": 960
+      },
+      "persistent": {
+        "fixed": 52,
+        "harmed": 141
+      },
+      "later_common": {
+        "fixed": 62,
+        "harmed": 136
+      },
+      "later_persistent": {
+        "fixed": 9,
+        "harmed": 25
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 157,
+        "harmed": 342
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 15,
+        "harmed": 50
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 73,
+        "harmed": 139
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 9,
+        "harmed": 26
+      },
+      "common_companions": {
+        "fixed": 209,
+        "harmed": 395
+      },
+      "persistent_companions": {
+        "fixed": 24,
+        "harmed": 50
+      },
+      "common_other_solos": {
+        "fixed": 37,
+        "harmed": 84
+      },
+      "persistent_other_solos": {
+        "fixed": 4,
+        "harmed": 15
+      },
+      "test": 827,
+      "later_uncertainty": {
+        "point": -75,
+        "sampling_interval": [
+          -105.0,
+          -45.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "at_least_two_distinct": {
+      "known": {
+        "fixed": 6,
+        "harmed": 10
+      },
+      "early": {
+        "fixed": 5,
+        "harmed": 8
+      },
+      "later": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "common": {
+        "fixed": 6,
+        "harmed": 10
+      },
+      "persistent": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "later_common": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "later_persistent": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 2,
+        "harmed": 2
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 1,
+        "harmed": 4
+      },
+      "persistent_companions": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_other_solos": {
+        "fixed": 2,
+        "harmed": 2
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 2
+      },
+      "test": 21,
+      "later_uncertainty": {
+        "point": -1,
+        "sampling_interval": [
+          -5.0,
+          2.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "raw": {
+      "known": {
+        "fixed": 85,
+        "harmed": 76
+      },
+      "early": {
+        "fixed": 76,
+        "harmed": 67
+      },
+      "later": {
+        "fixed": 9,
+        "harmed": 9
+      },
+      "common": {
+        "fixed": 69,
+        "harmed": 63
+      },
+      "persistent": {
+        "fixed": 5,
+        "harmed": 10
+      },
+      "later_common": {
+        "fixed": 7,
+        "harmed": 8
+      },
+      "later_persistent": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 23,
+        "harmed": 19
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 0,
+        "harmed": 3
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 1,
+        "harmed": 1
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 38,
+        "harmed": 40
+      },
+      "persistent_companions": {
+        "fixed": 5,
+        "harmed": 6
+      },
+      "common_other_solos": {
+        "fixed": 7,
+        "harmed": 3
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "test": 67,
+      "later_uncertainty": {
+        "point": 0,
+        "sampling_interval": [
+          -8.0,
+          8.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "raw_replicated": {
+      "known": {
+        "fixed": 26,
+        "harmed": 19
+      },
+      "early": {
+        "fixed": 23,
+        "harmed": 16
+      },
+      "later": {
+        "fixed": 3,
+        "harmed": 3
+      },
+      "common": {
+        "fixed": 20,
+        "harmed": 15
+      },
+      "persistent": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "later_common": {
+        "fixed": 3,
+        "harmed": 2
+      },
+      "later_persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 7,
+        "harmed": 5
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 9,
+        "harmed": 10
+      },
+      "persistent_companions": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "common_other_solos": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 13,
+      "later_uncertainty": {
+        "point": 0,
+        "sampling_interval": [
+          -5.0,
+          5.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "votes_only": {
+      "known": {
+        "fixed": 46,
+        "harmed": 30
+      },
+      "early": {
+        "fixed": 41,
+        "harmed": 29
+      },
+      "later": {
+        "fixed": 5,
+        "harmed": 1
+      },
+      "common": {
+        "fixed": 34,
+        "harmed": 23
+      },
+      "persistent": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "later_common": {
+        "fixed": 3,
+        "harmed": 1
+      },
+      "later_persistent": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 7,
+        "harmed": 4
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 6,
+        "harmed": 3
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 18,
+        "harmed": 13
+      },
+      "persistent_companions": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "common_other_solos": {
+        "fixed": 3,
+        "harmed": 3
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 64,
+      "later_uncertainty": {
+        "point": 4,
+        "sampling_interval": [
+          -1.0,
+          9.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "votes_only_replicated": {
+      "known": {
+        "fixed": 20,
+        "harmed": 6
+      },
+      "early": {
+        "fixed": 18,
+        "harmed": 6
+      },
+      "later": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "common": {
+        "fixed": 16,
+        "harmed": 4
+      },
+      "persistent": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "later_common": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "later_persistent": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 4,
+        "harmed": 0
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 8,
+        "harmed": 4
+      },
+      "persistent_companions": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_other_solos": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 17,
+      "later_uncertainty": {
+        "point": 2,
+        "sampling_interval": [
+          0.0,
+          5.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "raw_and_summary": {
+      "known": {
+        "fixed": 124,
+        "harmed": 91
+      },
+      "early": {
+        "fixed": 116,
+        "harmed": 77
+      },
+      "later": {
+        "fixed": 8,
+        "harmed": 14
+      },
+      "common": {
+        "fixed": 101,
+        "harmed": 73
+      },
+      "persistent": {
+        "fixed": 10,
+        "harmed": 9
+      },
+      "later_common": {
+        "fixed": 7,
+        "harmed": 11
+      },
+      "later_persistent": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 35,
+        "harmed": 25
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 0,
+        "harmed": 4
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 6,
+        "harmed": 0
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 53,
+        "harmed": 43
+      },
+      "persistent_companions": {
+        "fixed": 10,
+        "harmed": 4
+      },
+      "common_other_solos": {
+        "fixed": 7,
+        "harmed": 5
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "test": 106,
+      "later_uncertainty": {
+        "point": -6,
+        "sampling_interval": [
+          -15.0,
+          3.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "raw_and_summary_replicated": {
+      "known": {
+        "fixed": 40,
+        "harmed": 24
+      },
+      "early": {
+        "fixed": 37,
+        "harmed": 21
+      },
+      "later": {
+        "fixed": 3,
+        "harmed": 3
+      },
+      "common": {
+        "fixed": 28,
+        "harmed": 19
+      },
+      "persistent": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "later_common": {
+        "fixed": 2,
+        "harmed": 2
+      },
+      "later_persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 12,
+        "harmed": 6
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 12,
+        "harmed": 11
+      },
+      "persistent_companions": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "common_other_solos": {
+        "fixed": 4,
+        "harmed": 2
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 35,
+      "later_uncertainty": {
+        "point": 0,
+        "sampling_interval": [
+          -5.0,
+          5.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "raw_and_sources": {
+      "known": {
+        "fixed": 155,
+        "harmed": 112
+      },
+      "early": {
+        "fixed": 139,
+        "harmed": 98
+      },
+      "later": {
+        "fixed": 16,
+        "harmed": 14
+      },
+      "common": {
+        "fixed": 132,
+        "harmed": 95
+      },
+      "persistent": {
+        "fixed": 15,
+        "harmed": 16
+      },
+      "later_common": {
+        "fixed": 13,
+        "harmed": 12
+      },
+      "later_persistent": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 48,
+        "harmed": 28
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 4,
+        "harmed": 4
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 8,
+        "harmed": 9
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 1,
+        "harmed": 6
+      },
+      "common_companions": {
+        "fixed": 65,
+        "harmed": 54
+      },
+      "persistent_companions": {
+        "fixed": 10,
+        "harmed": 6
+      },
+      "common_other_solos": {
+        "fixed": 11,
+        "harmed": 4
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 155,
+      "later_uncertainty": {
+        "point": 2,
+        "sampling_interval": [
+          -9.0,
+          13.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "raw_and_sources_replicated": {
+      "known": {
+        "fixed": 60,
+        "harmed": 26
+      },
+      "early": {
+        "fixed": 53,
+        "harmed": 22
+      },
+      "later": {
+        "fixed": 7,
+        "harmed": 4
+      },
+      "common": {
+        "fixed": 45,
+        "harmed": 21
+      },
+      "persistent": {
+        "fixed": 3,
+        "harmed": 4
+      },
+      "later_common": {
+        "fixed": 5,
+        "harmed": 3
+      },
+      "later_persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 21,
+        "harmed": 10
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 1,
+        "harmed": 3
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "common_companions": {
+        "fixed": 18,
+        "harmed": 7
+      },
+      "persistent_companions": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "common_other_solos": {
+        "fixed": 5,
+        "harmed": 1
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 50,
+      "later_uncertainty": {
+        "point": 3,
+        "sampling_interval": [
+          -3.0,
+          9.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "tree_with_corrections": {
+      "known": {
+        "fixed": 206,
+        "harmed": 56
+      },
+      "early": {
+        "fixed": 195,
+        "harmed": 36
+      },
+      "later": {
+        "fixed": 11,
+        "harmed": 20
+      },
+      "common": {
+        "fixed": 167,
+        "harmed": 44
+      },
+      "persistent": {
+        "fixed": 17,
+        "harmed": 10
+      },
+      "later_common": {
+        "fixed": 9,
+        "harmed": 16
+      },
+      "later_persistent": {
+        "fixed": 2,
+        "harmed": 4
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 52,
+        "harmed": 20
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 3,
+        "harmed": 2
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 19,
+        "harmed": 10
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 6,
+        "harmed": 5
+      },
+      "common_companions": {
+        "fixed": 82,
+        "harmed": 10
+      },
+      "persistent_companions": {
+        "fixed": 7,
+        "harmed": 1
+      },
+      "common_other_solos": {
+        "fixed": 14,
+        "harmed": 4
+      },
+      "persistent_other_solos": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "test": 131,
+      "later_uncertainty": {
+        "point": -9,
+        "sampling_interval": [
+          -20.0,
+          2.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "tree_with_corrections_replicated": {
+      "known": {
+        "fixed": 65,
+        "harmed": 13
+      },
+      "early": {
+        "fixed": 62,
+        "harmed": 10
+      },
+      "later": {
+        "fixed": 3,
+        "harmed": 3
+      },
+      "common": {
+        "fixed": 50,
+        "harmed": 9
+      },
+      "persistent": {
+        "fixed": 5,
+        "harmed": 0
+      },
+      "later_common": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "later_persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 17,
+        "harmed": 3
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 5,
+        "harmed": 2
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 19,
+        "harmed": 4
+      },
+      "persistent_companions": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "common_other_solos": {
+        "fixed": 9,
+        "harmed": 0
+      },
+      "persistent_other_solos": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "test": 42,
+      "later_uncertainty": {
+        "point": 0,
+        "sampling_interval": [
+          -5.0,
+          5.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "extra_sources_vs_raw": {
+      "known": {
+        "fixed": 46,
+        "harmed": 22
+      },
+      "early": {
+        "fixed": 41,
+        "harmed": 20
+      },
+      "later": {
+        "fixed": 5,
+        "harmed": 2
+      },
+      "common": {
+        "fixed": 35,
+        "harmed": 19
+      },
+      "persistent": {
+        "fixed": 3,
+        "harmed": 4
+      },
+      "later_common": {
+        "fixed": 3,
+        "harmed": 2
+      },
+      "later_persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 15,
+        "harmed": 9
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 1,
+        "harmed": 2
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 1,
+        "harmed": 3
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 1
+      },
+      "common_companions": {
+        "fixed": 15,
+        "harmed": 6
+      },
+      "persistent_companions": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "common_other_solos": {
+        "fixed": 4,
+        "harmed": 1
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 48,
+      "later_uncertainty": {
+        "point": 3,
+        "sampling_interval": [
+          -2.0,
+          8.0
+        ],
+        "bookings": 1006
+      }
+    },
+    "tree_and_linear": {
+      "known": {
+        "fixed": 22,
+        "harmed": 3
+      },
+      "early": {
+        "fixed": 20,
+        "harmed": 2
+      },
+      "later": {
+        "fixed": 2,
+        "harmed": 1
+      },
+      "common": {
+        "fixed": 16,
+        "harmed": 2
+      },
+      "persistent": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "later_common": {
+        "fixed": 2,
+        "harmed": 0
+      },
+      "later_persistent": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_awake_mixed": {
+        "fixed": 7,
+        "harmed": 1
+      },
+      "persistent_solo_awake_mixed": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "persistent_solo_sleep_zero": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "common_companions": {
+        "fixed": 6,
+        "harmed": 1
+      },
+      "persistent_companions": {
+        "fixed": 1,
+        "harmed": 0
+      },
+      "common_other_solos": {
+        "fixed": 3,
+        "harmed": 0
+      },
+      "persistent_other_solos": {
+        "fixed": 0,
+        "harmed": 0
+      },
+      "test": 8,
+      "later_uncertainty": {
+        "point": 1,
+        "sampling_interval": [
+          -2.0,
+          4.0
+        ],
+        "bookings": 1006
+      }
+    }
+  },
+  "method": "Align frozen repeated changes from 28 fits or architectures to the exact public winner. Ceilings with true outcomes are descriptive and apply to these frozen hard changes only. Meta models learn error odds among candidate changes from early bookings. A linear model uses raw profile alone, named vote aggregates, individual votes, or combinations, and a shallow boosting comparison uses all available inputs. Fit on all early records and separately on each half split by booking, then apply identical frozen decision rules to later orders and test. Known-scope routing counts are descriptive because those predictions may include fit cases. The archived competition reference and source families have prior development history with the local data, including earlier aggregate results on later orders. Later estimates exclude later bookings from these fits and do not constitute a fresh test set. In particular the early base scores can come from smaller cross-fit training sets than scores on later and evaluation rows. Intervals resample entire later bookings with fitted models fixed."
+}
