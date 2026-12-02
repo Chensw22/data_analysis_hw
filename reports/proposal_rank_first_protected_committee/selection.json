@@ -1,0 +1,71 @@
+{
+  "version": "rank_first_protected_committee",
+  "reference": 59258194,
+  "sources": [
+    "causilo_default",
+    "causilo_spending",
+    "causilo_native",
+    "causilo_local",
+    "tabicl_native",
+    "tabicl_local",
+    "google"
+  ],
+  "training_rows_for_weights": 7499,
+  "weights": {
+    "causilo_default": 0.2276015917218839,
+    "causilo_spending": 0.5017582069514895,
+    "causilo_native": 0.0,
+    "causilo_local": 0.27064020132662664,
+    "tabicl_native": 6.807755687245411e-19,
+    "tabicl_local": 4.935281551264325e-18,
+    "google": 0.0
+  },
+  "validation": {
+    "known": {
+      "rows": 8532,
+      "fixed": 30,
+      "harmed": 27,
+      "log_loss": 0.34365582256095767
+    },
+    "later": {
+      "rows": 1033,
+      "fixed": 3,
+      "harmed": 3,
+      "log_loss": 0.37861902698355704
+    },
+    "fold0": {
+      "rows": 1844,
+      "fixed": 9,
+      "harmed": 6,
+      "log_loss": 0.3476133004317254
+    },
+    "fold1": {
+      "rows": 1877,
+      "fixed": 4,
+      "harmed": 7,
+      "log_loss": 0.3260576028568483
+    },
+    "fold2": {
+      "rows": 1909,
+      "fixed": 7,
+      "harmed": 6,
+      "log_loss": 0.3435684533489955
+    },
+    "fold3": {
+      "rows": 1869,
+      "fixed": 7,
+      "harmed": 5,
+      "log_loss": 0.3381898337155901
+    },
+    "fold4": {
+      "rows": 1033,
+      "fixed": 3,
+      "harmed": 3,
+      "log_loss": 0.37861902698355704
+    },
+    "test_changes": 22
+  },
+  "rule": "Fit convex log-odds weights on earlier out-of-booking scores. Add the fixed signed historical log(2) vote to the full-fit committee.",
+  "limitations": "All seven experts have out-of-booking probabilities and separate production probabilities from the full eligible training pool. Fit nonnegative weights summing to one solely on earlier bookings' new source scores. Historical champion is absent from estimation. Compare the resulting committee alone, with the fixed 2:1 historical vote, and with the prespecified halfway update from the current champion to the protected committee. Earlier cross-fit source models can share labels across folds; all exclude the historically reused late cohort.",
+  "study_sha256": "cd651840597e774993dda7984f14b9ed5ee753356877f4e307ef7f046c6af7f2"
+}
