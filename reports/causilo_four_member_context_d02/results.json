@@ -1,0 +1,385 @@
+{
+  "reference": "59258194",
+  "alternate_reference": "59257434",
+  "mode": "default",
+  "members": 4,
+  "device": "Original pilot MPS; CPU numerical check; remaining ordinary/cluster contexts each isolated, capped MPS if available or CPU.",
+  "limit": 2048,
+  "seed": 441,
+  "formula": "logit(top)+0.5*((logit(cluster4)-logit(ordinary4))-(logit(cluster1)-logit(ordinary1))); each p clipped to [1e-7,1-1e-7]",
+  "pilot": "Expand if the paired replacement gains in total, and both pilots are nonnegative or both direct retrieval results improve with a nonnegative later replacement.",
+  "release": "Freeze only if net replacement is positive overall, at least three folds improve and later net is nonnegative.",
+  "folds": {
+    "4": {
+      "sampling": {
+        "union": 5471,
+        "intersection_with_light_member0": [
+          2048,
+          537,
+          536,
+          550
+        ],
+        "sha256_per_member": [
+          "e361087181c46fba4287d7bab168c397f2ebc2ed223dc9eb2dc3c46ff617b0a9",
+          "c6e8a940f42ba5c373af6be8feca074db171e305dc89407ed5b3cb8279df0b8f",
+          "b53ee77bb23c24c73b594abe305e091f7b630b086821622d655f8a47c0944500",
+          "1e5e6452d523e849af2dd526ee65edac858408f7d6d3f695997953278a8bde03"
+        ],
+        "note": "Same input order, seed, and member 0 index yield the same drawn rows as light; the remaining three members draw new rows. When the input is exactly 2048 rows all four members use the whole context."
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 1033,
+        "fixed": 40,
+        "damaged": 25,
+        "net": 15,
+        "correct_before": 826,
+        "correct_after": 841
+      },
+      "four_cluster_vs_single_cluster": {
+        "rows": 1033,
+        "fixed": 4,
+        "damaged": 7,
+        "net": -3,
+        "correct_before": 844,
+        "correct_after": 841
+      },
+      "four_ordinary_vs_single_ordinary": {
+        "rows": 1033,
+        "fixed": 39,
+        "damaged": 31,
+        "net": 8,
+        "correct_before": 818,
+        "correct_after": 826
+      },
+      "replacement_vs_59258194": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 3,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "replacement_vs_59257434": {
+        "rows": 1033,
+        "fixed": 2,
+        "damaged": 3,
+        "net": -1,
+        "correct_before": 847,
+        "correct_after": 846
+      }
+    },
+    "0": {
+      "sampling": {
+        "union": 4738,
+        "intersection_with_light_member0": [
+          2048,
+          754,
+          694,
+          733
+        ],
+        "sha256_per_member": [
+          "89df01c29c77490cfa96072ce57841ffa7e2feea06cc49354bee751130d6a2c3",
+          "a980548b5ef721f87af5c5417915464a68e20f6bf0f58b2067a268ef7afbfdca",
+          "2982258cd4585e8403a70f9e152d8c6189465c8df31aa6166a9b3c3cbaadd4f0",
+          "fcd6f35250555465f0dcdfb4e09b5d9ca924763fbeb5b73ee10f919827053aa0"
+        ],
+        "note": "Same input order, seed, and member 0 index yield the same drawn rows as light; the remaining three members draw new rows. When the input is exactly 2048 rows all four members use the whole context."
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 1844,
+        "fixed": 60,
+        "damaged": 39,
+        "net": 21,
+        "correct_before": 1515,
+        "correct_after": 1536
+      },
+      "four_cluster_vs_single_cluster": {
+        "rows": 1844,
+        "fixed": 12,
+        "damaged": 18,
+        "net": -6,
+        "correct_before": 1542,
+        "correct_after": 1536
+      },
+      "four_ordinary_vs_single_ordinary": {
+        "rows": 1844,
+        "fixed": 37,
+        "damaged": 34,
+        "net": 3,
+        "correct_before": 1512,
+        "correct_after": 1515
+      },
+      "replacement_vs_59258194": {
+        "rows": 1844,
+        "fixed": 10,
+        "damaged": 2,
+        "net": 8,
+        "correct_before": 1541,
+        "correct_after": 1549
+      },
+      "replacement_vs_59257434": {
+        "rows": 1844,
+        "fixed": 3,
+        "damaged": 5,
+        "net": -2,
+        "correct_before": 1546,
+        "correct_after": 1544
+      }
+    },
+    "1": {
+      "sampling": {
+        "union": 4758,
+        "intersection_with_light_member0": [
+          2048,
+          748,
+          710,
+          728
+        ],
+        "sha256_per_member": [
+          "29554452e459a683adadb7c88bc6a262e59fba31b50bbe368e5b2f3c95cc4879",
+          "85bfcf9014db14095d6127cad0517a8250abacbfa910130ff6062410c7dcce9f",
+          "c6274800d8cde7021003dc4e0c25da25fb66328b3718c0c5c75800a68f69d0a0",
+          "ce5e5772ec151794b980b4f3dee0593f203e36acee17219777feb182cba666b6"
+        ],
+        "note": "Same input order, seed, and member 0 index yield the same drawn rows as light; the remaining three members draw new rows. When the input is exactly 2048 rows all four members use the whole context."
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 1877,
+        "fixed": 69,
+        "damaged": 37,
+        "net": 32,
+        "correct_before": 1569,
+        "correct_after": 1601
+      },
+      "four_cluster_vs_single_cluster": {
+        "rows": 1877,
+        "fixed": 15,
+        "damaged": 11,
+        "net": 4,
+        "correct_before": 1597,
+        "correct_after": 1601
+      },
+      "four_ordinary_vs_single_ordinary": {
+        "rows": 1877,
+        "fixed": 50,
+        "damaged": 36,
+        "net": 14,
+        "correct_before": 1555,
+        "correct_after": 1569
+      },
+      "replacement_vs_59258194": {
+        "rows": 1877,
+        "fixed": 3,
+        "damaged": 3,
+        "net": 0,
+        "correct_before": 1620,
+        "correct_after": 1620
+      },
+      "replacement_vs_59257434": {
+        "rows": 1877,
+        "fixed": 4,
+        "damaged": 4,
+        "net": 0,
+        "correct_before": 1620,
+        "correct_after": 1620
+      }
+    },
+    "2": {
+      "sampling": {
+        "union": 4761,
+        "intersection_with_light_member0": [
+          2048,
+          734,
+          754,
+          726
+        ],
+        "sha256_per_member": [
+          "ab415f10a18e4c7c3dd93c6377c9fd430f5ec7efb3d53cd86608b0e23dffde6b",
+          "f0c0a4d4b6741d70f22712a59f2f7a7211c6acff336b20554013d17350c442c2",
+          "e26a88bb6b774cb2ab344623af3309804c0025e02e7b4679c6b9da511f0f0f8c",
+          "88b21c7364d42410f5c460e8630f60da0720308a71c8ee178696d91b1c0f68a2"
+        ],
+        "note": "Same input order, seed, and member 0 index yield the same drawn rows as light; the remaining three members draw new rows. When the input is exactly 2048 rows all four members use the whole context."
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 1909,
+        "fixed": 67,
+        "damaged": 53,
+        "net": 14,
+        "correct_before": 1582,
+        "correct_after": 1596
+      },
+      "four_cluster_vs_single_cluster": {
+        "rows": 1909,
+        "fixed": 12,
+        "damaged": 9,
+        "net": 3,
+        "correct_before": 1593,
+        "correct_after": 1596
+      },
+      "four_ordinary_vs_single_ordinary": {
+        "rows": 1909,
+        "fixed": 29,
+        "damaged": 27,
+        "net": 2,
+        "correct_before": 1580,
+        "correct_after": 1582
+      },
+      "replacement_vs_59258194": {
+        "rows": 1909,
+        "fixed": 4,
+        "damaged": 5,
+        "net": -1,
+        "correct_before": 1610,
+        "correct_after": 1609
+      },
+      "replacement_vs_59257434": {
+        "rows": 1909,
+        "fixed": 3,
+        "damaged": 3,
+        "net": 0,
+        "correct_before": 1609,
+        "correct_after": 1609
+      }
+    },
+    "3": {
+      "sampling": {
+        "union": 4769,
+        "intersection_with_light_member0": [
+          2048,
+          749,
+          693,
+          726
+        ],
+        "sha256_per_member": [
+          "29c42b78cae68afd6e23c80eb0d6daf367712a2427c0e790b5830f14f967524c",
+          "33e081208c9686830a38c7c3d4e95ee9be275ef4cdae0c569eebda1c404dbf9c",
+          "6598c1d309b305faa39b30f197cbb76416abf4959748322b4fadcd4eaef4ca5a",
+          "2ec01add80c5dd9cd405bfad2604222e66b4a0f4b914c8ecc8d54ffe602a61f7"
+        ],
+        "note": "Same input order, seed, and member 0 index yield the same drawn rows as light; the remaining three members draw new rows. When the input is exactly 2048 rows all four members use the whole context."
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 1869,
+        "fixed": 65,
+        "damaged": 54,
+        "net": 11,
+        "correct_before": 1552,
+        "correct_after": 1563
+      },
+      "four_cluster_vs_single_cluster": {
+        "rows": 1869,
+        "fixed": 14,
+        "damaged": 11,
+        "net": 3,
+        "correct_before": 1560,
+        "correct_after": 1563
+      },
+      "four_ordinary_vs_single_ordinary": {
+        "rows": 1869,
+        "fixed": 39,
+        "damaged": 38,
+        "net": 1,
+        "correct_before": 1551,
+        "correct_after": 1552
+      },
+      "replacement_vs_59258194": {
+        "rows": 1869,
+        "fixed": 6,
+        "damaged": 1,
+        "net": 5,
+        "correct_before": 1562,
+        "correct_after": 1567
+      },
+      "replacement_vs_59257434": {
+        "rows": 1869,
+        "fixed": 5,
+        "damaged": 2,
+        "net": 3,
+        "correct_before": 1564,
+        "correct_after": 1567
+      }
+    }
+  },
+  "status": "complete",
+  "evaluated": {
+    "all": {
+      "replacement_vs_59258194": {
+        "rows": 8532,
+        "fixed": 26,
+        "damaged": 14,
+        "net": 12,
+        "correct_before": 7178,
+        "correct_after": 7190
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 8532,
+        "fixed": 301,
+        "damaged": 208,
+        "net": 93,
+        "correct_before": 7044,
+        "correct_after": 7137
+      },
+      "replacement_vs_59257434": {
+        "rows": 8532,
+        "fixed": 17,
+        "damaged": 17,
+        "net": 0,
+        "correct_before": 7186,
+        "correct_after": 7186
+      }
+    },
+    "early": {
+      "replacement_vs_59258194": {
+        "rows": 7499,
+        "fixed": 23,
+        "damaged": 11,
+        "net": 12,
+        "correct_before": 6333,
+        "correct_after": 6345
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 7499,
+        "fixed": 261,
+        "damaged": 183,
+        "net": 78,
+        "correct_before": 6218,
+        "correct_after": 6296
+      },
+      "replacement_vs_59257434": {
+        "rows": 7499,
+        "fixed": 15,
+        "damaged": 14,
+        "net": 1,
+        "correct_before": 6339,
+        "correct_after": 6340
+      }
+    },
+    "later": {
+      "replacement_vs_59258194": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 3,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 1033,
+        "fixed": 40,
+        "damaged": 25,
+        "net": 15,
+        "correct_before": 826,
+        "correct_after": 841
+      },
+      "replacement_vs_59257434": {
+        "rows": 1033,
+        "fixed": 2,
+        "damaged": 3,
+        "net": -1,
+        "correct_before": 847,
+        "correct_after": 846
+      }
+    }
+  }
+}

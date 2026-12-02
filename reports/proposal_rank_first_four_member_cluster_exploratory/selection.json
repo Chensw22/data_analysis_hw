@@ -1,0 +1,161 @@
+{
+  "version": "rank_first_four_member_cluster_exploratory",
+  "weight": 0.5,
+  "clip": 1e-07,
+  "full_train_rows": 8693,
+  "full_train_orders": 6217,
+  "formula": "logit(top)+0.5*((logit(cluster4)-logit(ordinary4))-(logit(cluster1)-logit(ordinary1))); each p clipped to [1e-7,1-1e-7]",
+  "original_sampling": {
+    "union": 5694,
+    "intersection_with_light_member0": [
+      2048,
+      481,
+      501,
+      501
+    ],
+    "sha256_per_member": [
+      "52862009019029c43cda1c757941725a6fd6437d4b661303620e7d6ada3ce857",
+      "39d8e42a764f77357f027982d06686b09ebc8ddd72b2cd712c9bbdd8f04424dd",
+      "a9f32bc8ee32636317bffb5f096e009d2b7035c4a6e8f01ada7d81b6a53ead88",
+      "263b89ed54d16096850ca4e464a4f15d29776cf44eda1be6102fd46bd92f807b"
+    ],
+    "note": "Same input order, seed, and member 0 index yield the same drawn rows as light; the remaining three members draw new rows. When the input is exactly 2048 rows all four members use the whole context."
+  },
+  "test_cluster_sizes": [
+    285,
+    741,
+    927,
+    972,
+    523,
+    829
+  ],
+  "duplicate_receipts": [],
+  "validation": {
+    "all": {
+      "replacement_vs_59258194": {
+        "rows": 8532,
+        "fixed": 26,
+        "damaged": 14,
+        "net": 12,
+        "correct_before": 7178,
+        "correct_after": 7190
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 8532,
+        "fixed": 301,
+        "damaged": 208,
+        "net": 93,
+        "correct_before": 7044,
+        "correct_after": 7137
+      },
+      "replacement_vs_59257434": {
+        "rows": 8532,
+        "fixed": 17,
+        "damaged": 17,
+        "net": 0,
+        "correct_before": 7186,
+        "correct_after": 7186
+      }
+    },
+    "early": {
+      "replacement_vs_59258194": {
+        "rows": 7499,
+        "fixed": 23,
+        "damaged": 11,
+        "net": 12,
+        "correct_before": 6333,
+        "correct_after": 6345
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 7499,
+        "fixed": 261,
+        "damaged": 183,
+        "net": 78,
+        "correct_before": 6218,
+        "correct_after": 6296
+      },
+      "replacement_vs_59257434": {
+        "rows": 7499,
+        "fixed": 15,
+        "damaged": 14,
+        "net": 1,
+        "correct_before": 6339,
+        "correct_after": 6340
+      }
+    },
+    "later": {
+      "replacement_vs_59258194": {
+        "rows": 1033,
+        "fixed": 3,
+        "damaged": 3,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "four_cluster_vs_four_ordinary": {
+        "rows": 1033,
+        "fixed": 40,
+        "damaged": 25,
+        "net": 15,
+        "correct_before": 826,
+        "correct_after": 841
+      },
+      "replacement_vs_59257434": {
+        "rows": 1033,
+        "fixed": 2,
+        "damaged": 3,
+        "net": -1,
+        "correct_before": 847,
+        "correct_after": 846
+      }
+    }
+  },
+  "by_fold": {
+    "4": {
+      "rows": 1033,
+      "fixed": 3,
+      "damaged": 3,
+      "net": 0,
+      "correct_before": 845,
+      "correct_after": 845
+    },
+    "0": {
+      "rows": 1844,
+      "fixed": 10,
+      "damaged": 2,
+      "net": 8,
+      "correct_before": 1541,
+      "correct_after": 1549
+    },
+    "1": {
+      "rows": 1877,
+      "fixed": 3,
+      "damaged": 3,
+      "net": 0,
+      "correct_before": 1620,
+      "correct_after": 1620
+    },
+    "2": {
+      "rows": 1909,
+      "fixed": 4,
+      "damaged": 5,
+      "net": -1,
+      "correct_before": 1610,
+      "correct_after": 1609
+    },
+    "3": {
+      "rows": 1869,
+      "fixed": 6,
+      "damaged": 1,
+      "net": 5,
+      "correct_before": 1562,
+      "correct_after": 1567
+    }
+  },
+  "exploratory_full_fit": true,
+  "original_confirmation_passed": false,
+  "original_confirmation": "Freeze only if net replacement is positive overall, at least three folds improve and later net is nonnegative.",
+  "folds_with_positive_net": 2,
+  "selection_basis": "Exploratory post-validation export after a paired gain of 12 on 8532 passengers and a gain of 93 for four-member retrieval over the ordinary four-member predictor. Two of five folds improved; three were required.",
+  "export_script_sha256": "ed010e26d40198c899534bac6ae706a739c55d313a846e8c7a1c506f689cb81b"
+}
