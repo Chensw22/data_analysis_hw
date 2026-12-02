@@ -1,6 +1,6 @@
 # Spaceship Titanic 课程项目
 
-当前目标为主账号在 Kaggle 公开榜排名第一。12 月 2 日 17:11（北京时间）核验，主账号最佳 **82.651%，第 52 / 2,260**，榜首 **96.539%**。当前最佳提交编号为 `59199611`。[Kaggle 核验](reports/rank_first/official.json) · [最佳提交回执](reports/proposal_d01_replicated_missing_receipts/followup_result.json) · [历史纠错方案覆盖范围](reports/rank_first/error_budget.json)
+当前目标为主账号在 Kaggle 公开榜排名第一。12 月 2 日 20:52（北京时间）核验，主账号最佳 **83.235%，第 13 / 2,266**，榜首 **96.539%**。Causilo 默认四成员在全部 8,693 名乘客上训练，单独提交得到 83.048%。在旧最佳预测上保留 Causilo 赔率超过 2:1 的反向判断，改变 41 人，得到当前最佳。提交编号为 `59254610`。[Kaggle 核验](reports/rank_first/official.json) · [最佳提交回执](reports/proposal_rank_first_causilo_incumbent/online_attempts/20261202T125024387024Z.json) · [逐人回放入口](scored_causilo_incumbent.py)
 
 ## 11 月 18 日阶段记录
 
