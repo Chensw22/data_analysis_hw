@@ -1,0 +1,135 @@
+{
+  "reference": 59254610,
+  "regimes": "Any observed positive bill vs none; same 15 features, seed, light estimator and 2048 context cap.",
+  "transfer": "Half of the conditional-minus-pooled log odds added to the scored incumbent. Test increments here use early support only.",
+  "contexts": [
+    {
+      "fold": 0,
+      "paid": false,
+      "train": 2468,
+      "query": 843,
+      "context_limit": 2048
+    },
+    {
+      "fold": 0,
+      "paid": true,
+      "train": 3301,
+      "query": 1047,
+      "context_limit": 2048
+    },
+    {
+      "fold": 1,
+      "paid": false,
+      "train": 2491,
+      "query": 820,
+      "context_limit": 2048
+    },
+    {
+      "fold": 1,
+      "paid": true,
+      "train": 3256,
+      "query": 1092,
+      "context_limit": 2048
+    },
+    {
+      "fold": 2,
+      "paid": false,
+      "train": 2492,
+      "query": 819,
+      "context_limit": 2048
+    },
+    {
+      "fold": 2,
+      "paid": true,
+      "train": 3218,
+      "query": 1130,
+      "context_limit": 2048
+    },
+    {
+      "fold": 3,
+      "paid": false,
+      "train": 2482,
+      "query": 829,
+      "context_limit": 2048
+    },
+    {
+      "fold": 3,
+      "paid": true,
+      "train": 3269,
+      "query": 1079,
+      "context_limit": 2048
+    },
+    {
+      "fold": 4,
+      "paid": false,
+      "train": 3311,
+      "query": 2146,
+      "context_limit": 2048
+    },
+    {
+      "fold": 4,
+      "paid": true,
+      "train": 4348,
+      "query": 3165,
+      "context_limit": 2048
+    }
+  ],
+  "results": {
+    "light": {
+      "early": {
+        "rows": 7499,
+        "fixed": 271,
+        "harmed": 227
+      },
+      "later": {
+        "rows": 1033,
+        "fixed": 68,
+        "harmed": 44
+      },
+      "all": {
+        "rows": 8532,
+        "fixed": 339,
+        "harmed": 271
+      },
+      "no_positive": {
+        "rows": 3508,
+        "fixed": 127,
+        "harmed": 104
+      },
+      "positive": {
+        "rows": 5024,
+        "fixed": 212,
+        "harmed": 167
+      },
+      "test_changes_with_reserved_context": 417
+    },
+    "incumbent_increment": {
+      "early": {
+        "rows": 7499,
+        "fixed": 26,
+        "harmed": 28
+      },
+      "later": {
+        "rows": 1033,
+        "fixed": 2,
+        "harmed": 4
+      },
+      "all": {
+        "rows": 8532,
+        "fixed": 28,
+        "harmed": 32
+      },
+      "no_positive": {
+        "rows": 3508,
+        "fixed": 1,
+        "harmed": 3
+      },
+      "positive": {
+        "rows": 5024,
+        "fixed": 27,
+        "harmed": 29
+      },
+      "test_changes_with_reserved_context": 33
+    }
+  }
+}
