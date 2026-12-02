@@ -1,0 +1,858 @@
+{
+  "reference": 59199611,
+  "holdout_plans": 15,
+  "inner_plans": 45,
+  "fixed_marginal_test": [
+    {
+      "query_count": 205,
+      "affinity_minimum": 0.021809925127814773,
+      "maximum_marginal_error": 8.326672684688674e-17,
+      "maximum_correction_mass": 4.540638698369293e-16,
+      "raw_rms": 0.03378328983518226,
+      "marginal_shift_rms": 0.02648862738937916,
+      "raw_covariance_term_rms": 0.017889402707218133,
+      "fixed_marginal_rms": 0.01832312318234203,
+      "larger_marginal_shift_count": 134
+    },
+    {
+      "query_count": 205,
+      "affinity_minimum": 0.02049995436647378,
+      "maximum_marginal_error": 4.0245584642661925e-16,
+      "maximum_correction_mass": 1.0560129160008813e-15,
+      "raw_rms": 0.031152107901662802,
+      "marginal_shift_rms": 0.026714827846504464,
+      "raw_covariance_term_rms": 0.014898827520477977,
+      "fixed_marginal_rms": 0.01641162350775304,
+      "larger_marginal_shift_count": 139
+    }
+  ],
+  "placebo_rows_moved": 205,
+  "original_repeated_actions": {
+    "direct": {
+      "all": [
+        267,
+        498
+      ],
+      "later": [
+        31,
+        47
+      ],
+      "uncovered": [
+        0,
+        0
+      ],
+      "low_sleeper": [
+        0,
+        0
+      ],
+      "test": 349
+    },
+    "local_average": {
+      "all": [
+        279,
+        498
+      ],
+      "later": [
+        38,
+        51
+      ],
+      "uncovered": [
+        1,
+        2
+      ],
+      "low_sleeper": [
+        0,
+        0
+      ],
+      "test": 360
+    },
+    "unbalanced_pair_weights": {
+      "all": [
+        273,
+        497
+      ],
+      "later": [
+        37,
+        51
+      ],
+      "uncovered": [
+        1,
+        3
+      ],
+      "low_sleeper": [
+        0,
+        0
+      ],
+      "test": 364
+    },
+    "shuffled_collisions": {
+      "all": [
+        279,
+        502
+      ],
+      "later": [
+        38,
+        51
+      ],
+      "uncovered": [
+        1,
+        2
+      ],
+      "low_sleeper": [
+        0,
+        0
+      ],
+      "test": 362
+    },
+    "balanced_collisions": {
+      "all": [
+        280,
+        496
+      ],
+      "later": [
+        38,
+        51
+      ],
+      "uncovered": [
+        1,
+        2
+      ],
+      "low_sleeper": [
+        0,
+        0
+      ],
+      "test": 358
+    },
+    "collision_only": {
+      "all": [
+        0,
+        0
+      ],
+      "later": [
+        0,
+        0
+      ],
+      "uncovered": [
+        0,
+        0
+      ],
+      "low_sleeper": [
+        0,
+        0
+      ],
+      "test": 0
+    }
+  },
+  "sleeper_risk": {
+    "visible_g": {
+      "reserved-raw-80971": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.43761504192859446,
+              "log_loss": 0.5540031291736335
+            },
+            "additional_registration": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.40691099250503765,
+              "log_loss": 0.5638197019364898
+            },
+            "tree_disagreement": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.43437557106357205,
+              "log_loss": 0.5550801077586655
+            },
+            "registration_and_disagreement": {
+              "actions": 2,
+              "fixed": 1,
+              "harmed": 1,
+              "average_precision": 0.40932018548672905,
+              "log_loss": 0.5636615249220808
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4330280699445268,
+              "log_loss": 0.6458604986368618
+            },
+            "additional_registration": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.5237462863933452,
+              "log_loss": 0.6368736767349841
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4286018672949359,
+              "log_loss": 0.6436922249055037
+            },
+            "registration_and_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.5348560269394365,
+              "log_loss": 0.6342230571297314
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 0
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 0
+            }
+          }
+        }
+      },
+      "booking_contiguous": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.290030072536959,
+              "log_loss": 0.6363474641843644
+            },
+            "additional_registration": {
+              "actions": 11,
+              "fixed": 1,
+              "harmed": 10,
+              "average_precision": 0.2444236326987318,
+              "log_loss": 0.6591287525164721
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.2931206658394654,
+              "log_loss": 0.6496428022519292
+            },
+            "registration_and_disagreement": {
+              "actions": 14,
+              "fixed": 1,
+              "harmed": 13,
+              "average_precision": 0.24581914278984235,
+              "log_loss": 0.6727769433065545
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.482847693292235,
+              "log_loss": 0.6405770296933825
+            },
+            "additional_registration": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.5257934244482342,
+              "log_loss": 0.6325977191781328
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4792237648870509,
+              "log_loss": 0.6419041611987129
+            },
+            "registration_and_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.5431911281872582,
+              "log_loss": 0.6338024865939017
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 0
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 0
+            }
+          }
+        }
+      },
+      "berth_contiguous": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.30683275648599306,
+              "log_loss": 0.6359186800232928
+            },
+            "additional_registration": {
+              "actions": 11,
+              "fixed": 0,
+              "harmed": 11,
+              "average_precision": 0.24452018244714668,
+              "log_loss": 0.6620245308031516
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.3099200620281084,
+              "log_loss": 0.6384578719358167
+            },
+            "registration_and_disagreement": {
+              "actions": 14,
+              "fixed": 0,
+              "harmed": 14,
+              "average_precision": 0.2436555597466304,
+              "log_loss": 0.6686748038833467
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.42116407782837256,
+              "log_loss": 0.6493410027736034
+            },
+            "additional_registration": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4895267836480537,
+              "log_loss": 0.6380572093717573
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.3596671358989871,
+              "log_loss": 0.6553336650834534
+            },
+            "registration_and_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.43094627166176913,
+              "log_loss": 0.6412618001705829
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 0
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 0
+            }
+          }
+        }
+      },
+      "pool": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.358166304005763,
+              "log_loss": 0.598020520226665
+            },
+            "additional_registration": {
+              "actions": 1,
+              "fixed": 0,
+              "harmed": 1,
+              "average_precision": 0.2856098221837984,
+              "log_loss": 0.615227199991856
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.3662271600844062,
+              "log_loss": 0.6005469839919899
+            },
+            "registration_and_disagreement": {
+              "actions": 1,
+              "fixed": 0,
+              "harmed": 1,
+              "average_precision": 0.28291005829317295,
+              "log_loss": 0.6179305625804222
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.42627022753217036,
+              "log_loss": 0.6450725414037385
+            },
+            "additional_registration": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.5244060514572436,
+              "log_loss": 0.6356976582268575
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4127467236352685,
+              "log_loss": 0.6464938815845693
+            },
+            "registration_and_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.5310134446797263,
+              "log_loss": 0.6359566392701103
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 0
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 0
+            }
+          }
+        }
+      }
+    },
+    "archived_g_cohort": {
+      "reserved-raw-80971": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.4319294408076646,
+              "log_loss": 0.5541080710962595
+            },
+            "additional_registration": {
+              "actions": 19,
+              "fixed": 13,
+              "harmed": 6,
+              "average_precision": 0.4334742374401722,
+              "log_loss": 0.5689389109559674
+            },
+            "tree_disagreement": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.42915486349481485,
+              "log_loss": 0.5562018384531586
+            },
+            "registration_and_disagreement": {
+              "actions": 16,
+              "fixed": 11,
+              "harmed": 5,
+              "average_precision": 0.44069437111362014,
+              "log_loss": 0.5681078781173456
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4330280699445268,
+              "log_loss": 0.6471417078355399
+            },
+            "additional_registration": {
+              "actions": 2,
+              "fixed": 2,
+              "harmed": 0,
+              "average_precision": 0.5902350106034316,
+              "log_loss": 0.6077632138359798
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4334829164460072,
+              "log_loss": 0.6466812473440751
+            },
+            "registration_and_disagreement": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.5902350106034316,
+              "log_loss": 0.6047368342592898
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 2
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 3
+            }
+          }
+        }
+      },
+      "booking_contiguous": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.28454488481558815,
+              "log_loss": 0.6523963056006884
+            },
+            "additional_registration": {
+              "actions": 27,
+              "fixed": 3,
+              "harmed": 24,
+              "average_precision": 0.2683555124090088,
+              "log_loss": 0.6852682305761784
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.2856484987391716,
+              "log_loss": 0.6612967553072671
+            },
+            "registration_and_disagreement": {
+              "actions": 29,
+              "fixed": 4,
+              "harmed": 25,
+              "average_precision": 0.2680984716184597,
+              "log_loss": 0.6912698429376163
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.482847693292235,
+              "log_loss": 0.6422913472768986
+            },
+            "additional_registration": {
+              "actions": 2,
+              "fixed": 2,
+              "harmed": 0,
+              "average_precision": 0.6250742283637021,
+              "log_loss": 0.6007767041048387
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.5189886674285651,
+              "log_loss": 0.6411499409690783
+            },
+            "registration_and_disagreement": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.6406723379171891,
+              "log_loss": 0.6016623727552369
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 3
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 4
+            }
+          }
+        }
+      },
+      "berth_contiguous": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.3039986521980028,
+              "log_loss": 0.6479462918070223
+            },
+            "additional_registration": {
+              "actions": 19,
+              "fixed": 3,
+              "harmed": 16,
+              "average_precision": 0.26877489980114827,
+              "log_loss": 0.6834468063793675
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.31382492589391914,
+              "log_loss": 0.6471495992629848
+            },
+            "registration_and_disagreement": {
+              "actions": 25,
+              "fixed": 4,
+              "harmed": 21,
+              "average_precision": 0.26614052178810677,
+              "log_loss": 0.6865206302040049
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.42116407782837256,
+              "log_loss": 0.6523840933831809
+            },
+            "additional_registration": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.5795173126035195,
+              "log_loss": 0.6132091793814899
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4215900864879193,
+              "log_loss": 0.6471775351436699
+            },
+            "registration_and_disagreement": {
+              "actions": 2,
+              "fixed": 2,
+              "harmed": 0,
+              "average_precision": 0.5976833060303824,
+              "log_loss": 0.6083695826508353
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 2
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 3
+            }
+          }
+        }
+      },
+      "pool": {
+        "early": {
+          "passengers": 327,
+          "errors": 94,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.350949437688036,
+              "log_loss": 0.6034553932345156
+            },
+            "additional_registration": {
+              "actions": 13,
+              "fixed": 1,
+              "harmed": 12,
+              "average_precision": 0.3057853576657142,
+              "log_loss": 0.6279582609820195
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.36858752189227934,
+              "log_loss": 0.6048558064682423
+            },
+            "registration_and_disagreement": {
+              "actions": 15,
+              "fixed": 3,
+              "harmed": 12,
+              "average_precision": 0.30625191740014857,
+              "log_loss": 0.6285027376380425
+            }
+          }
+        },
+        "later": {
+          "passengers": 42,
+          "errors": 15,
+          "arms": {
+            "reference_probability": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.42627022753217036,
+              "log_loss": 0.6470201680270954
+            },
+            "additional_registration": {
+              "actions": 2,
+              "fixed": 2,
+              "harmed": 0,
+              "average_precision": 0.5871412437282002,
+              "log_loss": 0.6068816721031755
+            },
+            "tree_disagreement": {
+              "actions": 0,
+              "fixed": 0,
+              "harmed": 0,
+              "average_precision": 0.4283189913607371,
+              "log_loss": 0.6444875489078711
+            },
+            "registration_and_disagreement": {
+              "actions": 1,
+              "fixed": 1,
+              "harmed": 0,
+              "average_precision": 0.6081889052170382,
+              "log_loss": 0.6042981303138559
+            }
+          }
+        },
+        "test": {
+          "passengers": 163,
+          "errors": null,
+          "arms": {
+            "reference_probability": {
+              "actions": 0
+            },
+            "additional_registration": {
+              "actions": 3
+            },
+            "tree_disagreement": {
+              "actions": 0
+            },
+            "registration_and_disagreement": {
+              "actions": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "marginal_interpretation": "The unbalanced contrast equals the change in independent disagreement at the reweighted marginals plus minus twice the reweighted cross-donor outcome covariance. Balanced pairing preserves each original weighted donor probability and isolates the covariance. The matched-placebo swap preserves the empirical joint vector of four collision features within each coarse profile and reference-margin cell. It need not preserve each cell\u2019s conditional association with local prevalences, support or distances. It moves already-computed features between bookings, so it tests predictive value and does not reproduce a query-level coupling.",
+  "risk_method": "Estimate error risk from G-deck sleepers with no positive receipt. Compare the average of two separate nested reference logits to adding registration, missing receipt count and companion features, the signed and absolute difference of the logits, or both. The primary training population uses only observable entry criteria. The secondary fit uses the historically uncovered cohort for sensitivity. All models learn only earlier bookings and each early prediction excludes its outer query group at both layers. The report scores the pre-existing target cohort with clean agreement below .75, and uses .5 for hard changes. The same later labels evaluate all three runs. The historical cohort selection is retrospective."
+}
