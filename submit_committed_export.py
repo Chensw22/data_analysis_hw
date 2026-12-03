@@ -7,9 +7,11 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 from kaggle.api.kaggle_api_extended import KaggleApi
 import pandas as pd
+from requests.exceptions import ChunkedEncodingError, ConnectionError, Timeout
 
 import kaggle_workflow as workflow
 from rank_first_status import read_kaggle, scored_history
@@ -21,6 +23,24 @@ def submission_limits():
     api = KaggleApi()
     api.authenticate()
     return json.loads(str(read_kaggle(api.competition_get_submission_limits, workflow.COMPETITION)))
+
+
+def wait_for_allowance(hours):
+    deadline = time.monotonic() + 3600 * hours
+    while True:
+        try:
+            limits = submission_limits()
+            if limits["numAllowedNow"] > 0:
+                return
+            if limits.get("limitedByTotal"):
+                raise RuntimeError("Kaggle reports a total submission limit.")
+            print("Waiting for Kaggle's daily submission allowance.", flush=True)
+        except (ChunkedEncodingError, ConnectionError, Timeout) as exc:
+            print(f"Allowance read failed ({type(exc).__name__}).", flush=True)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Daily allowance did not become available before the deadline.")
+        time.sleep(min(900, remaining))
 
 
 def result_notice(previous_best, score, remaining):
@@ -102,5 +122,11 @@ if __name__ == "__main__":
     parser.add_argument("proposal")
     parser.add_argument("model_filename")
     parser.add_argument("notice", nargs="?", help=argparse.SUPPRESS)
+    parser.add_argument("--wait-for-allowance", type=int, metavar="HOURS",
+                        help="Wait for official daily quota before attempting this one export.")
     args = parser.parse_args()
+    if args.wait_for_allowance is not None:
+        if args.wait_for_allowance <= 0:
+            parser.error("--wait-for-allowance requires a positive number of hours")
+        wait_for_allowance(args.wait_for_allowance)
     submit(args.proposal,args.model_filename,args.notice)
