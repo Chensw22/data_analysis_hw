@@ -4,6 +4,8 @@
 
 - 用户授权按实验需要直接下载模型与依赖。并行拟合时留意系统内存压力，淘汰方案后及时清理不用的 checkpoint，保留预测、版本及校验值。按既有约定，仅在公榜刷新最高分或当天官方提交次数用完时汇报。
 
+- 北京时间 12 月 3 日 18:58，Kaggle 当日 10 次提交已用完。主账号公榜最高 83.376%，18:58:50 榜单第 11 / 2,277。今天的 59293243、59295372、59298023、59298458 均追平最高分，最后一份 59298804 为 83.352%。运行 `.venv/bin/python scored_context_incumbent.py --representation` 可重放 59298023 的全部 4,277 条正式预测及 8,532 条对应的整单折外预测。官方状态见 `reports/rank_first/official.json`，各次评分见同名实验的 `online_attempts/`。
+
 - 12 月 3 日释放两份淘汰的预训练权重，共 3,814,380,229 字节。iLTM `xgbrconcat.pth` 的固定下载地址和 SHA-256 见 `reports/iltm_setup.json`，LimiX-2 的固定版与校验值见 `reports/limix2_setup/download.json`。两者的整单折外预测均已核验保留，可直接用于既有的对照分析。
 
 - 同日清理 `artifacts/probes/` 中七份使用合成标签生成的 Mitra 资源测试 checkpoint，共 2,131,037,595 字节。包括四份 `mitra_lastblock_*`、两份 `mitra_context20_*` 以及 `mitra_full_episode1024` 的临时模型，各目录的测试记录与源代码仍可用于复查。
