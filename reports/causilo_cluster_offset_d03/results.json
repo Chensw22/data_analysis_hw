@@ -1,0 +1,699 @@
+{
+  "reference": 59260190,
+  "penalty": 10.0,
+  "weight": 0.5,
+  "clip": 1e-07,
+  "method": "For each of six train-only centers fit intercept b minimizing summed binary log loss plus 10*b*b/2, separately on the assigned region and the 2048 nearest support rows. The logit anchor is the logit of the arithmetic mean of two nested out-of-booking tree probabilities. Use a constant zero logit anchor for the prevalence-only control. Add 0.5 times the difference of intercepts to the scored incumbent.",
+  "folds": {
+    "0": {
+      "clusters": [
+        {
+          "cluster": 0,
+          "target": 1112,
+          "support": 2048,
+          "support_in_target": 1104,
+          "query": 364,
+          "residual_offsets": [
+            0.05937826362226824,
+            0.009888434422009124
+          ],
+          "rate_offsets": [
+            1.0134363960620747,
+            1.2461355944245822
+          ],
+          "delta_residual": 0.049489829200259114,
+          "delta_rate": -0.23269919836250752
+        },
+        {
+          "cluster": 1,
+          "target": 1192,
+          "support": 2048,
+          "support_in_target": 1156,
+          "query": 400,
+          "residual_offsets": [
+            0.020220384370686684,
+            -0.01738892418341532
+          ],
+          "rate_offsets": [
+            -1.1906482211030602,
+            -0.9420871485716246
+          ],
+          "delta_residual": 0.03760930855410201,
+          "delta_rate": -0.24856107253143567
+        },
+        {
+          "cluster": 2,
+          "target": 838,
+          "support": 2048,
+          "support_in_target": 834,
+          "query": 226,
+          "residual_offsets": [
+            0.023663172122807608,
+            0.038721662588639134
+          ],
+          "rate_offsets": [
+            -0.5651667219524281,
+            -0.8132719082038834
+          ],
+          "delta_residual": -0.015058490465831527,
+          "delta_rate": 0.24810518625145528
+        },
+        {
+          "cluster": 3,
+          "target": 1012,
+          "support": 2048,
+          "support_in_target": 1003,
+          "query": 316,
+          "residual_offsets": [
+            -0.05676586492841668,
+            0.0013692496207949741
+          ],
+          "rate_offsets": [
+            1.8578093817342947,
+            1.388478456425271
+          ],
+          "delta_residual": -0.05813511454921166,
+          "delta_rate": 0.46933092530902365
+        },
+        {
+          "cluster": 4,
+          "target": 1189,
+          "support": 2048,
+          "support_in_target": 1134,
+          "query": 387,
+          "residual_offsets": [
+            -0.02500309036620542,
+            0.020567777319237084
+          ],
+          "rate_offsets": [
+            -0.7684796907255704,
+            -0.6414061738445406
+          ],
+          "delta_residual": -0.0455708676854425,
+          "delta_rate": -0.12707351688102986
+        },
+        {
+          "cluster": 5,
+          "target": 426,
+          "support": 2048,
+          "support_in_target": 390,
+          "query": 151,
+          "residual_offsets": [
+            -0.0833613474806077,
+            -0.0018991666956963197
+          ],
+          "rate_offsets": [
+            0.3907425582643776,
+            1.0410743738159505
+          ],
+          "delta_residual": -0.08146218078491138,
+          "delta_rate": -0.6503318155515729
+        }
+      ],
+      "residual": {
+        "rows": 1844,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 1549,
+        "correct_after": 1549
+      },
+      "rate_control": {
+        "rows": 1844,
+        "fixed": 4,
+        "damaged": 3,
+        "net": 1,
+        "correct_before": 1549,
+        "correct_after": 1550
+      }
+    },
+    "1": {
+      "clusters": [
+        {
+          "cluster": 0,
+          "target": 445,
+          "support": 2048,
+          "support_in_target": 409,
+          "query": 119,
+          "residual_offsets": [
+            -0.11667422364446839,
+            -0.009044794600673142
+          ],
+          "rate_offsets": [
+            0.3031415035966003,
+            0.9970746630952969
+          ],
+          "delta_residual": -0.10762942904379524,
+          "delta_rate": -0.6939331594986966
+        },
+        {
+          "cluster": 1,
+          "target": 1029,
+          "support": 2048,
+          "support_in_target": 1015,
+          "query": 361,
+          "residual_offsets": [
+            -0.054332933428222235,
+            -0.005114823966031873
+          ],
+          "rate_offsets": [
+            1.7488598805898778,
+            1.313044957784454
+          ],
+          "delta_residual": -0.049218109462190365,
+          "delta_rate": 0.4358149228054238
+        },
+        {
+          "cluster": 2,
+          "target": 1191,
+          "support": 2048,
+          "support_in_target": 1140,
+          "query": 379,
+          "residual_offsets": [
+            -0.015497581358637503,
+            0.00836406183155708
+          ],
+          "rate_offsets": [
+            -0.6970398898469837,
+            -0.5993645647851412
+          ],
+          "delta_residual": -0.023861643190194584,
+          "delta_rate": -0.09767532506184251
+        },
+        {
+          "cluster": 3,
+          "target": 787,
+          "support": 2048,
+          "support_in_target": 782,
+          "query": 279,
+          "residual_offsets": [
+            0.01957893003155445,
+            0.0220096517949381
+          ],
+          "rate_offsets": [
+            -0.641645008304549,
+            -0.8335350561767007
+          ],
+          "delta_residual": -0.0024307217633836482,
+          "delta_rate": 0.1918900478721517
+        },
+        {
+          "cluster": 4,
+          "target": 1185,
+          "support": 2048,
+          "support_in_target": 1158,
+          "query": 415,
+          "residual_offsets": [
+            0.03227661875909459,
+            -0.02387731520567749
+          ],
+          "rate_offsets": [
+            -1.156544501191385,
+            -0.8999429493967033
+          ],
+          "delta_residual": 0.056153933964772085,
+          "delta_rate": -0.2566015517946818
+        },
+        {
+          "cluster": 5,
+          "target": 1110,
+          "support": 2048,
+          "support_in_target": 1102,
+          "query": 324,
+          "residual_offsets": [
+            0.0427712463254837,
+            0.009862469237497241
+          ],
+          "rate_offsets": [
+            0.9804772729010123,
+            1.2001636159820936
+          ],
+          "delta_residual": 0.03290877708798646,
+          "delta_rate": -0.21968634308108137
+        }
+      ],
+      "residual": {
+        "rows": 1877,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 1620,
+        "correct_after": 1620
+      },
+      "rate_control": {
+        "rows": 1877,
+        "fixed": 0,
+        "damaged": 1,
+        "net": -1,
+        "correct_before": 1620,
+        "correct_after": 1619
+      }
+    },
+    "2": {
+      "clusters": [
+        {
+          "cluster": 0,
+          "target": 983,
+          "support": 2048,
+          "support_in_target": 974,
+          "query": 309,
+          "residual_offsets": [
+            -0.07990172608208429,
+            -0.01707261155642659
+          ],
+          "rate_offsets": [
+            1.8111438538112008,
+            1.4033688226017678
+          ],
+          "delta_residual": -0.0628291145256577,
+          "delta_rate": 0.40777503120943304
+        },
+        {
+          "cluster": 1,
+          "target": 785,
+          "support": 2048,
+          "support_in_target": 783,
+          "query": 290,
+          "residual_offsets": [
+            -0.04047589924017992,
+            -0.03283282073214121
+          ],
+          "rate_offsets": [
+            -0.4456702135219466,
+            -0.7249953505743212
+          ],
+          "delta_residual": -0.007643078508038713,
+          "delta_rate": 0.2793251370523746
+        },
+        {
+          "cluster": 2,
+          "target": 1186,
+          "support": 2048,
+          "support_in_target": 1116,
+          "query": 428,
+          "residual_offsets": [
+            -0.01694440224825774,
+            -0.026411655327304055
+          ],
+          "rate_offsets": [
+            -0.6474243509223446,
+            -0.5785331679941643
+          ],
+          "delta_residual": 0.009467253079046313,
+          "delta_rate": -0.0688911829281803
+        },
+        {
+          "cluster": 3,
+          "target": 1208,
+          "support": 2048,
+          "support_in_target": 1152,
+          "query": 393,
+          "residual_offsets": [
+            -0.022182519804209863,
+            -0.0353413218733291
+          ],
+          "rate_offsets": [
+            -1.2072258817549706,
+            -0.8860574134171728
+          ],
+          "delta_residual": 0.013158802069119235,
+          "delta_rate": -0.3211684683377978
+        },
+        {
+          "cluster": 4,
+          "target": 939,
+          "support": 2048,
+          "support_in_target": 935,
+          "query": 274,
+          "residual_offsets": [
+            -0.006481233415541219,
+            -0.03644165112454639
+          ],
+          "rate_offsets": [
+            0.9924899177220775,
+            1.2626346970858238
+          ],
+          "delta_residual": 0.029960417709005174,
+          "delta_rate": -0.27014477936374626
+        },
+        {
+          "cluster": 5,
+          "target": 609,
+          "support": 2048,
+          "support_in_target": 573,
+          "query": 215,
+          "residual_offsets": [
+            -0.06406655928416048,
+            -0.04095062484428964
+          ],
+          "rate_offsets": [
+            0.7773167801114879,
+            1.1974937951400049
+          ],
+          "delta_residual": -0.02311593443987084,
+          "delta_rate": -0.420177015028517
+        }
+      ],
+      "residual": {
+        "rows": 1909,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 1609,
+        "correct_after": 1609
+      },
+      "rate_control": {
+        "rows": 1909,
+        "fixed": 6,
+        "damaged": 4,
+        "net": 2,
+        "correct_before": 1609,
+        "correct_after": 1611
+      }
+    },
+    "3": {
+      "clusters": [
+        {
+          "cluster": 0,
+          "target": 455,
+          "support": 2048,
+          "support_in_target": 420,
+          "query": 149,
+          "residual_offsets": [
+            -0.06338255882452427,
+            0.016096395652809854
+          ],
+          "rate_offsets": [
+            0.5844869073367117,
+            1.144855726518381
+          ],
+          "delta_residual": -0.07947895447733413,
+          "delta_rate": -0.5603688191816693
+        },
+        {
+          "cluster": 1,
+          "target": 1080,
+          "support": 2048,
+          "support_in_target": 1066,
+          "query": 367,
+          "residual_offsets": [
+            0.030774457782325224,
+            0.029792498121726983
+          ],
+          "rate_offsets": [
+            1.0201342893574767,
+            1.284866473504859
+          ],
+          "delta_residual": 0.0009819596605982403,
+          "delta_rate": -0.2647321841473822
+        },
+        {
+          "cluster": 2,
+          "target": 796,
+          "support": 2048,
+          "support_in_target": 793,
+          "query": 266,
+          "residual_offsets": [
+            0.02627466594746797,
+            0.04054143866171694
+          ],
+          "rate_offsets": [
+            -0.538346989461411,
+            -0.7599726230461751
+          ],
+          "delta_residual": -0.014266772714248966,
+          "delta_rate": 0.22162563358476406
+        },
+        {
+          "cluster": 3,
+          "target": 1172,
+          "support": 2048,
+          "support_in_target": 1132,
+          "query": 369,
+          "residual_offsets": [
+            0.01481880706368047,
+            -0.012034194089733573
+          ],
+          "rate_offsets": [
+            -1.1695224325425728,
+            -0.8883662040028776
+          ],
+          "delta_residual": 0.026853001153414043,
+          "delta_rate": -0.28115622853969524
+        },
+        {
+          "cluster": 4,
+          "target": 1233,
+          "support": 2048,
+          "support_in_target": 1174,
+          "query": 409,
+          "residual_offsets": [
+            0.013622757654171508,
+            0.007692273606800174
+          ],
+          "rate_offsets": [
+            -0.6723309054114387,
+            -0.5910173889810247
+          ],
+          "delta_residual": 0.005930484047371334,
+          "delta_rate": -0.08131351643041396
+        },
+        {
+          "cluster": 5,
+          "target": 1015,
+          "support": 2048,
+          "support_in_target": 1003,
+          "query": 309,
+          "residual_offsets": [
+            -0.005229111832833115,
+            0.010411480436889714
+          ],
+          "rate_offsets": [
+            1.8531851215178141,
+            1.388478456425271
+          ],
+          "delta_residual": -0.01564059226972283,
+          "delta_rate": 0.4647066650925431
+        }
+      ],
+      "residual": {
+        "rows": 1869,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 1567,
+        "correct_after": 1567
+      },
+      "rate_control": {
+        "rows": 1869,
+        "fixed": 2,
+        "damaged": 5,
+        "net": -3,
+        "correct_before": 1567,
+        "correct_after": 1564
+      }
+    },
+    "4": {
+      "clusters": [
+        {
+          "cluster": 0,
+          "target": 1066,
+          "support": 2048,
+          "support_in_target": 1050,
+          "query": 88,
+          "residual_offsets": [
+            0.035356267207846175,
+            0.03604267076016297
+          ],
+          "rate_offsets": [
+            -0.5519881507299382,
+            -0.7228232026878011
+          ],
+          "delta_residual": -0.0006864035523167986,
+          "delta_rate": 0.17083505195786286
+        },
+        {
+          "cluster": 1,
+          "target": 1331,
+          "support": 2048,
+          "support_in_target": 1242,
+          "query": 117,
+          "residual_offsets": [
+            -0.033589514119625644,
+            0.035478342092170115
+          ],
+          "rate_offsets": [
+            1.8702685040802594,
+            1.5146720849159556
+          ],
+          "delta_residual": -0.06906785621179576,
+          "delta_rate": 0.35559641916430373
+        },
+        {
+          "cluster": 2,
+          "target": 1594,
+          "support": 2048,
+          "support_in_target": 1469,
+          "query": 273,
+          "residual_offsets": [
+            0.02149638024326199,
+            0.008509337253982554
+          ],
+          "rate_offsets": [
+            -1.1931024066955018,
+            -0.9850068407638866
+          ],
+          "delta_residual": 0.012987042989279435,
+          "delta_rate": -0.20809556593161527
+        },
+        {
+          "cluster": 3,
+          "target": 679,
+          "support": 2048,
+          "support_in_target": 590,
+          "query": 0,
+          "residual_offsets": [
+            -0.041295371299697334,
+            0.006831075053986422
+          ],
+          "rate_offsets": [
+            0.5495340522684469,
+            1.1293349096173493
+          ],
+          "delta_residual": -0.04812644635368375,
+          "delta_rate": -0.5798008573489024
+        },
+        {
+          "cluster": 4,
+          "target": 1588,
+          "support": 2048,
+          "support_in_target": 1419,
+          "query": 330,
+          "residual_offsets": [
+            0.0019573112591651076,
+            0.027127650145767505
+          ],
+          "rate_offsets": [
+            -0.702535900372902,
+            -0.7119862990817244
+          ],
+          "delta_residual": -0.025170338886602396,
+          "delta_rate": 0.00945039870882236
+        },
+        {
+          "cluster": 5,
+          "target": 1401,
+          "support": 2048,
+          "support_in_target": 1287,
+          "query": 225,
+          "residual_offsets": [
+            0.0349762897665704,
+            -0.009729421970837638
+          ],
+          "rate_offsets": [
+            1.0097845500790827,
+            1.1448557265183807
+          ],
+          "delta_residual": 0.04470571173740803,
+          "delta_rate": -0.135071176439298
+        }
+      ],
+      "residual": {
+        "rows": 1033,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "rate_control": {
+        "rows": 1033,
+        "fixed": 1,
+        "damaged": 0,
+        "net": 1,
+        "correct_before": 845,
+        "correct_after": 846
+      }
+    }
+  },
+  "subsets": {
+    "all": {
+      "residual": {
+        "rows": 8532,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 7190,
+        "correct_after": 7190
+      },
+      "rate_control": {
+        "rows": 8532,
+        "fixed": 13,
+        "damaged": 13,
+        "net": 0,
+        "correct_before": 7190,
+        "correct_after": 7190
+      },
+      "residual_vs_rate": {
+        "rows": 8532,
+        "fixed": 13,
+        "damaged": 13,
+        "net": 0,
+        "correct_before": 7190,
+        "correct_after": 7190
+      }
+    },
+    "later": {
+      "residual": {
+        "rows": 1033,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "rate_control": {
+        "rows": 1033,
+        "fixed": 1,
+        "damaged": 0,
+        "net": 1,
+        "correct_before": 845,
+        "correct_after": 846
+      },
+      "residual_vs_rate": {
+        "rows": 1033,
+        "fixed": 0,
+        "damaged": 1,
+        "net": -1,
+        "correct_before": 846,
+        "correct_after": 845
+      }
+    },
+    "early": {
+      "residual": {
+        "rows": 7499,
+        "fixed": 0,
+        "damaged": 0,
+        "net": 0,
+        "correct_before": 6345,
+        "correct_after": 6345
+      },
+      "rate_control": {
+        "rows": 7499,
+        "fixed": 12,
+        "damaged": 13,
+        "net": -1,
+        "correct_before": 6345,
+        "correct_after": 6344
+      },
+      "residual_vs_rate": {
+        "rows": 7499,
+        "fixed": 13,
+        "damaged": 12,
+        "net": 1,
+        "correct_before": 6344,
+        "correct_after": 6345
+      }
+    }
+  }
+}
