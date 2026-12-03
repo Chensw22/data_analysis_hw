@@ -1,0 +1,132 @@
+{
+  "reference": "59298023",
+  "base": "59260190",
+  "members": 4,
+  "seed": 441,
+  "threads": 2,
+  "folds": {
+    "fold4": {
+      "vs_59298023": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 846,
+        "fixed": 2,
+        "harmed": 3
+      },
+      "vs_59260190": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 846,
+        "fixed": 4,
+        "harmed": 3
+      },
+      "ordinary_4096_vs_2048": {
+        "rows": 1033,
+        "correct_before": 802,
+        "correct_after": 820,
+        "fixed": 46,
+        "harmed": 28
+      },
+      "regional_4096_vs_2048": {
+        "rows": 1033,
+        "correct_before": 823,
+        "correct_after": 813,
+        "fixed": 16,
+        "harmed": 26
+      }
+    },
+    "fold0": {
+      "vs_59298023": {
+        "rows": 1844,
+        "correct_before": 1553,
+        "correct_after": 1548,
+        "fixed": 2,
+        "harmed": 7
+      },
+      "vs_59260190": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1548,
+        "fixed": 5,
+        "harmed": 6
+      },
+      "ordinary_4096_vs_2048": {
+        "rows": 1844,
+        "correct_before": 1496,
+        "correct_after": 1507,
+        "fixed": 41,
+        "harmed": 30
+      },
+      "regional_4096_vs_2048": {
+        "rows": 1844,
+        "correct_before": 1494,
+        "correct_after": 1515,
+        "fixed": 41,
+        "harmed": 20
+      }
+    }
+  },
+  "method": "Preserve original encoder anchor, PCA/KMeans recipe and matched routing. Verify original top 2048 for all centers. Both ordinary and local four-member predictors see 4096 rows per actual forward pass. Half the new local-minus-ordinary log-odds difference is applied to 59260190. Compared with 59298023 this automatically subtracts its original 2048 local-minus-ordinary increment.",
+  "pilot": "Expand unless pooled net vs 59298023 is negative and later nonpositive, or pooled net is -5 or worse. Freeze on positive five-fold net vs original, nonnegative later net and nonnegative five-fold net vs 59260190.",
+  "evaluated": {
+    "vs_59298023": {
+      "rows": 2877,
+      "correct_before": 2400,
+      "correct_after": 2394,
+      "fixed": 4,
+      "harmed": 10
+    },
+    "vs_59260190": {
+      "rows": 2877,
+      "correct_before": 2394,
+      "correct_after": 2394,
+      "fixed": 9,
+      "harmed": 9
+    },
+    "ordinary_4096_vs_2048": {
+      "rows": 2877,
+      "correct_before": 2298,
+      "correct_after": 2327,
+      "fixed": 87,
+      "harmed": 58
+    },
+    "regional_4096_vs_2048": {
+      "rows": 2877,
+      "correct_before": 2317,
+      "correct_after": 2328,
+      "fixed": 57,
+      "harmed": 46
+    }
+  },
+  "later": {
+    "vs_59298023": {
+      "rows": 1033,
+      "correct_before": 847,
+      "correct_after": 846,
+      "fixed": 2,
+      "harmed": 3
+    },
+    "vs_59260190": {
+      "rows": 1033,
+      "correct_before": 845,
+      "correct_after": 846,
+      "fixed": 4,
+      "harmed": 3
+    },
+    "ordinary_4096_vs_2048": {
+      "rows": 1033,
+      "correct_before": 802,
+      "correct_after": 820,
+      "fixed": 46,
+      "harmed": 28
+    },
+    "regional_4096_vs_2048": {
+      "rows": 1033,
+      "correct_before": 823,
+      "correct_after": 813,
+      "fixed": 16,
+      "harmed": 26
+    }
+  },
+  "status": "stopped_after_two_folds"
+}
