@@ -2,10 +2,18 @@
 from pathlib import Path
 import tempfile
 import unittest
-from kaggle_workflow import validate_submission
+from kaggle_workflow import failed_before_upload, validate_submission
 
 
 class SubmissionValidationTests(unittest.TestCase):
+    def test_only_initial_link_failure_can_restart(self):
+        text = ("HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: "
+                "/v1/competitions.CompetitionApiService/StartSubmissionUpload (Caused by SSLError('EOF'))")
+        self.assertTrue(failed_before_upload(text + '\n'))
+        for other in (text.replace('StartSubmissionUpload', 'CreateSubmission'), '100%\n' + text,
+                      text + '\nSubmission ref: 123', 'Connection reset'):
+            self.assertFalse(failed_before_upload(other))
+
     def check_csv(self, body):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

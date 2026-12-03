@@ -1,4 +1,4 @@
-"""Official Kaggle CLI workflow with commit/file provenance and no automatic retry."""
+"""Official Kaggle CLI workflow with commit/file provenance and at most one file upload."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 import pandas as pd
 
@@ -24,6 +25,15 @@ def execute(args, capture=False):
     return subprocess.run([str(CLI), *args], cwd=ROOT, text=True,
                           stdout=subprocess.PIPE if capture else None,
                           stderr=subprocess.STDOUT if capture else None, check=False)
+
+
+def failed_before_upload(output):
+    # The SDK obtains this URL before opening the data transfer or creating a submission.
+    return re.fullmatch(
+        r"HTTPSConnectionPool\(host='api\.kaggle\.com', port=443\): Max retries exceeded with url: "
+        r"/v1/competitions\.CompetitionApiService/StartSubmissionUpload \(Caused by [^\r\n]+\)",
+        output.strip(),
+    ) is not None
 
 
 def validate_submission(path, test_path, expected_rows=4277):
@@ -143,12 +153,18 @@ def submit(run, wait):
     logs = ROOT/'submission_logs'; logs.mkdir(exist_ok=True)
     print(f'Submitting {message}; this command will NOT retry the upload.', flush=True)
     # Stream to a local ignored log so a killed process still leaves evidence of its ref.
-    with (logs/(attempt+'.log')).open('w') as log:
-        result = subprocess.run([str(CLI), 'competitions', 'submit', COMPETITION,
-            '-f', str(path), '-m', message, '--wait', str(wait), '--poll-interval', '20'],
-            cwd=ROOT, text=True, stdout=log, stderr=subprocess.STDOUT,
-            env={**__import__('os').environ, 'PYTHONUNBUFFERED': '1'}, check=False)
-    output = (logs/(attempt+'.log')).read_text()
+    log_path = logs/(attempt+'.log')
+    for trial in range(4):
+        with log_path.open('w') as log:
+            result = subprocess.run([str(CLI), 'competitions', 'submit', COMPETITION,
+                '-f', str(path), '-m', message, '--wait', str(wait), '--poll-interval', '20'],
+                cwd=ROOT, text=True, stdout=log, stderr=subprocess.STDOUT,
+                env={**__import__('os').environ, 'PYTHONUNBUFFERED': '1'}, check=False)
+        output = log_path.read_text()
+        if result.returncode == 0 or trial == 3 or not failed_before_upload(output):
+            break
+        log_path.rename(logs/f'{attempt}.link{trial+1}.log')
+        time.sleep(2**trial)
     print(output, end='')
     match = re.search(r'Submission ref:\s*(\d+)', output)
     record.update(cli_returncode=result.returncode,
