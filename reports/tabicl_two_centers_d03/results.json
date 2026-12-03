@@ -1,0 +1,166 @@
+{
+  "primary_reference": "59295372",
+  "secondary_reference": "59260190",
+  "members": 4,
+  "seed": 441,
+  "clip": 1e-07,
+  "folds": {
+    "fold4": {
+      "vs_59260190": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 848,
+        "fixed": 4,
+        "harmed": 1
+      },
+      "vs_59295372": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 848,
+        "fixed": 0,
+        "harmed": 1
+      },
+      "both_wrong_now_fixed": 0,
+      "both_right_now_harmed": 0,
+      "temperature": 3.169378336084614,
+      "mean_second": 0.2235306910676034
+    },
+    "fold0": {
+      "vs_59260190": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1549,
+        "fixed": 7,
+        "harmed": 7
+      },
+      "vs_59295372": {
+        "rows": 1844,
+        "correct_before": 1547,
+        "correct_after": 1549,
+        "fixed": 3,
+        "harmed": 1
+      },
+      "both_wrong_now_fixed": 0,
+      "both_right_now_harmed": 0,
+      "temperature": 3.2473631682178565,
+      "mean_second": 0.22142605415386127
+    },
+    "fold1": {
+      "vs_59260190": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1621,
+        "fixed": 7,
+        "harmed": 6
+      },
+      "vs_59295372": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1621,
+        "fixed": 3,
+        "harmed": 2
+      },
+      "both_wrong_now_fixed": 0,
+      "both_right_now_harmed": 1,
+      "temperature": 3.196297192003926,
+      "mean_second": 0.21475096523484336
+    },
+    "fold2": {
+      "vs_59260190": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1608,
+        "fixed": 12,
+        "harmed": 13
+      },
+      "vs_59295372": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1608,
+        "fixed": 1,
+        "harmed": 2
+      },
+      "both_wrong_now_fixed": 1,
+      "both_right_now_harmed": 2,
+      "temperature": 3.1551770065028726,
+      "mean_second": 0.21566846855672725
+    },
+    "fold3": {
+      "vs_59260190": {
+        "rows": 1869,
+        "correct_before": 1567,
+        "correct_after": 1565,
+        "fixed": 9,
+        "harmed": 11
+      },
+      "vs_59295372": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1565,
+        "fixed": 1,
+        "harmed": 4
+      },
+      "both_wrong_now_fixed": 0,
+      "both_right_now_harmed": 1,
+      "temperature": 3.182845639467467,
+      "mean_second": 0.2185007409334027
+    }
+  },
+  "design": "Use the scored TabICL ordinary and first-center outputs unchanged. Blend its two closest expert log odds with second weight logistic(-squared-distance-gap/T), where T=training median gap/log(4) from the outcome-free Causilo geometry. Integrate using the already scored half retrieval logit multiplier.",
+  "pilot": "Expand if pooled net against 59295372 is nonnegative and later net at least -1. Freeze only if five-fold primary net is positive, later primary nonnegative and five-fold secondary nonnegative.",
+  "evaluated": {
+    "vs_59260190": {
+      "rows": 8532,
+      "correct_before": 7190,
+      "correct_after": 7191,
+      "fixed": 39,
+      "harmed": 38
+    },
+    "vs_59295372": {
+      "rows": 8532,
+      "correct_before": 7193,
+      "correct_after": 7191,
+      "fixed": 8,
+      "harmed": 10
+    },
+    "both_wrong_now_fixed": 1,
+    "both_right_now_harmed": 4
+  },
+  "later": {
+    "vs_59260190": {
+      "rows": 1033,
+      "correct_before": 845,
+      "correct_after": 848,
+      "fixed": 4,
+      "harmed": 1
+    },
+    "vs_59295372": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 1
+    },
+    "both_wrong_now_fixed": 0,
+    "both_right_now_harmed": 0
+  },
+  "boundary": {
+    "vs_59260190": {
+      "rows": 1734,
+      "correct_before": 1396,
+      "correct_after": 1395,
+      "fixed": 6,
+      "harmed": 7
+    },
+    "vs_59295372": {
+      "rows": 1734,
+      "correct_before": 1396,
+      "correct_after": 1395,
+      "fixed": 1,
+      "harmed": 2
+    },
+    "both_wrong_now_fixed": 0,
+    "both_right_now_harmed": 1
+  },
+  "status": "finished_without_export"
+}

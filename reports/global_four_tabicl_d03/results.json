@@ -1,0 +1,72 @@
+{
+  "reference": 59260190,
+  "folds": {
+    "4": {
+      "raw": {
+        "rows": 1033,
+        "correct_before": 837,
+        "correct_after": 820,
+        "fixed": 17,
+        "harmed": 34,
+        "net": -17,
+        "before_log_loss": 0.36152308522362375,
+        "after_log_loss": 0.4123688731157432
+      },
+      "champion": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 844,
+        "fixed": 2,
+        "harmed": 3,
+        "net": -1,
+        "before_log_loss": 0.381805710035655,
+        "after_log_loss": 0.39160619636029226
+      }
+    },
+    "0": {
+      "raw": {
+        "rows": 1844,
+        "correct_before": 1543,
+        "correct_after": 1513,
+        "fixed": 37,
+        "harmed": 67,
+        "net": -30,
+        "before_log_loss": 0.34170774258386855,
+        "after_log_loss": 0.37258961536134017
+      },
+      "champion": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1542,
+        "fixed": 5,
+        "harmed": 12,
+        "net": -7,
+        "before_log_loss": 0.3489553685595969,
+        "after_log_loss": 0.3568755625744339
+      }
+    }
+  },
+  "method": "Half the global four-member TabICL versus default four-member Causilo log-odds difference on identical complete reference training bookings.",
+  "pilot": "Stop after folds 4 and 0 if net is below -4. Freeze only if net is positive across all five booking folds.",
+  "overall": {
+    "rows": 2877,
+    "correct_before": 2394,
+    "correct_after": 2386,
+    "fixed": 7,
+    "harmed": 15,
+    "net": -8,
+    "before_log_loss": 0.3607504338167286,
+    "after_log_loss": 0.36934575537971426
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 845,
+    "correct_after": 844,
+    "fixed": 2,
+    "harmed": 3,
+    "net": -1,
+    "before_log_loss": 0.381805710035655,
+    "after_log_loss": 0.39160619636029226
+  },
+  "status": "retired"
+}

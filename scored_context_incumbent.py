@@ -110,6 +110,50 @@ def load_four_member():
     return ids, y, np.r_[local, out], known, later
 
 
+def load_representation():
+    from experiments.tabicl_cluster_context_d02.freeze_rebased_increment import replay as regional
+
+    ids, y, parent, known, later = load_four_member()
+    n = len(y)
+    name = "proposal_rank_first_tabicl_row_representation"
+    packet, official = verified_packet(name, "prediction_packet.npz", "59298023", "0.83376")
+    with np.load(packet) as z:
+        np.testing.assert_array_equal(z["ids"], ids[n:])
+        np.testing.assert_array_equal(z["parent"], parent[n:])
+        weight, clip = z["weight"].item(), z["clip"].item()
+        test = regional(z["parent"], z["ordinary"], z["local"], weight, clip)
+    np.testing.assert_array_equal(official.PassengerId, ids[n:])
+    np.testing.assert_array_equal(official.Transported, test >= .5)
+    full = np.full(len(ids), np.nan)
+    with np.load(ART / "dec02_three_action_repair_policy/design.npz") as z:
+        np.testing.assert_array_equal(z["ids"], ids)
+        fold = z["folds"][0, :n]
+        groups = z["group"]
+    for k in (0, 1, 2, 3, 4, "full"):
+        tag = k if k == "full" else f"fold{k}"
+        query = np.arange(n, len(ids)) if k == "full" else np.flatnonzero(known & (fold == k))
+        with np.load(ART / "tabicl_four_view_d03" / f"{tag}_ordinary.npz") as ordinary:
+            np.testing.assert_array_equal(ordinary["query"], query)
+            base = ordinary["p"]
+        folder = ART / "tabicl_row_representation_d03"
+        with np.load(folder / f"{tag}_geometry.npz") as geometry:
+            np.testing.assert_array_equal(geometry["query"], query)
+            routing, supports = geometry["assign"], geometry["support"]
+        local = np.full(len(query), np.nan)
+        for c, support in enumerate(supports):
+            selected = routing == c
+            assert not np.intersect1d(groups[support], groups[query]).size
+            with np.load(folder / f"{tag}_cluster{c}.npz") as z:
+                np.testing.assert_array_equal(z["query"], query[selected])
+                np.testing.assert_array_equal(z["support"], support)
+                local[selected] = z["p"]
+        assert np.isfinite(local).all()
+        full[query] = regional(parent[query], base, local, weight, clip)
+    np.testing.assert_array_equal(full[n:], test)
+    np.testing.assert_array_equal(np.isfinite(full[:n]), known)
+    return ids, y, full, known, later
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     versions = parser.add_mutually_exclusive_group()
@@ -117,6 +161,8 @@ if __name__ == "__main__":
                           help="Replay the scored six-cluster release 59258194")
     versions.add_argument("--four-member", action="store_const", const=load_four_member, dest="loader",
                           help="Replay the scored four-member replacement 59260190")
+    versions.add_argument("--representation", action="store_const", const=load_representation, dest="loader",
+                          help="Replay the scored four-view TabICL representation model 59298023")
     parser.set_defaults(loader=load)
     loader = parser.parse_args().loader
     ids, y, probability, known, later = loader()
