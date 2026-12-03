@@ -2,6 +2,8 @@
 
 - 本周 Codex 账户额度至少保留 20%，覆盖主线程和子 Agent 的合计用量。以当前会话最近一次官方 `rate_limits` 的 10,080 分钟窗口跟踪，窗口缺失或账户切换时用 `account/rateLimits/read` 核实。用量接近 78% 时停止发起新的 Agent 工作，为在途计量预留 2 个百分点。本地已启动的离线拟合可独立完成。
 
+- 用户授权按实验需要直接下载模型与依赖。并行拟合时留意系统内存压力，淘汰方案后及时清理不用的 checkpoint，保留预测、版本及校验值。按既有约定，仅在公榜刷新最高分或当天官方提交次数用完时汇报。
+
 - 12 月 3 日释放两份淘汰的预训练权重，共 3,814,380,229 字节。iLTM `xgbrconcat.pth` 的固定下载地址和 SHA-256 见 `reports/iltm_setup.json`，LimiX-2 的固定版与校验值见 `reports/limix2_setup/download.json`。两者的整单折外预测均已核验保留，可直接用于既有的对照分析。
 
 - 同日清理 `artifacts/probes/` 中七份使用合成标签生成的 Mitra 资源测试 checkpoint，共 2,131,037,595 字节。包括四份 `mitra_lastblock_*`、两份 `mitra_context20_*` 以及 `mitra_full_episode1024` 的临时模型，各目录的测试记录与源代码仍可用于复查。
