@@ -1,0 +1,222 @@
+{
+  "reference": "59295372",
+  "source_packet_sha256": "072f2b8f78afbc9e0c97dbb8df4492029ac3ec1c22025ce453517a5c9d22c884",
+  "folds": {
+    "fold4": {
+      "dimension": 512,
+      "pca_variance": 0.9931307435035706,
+      "query_path_repeat_max": 0.0,
+      "anchor_rows": 2048,
+      "column_target_aware": true,
+      "average_support_overlap_of_2048": 1341.4830590513068,
+      "regional_query_counts": [
+        148,
+        197,
+        287,
+        97,
+        133,
+        171
+      ],
+      "vs_59260190": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 847,
+        "fixed": 5,
+        "harmed": 3
+      },
+      "vs_59295372": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 847,
+        "fixed": 1,
+        "harmed": 3
+      },
+      "both_wrong_now_fixed": 1,
+      "both_right_now_harmed": 2
+    },
+    "fold0": {
+      "dimension": 512,
+      "pca_variance": 0.9926015138626099,
+      "query_path_repeat_max": 0.0,
+      "anchor_rows": 2048,
+      "column_target_aware": true,
+      "average_support_overlap_of_2048": 1380.12852494577,
+      "regional_query_counts": [
+        190,
+        374,
+        319,
+        373,
+        376,
+        212
+      ],
+      "vs_59260190": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1553,
+        "fixed": 8,
+        "harmed": 4
+      },
+      "vs_59295372": {
+        "rows": 1844,
+        "correct_before": 1547,
+        "correct_after": 1553,
+        "fixed": 8,
+        "harmed": 2
+      },
+      "both_wrong_now_fixed": 2,
+      "both_right_now_harmed": 0
+    },
+    "fold1": {
+      "dimension": 512,
+      "pca_variance": 0.9934374094009399,
+      "query_path_repeat_max": 0.0,
+      "anchor_rows": 2048,
+      "column_target_aware": true,
+      "average_support_overlap_of_2048": 1380.6041555673949,
+      "regional_query_counts": [
+        247,
+        276,
+        281,
+        402,
+        380,
+        291
+      ],
+      "vs_59260190": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1621,
+        "fixed": 8,
+        "harmed": 7
+      },
+      "vs_59295372": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1621,
+        "fixed": 5,
+        "harmed": 4
+      },
+      "both_wrong_now_fixed": 2,
+      "both_right_now_harmed": 2
+    },
+    "fold2": {
+      "dimension": 512,
+      "pca_variance": 0.9932096004486084,
+      "query_path_repeat_max": 0.0,
+      "anchor_rows": 2048,
+      "column_target_aware": true,
+      "average_support_overlap_of_2048": 1436.821372446307,
+      "regional_query_counts": [
+        335,
+        364,
+        332,
+        366,
+        285,
+        227
+      ],
+      "vs_59260190": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1610,
+        "fixed": 9,
+        "harmed": 8
+      },
+      "vs_59295372": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1610,
+        "fixed": 7,
+        "harmed": 6
+      },
+      "both_wrong_now_fixed": 3,
+      "both_right_now_harmed": 1
+    },
+    "fold3": {
+      "dimension": 512,
+      "pca_variance": 0.9944942593574524,
+      "query_path_repeat_max": 0.0,
+      "anchor_rows": 2048,
+      "column_target_aware": true,
+      "average_support_overlap_of_2048": 1469.135366506153,
+      "regional_query_counts": [
+        277,
+        326,
+        377,
+        364,
+        272,
+        253
+      ],
+      "vs_59260190": {
+        "rows": 1869,
+        "correct_before": 1567,
+        "correct_after": 1567,
+        "fixed": 7,
+        "harmed": 7
+      },
+      "vs_59295372": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1567,
+        "fixed": 7,
+        "harmed": 8
+      },
+      "both_wrong_now_fixed": 1,
+      "both_right_now_harmed": 2
+    }
+  },
+  "design": "Use the identical ordinary 2048-row support to fit one frozen TabICL row encoder per outer fold. Extract every support candidate and query as an unlabelled query at the row interactor output, before direct classification target injection. Train-only PCA32 followed by six-center KMeans; select 2048 nearest training rows per expert. Use identical four-view predictors and transfer half the expert-minus-ordinary log odds.",
+  "evaluated": {
+    "vs_59260190": {
+      "rows": 8532,
+      "correct_before": 7190,
+      "correct_after": 7198,
+      "fixed": 37,
+      "harmed": 29
+    },
+    "vs_59295372": {
+      "rows": 8532,
+      "correct_before": 7193,
+      "correct_after": 7198,
+      "fixed": 28,
+      "harmed": 23
+    },
+    "both_wrong_now_fixed": 9,
+    "both_right_now_harmed": 7
+  },
+  "later": {
+    "vs_59260190": {
+      "rows": 1033,
+      "correct_before": 845,
+      "correct_after": 847,
+      "fixed": 5,
+      "harmed": 3
+    },
+    "vs_59295372": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 847,
+      "fixed": 1,
+      "harmed": 3
+    },
+    "both_wrong_now_fixed": 1,
+    "both_right_now_harmed": 2
+  },
+  "test": {
+    "dimension": 512,
+    "pca_variance": 0.9925235509872437,
+    "query_path_repeat_max": 1.5139579772949219e-05,
+    "anchor_rows": 2048,
+    "column_target_aware": true,
+    "average_support_overlap_of_2048": 1317.5487491232172,
+    "regional_query_counts": [
+      681,
+      848,
+      832,
+      630,
+      775,
+      511
+    ],
+    "vs_59295372": 24,
+    "vs_59260190": 38,
+    "duplicate_refs": []
+  }
+}
