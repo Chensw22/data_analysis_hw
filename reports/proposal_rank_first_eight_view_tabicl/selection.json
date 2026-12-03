@@ -1,0 +1,148 @@
+{
+  "version": "rank_first_eight_view_tabicl",
+  "reference": "59260190",
+  "additional_reference": "59295372",
+  "four_member_packet_sha256": "072f2b8f78afbc9e0c97dbb8df4492029ac3ec1c22025ce453517a5c9d22c884",
+  "members": 8,
+  "half_log_odds_weight": 0.5,
+  "clip": 1e-07,
+  "support_size": 2048,
+  "folds": {
+    "fold4": {
+      "vs_59260190": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 847,
+        "fixed": 4,
+        "harmed": 2
+      },
+      "vs_59295372": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 2
+      },
+      "both_wrong_now_fixed": 0,
+      "both_right_now_harmed": 1
+    },
+    "fold0": {
+      "vs_59260190": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1549,
+        "fixed": 9,
+        "harmed": 9
+      },
+      "vs_59295372": {
+        "rows": 1844,
+        "correct_before": 1547,
+        "correct_after": 1549,
+        "fixed": 2,
+        "harmed": 0
+      },
+      "both_wrong_now_fixed": 1,
+      "both_right_now_harmed": 0
+    },
+    "fold1": {
+      "vs_59260190": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1618,
+        "fixed": 6,
+        "harmed": 8
+      },
+      "vs_59295372": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1618,
+        "fixed": 1,
+        "harmed": 3
+      },
+      "both_wrong_now_fixed": 0,
+      "both_right_now_harmed": 1
+    },
+    "fold2": {
+      "vs_59260190": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1612,
+        "fixed": 13,
+        "harmed": 10
+      },
+      "vs_59295372": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1612,
+        "fixed": 3,
+        "harmed": 0
+      },
+      "both_wrong_now_fixed": 2,
+      "both_right_now_harmed": 0
+    },
+    "fold3": {
+      "vs_59260190": {
+        "rows": 1869,
+        "correct_before": 1567,
+        "correct_after": 1567,
+        "fixed": 11,
+        "harmed": 11
+      },
+      "vs_59295372": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1567,
+        "fixed": 1,
+        "harmed": 2
+      },
+      "both_wrong_now_fixed": 0,
+      "both_right_now_harmed": 1
+    }
+  },
+  "design": "Change only the native TabICL member count from four to its official default eight. Frozen support IDs, query routing, seed 441, ordinary and six local models match.",
+  "evaluated": {
+    "vs_59260190": {
+      "rows": 8532,
+      "correct_before": 7190,
+      "correct_after": 7193,
+      "fixed": 43,
+      "harmed": 40
+    },
+    "vs_59295372": {
+      "rows": 8532,
+      "correct_before": 7193,
+      "correct_after": 7193,
+      "fixed": 7,
+      "harmed": 7
+    },
+    "both_wrong_now_fixed": 3,
+    "both_right_now_harmed": 3
+  },
+  "later": {
+    "vs_59260190": {
+      "rows": 1033,
+      "correct_before": 845,
+      "correct_after": 847,
+      "fixed": 4,
+      "harmed": 2
+    },
+    "vs_59295372": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 847,
+      "fixed": 0,
+      "harmed": 2
+    },
+    "both_wrong_now_fixed": 0,
+    "both_right_now_harmed": 1
+  },
+  "test": {
+    "rows": 4277,
+    "vs_59260190": 45,
+    "vs_59295372": 3,
+    "both_agreed_now_changed": 1,
+    "false_to_true": 20,
+    "true_to_false": 25,
+    "duplicate_refs": []
+  }
+}

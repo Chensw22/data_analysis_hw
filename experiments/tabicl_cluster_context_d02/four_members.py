@@ -21,9 +21,11 @@ REPORT = ROOT / "reports" / TAG
 CLIP = 1e-7
 
 
-def predict(tag, x, y, groups, ids, device):
+def predict(tag, x, y, groups, ids, device, *, members=4, output_dir=OUT):
     source = PREVIOUS / f"{tag}.npz"
-    dest = OUT / f"{tag}.npz"
+    dest = output_dir / f"{tag}.npz"
+    if members != 4 and output_dir.resolve() == OUT.resolve():
+        raise ValueError("The four-member directory is reserved for four-member results.")
     with np.load(source) as original:
         train, query = original["support"], original["ask"]
         np.testing.assert_array_equal(ids[train], original["support_ids"])
@@ -34,11 +36,13 @@ def predict(tag, x, y, groups, ids, device):
     if dest.exists():
         with np.load(dest) as saved:
             assert saved["source_hash"].item() == source_hash and saved["device"].item() == device
+            assert (int(saved["members"]) if "members" in saved else 4) == members
+            np.testing.assert_array_equal(saved["query"], query)
             return query, saved["p"]
     start = time.monotonic()
     p = np.empty(0, dtype=float)
     if len(query):
-        model = TabICLClassifier(n_estimators=4, model_path=WEIGHT, checkpoint_version=WEIGHT.name,
+        model = TabICLClassifier(n_estimators=members, model_path=WEIGHT, checkpoint_version=WEIGHT.name,
                                  allow_auto_download=False, device=device, batch_size=1, random_state=441,
                                  n_jobs=1, kv_cache=False, use_amp=False, use_fa3=False)
         model.fit(x.iloc[train], y[train])
@@ -46,7 +50,7 @@ def predict(tag, x, y, groups, ids, device):
         p = model.predict_proba(x.iloc[query])[:,1].astype(float)
         assert np.isfinite(p).all() and np.all((0 <= p) & (p <= 1))
     tmp = dest.with_suffix(".tmp.npz")
-    np.savez_compressed(tmp, query=query, p=p, source_hash=source_hash, device=device)
+    np.savez_compressed(tmp, query=query, p=p, source_hash=source_hash, device=device, members=members)
     tmp.replace(dest)
     print(tag, len(query), round(time.monotonic()-start,1), flush=True)
     return query, p
