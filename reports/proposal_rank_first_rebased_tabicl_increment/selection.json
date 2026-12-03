@@ -1,0 +1,102 @@
+{
+  "version": "rank_first_rebased_tabicl_increment",
+  "reference": "59260190",
+  "weight": 0.5,
+  "clip": 1e-07,
+  "method": "Use the full pre-existing TabICLv2 retrieved-minus-ordinary log-odds increment at its original half weight on the scored four-member Causilo predictor.",
+  "previous_evaluation": "The original TabICL study compared the same increment against 59258194. The separate direction-consensus submission 59259682 scored 0.83235.",
+  "limitation": "Exploratory choice after comparing existing candidates; these validation bookings have been used previously. Each TabICL context samples 2048 from its training pool.",
+  "original_test_fit": {
+    "training_pool": 8693,
+    "test_rows": 4277,
+    "models": 7,
+    "support_per_model": 2048
+  },
+  "validation": {
+    "overall": {
+      "rows": 8532,
+      "correct_before": 7190,
+      "correct_after": 7198,
+      "fixed": 49,
+      "harmed": 41
+    },
+    "early": {
+      "rows": 7499,
+      "correct_before": 6345,
+      "correct_after": 6350,
+      "fixed": 45,
+      "harmed": 40
+    },
+    "later": {
+      "rows": 1033,
+      "correct_before": 845,
+      "correct_after": 848,
+      "fixed": 4,
+      "harmed": 1
+    },
+    "fold0": {
+      "rows": 1844,
+      "correct_before": 1549,
+      "correct_after": 1552,
+      "fixed": 11,
+      "harmed": 8
+    },
+    "fold1": {
+      "rows": 1877,
+      "correct_before": 1620,
+      "correct_after": 1617,
+      "fixed": 6,
+      "harmed": 9
+    },
+    "fold2": {
+      "rows": 1909,
+      "correct_before": 1609,
+      "correct_after": 1612,
+      "fixed": 15,
+      "harmed": 12
+    },
+    "fold3": {
+      "rows": 1869,
+      "correct_before": 1567,
+      "correct_after": 1569,
+      "fixed": 13,
+      "harmed": 11
+    },
+    "fold4": {
+      "rows": 1033,
+      "correct_before": 845,
+      "correct_after": 848,
+      "fixed": 4,
+      "harmed": 1
+    }
+  },
+  "false_to_true": 19,
+  "true_to_false": 35,
+  "historical_csvs_checked": 157,
+  "history_cutoff_utc": "2026-12-03T08:46:56.748129+00:00",
+  "closest_prior": [
+    {
+      "ref": "59259682",
+      "changes": 40
+    },
+    {
+      "ref": "59294538",
+      "changes": 51
+    },
+    {
+      "ref": "59258194",
+      "changes": 52
+    },
+    {
+      "ref": "59259559",
+      "changes": 52
+    }
+  ],
+  "source_sha256": {
+    "artifacts/tabicl_cluster_context_d02/aligned.npz": "18ee0780ec8e40387f03d78c54aa28c3d1ca972e420170a9a2f214a1594cccae",
+    "artifacts/proposal_rank_first_cluster_consensus/prediction_packet.npz": "0022fd48e7a7c0b6ad36787ba1633db2cb777532520fe924bffe40e1b47119e7",
+    "artifacts/proposal_rank_first_four_member_cluster_exploratory/prediction_packet.npz": "3a40d72838c59f04a01f938bfdae591e4a5c1439b365da826f003642fcae61e0",
+    "reports/tabicl_cluster_context_d02/results.json": "e1d676f4fa5d5d0dde326b96db689f741c32b048a1895b942037ec04c0503d21",
+    "experiments/tabicl_cluster_context_d02/freeze_rebased_increment.py": "bbfd3af95ed032a11005ddeb76265a66d0a91cf096fdbb7fad4b5f59030eb7b6"
+  }
+}
