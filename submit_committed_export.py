@@ -7,14 +7,12 @@ import re
 import shutil
 import subprocess
 import sys
-import time
 
 from kaggle.api.kaggle_api_extended import KaggleApi
 import pandas as pd
-from requests.exceptions import ConnectionError, Timeout
 
 import kaggle_workflow as workflow
-from rank_first_status import scored_history
+from rank_first_status import read_kaggle, scored_history
 
 ROOT = Path(__file__).resolve().parent
 
@@ -22,13 +20,7 @@ ROOT = Path(__file__).resolve().parent
 def submission_limits():
     api = KaggleApi()
     api.authenticate()
-    for attempt in range(3):
-        try:
-            return json.loads(str(api.competition_get_submission_limits(workflow.COMPETITION)))
-        except (ConnectionError, Timeout):
-            if attempt == 2:
-                raise
-            time.sleep(2**attempt)
+    return json.loads(str(read_kaggle(api.competition_get_submission_limits, workflow.COMPETITION)))
 
 
 def result_notice(previous_best, score, remaining):
