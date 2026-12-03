@@ -1,0 +1,213 @@
+{
+  "reference": 59260190,
+  "device": "CPU",
+  "threads": 2,
+  "mode": "default four members, unlimited context, seed 441",
+  "design": "Each nominal field contributes three complete binary indicators. Missing values remain missing across the corresponding three columns. Vocabulary is fitted only on each training fold. The other thirteen features retain their position relative to one another and their values. Test the raw change and add half its logit delta to the scored incumbent.",
+  "pilot": "Evaluate later fold 4 and early fold 0. Stop at two if both the raw and transferred changes are non-positive in both and at least one strictly regresses. Otherwise expand.",
+  "folds": {
+    "4": {
+      "raw": {
+        "rows": 1033,
+        "correct_before": 837,
+        "correct_after": 841,
+        "fixed": 9,
+        "harmed": 5,
+        "net": 4,
+        "before_log_loss": 0.36152308522362375,
+        "after_log_loss": 0.3628357601260494
+      },
+      "transfer": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 844,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.381805710035655,
+        "after_log_loss": 0.3820782960167744
+      },
+      "vocabulary": {
+        "HomePlanet": [
+          "Earth",
+          "Europa",
+          "Mars"
+        ],
+        "Destination": [
+          "55 Cancri e",
+          "PSO J318.5-22",
+          "TRAPPIST-1e"
+        ]
+      },
+      "seconds": 309.5072974580107,
+      "repeat_max": 0.0
+    },
+    "0": {
+      "raw": {
+        "rows": 1844,
+        "correct_before": 1543,
+        "correct_after": 1538,
+        "fixed": 8,
+        "harmed": 13,
+        "net": -5,
+        "before_log_loss": 0.34170774258386855,
+        "after_log_loss": 0.34423142350512664
+      },
+      "transfer": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1548,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.3489553685595969,
+        "after_log_loss": 0.3491750230894113
+      },
+      "vocabulary": {
+        "HomePlanet": [
+          "Earth",
+          "Europa",
+          "Mars"
+        ],
+        "Destination": [
+          "55 Cancri e",
+          "PSO J318.5-22",
+          "TRAPPIST-1e"
+        ]
+      },
+      "seconds": 389.3993790000095,
+      "repeat_max": 4.76837158203125e-07
+    },
+    "1": {
+      "raw": {
+        "rows": 1877,
+        "correct_before": 1593,
+        "correct_after": 1596,
+        "fixed": 9,
+        "harmed": 6,
+        "net": 3,
+        "before_log_loss": 0.322687718405358,
+        "after_log_loss": 0.32207241828414795
+      },
+      "transfer": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1619,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.32891431958454087,
+        "after_log_loss": 0.32872978107023587
+      },
+      "vocabulary": {
+        "HomePlanet": [
+          "Earth",
+          "Europa",
+          "Mars"
+        ],
+        "Destination": [
+          "55 Cancri e",
+          "PSO J318.5-22",
+          "TRAPPIST-1e"
+        ]
+      },
+      "seconds": 398.21948674996383,
+      "repeat_max": 0.0
+    },
+    "2": {
+      "raw": {
+        "rows": 1909,
+        "correct_before": 1593,
+        "correct_after": 1590,
+        "fixed": 9,
+        "harmed": 12,
+        "net": -3,
+        "before_log_loss": 0.3401300178717687,
+        "after_log_loss": 0.3384994188423565
+      },
+      "transfer": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1612,
+        "fixed": 3,
+        "harmed": 0,
+        "net": 3,
+        "before_log_loss": 0.3470239558491018,
+        "after_log_loss": 0.3467235944313096
+      },
+      "vocabulary": {
+        "HomePlanet": [
+          "Earth",
+          "Europa",
+          "Mars"
+        ],
+        "Destination": [
+          "55 Cancri e",
+          "PSO J318.5-22",
+          "TRAPPIST-1e"
+        ]
+      },
+      "seconds": 570.0300559999887,
+      "repeat_max": 0.0
+    },
+    "3": {
+      "raw": {
+        "rows": 1869,
+        "correct_before": 1564,
+        "correct_after": 1552,
+        "fixed": 14,
+        "harmed": 26,
+        "net": -12,
+        "before_log_loss": 0.3327023825246035,
+        "after_log_loss": 0.3350913865725035
+      },
+      "transfer": {
+        "rows": 1869,
+        "correct_before": 1567,
+        "correct_after": 1567,
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "before_log_loss": 0.3450747190554532,
+        "after_log_loss": 0.3456521212314598
+      },
+      "vocabulary": {
+        "HomePlanet": [
+          "Earth",
+          "Europa",
+          "Mars"
+        ],
+        "Destination": [
+          "55 Cancri e",
+          "PSO J318.5-22",
+          "TRAPPIST-1e"
+        ]
+      },
+      "seconds": 845.8330869579804,
+      "repeat_max": 0.0
+    }
+  },
+  "pooled": {
+    "raw": {
+      "rows": 8532,
+      "correct_before": 7130,
+      "correct_after": 7117,
+      "fixed": 49,
+      "harmed": 62,
+      "net": -13,
+      "before_log_loss": 0.3375968388259733,
+      "after_log_loss": 0.33832433267077777
+    },
+    "transfer": {
+      "rows": 8532,
+      "correct_before": 7190,
+      "correct_after": 7190,
+      "fixed": 4,
+      "harmed": 4,
+      "net": 0,
+      "before_log_loss": 0.3472415093274131,
+      "after_log_loss": 0.34734066781317435
+    }
+  },
+  "all_folds_complete": true
+}
