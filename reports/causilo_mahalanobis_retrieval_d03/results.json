@@ -1,0 +1,139 @@
+{
+  "reference": 59260190,
+  "seed": 441,
+  "support_size": 2048,
+  "members": 4,
+  "rule": "Keep six original query regions and centers. Rank training passengers by squared Mahalanobis distance with covariance (within-region covariance + identity)/2. Half logit substitution of the conditional score.",
+  "criterion": "Continue if the later and early-0 pilots have positive total gain and the later fold does not lose. Export only with positive overall gain and nonnegative later gain.",
+  "folds": {
+    "4": {
+      "transfer": {
+        "rows": 1033,
+        "fixed": 2,
+        "damaged": 1,
+        "net": 1,
+        "correct_before": 845,
+        "correct_after": 846
+      },
+      "direct": {
+        "rows": 1033,
+        "fixed": 5,
+        "damaged": 12,
+        "net": -7,
+        "correct_before": 841,
+        "correct_after": 834
+      },
+      "coverage": [
+        {
+          "cluster": 0,
+          "queries": 88,
+          "members": 1066,
+          "common_support": 1952
+        },
+        {
+          "cluster": 1,
+          "queries": 117,
+          "members": 1331,
+          "common_support": 1973
+        },
+        {
+          "cluster": 2,
+          "queries": 273,
+          "members": 1594,
+          "common_support": 1971
+        },
+        {
+          "cluster": 3,
+          "queries": 0,
+          "members": 679,
+          "common_support": 1958
+        },
+        {
+          "cluster": 4,
+          "queries": 330,
+          "members": 1588,
+          "common_support": 1912
+        },
+        {
+          "cluster": 5,
+          "queries": 225,
+          "members": 1401,
+          "common_support": 1928
+        }
+      ]
+    },
+    "0": {
+      "transfer": {
+        "rows": 1844,
+        "fixed": 0,
+        "damaged": 5,
+        "net": -5,
+        "correct_before": 1549,
+        "correct_after": 1544
+      },
+      "direct": {
+        "rows": 1844,
+        "fixed": 18,
+        "damaged": 9,
+        "net": 9,
+        "correct_before": 1536,
+        "correct_after": 1545
+      },
+      "coverage": [
+        {
+          "cluster": 0,
+          "queries": 364,
+          "members": 1112,
+          "common_support": 2014
+        },
+        {
+          "cluster": 1,
+          "queries": 400,
+          "members": 1192,
+          "common_support": 1974
+        },
+        {
+          "cluster": 2,
+          "queries": 226,
+          "members": 838,
+          "common_support": 1961
+        },
+        {
+          "cluster": 3,
+          "queries": 316,
+          "members": 1012,
+          "common_support": 2018
+        },
+        {
+          "cluster": 4,
+          "queries": 387,
+          "members": 1189,
+          "common_support": 1859
+        },
+        {
+          "cluster": 5,
+          "queries": 151,
+          "members": 426,
+          "common_support": 1956
+        }
+      ]
+    }
+  },
+  "status": "stopped_after_pilot",
+  "overall": {
+    "rows": 2877,
+    "fixed": 2,
+    "damaged": 6,
+    "net": -4,
+    "correct_before": 2394,
+    "correct_after": 2390
+  },
+  "direct_overall": {
+    "rows": 2877,
+    "fixed": 23,
+    "damaged": 21,
+    "net": 2,
+    "correct_before": 2377,
+    "correct_after": 2379
+  }
+}
