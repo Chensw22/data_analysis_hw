@@ -15,7 +15,7 @@ VERSION = "rank_first_paired_global_eight_region"
 REPORT = ROOT / "reports" / "causilo_paired_target_views_d03" / "joint_region.json"
 
 
-def validation(ids, y, parent, known, later):
+def component_scores(ids, y, parent, known):
     n = len(y)
     ordinary, full, local, fold = load_validation(ids,y,known)
     with np.load(ART/"dec02_audit_exact_profile_donors/aligned.npz") as previous:
@@ -48,6 +48,12 @@ def validation(ids, y, parent, known, later):
     base_only = score(paired,old_vote,one_cluster,one_ordinary,local,ordinary)
     region_only = score(full,old_vote,one_cluster,one_ordinary,eight,ordinary)
     joint = score(paired,old_vote,one_cluster,one_ordinary,eight,ordinary)
+    return base_only, region_only, joint, fold
+
+
+def validation(ids, y, parent, known, later):
+    n=len(y)
+    base_only,region_only,joint,fold=component_scores(ids,y,parent,known)
     masks=dict(all=known,later=later,**{f"fold{k}":known & (fold==k) for k in range(5)})
     return {key:{scope:comparison(y[m],reference[m],joint[m]) for scope,m in masks.items()}
             for key,reference in (("parent",parent[:n]),("paired_only",base_only),("eight_region_only",region_only))}

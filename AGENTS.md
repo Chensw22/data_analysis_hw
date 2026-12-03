@@ -4,6 +4,8 @@
 
 - 用户授权按实验需要直接下载模型与依赖。并行拟合时留意系统内存压力，淘汰方案后及时清理不用的 checkpoint，保留预测、版本及校验值。按既有约定，仅在公榜刷新最高分或当天官方提交次数用完时汇报。
 
+- 现有 1,033 名“较晚”留出乘客中仅 55 人与他人同行（5.3%）。正式测试集为 1,937 / 4,277（45.3%），全五折可比乘客为 3,797 / 8,532（44.5%）。评估同行特征时，同时查看五折的同行子集。按现有八个订票人数与消费分层对齐测试分布后，较晚折的行权重等效样本量约为 233，全五折约为 8,507。复算见 `experiments/causilo_full_control_d03/validation_mix.py`，结果见 `reports/rank_first/validation_mix.json`。
+
 - 北京时间 12 月 3 日 18:58，Kaggle 当日 10 次提交已用完。主账号公榜最高 83.376%，18:58:50 榜单第 11 / 2,277。今天的 59293243、59295372、59298023、59298458 均追平最高分，最后一份 59298804 为 83.352%。运行 `.venv/bin/python scored_context_incumbent.py --representation` 可重放 59298023 的全部 4,277 条正式预测及 8,532 条对应的整单折外预测。官方状态见 `reports/rank_first/official.json`，各次评分见同名实验的 `online_attempts/`。
 
 - 12 月 3 日释放两份淘汰的预训练权重，共 3,814,380,229 字节。iLTM `xgbrconcat.pth` 的固定下载地址和 SHA-256 见 `reports/iltm_setup.json`，LimiX-2 的固定版与校验值见 `reports/limix2_setup/download.json`。两者的整单折外预测均已核验保留，可直接用于既有的对照分析。

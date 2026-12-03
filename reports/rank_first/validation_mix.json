@@ -1,0 +1,197 @@
+{
+  "reference": 59260190,
+  "test_rows": 4277,
+  "test_cell_counts": [
+    750,
+    794,
+    49,
+    211,
+    1254,
+    820,
+    287,
+    112
+  ],
+  "test_passengers_with_companions": 1937,
+  "replicates": 2000,
+  "estimand": "Paired change in accuracy standardized to the observed test distribution of the eight pre-existing booking-size and spending cells. Bayesian bootstrap weights are shared within bookings. Intervals condition on the fitted forecasts; repeated model selection and refitting uncertainty are outside their scope.",
+  "cell_definition": "Each pair is solo then accompanied. In order: asleep with no observed spend, other no observed spend, spending in both service categories, other observed spend.",
+  "cohorts": {
+    "all_known": {
+      "rows": 8532,
+      "bookings": 6147,
+      "passengers_with_companions": 3797,
+      "cell_counts": [
+        1420,
+        1505,
+        134,
+        449,
+        2615,
+        1613,
+        566,
+        230
+      ],
+      "common_support_mass": 0.9999999999999999,
+      "row_effective_sample_size": 8506.78263042887,
+      "paired": {
+        "paired_target_views": {
+          "fixed": 5,
+          "harmed": 3,
+          "raw_delta_pp": 0.02344116268166901,
+          "standardized_delta_pp": 0.023098213860573903,
+          "booking_weight_interval_pp": [
+            -0.038958057232511535,
+            0.09105600281359941
+          ]
+        },
+        "eight_regional": {
+          "fixed": 7,
+          "harmed": 3,
+          "raw_delta_pp": 0.04688232536333802,
+          "standardized_delta_pp": 0.044674983006638955,
+          "booking_weight_interval_pp": [
+            -0.01869751864988457,
+            0.1224766784131981
+          ]
+        },
+        "both": {
+          "fixed": 7,
+          "harmed": 10,
+          "raw_delta_pp": -0.035161744022503515,
+          "standardized_delta_pp": -0.03515771609537973,
+          "booking_weight_interval_pp": [
+            -0.13795090430826557,
+            0.058697878204946166
+          ]
+        },
+        "row_representation": {
+          "fixed": 37,
+          "harmed": 29,
+          "raw_delta_pp": 0.09376465072667604,
+          "standardized_delta_pp": 0.09345903222814217,
+          "booking_weight_interval_pp": [
+            -0.08310159990470481,
+            0.2855175299080856
+          ]
+        }
+      }
+    },
+    "earlier": {
+      "rows": 7499,
+      "bookings": 5141,
+      "passengers_with_companions": 3742,
+      "cell_counts": [
+        1135,
+        1481,
+        104,
+        446,
+        2074,
+        1590,
+        444,
+        225
+      ],
+      "common_support_mass": 0.9999999999999999,
+      "row_effective_sample_size": 7416.318490008089,
+      "paired": {
+        "paired_target_views": {
+          "fixed": 5,
+          "harmed": 2,
+          "raw_delta_pp": 0.04000533404453927,
+          "standardized_delta_pp": 0.04033155819315986,
+          "booking_weight_interval_pp": [
+            -0.01651087608259846,
+            0.11399286842750495
+          ]
+        },
+        "eight_regional": {
+          "fixed": 5,
+          "harmed": 3,
+          "raw_delta_pp": 0.026670222696359516,
+          "standardized_delta_pp": 0.03077176601459003,
+          "booking_weight_interval_pp": [
+            -0.03974927425771627,
+            0.11126816767331991
+          ]
+        },
+        "both": {
+          "fixed": 7,
+          "harmed": 9,
+          "raw_delta_pp": -0.026670222696359516,
+          "standardized_delta_pp": -0.021617853212945595,
+          "booking_weight_interval_pp": [
+            -0.126261423604688,
+            0.07880640259449873
+          ]
+        },
+        "row_representation": {
+          "fixed": 32,
+          "harmed": 26,
+          "raw_delta_pp": 0.08001066808907854,
+          "standardized_delta_pp": 0.08993978574776045,
+          "booking_weight_interval_pp": [
+            -0.09823102564443545,
+            0.28789085427946565
+          ]
+        }
+      }
+    },
+    "later": {
+      "rows": 1033,
+      "bookings": 1006,
+      "passengers_with_companions": 55,
+      "cell_counts": [
+        285,
+        24,
+        30,
+        3,
+        541,
+        23,
+        122,
+        5
+      ],
+      "common_support_mass": 0.9999999999999999,
+      "row_effective_sample_size": 233.06509209006543,
+      "paired": {
+        "paired_target_views": {
+          "fixed": 0,
+          "harmed": 1,
+          "raw_delta_pp": -0.0968054211035818,
+          "standardized_delta_pp": -0.054195224683288544,
+          "booking_weight_interval_pp": [
+            -0.198046527882931,
+            -0.0013505440881494892
+          ]
+        },
+        "eight_regional": {
+          "fixed": 2,
+          "harmed": 0,
+          "raw_delta_pp": 0.1936108422071636,
+          "standardized_delta_pp": 0.10839044936657709,
+          "booking_weight_interval_pp": [
+            0.013385343185605404,
+            0.2966066084898988
+          ]
+        },
+        "both": {
+          "fixed": 0,
+          "harmed": 1,
+          "raw_delta_pp": -0.0968054211035818,
+          "standardized_delta_pp": -0.054195224683288544,
+          "booking_weight_interval_pp": [
+            -0.198046527882931,
+            -0.0013505440881494892
+          ]
+        },
+        "row_representation": {
+          "fixed": 5,
+          "harmed": 3,
+          "raw_delta_pp": 0.1936108422071636,
+          "standardized_delta_pp": 0.10839044936657709,
+          "booking_weight_interval_pp": [
+            -0.18993064446943905,
+            0.41388714988238423
+          ]
+        }
+      }
+    }
+  }
+}
