@@ -50,9 +50,10 @@ def main():
         np.testing.assert_array_equal(z["ids"],ids)
         fold,groups = z["folds"][0,:n],z["group"]
     base = logit(np.clip(parent,1e-7,1-1e-7))
-    out, parameters = {}, {}
+    out, parameters, corrections = {}, {}, {}
     for kind, width in (("constant",1),("source",x.shape[1])):
         p = np.full(len(ids),np.nan)
+        correction = np.full(len(ids),np.nan)
         for k in range(5):
             train = np.flatnonzero(known & ~late & (fold!=k))
             query = np.flatnonzero(known & (fold==k))
@@ -61,12 +62,19 @@ def main():
                 query = np.r_[query,np.arange(n,len(ids))]
             assert not np.intersect1d(groups[train],groups[query]).size
             theta = fit(x[train,:width],base[train],y[train])
-            p[query] = expit(base[query]+x[query,:width] @ theta)
+            correction[query] = x[query,:width] @ theta
+            p[query] = expit(base[query]+correction[query])
         parameters[kind],out[kind] = theta,p
+        corrections[kind] = correction
+    # The earlier absolute-weight experiment reduced the common weight too far.
+    # Test just the learned differences between sources around the original 2:1 vote.
+    out["relative"] = expit(base + (corrections["source"]-corrections["constant"]))
+    parameters["relative"] = parameters["source"].copy()
+    parameters["relative"][0] -= parameters["constant"][0]
     scopes = dict(all=known,later=late,**{f"fold{k}":known & (fold==k) for k in range(5)})
     results = {}
     for name,before,after in (("source",parent,out["source"]),("constant",parent,out["constant"]),
-                              ("vs_constant",out["constant"],out["source"])):
+                              ("vs_constant",out["constant"],out["source"]),("relative",parent,out["relative"])):
         results[name] = {k:comparison(y[m],before[:n][m],after[:n][m]) for k,m in scopes.items()}
         results[name]["test_changes"] = int(np.sum((before[n:]>=.5)!=(after[n:]>=.5)))
     evidence = dict(version=VERSION, reference=59260190, results=results, group_counts=np.bincount(
@@ -76,25 +84,37 @@ def main():
                "adjustments shrunk toward a shared vote weight. Train only on earlier out-of-booking scores.")
     print({k:(v["all"]["net"],v["later"]["net"],v["test_changes"]) for k,v in results.items()})
     (ROOT/"reports/ancestral_nine_amplitude_d03/source_weights.json").write_text(json.dumps(evidence,indent=2)+"\n")
-    if results["source"]["all"]["net"] <= 0 or results["source"]["later"]["net"] < 0:
-        return
-    name = "proposal_"+VERSION
+    for kind,version in (("source",VERSION),("relative","rank_first_relative_prior_sources")):
+        if results[kind]["all"]["net"] > 0 and results[kind]["later"]["net"] >= 0:
+            freeze(ids[n:],base[n:],x[n:],parameters[kind],out[kind][n:],results[kind]["test_changes"],
+                   dict(evidence,version=version,weights=parameters[kind].tolist(),kind=kind,
+                        relative_definition="Preserve the scored common legacy vote by subtracting the fitted "
+                                            "shared-weight control from source-specific log-odds corrections. "
+                                            "Added after seeing the absolute-weight experiment."))
+
+
+def freeze(ids,base,design,theta,probability,changed,evidence):
+    version = evidence["version"]
+    name = "proposal_"+version
+    expected = expit(base+design@theta)
+    np.testing.assert_allclose(expected,probability,atol=1e-14,rtol=0)
+    np.testing.assert_array_equal(expected>=.5,probability>=.5)
     a,r = ART/name, ROOT/"reports"/name
     for folder in (a,r):
         folder.mkdir(exist_ok=True)
     packet = a/"prediction_packet.npz"
     if not packet.exists():
-        np.savez_compressed(packet,ids=ids[n:],base=base[n:],design=x[n:],theta=parameters["source"])
+        np.savez_compressed(packet,ids=ids,base=base,design=design,theta=theta)
     with np.load(packet) as z:
-        np.testing.assert_array_equal(ids[n:],z["ids"])
+        np.testing.assert_array_equal(ids,z["ids"])
         p = expit(z["base"]+z["design"] @ z["theta"])
-    np.testing.assert_array_equal(p,out["source"][n:])
+    np.testing.assert_array_equal(expected,p)
     csv = a/"submission.csv"
-    pd.DataFrame(dict(PassengerId=ids[n:],Transported=p>=.5)).to_csv(csv,index=False)
-    pd.DataFrame(dict(PassengerId=ids[n:],probability=out["source"][n:],reload_probability=p)).to_csv(
+    pd.DataFrame(dict(PassengerId=ids,Transported=p>=.5)).to_csv(csv,index=False)
+    pd.DataFrame(dict(PassengerId=ids,probability=expected,reload_probability=p)).to_csv(
         a/"test_probabilities.csv",index=False)
-    manifest = dict(**validate_submission(csv,ROOT/"data/official/test.csv"),version=VERSION,training_rows=n,
-                    model_sha256=sha256(packet),reload_difference=0,changed=results["source"]["test_changes"])
+    manifest = dict(**validate_submission(csv,ROOT/"data/official/test.csv"),version=version,training_rows=8693,
+                    model_sha256=sha256(packet),reload_difference=0,changed=changed)
     for d in (a,r):
         for filename,obj in (("manifest",manifest),("selection",evidence)):
             (d/f"{filename}.json").write_text(json.dumps(obj,indent=2)+"\n")
