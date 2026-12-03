@@ -1,0 +1,77 @@
+{
+  "reference": 59260190,
+  "subject_count": 1024,
+  "row_frequency": 16,
+  "protocol": "Mix 75% observed label and 25% out-of-booking teacher probability. All arms give each passenger exactly 16 votes; negative/positive counts sum to 16. Shuffle soft labels within outcome and paid groups as a control. Primary transfer is one-half the log-odds difference between informed and shuffled probabilities. Expand if both direct transfer and controlled transfer are nonnegative in the later fold and controlled gains are positive over the two pilot folds.",
+  "folds": {
+    "4": {
+      "raw_vs_hard": {
+        "rows": 1033,
+        "fixed": 31,
+        "harmed": 28,
+        "net": 3,
+        "log_loss_before": 0.4750250240296534,
+        "log_loss_after": 0.46725604844573987
+      },
+      "transfer_vs_hard": {
+        "rows": 1033,
+        "fixed": 2,
+        "harmed": 4,
+        "net": -2,
+        "log_loss_before": 0.381805710035655,
+        "log_loss_after": 0.3896682771098279
+      },
+      "raw_vs_shuffled": {
+        "rows": 1033,
+        "fixed": 62,
+        "harmed": 44,
+        "net": 18,
+        "log_loss_before": 0.5360866249648998,
+        "log_loss_after": 0.46725604844573987
+      },
+      "transfer_vs_shuffled": {
+        "rows": 1033,
+        "fixed": 8,
+        "harmed": 4,
+        "net": 4,
+        "log_loss_before": 0.381805710035655,
+        "log_loss_after": 0.3909332825437175
+      }
+    },
+    "0": {
+      "raw_vs_hard": {
+        "rows": 1844,
+        "fixed": 48,
+        "harmed": 29,
+        "net": 19,
+        "log_loss_before": 0.40808104556794855,
+        "log_loss_after": 0.40748884141498687
+      },
+      "transfer_vs_hard": {
+        "rows": 1844,
+        "fixed": 4,
+        "harmed": 5,
+        "net": -1,
+        "log_loss_before": 0.3489553685595969,
+        "log_loss_after": 0.3611306661938169
+      },
+      "raw_vs_shuffled": {
+        "rows": 1844,
+        "fixed": 98,
+        "harmed": 56,
+        "net": 42,
+        "log_loss_before": 0.47899698075775543,
+        "log_loss_after": 0.40748884141498687
+      },
+      "transfer_vs_shuffled": {
+        "rows": 1844,
+        "fixed": 15,
+        "harmed": 15,
+        "net": 0,
+        "log_loss_before": 0.3489553685595969,
+        "log_loss_after": 0.35655723179813115
+      }
+    }
+  },
+  "status": "stopped_after_pilot"
+}
