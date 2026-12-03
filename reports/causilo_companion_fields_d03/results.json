@@ -1,0 +1,222 @@
+{
+  "reference": 59260190,
+  "features": [
+    "other_age",
+    "other_sleep",
+    "other_RoomService",
+    "other_FoodCourt",
+    "other_ShoppingMall",
+    "other_Spa",
+    "other_VRDeck"
+  ],
+  "folds": {
+    "4": {
+      "companions": 55,
+      "train": 3832,
+      "displaced": 55,
+      "native": {
+        "rows": 55,
+        "correct_before": 48,
+        "correct_after": 48,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.26234375253260717,
+        "after_log_loss": 0.2630142975850141
+      },
+      "native_against_displaced": {
+        "rows": 55,
+        "correct_before": 48,
+        "correct_after": 48,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.2641338957606042,
+        "after_log_loss": 0.2630142975850141
+      },
+      "transfer": {
+        "rows": 55,
+        "correct_before": 51,
+        "correct_after": 51,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.19919386677678422,
+        "after_log_loss": 0.2014788106238497
+      }
+    },
+    "0": {
+      "companions": 873,
+      "train": 2937,
+      "displaced": 873,
+      "native": {
+        "rows": 873,
+        "correct_before": 749,
+        "correct_after": 752,
+        "fixed": 7,
+        "harmed": 4,
+        "net": 3,
+        "before_log_loss": 0.30158678507312936,
+        "after_log_loss": 0.30195425023475303
+      },
+      "native_against_displaced": {
+        "rows": 873,
+        "correct_before": 751,
+        "correct_after": 752,
+        "fixed": 5,
+        "harmed": 4,
+        "net": 1,
+        "before_log_loss": 0.3006364533765632,
+        "after_log_loss": 0.30195425023475303
+      },
+      "transfer": {
+        "rows": 873,
+        "correct_before": 755,
+        "correct_after": 755,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.2934884258341318,
+        "after_log_loss": 0.29318055349124017
+      }
+    },
+    "1": {
+      "companions": 995,
+      "train": 2815,
+      "displaced": 993,
+      "native": {
+        "rows": 995,
+        "correct_before": 869,
+        "correct_after": 870,
+        "fixed": 6,
+        "harmed": 5,
+        "net": 1,
+        "before_log_loss": 0.2894820985389624,
+        "after_log_loss": 0.2896661419161323
+      },
+      "native_against_displaced": {
+        "rows": 995,
+        "correct_before": 871,
+        "correct_after": 870,
+        "fixed": 3,
+        "harmed": 4,
+        "net": -1,
+        "before_log_loss": 0.2913520103170139,
+        "after_log_loss": 0.2896661419161323
+      },
+      "transfer": {
+        "rows": 995,
+        "correct_before": 886,
+        "correct_after": 885,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.27011479871146593,
+        "after_log_loss": 0.26996951981538075
+      }
+    },
+    "2": {
+      "companions": 978,
+      "train": 2829,
+      "displaced": 978,
+      "native": {
+        "rows": 978,
+        "correct_before": 827,
+        "correct_after": 830,
+        "fixed": 7,
+        "harmed": 4,
+        "net": 3,
+        "before_log_loss": 0.337633939922803,
+        "after_log_loss": 0.3367415261485518
+      },
+      "native_against_displaced": {
+        "rows": 978,
+        "correct_before": 822,
+        "correct_after": 830,
+        "fixed": 10,
+        "harmed": 2,
+        "net": 8,
+        "before_log_loss": 0.3370248271858883,
+        "after_log_loss": 0.3367415261485518
+      },
+      "transfer": {
+        "rows": 978,
+        "correct_before": 833,
+        "correct_after": 833,
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "before_log_loss": 0.3319418226575375,
+        "after_log_loss": 0.3314412499359185
+      }
+    },
+    "3": {
+      "companions": 896,
+      "train": 2915,
+      "displaced": 889,
+      "native": {
+        "rows": 896,
+        "correct_before": 743,
+        "correct_after": 743,
+        "fixed": 6,
+        "harmed": 6,
+        "net": 0,
+        "before_log_loss": 0.33337564618188864,
+        "after_log_loss": 0.3329750555671788
+      },
+      "native_against_displaced": {
+        "rows": 896,
+        "correct_before": 746,
+        "correct_after": 743,
+        "fixed": 5,
+        "harmed": 8,
+        "net": -3,
+        "before_log_loss": 0.3305647467215382,
+        "after_log_loss": 0.3329750555671788
+      },
+      "transfer": {
+        "rows": 896,
+        "correct_before": 752,
+        "correct_after": 751,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.3390847921269793,
+        "after_log_loss": 0.33925149617559625
+      }
+    }
+  },
+  "method": "Fit only bookings with at least two passengers using the same global four-member Causilo. Add other passengers' mean age, observed CryoSleep and five mean log1p charges to the focal 15 columns. Compare focal-only and matched-size/origin whole-booking displaced peers. Transfer half the true-minus-focal log odds to the released score for people travelling with others.",
+  "pilot": "Stop if the two-fold transfer and the true-versus-displaced transfer are both nonpositive. Only proceed to full fit with positive five-fold transfer and improvement over displaced peers.",
+  "overall": {
+    "rows": 8532,
+    "correct_before": 7190,
+    "correct_after": 7188,
+    "fixed": 2,
+    "harmed": 4,
+    "net": -2,
+    "before_log_loss": 0.3472415093274131,
+    "after_log_loss": 0.34716792207477093
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7187,
+    "correct_after": 7188,
+    "fixed": 3,
+    "harmed": 2,
+    "net": 1,
+    "before_log_loss": 0.3472225982301717,
+    "after_log_loss": 0.34716792207477093
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 845,
+    "correct_after": 845,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.381805710035655,
+    "after_log_loss": 0.38192736725887727
+  },
+  "status": "retired"
+}
