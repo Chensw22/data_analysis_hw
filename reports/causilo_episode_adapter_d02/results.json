@@ -1,0 +1,164 @@
+{
+  "reference": 59258194,
+  "model": "Causilo 1.5 Light, CPU, seed 441, 15 features, no Name",
+  "design": "Completely disjoint booking groups across four training episodes, each with at least 512 support and 160 query passengers; exclude the outer validation fold and all reserved bookings. Frozen Q/K and all earlier layers, per-head rank-two value projection update, rank-two output projection update. 12 AdamW steps at .002 in fixed cyclic episode order. Apply half of the matched baseline logit delta to the scored incumbent; no validation tuning.",
+  "historical_holdout_reused": true,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "outer_pool": 7659,
+      "outer_group_overlap": 0,
+      "parameters": 8192,
+      "episodes": [
+        {
+          "support": 512,
+          "query": 160,
+          "support_sha": "afdc88b995f344d35ed92274abe1ce6950f687db22673149215197aa9575b012",
+          "query_sha": "ede5f62cd1dcce0f9dc8df645fcbbd4b3e15bfa2cdb01e3cc6f844ea77fbe5e6",
+          "zero_max_error": 1.1920928955078125e-07
+        },
+        {
+          "support": 516,
+          "query": 160,
+          "support_sha": "7640d403367bbc8c8e94dbafc970a254cb7d931f31621dc131c3d8cdaf1b70bc",
+          "query_sha": "70c1adf9bc674e6681ccbc8273891aabc5321f80a2164d25c0d48830db64788e",
+          "zero_max_error": 2.9802322387695312e-08
+        },
+        {
+          "support": 512,
+          "query": 161,
+          "support_sha": "a9136a52bea84258fbe4bdf44c095123ddad9feb59dc0694372398ea977cdacd",
+          "query_sha": "99a75103a2f65815322924e8b3ef508c644c84aaaf7b7f4d1d103e477e9e081f",
+          "zero_max_error": 2.9802322387695312e-08
+        },
+        {
+          "support": 514,
+          "query": 160,
+          "support_sha": "1ec052fb34e77e85239303ef9900de4b983fe59d08c49b5fa9f9f8bb730edd29",
+          "query_sha": "9dd829bef4bc4c69303e16bb360936805a1461fb9ec00219c8cb363dd8e57c9d",
+          "zero_max_error": 5.960464477539063e-08
+        }
+      ],
+      "first_gradient": {
+        "value_down": 0.0,
+        "value_up": 0.0005497235106304288,
+        "output_down.weight": 0.0,
+        "output_up.weight": 0.00019694519869517535
+      },
+      "last_gradient": {
+        "value_down": 0.001789874047972262,
+        "value_up": 0.0022996561601758003,
+        "output_down.weight": 0.003763340413570404,
+        "output_up.weight": 0.012333439663052559
+      },
+      "mean_training_loss_before": 0.4527723044157028,
+      "mean_training_loss_after": 0.4510607421398163,
+      "independent_native_value_injection_rows": 48,
+      "independent_native_value_max_error": 4.172325134277344e-07,
+      "archive_light_max_error": 2.3543834686279297e-06,
+      "light_before": {
+        "correct": 818,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.4080929160118103
+      },
+      "light_after": {
+        "correct": 817,
+        "fixed": 0,
+        "harmed": 1,
+        "log_loss": 0.4085608720779419
+      },
+      "incumbent": {
+        "correct": 845,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3854528751626148
+      },
+      "incumbent_half_delta": {
+        "correct": 845,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.384425434743391
+      },
+      "seconds": 30.8868689169758
+    },
+    "0": {
+      "rows": 1844,
+      "outer_pool": 5769,
+      "outer_group_overlap": 0,
+      "parameters": 8192,
+      "episodes": [
+        {
+          "support": 512,
+          "query": 160,
+          "support_sha": "bced40251348c5846d0bf9f77855b1b8399d05b7323d295e1d618020fc12a474",
+          "query_sha": "3c330d1582c5037e9f353384f709eb720a40799e3075b42811e73430307fa8a4",
+          "zero_max_error": 5.960464477539063e-08
+        },
+        {
+          "support": 513,
+          "query": 160,
+          "support_sha": "45b60a8c5d0d43c891a21180e8f770fe8e673aafc776f488710027bb0a439bfc",
+          "query_sha": "a4d267de1cba94edd7327db22cf8e94fcf1141dfbc9af406cf6dfadc9e453f8f",
+          "zero_max_error": 5.960464477539063e-08
+        },
+        {
+          "support": 513,
+          "query": 160,
+          "support_sha": "9b0ff803e7c879410bbd269cabb733c792ca67593af92d161fe77c4ae021cd0c",
+          "query_sha": "83a1410f10e0e132cb310d8eb8e34827dee5586330f2b777a271df64e26cf4df",
+          "zero_max_error": 1.1920928955078125e-07
+        },
+        {
+          "support": 512,
+          "query": 160,
+          "support_sha": "883e7a897d472696407a4bc50ca86cea8e85cfbee40e7d332551f5ccd0d20c5a",
+          "query_sha": "59a44961c6a01834cd4cde0da1761d03967b22a2285061d290c00a8bfc9fea14",
+          "zero_max_error": 5.960464477539063e-08
+        }
+      ],
+      "first_gradient": {
+        "value_down": 0.0,
+        "value_up": 0.00126333546359092,
+        "output_down.weight": 0.0,
+        "output_up.weight": 0.0002881907275877893
+      },
+      "last_gradient": {
+        "value_down": 0.003417000873014331,
+        "value_up": 0.00315710692666471,
+        "output_down.weight": 0.014511588029563427,
+        "output_up.weight": 0.014472034759819508
+      },
+      "mean_training_loss_before": 0.413749136030674,
+      "mean_training_loss_after": 0.4088393598794937,
+      "independent_native_value_injection_rows": 48,
+      "independent_native_value_max_error": 4.76837158203125e-07,
+      "archive_light_max_error": 2.4437904357910156e-06,
+      "light_before": {
+        "correct": 1512,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3692771792411804
+      },
+      "light_after": {
+        "correct": 1504,
+        "fixed": 16,
+        "harmed": 24,
+        "log_loss": 0.3729170262813568
+      },
+      "incumbent": {
+        "correct": 1541,
+        "fixed": 0,
+        "harmed": 0,
+        "log_loss": 0.3514564546640444
+      },
+      "incumbent_half_delta": {
+        "correct": 1542,
+        "fixed": 2,
+        "harmed": 1,
+        "log_loss": 0.35280431412127533
+      },
+      "seconds": 28.6422588340356
+    }
+  }
+}

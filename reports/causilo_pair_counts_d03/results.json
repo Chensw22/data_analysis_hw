@@ -1,0 +1,156 @@
+{
+  "reference": 59260190,
+  "checkpoint": "Causilo 1.5 Light",
+  "cpu_threads": 2,
+  "max_context": 1024,
+  "whole_training_orders_cap": 512,
+  "training_sampler_seed": "9551+fold",
+  "target": "Each ordered row contains the same 15 features for each passenger, covering both orders. A predicts the first marginal. B predicts states 00/01/10/11, reverses the second order's joint distribution, averages, and marginalizes. C averages ordered count probabilities and normalizes the two positive first-person identity probabilities conditional on count=1. Transfer one half of B-A or C-A in log odds to 59260190; other passengers keep their score.",
+  "continuation": "Expand to three additional folds if C's transfer has positive pooled net fixes and neither of the two initial folds loses net correct predictions.",
+  "folds": {
+    "4": {
+      "available_training_orders": 813,
+      "selected_training_orders": 512,
+      "training_mixed_orders": 226,
+      "query_orders": 28,
+      "evaluated_rows": 55,
+      "unscored_partner_rows": 1,
+      "a": {
+        "rows": 55,
+        "correct": 47,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_loss": 0.28719752491279743
+      },
+      "b_vs_a": {
+        "rows": 55,
+        "correct": 50,
+        "fixed": 4,
+        "harmed": 1,
+        "net": 3,
+        "log_loss": 0.27350865332517604
+      },
+      "c_vs_a": {
+        "rows": 55,
+        "correct": 49,
+        "fixed": 3,
+        "harmed": 1,
+        "net": 2,
+        "log_loss": 0.34339940856552625
+      },
+      "c_vs_b": {
+        "rows": 55,
+        "correct": 49,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_loss": 0.34339940856552625
+      },
+      "top": {
+        "rows": 55,
+        "correct": 51,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_loss": 0.19919386677678422
+      },
+      "b_transfer": {
+        "rows": 55,
+        "correct": 50,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_loss": 0.20080240314222217
+      },
+      "c_transfer": {
+        "rows": 55,
+        "correct": 50,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_loss": 0.21550845831835355
+      },
+      "c_vs_b_transfer": {
+        "rows": 55,
+        "correct": 50,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_loss": 0.21550845831835355
+      }
+    },
+    "0": {
+      "available_training_orders": 628,
+      "selected_training_orders": 512,
+      "training_mixed_orders": 222,
+      "query_orders": 185,
+      "evaluated_rows": 362,
+      "unscored_partner_rows": 8,
+      "a": {
+        "rows": 362,
+        "correct": 318,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_loss": 0.31080303404142684
+      },
+      "b_vs_a": {
+        "rows": 362,
+        "correct": 313,
+        "fixed": 12,
+        "harmed": 17,
+        "net": -5,
+        "log_loss": 0.3287212053209896
+      },
+      "c_vs_a": {
+        "rows": 362,
+        "correct": 303,
+        "fixed": 11,
+        "harmed": 26,
+        "net": -15,
+        "log_loss": 0.36564835805383306
+      },
+      "c_vs_b": {
+        "rows": 362,
+        "correct": 303,
+        "fixed": 13,
+        "harmed": 23,
+        "net": -10,
+        "log_loss": 0.36564835805383306
+      },
+      "top": {
+        "rows": 362,
+        "correct": 318,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_loss": 0.26942645565304585
+      },
+      "b_transfer": {
+        "rows": 362,
+        "correct": 316,
+        "fixed": 3,
+        "harmed": 5,
+        "net": -2,
+        "log_loss": 0.2698733684683557
+      },
+      "c_transfer": {
+        "rows": 362,
+        "correct": 314,
+        "fixed": 1,
+        "harmed": 5,
+        "net": -4,
+        "log_loss": 0.27509525018958414
+      },
+      "c_vs_b_transfer": {
+        "rows": 362,
+        "correct": 314,
+        "fixed": 1,
+        "harmed": 3,
+        "net": -2,
+        "log_loss": 0.27509525018958414
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # 项目约定
 
+- 本周 Codex 账户额度至少保留 20%，适用于主线程和子 Agent 的合计使用量。开始新的并行工作前，以当前账户 `account/rateLimits/read` 的 10,080 分钟窗口核对用量及重置时间。用量接近 78% 时停止发起新的 Agent 工作，为在途计量预留 2 个百分点。本地已启动的离线拟合可独立完成。
+
 - 北京时间 12 月 2 日 23:27，四成员检索版本 `59260190` 将主账号公榜从 83.329% 提高到 **83.376%**，排名从第 13 升到第 11 / 2,260。今日 10 次已用完，榜首 96.539%。四成员和原单成员使用相同的六簇及每簇 2,048 人的支持集。新版在正式测试集改判 12 人，整单折外验证纠正 26 人、误改 14 人；五折中两折净提升，按探索性版本提交。对应文件见 `reports/proposal_rank_first_four_member_cluster_exploratory/` 与 `reports/rank_first/official.json`。
 
 - 北京时间 12 月 2 日 22:28，已在联合版评分前冻结的六簇版本 `59258194` 将公开榜从 83.282% 提高到 83.329%，排名第 13 / 2,259，第三名 84.662%，第一名 96.539%，当日余 5 次。用 `.venv/bin/python scored_context_incumbent.py --cluster` 核验逐行预测。从此基准比较候选时使用 `scored_context_incumbent.load_cluster()`。Google TabFM 1.1 经整单评测和适配对照后已淘汰，保留了全部预测和实验报告，移除 820,550,772 字节权重。如重新研究，从 `google/tabfm-1.1.0-pytorch@d7cfd3b8d184d7c8fed4210aeba9e1c967d45f2a` 恢复 `classification/model.safetensors`，校验值见 `experiments/google_tabfm_d02/evaluate.py`。

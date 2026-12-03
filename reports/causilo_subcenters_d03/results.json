@@ -1,0 +1,72 @@
+{
+  "reference": 59260190,
+  "rule": "Split each frozen parent region into two using training-only KMeans. Use 2048 nearest training passengers per child, seed 441 and four members. Replace the original conditional term at its deployed one-half log-odds weight.",
+  "gate": "Expand if the two pilot folds improve in total and the later fold does not deteriorate. Export when at least three of five folds improve, the later fold is nonnegative and the total is positive.",
+  "folds": {
+    "4": {
+      "vs_best": {
+        "rows": 1033,
+        "fixed": 1,
+        "damaged": 2,
+        "net": -1,
+        "correct_before": 845,
+        "correct_after": 844
+      },
+      "raw": {
+        "rows": 1033,
+        "fixed": 14,
+        "damaged": 17,
+        "net": -3,
+        "correct_before": 841,
+        "correct_after": 838
+      },
+      "support_overlap": [
+        1919,
+        1803,
+        1907,
+        1901,
+        1670,
+        1849,
+        1043,
+        1984,
+        1675,
+        1577,
+        1851,
+        1943
+      ]
+    },
+    "0": {
+      "vs_best": {
+        "rows": 1844,
+        "fixed": 0,
+        "damaged": 2,
+        "net": -2,
+        "correct_before": 1549,
+        "correct_after": 1547
+      },
+      "raw": {
+        "rows": 1844,
+        "fixed": 16,
+        "damaged": 14,
+        "net": 2,
+        "correct_before": 1536,
+        "correct_after": 1538
+      },
+      "support_overlap": [
+        2018,
+        1978,
+        1938,
+        1735,
+        1972,
+        1717,
+        1944,
+        1983,
+        1782,
+        1678,
+        1962,
+        914
+      ]
+    }
+  },
+  "status": "stopped_after_pilot"
+}

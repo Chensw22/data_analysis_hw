@@ -1,0 +1,46 @@
+{
+  "reference": 59260190,
+  "pool_size": 4096,
+  "support_per_member": 2048,
+  "method": "Four members each sample 2048 from the nearest 4096 to the original center. Replace the scored half-strength 2048-cluster term with the wider term.",
+  "gate": "Test folds 4 and 0 first. Expand if the combined net gain is positive and the later fold does not lose correct predictions. Freeze only on a positive total, at least three positive folds, and a nonnegative later fold.",
+  "folds": {
+    "4": {
+      "vs_best": {
+        "rows": 1033,
+        "fixed": 1,
+        "damaged": 1,
+        "net": 0,
+        "correct_before": 845,
+        "correct_after": 845
+      },
+      "raw": {
+        "rows": 1033,
+        "fixed": 19,
+        "damaged": 21,
+        "net": -2,
+        "correct_before": 841,
+        "correct_after": 839
+      }
+    },
+    "0": {
+      "vs_best": {
+        "rows": 1844,
+        "fixed": 2,
+        "damaged": 9,
+        "net": -7,
+        "correct_before": 1549,
+        "correct_after": 1542
+      },
+      "raw": {
+        "rows": 1844,
+        "fixed": 39,
+        "damaged": 42,
+        "net": -3,
+        "correct_before": 1536,
+        "correct_after": 1533
+      }
+    }
+  },
+  "status": "stopped_after_pilot"
+}
