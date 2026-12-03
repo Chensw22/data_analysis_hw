@@ -1,0 +1,163 @@
+{
+  "reference": 59260190,
+  "folds": {
+    "4": {
+      "teacher_positive_mass": 8363,
+      "soft_labels": 832,
+      "shuffled_labels": 1041,
+      "native": {
+        "rows": 1033,
+        "correct_before": 794,
+        "correct_after": 797,
+        "fixed": 30,
+        "harmed": 27,
+        "net": 3,
+        "before_log_loss": 0.4661934022638671,
+        "after_log_loss": 0.45434128261006657
+      },
+      "transfer": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 846,
+        "fixed": 2,
+        "harmed": 1,
+        "net": 1,
+        "before_log_loss": 0.381805710035655,
+        "after_log_loss": 0.39970136243355464
+      }
+    },
+    "0": {
+      "teacher_positive_mass": 8047,
+      "soft_labels": 829,
+      "shuffled_labels": 1047,
+      "native": {
+        "rows": 1844,
+        "correct_before": 1488,
+        "correct_after": 1500,
+        "fixed": 41,
+        "harmed": 29,
+        "net": 12,
+        "before_log_loss": 0.4210900002993456,
+        "after_log_loss": 0.4017160442862672
+      },
+      "transfer": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1545,
+        "fixed": 5,
+        "harmed": 9,
+        "net": -4,
+        "before_log_loss": 0.3489553685595969,
+        "after_log_loss": 0.3631736070774417
+      }
+    },
+    "1": {
+      "teacher_positive_mass": 8285,
+      "soft_labels": 823,
+      "shuffled_labels": 1032,
+      "native": {
+        "rows": 1877,
+        "correct_before": 1544,
+        "correct_after": 1551,
+        "fixed": 30,
+        "harmed": 23,
+        "net": 7,
+        "before_log_loss": 0.4087513885049881,
+        "after_log_loss": 0.4008715847168818
+      },
+      "transfer": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1615,
+        "fixed": 1,
+        "harmed": 6,
+        "net": -5,
+        "before_log_loss": 0.32891431958454087,
+        "after_log_loss": 0.3487466528494402
+      }
+    },
+    "2": {
+      "teacher_positive_mass": 8504,
+      "soft_labels": 830,
+      "shuffled_labels": 1074,
+      "native": {
+        "rows": 1909,
+        "correct_before": 1556,
+        "correct_after": 1555,
+        "fixed": 29,
+        "harmed": 30,
+        "net": -1,
+        "before_log_loss": 0.409662014446812,
+        "after_log_loss": 0.3977329237727546
+      },
+      "transfer": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1604,
+        "fixed": 3,
+        "harmed": 8,
+        "net": -5,
+        "before_log_loss": 0.3470239558491018,
+        "after_log_loss": 0.3675060045643076
+      }
+    },
+    "3": {
+      "teacher_positive_mass": 8199,
+      "soft_labels": 830,
+      "shuffled_labels": 1088,
+      "native": {
+        "rows": 1869,
+        "correct_before": 1505,
+        "correct_after": 1506,
+        "fixed": 34,
+        "harmed": 33,
+        "net": 1,
+        "before_log_loss": 0.4243537680984517,
+        "after_log_loss": 0.39860322596028674
+      },
+      "transfer": {
+        "rows": 1869,
+        "correct_before": 1567,
+        "correct_after": 1564,
+        "fixed": 4,
+        "harmed": 7,
+        "net": -3,
+        "before_log_loss": 0.3450747190554532,
+        "after_log_loss": 0.35544220216520356
+      }
+    }
+  },
+  "method": "Across three inner booking folds, train a CatBoost teacher using only eligible outer-training bookings. For each of the 2048 fixed labelled support passengers, assign six copies to the observed class and two copies to the rounded teacher probability. Keep feature rows compressed using native Causilo sample_count. Shuffle the teacher contribution only within each original outcome as control, preserving both class frequencies. Half the true-minus-shuffled log odds adjusts the scored model.",
+  "pilot": "Stop if the controlled native probabilities and the transferred forecast both fail to gain on the first two held-booking folds. Run full if both gain overall.",
+  "native": {
+    "rows": 8532,
+    "correct_before": 6887,
+    "correct_after": 6909,
+    "fixed": 164,
+    "harmed": 142,
+    "net": 22,
+    "before_log_loss": 0.4219943834352322,
+    "after_log_loss": 0.40632870088087514
+  },
+  "overall": {
+    "rows": 8532,
+    "correct_before": 7190,
+    "correct_after": 7174,
+    "fixed": 15,
+    "harmed": 31,
+    "net": -16,
+    "before_log_loss": 0.3472415093274131,
+    "after_log_loss": 0.3636980244729363
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 845,
+    "correct_after": 846,
+    "fixed": 2,
+    "harmed": 1,
+    "net": 1,
+    "before_log_loss": 0.381805710035655,
+    "after_log_loss": 0.39970136243355464
+  },
+  "status": "retired"
+}
