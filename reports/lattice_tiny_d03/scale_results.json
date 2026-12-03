@@ -1,0 +1,165 @@
+{
+  "reference": "59260190",
+  "model_settings": "All eligible training, two members, seed 441, CPU two threads.",
+  "formulas": [
+    "0.75*logit(parent)+0.25*logit(standard)",
+    "logit(parent)+0.5*(logit(standard)-logit(tiny))"
+  ],
+  "pilot_extension": "Extend when either prespecified contrast has positive total net and nonnegative later net.",
+  "folds": {
+    "4": {
+      "standard": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 827,
+        "fixed": 26,
+        "harmed": 44
+      },
+      "tiny": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 818,
+        "fixed": 24,
+        "harmed": 51
+      },
+      "quarter_standard": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 845,
+        "fixed": 3,
+        "harmed": 3
+      },
+      "half_standard_minus_tiny": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 844,
+        "fixed": 1,
+        "harmed": 2
+      }
+    },
+    "0": {
+      "standard": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1508,
+        "fixed": 38,
+        "harmed": 79
+      },
+      "tiny": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1508,
+        "fixed": 43,
+        "harmed": 84
+      },
+      "quarter_standard": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1539,
+        "fixed": 2,
+        "harmed": 12
+      },
+      "half_standard_minus_tiny": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1545,
+        "fixed": 3,
+        "harmed": 7
+      }
+    }
+  },
+  "measured": {
+    "all": {
+      "standard": {
+        "rows": 2877,
+        "parent_correct": 2394,
+        "correct": 2335,
+        "fixed": 64,
+        "harmed": 123
+      },
+      "tiny": {
+        "rows": 2877,
+        "parent_correct": 2394,
+        "correct": 2326,
+        "fixed": 67,
+        "harmed": 135
+      },
+      "quarter_standard": {
+        "rows": 2877,
+        "parent_correct": 2394,
+        "correct": 2384,
+        "fixed": 5,
+        "harmed": 15
+      },
+      "half_standard_minus_tiny": {
+        "rows": 2877,
+        "parent_correct": 2394,
+        "correct": 2389,
+        "fixed": 4,
+        "harmed": 9
+      }
+    },
+    "later": {
+      "standard": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 827,
+        "fixed": 26,
+        "harmed": 44
+      },
+      "tiny": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 818,
+        "fixed": 24,
+        "harmed": 51
+      },
+      "quarter_standard": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 845,
+        "fixed": 3,
+        "harmed": 3
+      },
+      "half_standard_minus_tiny": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 844,
+        "fixed": 1,
+        "harmed": 2
+      }
+    },
+    "earlier": {
+      "standard": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1508,
+        "fixed": 38,
+        "harmed": 79
+      },
+      "tiny": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1508,
+        "fixed": 43,
+        "harmed": 84
+      },
+      "quarter_standard": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1539,
+        "fixed": 2,
+        "harmed": 12
+      },
+      "half_standard_minus_tiny": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1545,
+        "fixed": 3,
+        "harmed": 7
+      }
+    }
+  },
+  "status": "stopped_after_two_folds",
+  "pilot_passing_methods": []
+}

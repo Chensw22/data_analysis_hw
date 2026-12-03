@@ -1,0 +1,146 @@
+{
+  "reference": "59260190",
+  "features": [
+    "HomePlanet",
+    "CryoSleep",
+    "Destination",
+    "Age",
+    "VIP",
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck",
+    "Deck",
+    "CabinNumber",
+    "Side",
+    "BookingSize",
+    "TotalPaid"
+  ],
+  "model": "Lattice Tiny v1.0.1; code v1.0.0",
+  "sha256": "bcc6c0a3b397111ad5b9f2bfa18666f4ca41affadf07757e5d5f1e4c3489d091",
+  "weight_commit": "c0ea3161d222fca03ef5474e365083995aeeceaa",
+  "folds": {
+    "4": {
+      "eligible_training": 7659,
+      "direct": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 818,
+        "fixed": 24,
+        "harmed": 51
+      },
+      "quarter": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 846,
+        "fixed": 4,
+        "harmed": 3
+      },
+      "half": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 845,
+        "fixed": 7,
+        "harmed": 7
+      }
+    },
+    "0": {
+      "eligible_training": 5769,
+      "direct": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1508,
+        "fixed": 43,
+        "harmed": 84
+      },
+      "quarter": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1542,
+        "fixed": 2,
+        "harmed": 9
+      },
+      "half": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1541,
+        "fixed": 8,
+        "harmed": 16
+      }
+    }
+  },
+  "protocol": "Two native members, CPU, fixed seed 441. Use all eligible training bookings. Primary is a quarter Lattice log-odds with 3/4 incumbent log-odds. Five folds if primary improves both pilot folds; raw and equal-log-odds are diagnostics.",
+  "measured": {
+    "all": {
+      "direct": {
+        "rows": 2877,
+        "parent_correct": 2394,
+        "correct": 2326,
+        "fixed": 67,
+        "harmed": 135
+      },
+      "quarter": {
+        "rows": 2877,
+        "parent_correct": 2394,
+        "correct": 2388,
+        "fixed": 6,
+        "harmed": 12
+      },
+      "half": {
+        "rows": 2877,
+        "parent_correct": 2394,
+        "correct": 2386,
+        "fixed": 15,
+        "harmed": 23
+      }
+    },
+    "later": {
+      "direct": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 818,
+        "fixed": 24,
+        "harmed": 51
+      },
+      "quarter": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 846,
+        "fixed": 4,
+        "harmed": 3
+      },
+      "half": {
+        "rows": 1033,
+        "parent_correct": 845,
+        "correct": 845,
+        "fixed": 7,
+        "harmed": 7
+      }
+    },
+    "early": {
+      "direct": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1508,
+        "fixed": 43,
+        "harmed": 84
+      },
+      "quarter": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1542,
+        "fixed": 2,
+        "harmed": 9
+      },
+      "half": {
+        "rows": 1844,
+        "parent_correct": 1549,
+        "correct": 1541,
+        "fixed": 8,
+        "harmed": 16
+      }
+    }
+  },
+  "status": "stopped_after_two_folds"
+}

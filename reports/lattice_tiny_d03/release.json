@@ -1,0 +1,31 @@
+{
+  "model": "Lattice Tiny classifier",
+  "model_repository": "hachure-ai/Lattice-tiny",
+  "weight_revision": "v1.0.1",
+  "weight_commit": "c0ea3161d222fca03ef5474e365083995aeeceaa",
+  "weight_url": "https://huggingface.co/hachure-ai/Lattice-tiny/resolve/c0ea3161d222fca03ef5474e365083995aeeceaa/cls.ckpt",
+  "weight_bytes": 40850668,
+  "weight_sha256": "bcc6c0a3b397111ad5b9f2bfa18666f4ca41affadf07757e5d5f1e4c3489d091",
+  "weight_license": "CC BY-NC 4.0",
+  "code_tag": "v1.0.0",
+  "code_url": "https://codeload.github.com/hachure-ai/Lattice/tar.gz/refs/tags/v1.0.0",
+  "archive_sha256": "1349ec7d497a9f61a364b22b07959491fad5d85a872996df71e21958df1081db",
+  "code_license": "Apache-2.0",
+  "additional_model": {
+    "repository": "hachure-ai/Lattice",
+    "revision": "v1.0.1",
+    "commit": "38d704ff3495ed36d97a473f9f321a791f7d9eea",
+    "official_filename": "cls.ckpt",
+    "local_filename": "standard_cls.ckpt",
+    "bytes": 149604608,
+    "sha256": "f9a08e55e7b17a216ed11c22d2f684fc2d26a4abe0040c68862a1d52f6eb80fb"
+  },
+  "retirement": {
+    "files": ["artifacts/lattice_tiny_d03/cls.ckpt", "artifacts/lattice_tiny_d03/standard_cls.ckpt"],
+    "bytes_removed": 190455276,
+    "remaining": "Pinned source archive and package, source metadata, all four full-context pilot OOF vectors and their row indices."
+  },
+  "authors_repository": "https://github.com/hachure-ai/Lattice",
+  "authors_paper": "https://arxiv.org/abs/2612.02229",
+  "implementation": "Use the code archive's Lattice-1.0.0/src directory and the local cls.ckpt. The evaluate.py entry point imports only this copy. The pilot runs on CPU with PyTorch 2.13.0 in .venv-tabpfn."
+}
