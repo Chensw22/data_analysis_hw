@@ -1,0 +1,74 @@
+{
+  "reference": 59260190,
+  "folds": {
+    "4": {
+      "tree_training_rows": 4259,
+      "tree": {
+        "rows": 1033,
+        "correct_before": 826,
+        "correct_after": 811,
+        "fixed": 28,
+        "harmed": 43,
+        "net": -15,
+        "before_log_loss": 0.4155301398739225,
+        "after_log_loss": 0.4339463314331613
+      },
+      "champion": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 844,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.381805710035655,
+        "after_log_loss": 0.38978179612104186
+      }
+    },
+    "0": {
+      "tree_training_rows": 2646,
+      "tree": {
+        "rows": 1844,
+        "correct_before": 1490,
+        "correct_after": 1476,
+        "fixed": 58,
+        "harmed": 72,
+        "net": -14,
+        "before_log_loss": 0.38950990296531357,
+        "after_log_loss": 0.40847342627784017
+      },
+      "champion": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1542,
+        "fixed": 3,
+        "harmed": 10,
+        "net": -7,
+        "before_log_loss": 0.3489553685595969,
+        "after_log_loss": 0.35632376777605046
+      }
+    }
+  },
+  "correction": "Half log-odds difference between raw+32 TabICL PCs and raw-only CatBoost, fit on identical nonanchor bookings.",
+  "pilot": "Evaluate the later fold and fold 0. Continue unless combined net falls below -4. Freeze only for positive total net on five folds.",
+  "all": {
+    "rows": 2877,
+    "correct_before": 2394,
+    "correct_after": 2386,
+    "fixed": 4,
+    "harmed": 12,
+    "net": -8,
+    "before_log_loss": 0.3607504338167286,
+    "after_log_loss": 0.3683370257810474
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 845,
+    "correct_after": 844,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.381805710035655,
+    "after_log_loss": 0.38978179612104186
+  },
+  "status": "retired"
+}
