@@ -1,0 +1,66 @@
+{
+  "publisher_code": "https://github.com/xiaomi-research/xiaomi-tabldm/tree/90028eb0f2abb24c21a132abe73e42b957785362",
+  "publisher_weights": "https://huggingface.co/occams/Xiaomi-TabLDM/tree/d3d99bb87f698410ad489185bb3eccafbf48d7fe/checkpoints",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "reference": 59260190,
+  "settings": "FP32 on CPU, seed 441, two threads, cached logits, one or four native members with enhance_candidates=False. Four-member contexts use all eligible training bookings in each pre-existing fold. Single-member contexts match the cached 2048-passenger Causilo classifier.",
+  "cohorts": {
+    "single_2048": {
+      "raw_vs_matched": {
+        "rows": 8532,
+        "correct_before": 6969,
+        "correct_after": 6898,
+        "fixed": 294,
+        "harmed": 365,
+        "net": -71,
+        "before_log_loss": 0.3723640256678932,
+        "after_log_loss": 0.4056795537471771
+      },
+      "half_replacement_vs_champion": {
+        "rows": 8532,
+        "correct_before": 7190,
+        "correct_after": 7169,
+        "fixed": 28,
+        "harmed": 49,
+        "net": -21,
+        "before_log_loss": 0.3472415093274131,
+        "after_log_loss": 0.3553617643359436
+      },
+      "runtime_seconds": 69.49101458402583
+    },
+    "four_all": {
+      "raw_vs_matched": {
+        "rows": 2877,
+        "correct_before": 2380,
+        "correct_after": 2318,
+        "fixed": 56,
+        "harmed": 118,
+        "net": -62,
+        "before_log_loss": 0.34882253192932117,
+        "after_log_loss": 0.39481621980667114
+      },
+      "half_replacement_vs_champion": {
+        "rows": 2877,
+        "correct_before": 2394,
+        "correct_after": 2379,
+        "fixed": 8,
+        "harmed": 23,
+        "net": -15,
+        "before_log_loss": 0.3607504338167286,
+        "after_log_loss": 0.37018252257524764
+      },
+      "runtime_seconds": 266.1596251660376,
+      "vs_one_member_same_queries": {
+        "rows": 2877,
+        "correct_before": 2308,
+        "correct_after": 2318,
+        "fixed": 107,
+        "harmed": 97,
+        "net": 10,
+        "before_log_loss": 0.4187755584716797,
+        "after_log_loss": 0.39481621980667114
+      }
+    }
+  }
+}
