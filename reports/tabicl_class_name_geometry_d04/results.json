@@ -1,0 +1,123 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3861812647897497
+      },
+      "label_name_effect_on_normalized_distance": 0.18397438305808284
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1553,
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.35962567986088656
+      },
+      "label_name_effect_on_normalized_distance": 0.21912147178447727
+    },
+    "1": {
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.32936039354699603,
+        "after_log_loss": 0.32928799701853684
+      },
+      "label_name_effect_on_normalized_distance": 0.18356111496395583
+    },
+    "2": {
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1611,
+        "fixed": 3,
+        "harmed": 1,
+        "net": 2,
+        "before_log_loss": 0.35341412160618696,
+        "after_log_loss": 0.3528238981433706
+      },
+      "label_name_effect_on_normalized_distance": 0.1059989229446178
+    },
+    "3": {
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1567,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3495845955535817,
+        "after_log_loss": 0.3499019241727074
+      },
+      "label_name_effect_on_normalized_distance": 0.16868627744901
+    }
+  },
+  "method": "Keep anchor features and outcomes fixed. Encode passengers under both possible binary outcome names. Learn and normalize 32 training PCs independently in each encoding. Average the two squared distances and use the resulting metric to choose regional support. Compare against both single encodings. Every downstream expert is trained with the original labels and the same four native views. Transfer a quarter of the regional log odds difference to the scored parent.",
+  "gate": "At two folds stop if neither native nor transferred accuracy improves over the original. At five folds require positive native and transferred gains over the original, at least as many transferred correct answers as reversal alone, plus a nonnegative late gain or three positive folds.",
+  "pooled": {
+    "rows": 8532,
+    "correct_before": 7199,
+    "correct_after": 7202,
+    "fixed": 7,
+    "harmed": 4,
+    "net": 3,
+    "before_log_loss": 0.35301198961933267,
+    "after_log_loss": 0.3525147782969485
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6960,
+    "correct_after": 6982,
+    "fixed": 112,
+    "harmed": 90,
+    "net": 22,
+    "before_log_loss": 0.37832075040471885,
+    "after_log_loss": 0.3760786838145132
+  },
+  "over_reverse": {
+    "rows": 8532,
+    "correct_before": 7195,
+    "correct_after": 7202,
+    "fixed": 13,
+    "harmed": 6,
+    "net": 7,
+    "before_log_loss": 0.3526692973705596,
+    "after_log_loss": 0.3525147782969485
+  },
+  "native_over_reverse": {
+    "rows": 8532,
+    "correct_before": 6995,
+    "correct_after": 6982,
+    "fixed": 62,
+    "harmed": 75,
+    "net": -13,
+    "before_log_loss": 0.375719693619439,
+    "after_log_loss": 0.3760786838145132
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 847,
+    "fixed": 1,
+    "harmed": 1,
+    "net": 0,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3861812647897497
+  },
+  "status": "eligible"
+}

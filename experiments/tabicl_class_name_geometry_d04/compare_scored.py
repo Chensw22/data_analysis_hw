@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.causilo_full_control_d03.run import comparison
 from experiments.causilo_regional_background_d04.run import freeze
 from experiments.tabicl_cluster_context_d02.freeze_rebased_increment import replay
+from kaggle_workflow import sha256
 from scored_context_incumbent import ART, load_crossed_region, load_label_sensitive, representation_contexts
 
 STUDY = "tabicl_class_name_geometry_d04"
@@ -70,16 +71,29 @@ def main():
     report["combined_vs_standalone"] = comparison(y[obs], oof[0, obs], oof[1, obs])
     report["standalone_vs_best"] = comparison(y[obs], best[:n][obs], oof[0, obs])
     report["late"] = comparison(y[late], best[:n][late], oof[1, late])
+    report["standalone_late_vs_best"] = comparison(y[late], best[:n][late], oof[0, late])
     eligible = (original_result["status"] == "eligible" and report["combined_vs_best"]["net"] > 0
                 and report["combined_vs_standalone"]["net"] >= 0 and report["late"]["net"] >= 0)
     report["eligible"] = eligible
-    if eligible:
+    if original_result["status"] == "eligible":
         np.testing.assert_array_equal(known, obs)
         q, _, previous_region = contexts[-1]
         old = region_scores(CONTROL, "full", 0, ids, y, q)
         new = region_scores(STUDY, "full", 0, ids, y, q)
-        combo = replay(best[q], old, new, .125, 1e-7)
         standalone = replay(previous[q], previous_region, new, .25, 1e-7)
+        folder = ART / "proposal_rank_first_class_name_invariant_geometry"
+        with np.load(folder / "prediction_packet.npz") as packet:
+            for key, expected in (("ids", ids[q]), ("parent", previous[q]), ("old", previous_region),
+                                  ("new", new), ("weight", .25), ("clip", 1e-7)):
+                np.testing.assert_array_equal(packet[key], expected)
+        import pandas as pd
+        submitted = pd.read_csv(folder / "submission.csv")
+        np.testing.assert_array_equal(submitted.PassengerId, ids[q])
+        np.testing.assert_array_equal(submitted.Transported, standalone >= .5)
+        report["standalone_sha256"] = sha256(folder / "submission.csv")
+        report["standalone_test_changes_vs_best"] = int(((standalone >= .5) != (best[q] >= .5)).sum())
+    if eligible:
+        combo = replay(best[q], old, new, .125, 1e-7)
         np.testing.assert_allclose(combo, expit((logit(best[q])+logit(standalone))/2), rtol=1e-6, atol=2e-7)
         report["changed_test_vs_59334900"] = int(((best[q] >= .5) != (combo >= .5)).sum())
         freeze(ids[q], best[q], old, new, combo, report,
