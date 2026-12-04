@@ -1,0 +1,203 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "calibration_rows": 2145,
+      "calibration_bookings": 1707,
+      "constant": 0.7176267096340814,
+      "fitted": [
+        0.2385381989742149,
+        0.014952577227222734,
+        -0.1351448311471079
+      ],
+      "shuffled": [
+        0.2404768018696669,
+        -0.03160023459322034,
+        -0.1101190130860985
+      ],
+      "calibration_counts": [
+        433,
+        357,
+        503,
+        282,
+        209,
+        361
+      ],
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 846,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.38835932149196595
+      }
+    },
+    "0": {
+      "calibration_rows": 1343,
+      "calibration_bookings": 1077,
+      "constant": 0.5702075176179605,
+      "fitted": [
+        0.11462391553423773,
+        -0.09514115328080035,
+        -0.19175660934610508
+      ],
+      "shuffled": [
+        0.06916028525846399,
+        -0.05203464172139711,
+        -0.05217365184324821
+      ],
+      "calibration_counts": [
+        136,
+        258,
+        239,
+        229,
+        275,
+        206
+      ],
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1553,
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3598641951257851
+      }
+    },
+    "1": {
+      "calibration_rows": 1346,
+      "calibration_bookings": 1114,
+      "constant": 0.7957154606330327,
+      "fitted": [
+        0.27952948071399164,
+        0.11657869515098748,
+        -0.1896036783222153
+      ],
+      "shuffled": [
+        0.32868947399622644,
+        -0.08502742364364543,
+        -0.23229849351355297
+      ],
+      "calibration_counts": [
+        181,
+        163,
+        243,
+        322,
+        253,
+        184
+      ],
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.32936039354699603,
+        "after_log_loss": 0.3290891312063268
+      }
+    },
+    "2": {
+      "calibration_rows": 1314,
+      "calibration_bookings": 1088,
+      "constant": 0.568762489778075,
+      "fitted": [
+        0.05535390398934915,
+        0.08646318902877402,
+        -0.0772152668020465
+      ],
+      "shuffled": [
+        0.07825703396680912,
+        0.016396188388323456,
+        -0.07435154887849324
+      ],
+      "calibration_counts": [
+        267,
+        223,
+        190,
+        261,
+        183,
+        190
+      ],
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1607,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.35341412160618696,
+        "after_log_loss": 0.35361192108093054
+      }
+    },
+    "3": {
+      "calibration_rows": 1280,
+      "calibration_bookings": 1075,
+      "constant": 0.7121355876290507,
+      "fitted": [
+        0.22002786274149813,
+        -0.028134837680522516,
+        -0.014655134928148341
+      ],
+      "shuffled": [
+        0.21188010352158537,
+        -0.03517795821324697,
+        -0.010546265023738259
+      ],
+      "calibration_counts": [
+        222,
+        262,
+        238,
+        212,
+        199,
+        147
+      ],
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1567,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.3495845955535817,
+        "after_log_loss": 0.34937029558459676
+      }
+    }
+  },
+  "method": "Within each outer fold, keep the frozen geometry and ordinary 2048-anchor model. Reserve half of the outer training bookings disjoint from every ordinary anchor. Refill each regional 2048-person expert from the remaining bookings by distance and predict all held calibration bookings. Fit a constant retrieval coefficient and a varying coefficient from ordinary uncertainty and normalized centroid distance, using identical L2 penalties. Transfer half the varying-minus-constant correction to the scored full-support model. Shuffle both descriptors together within calibration regions for a control.",
+  "gate": "Require gains against both champion and shuffled-descriptor control across five held-booking folds, plus nonnegative late accuracy or three improved folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7199,
+    "correct_after": 7197,
+    "fixed": 3,
+    "harmed": 5,
+    "net": -2,
+    "before_log_loss": 0.35301198961933267,
+    "after_log_loss": 0.35284614322298774
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7194,
+    "correct_after": 7197,
+    "fixed": 3,
+    "harmed": 0,
+    "net": 3,
+    "before_log_loss": 0.3526191367465386,
+    "after_log_loss": 0.35284614322298774
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 846,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.38835932149196595
+  },
+  "status": "retired"
+}
