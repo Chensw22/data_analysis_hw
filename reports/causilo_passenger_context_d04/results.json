@@ -1,0 +1,64 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "rows_tested": 29,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 2,
+        "harmed": 2,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3885568230862622
+      }
+    },
+    "0": {
+      "rows_tested": 60,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1549,
+        "fixed": 5,
+        "harmed": 7,
+        "net": -2,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3602059233874625
+      }
+    }
+  },
+  "method": "Fit four original Causilo 1.5 views separately for each passenger with scored probability from 0.40 to 0.60. Both 128-booking contexts come from the same learned region and contain identical counts of positive and negative training outcomes. One context uses the 128 nearest distinct bookings for that passenger, and the other uses a fixed uniform ordering. Add one quarter of the native log odds difference. Verify batched fits against a separately fitted single example.",
+  "gate": "Stop when neither the native contrast nor its transfer improves on the first two folds. On five folds require both positive and either nonnegative late accuracy or three positive fold deltas.",
+  "native": {
+    "rows": 89,
+    "correct_before": 43,
+    "correct_after": 41,
+    "fixed": 15,
+    "harmed": 17,
+    "net": -2,
+    "before_log_loss": 0.9489877501659473,
+    "after_log_loss": 0.792825368897239
+  },
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2396,
+    "fixed": 7,
+    "harmed": 9,
+    "net": -2,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.3703854435087208
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 847,
+    "fixed": 2,
+    "harmed": 2,
+    "net": 0,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3885568230862622
+  },
+  "status": "retired"
+}
