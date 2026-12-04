@@ -1,0 +1,354 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 846,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3870496017074306
+      },
+      "regions": [
+        {
+          "old_overlap": 1781,
+          "counts": [
+            153,
+            230,
+            302,
+            328,
+            256,
+            236,
+            227,
+            316
+          ],
+          "regional_population": [
+            101,
+            224,
+            200,
+            304,
+            169,
+            156,
+            150,
+            299
+          ],
+          "queries": 148
+        },
+        {
+          "old_overlap": 1775,
+          "counts": [
+            342,
+            238,
+            344,
+            294,
+            243,
+            155,
+            277,
+            155
+          ],
+          "regional_population": [
+            194,
+            135,
+            195,
+            167,
+            138,
+            88,
+            157,
+            155
+          ],
+          "queries": 197
+        },
+        {
+          "old_overlap": 1562,
+          "counts": [
+            280,
+            285,
+            256,
+            191,
+            163,
+            329,
+            268,
+            276
+          ],
+          "regional_population": [
+            199,
+            203,
+            221,
+            136,
+            116,
+            234,
+            191,
+            196
+          ],
+          "queries": 287
+        },
+        {
+          "old_overlap": 1646,
+          "counts": [
+            165,
+            486,
+            240,
+            219,
+            224,
+            165,
+            373,
+            176
+          ],
+          "regional_population": [
+            72,
+            212,
+            183,
+            152,
+            98,
+            157,
+            163,
+            77
+          ],
+          "queries": 97
+        },
+        {
+          "old_overlap": 1517,
+          "counts": [
+            237,
+            236,
+            158,
+            323,
+            476,
+            218,
+            194,
+            206
+          ],
+          "regional_population": [
+            79,
+            79,
+            53,
+            108,
+            159,
+            73,
+            65,
+            69
+          ],
+          "queries": 133
+        },
+        {
+          "old_overlap": 1718,
+          "counts": [
+            418,
+            231,
+            265,
+            181,
+            351,
+            110,
+            252,
+            240
+          ],
+          "regional_population": [
+            281,
+            155,
+            178,
+            122,
+            236,
+            74,
+            247,
+            239
+          ],
+          "queries": 171
+        }
+      ]
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1549,
+        "fixed": 3,
+        "harmed": 5,
+        "net": -2,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3585031695331337
+      },
+      "regions": [
+        {
+          "old_overlap": 1655,
+          "counts": [
+            104,
+            187,
+            399,
+            291,
+            232,
+            349,
+            141,
+            345
+          ],
+          "regional_population": [
+            70,
+            45,
+            96,
+            70,
+            122,
+            84,
+            34,
+            83
+          ],
+          "queries": 190
+        },
+        {
+          "old_overlap": 1632,
+          "counts": [
+            234,
+            186,
+            311,
+            252,
+            354,
+            194,
+            297,
+            220
+          ],
+          "regional_population": [
+            165,
+            100,
+            167,
+            135,
+            215,
+            104,
+            159,
+            118
+          ],
+          "queries": 374
+        },
+        {
+          "old_overlap": 1600,
+          "counts": [
+            251,
+            353,
+            309,
+            296,
+            166,
+            208,
+            264,
+            201
+          ],
+          "regional_population": [
+            116,
+            163,
+            143,
+            170,
+            77,
+            96,
+            122,
+            93
+          ],
+          "queries": 319
+        },
+        {
+          "old_overlap": 1812,
+          "counts": [
+            309,
+            328,
+            345,
+            134,
+            139,
+            244,
+            159,
+            390
+          ],
+          "regional_population": [
+            147,
+            156,
+            164,
+            64,
+            131,
+            116,
+            158,
+            185
+          ],
+          "queries": 373
+        },
+        {
+          "old_overlap": 1530,
+          "counts": [
+            223,
+            346,
+            269,
+            349,
+            230,
+            179,
+            300,
+            152
+          ],
+          "regional_population": [
+            122,
+            189,
+            147,
+            191,
+            126,
+            98,
+            164,
+            83
+          ],
+          "queries": 376
+        },
+        {
+          "old_overlap": 1779,
+          "counts": [
+            183,
+            387,
+            365,
+            177,
+            343,
+            232,
+            173,
+            188
+          ],
+          "regional_population": [
+            146,
+            105,
+            99,
+            177,
+            93,
+            63,
+            47,
+            51
+          ],
+          "queries": 212
+        }
+      ]
+    }
+  },
+  "method": "Retain the original six learned query assignments and use one four-view TabICL fit for each. In the frozen 32-dimensional geometry, split each regional training population into eight subclusters. Apportion 2048 distinct eligible passengers proportionally to the regional population, subject to availability. For each quota use the nearest passengers among those assigned to that subcenter. The fitted model sees the union and predicts every passenger in the parent region.",
+  "gate": "Stop after the first two booking-held folds when both native and transferred pooled gains are nonpositive. Require positive native and transferred accuracy over all five folds and a nonnegative late fold or three improved folds before export.",
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2395,
+    "fixed": 4,
+    "harmed": 7,
+    "net": -3,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.36875289648344606
+  },
+  "native": {
+    "rows": 2877,
+    "correct_before": 2317,
+    "correct_after": 2307,
+    "fixed": 40,
+    "harmed": 50,
+    "net": -10,
+    "before_log_loss": 0.3942480569585774,
+    "after_log_loss": 0.3949552400115193
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 846,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3870496017074306
+  },
+  "status": "retired"
+}
