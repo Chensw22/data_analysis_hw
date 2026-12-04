@@ -1,0 +1,95 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "minimum_joint_state_mass": 0.007381216622889042,
+      "native": {
+        "rows": 1009,
+        "correct_before": 779,
+        "correct_after": 774,
+        "fixed": 18,
+        "harmed": 23,
+        "net": -5,
+        "before_log_loss": 0.43878509910578783,
+        "after_log_loss": 0.44314964247967237
+      },
+      "conditional_vs_marginal": {
+        "rows": 1009,
+        "correct_before": 771,
+        "correct_after": 774,
+        "fixed": 9,
+        "harmed": 6,
+        "net": 3,
+        "before_log_loss": 0.45023437014151113,
+        "after_log_loss": 0.44314964247967237
+      },
+      "paired": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3871273257154851
+      },
+      "known_sleep": 1009
+    },
+    "0": {
+      "minimum_joint_state_mass": 0.006221165880560875,
+      "native": {
+        "rows": 1804,
+        "correct_before": 1467,
+        "correct_after": 1447,
+        "fixed": 20,
+        "harmed": 40,
+        "net": -20,
+        "before_log_loss": 0.39406446895843844,
+        "after_log_loss": 0.4016805424140062
+      },
+      "conditional_vs_marginal": {
+        "rows": 1804,
+        "correct_before": 1449,
+        "correct_after": 1447,
+        "fixed": 13,
+        "harmed": 15,
+        "net": -2,
+        "before_log_loss": 0.40929531976488864,
+        "after_log_loss": 0.4016805424140062
+      },
+      "paired": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1544,
+        "fixed": 2,
+        "harmed": 9,
+        "net": -7,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.36279124809359564
+      },
+      "known_sleep": 1804
+    }
+  },
+  "method": "Given all fields other than observed CryoSleep, TabICL fits four joint sleep/transport labels on the known-sleep subset of the ordinary support. Condition its joint probabilities on actual sleep. Compare to binary TabICL with observed sleep included on identical passengers. Apply half the log odds difference to the champion.",
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2391,
+    "fixed": 3,
+    "harmed": 10,
+    "net": -7,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.37152922799745797
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 847,
+    "fixed": 1,
+    "harmed": 1,
+    "net": 0,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3871273257154851
+  },
+  "status": "retired"
+}

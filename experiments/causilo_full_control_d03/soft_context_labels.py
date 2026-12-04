@@ -21,8 +21,8 @@ OUT = ART / TAG
 REPORT = ROOT / "reports" / TAG
 
 
-def teacher_scores(tag, x, y, ids, groups, train, support):
-    path = OUT / f"{tag}_teacher.npz"
+def teacher_scores(tag, x, y, ids, groups, train, support, *, cache_dir=OUT):
+    path = cache_dir / f"{tag}_teacher.npz"
     if not path.exists():
         scores = np.full(len(support),np.nan)
         inner_folds = np.full(len(support),-1)
