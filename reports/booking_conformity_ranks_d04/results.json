@@ -1,0 +1,118 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "donor_bookings": 1796,
+      "calibration_bookings": 1708,
+      "readout_bookings": 1707,
+      "displaced_calibration_labels": 632,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 849,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3865058234996633,
+        "after_log_loss": 0.3867140686724956
+      }
+    },
+    "0": {
+      "donor_bookings": 1742,
+      "calibration_bookings": 1078,
+      "readout_bookings": 1077,
+      "displaced_calibration_labels": 414,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1553,
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "before_log_loss": 0.359207599137336,
+        "after_log_loss": 0.35926713518618975
+      }
+    },
+    "1": {
+      "donor_bookings": 1714,
+      "calibration_bookings": 1115,
+      "readout_bookings": 1114,
+      "displaced_calibration_labels": 400,
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3289820417339873,
+        "after_log_loss": 0.32910011001736184
+      }
+    },
+    "2": {
+      "donor_bookings": 1725,
+      "calibration_bookings": 1088,
+      "readout_bookings": 1088,
+      "displaced_calibration_labels": 408,
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1608,
+        "correct_after": 1609,
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "before_log_loss": 0.35269394248123326,
+        "after_log_loss": 0.35277800598425835
+      }
+    },
+    "3": {
+      "donor_bookings": 1741,
+      "calibration_bookings": 1076,
+      "readout_bookings": 1075,
+      "displaced_calibration_labels": 390,
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1568,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3484464946327319,
+        "after_log_loss": 0.3486838536471879
+      }
+    }
+  },
+  "method": "Choose one representative per training booking in each role. Use the native encoder anchors as class-labeled donors and split all other training bookings equally between calibration and fitting a readout. For each hypothetical outcome, normalize the eighth-donor distance by those donors' own local spacing. Rank both spacings against class-matched calibration observations within home planet and sleep state, pooling sparse cells. Fit both tail ranks as features on top of the identical 32-donor voting offset. Control permutes only the calibration labels within planet and sleep state and refits the readout. Transfer a quarter of the real-versus-control log-odds difference.",
+  "gate": "Require positive native and transferred five-fold accuracy and a nonnegative late fold or three positive folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7203,
+    "fixed": 2,
+    "harmed": 0,
+    "net": 2,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3521833652854141
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6751,
+    "correct_after": 6755,
+    "fixed": 38,
+    "harmed": 34,
+    "net": 4,
+    "before_log_loss": 0.4494714883845135,
+    "after_log_loss": 0.44887560386822273
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.3867140686724956
+  },
+  "status": "eligible"
+}

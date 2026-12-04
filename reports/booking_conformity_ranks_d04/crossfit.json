@@ -1,0 +1,120 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3865058234996633,
+      "after_log_loss": 0.3867449004597422
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.359207599137336,
+      "after_log_loss": 0.3592121539982813
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3289820417339873,
+      "after_log_loss": 0.32926140445127283
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1608,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.35269394248123326,
+      "after_log_loss": 0.35280728731337574
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1568,
+      "correct_after": 1569,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.3484464946327319,
+      "after_log_loss": 0.348576057275978
+    }
+  },
+  "method": "Keep the original native donor geometry and swap the calibration and readout bookings. Refit both real-label and displaced-label readouts in that direction. Average the two real log-odds predictions and the two control log-odds predictions before transfer. The two fits use the same outer splits and provide a stability check, not a second independent test.",
+  "gate": "Freeze the cross-fitted candidate if both the swapped-only and cross-fitted transfer gain over 59334900, native cross-fitted accuracy improves, and the late fold does not decline or three folds improve.",
+  "original": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7203,
+    "fixed": 2,
+    "harmed": 0,
+    "net": 2,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3521833652854141
+  },
+  "swapped": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7202,
+    "fixed": 1,
+    "harmed": 0,
+    "net": 1,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3522165235484627
+  },
+  "crossfit": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7202,
+    "fixed": 1,
+    "harmed": 0,
+    "net": 1,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3521936372284131
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6752,
+    "correct_after": 6764,
+    "fixed": 38,
+    "harmed": 26,
+    "net": 12,
+    "before_log_loss": 0.4489728851209666,
+    "after_log_loss": 0.44792926146737083
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.3867449004597422
+  },
+  "held_changes_both_directions": 0,
+  "eligible": true,
+  "test": {
+    "single": 2,
+    "swapped": 1,
+    "both": 0,
+    "averaged": 2
+  },
+  "exports": {
+    "original_sha256": "e785b1e3ea82734842c635aac938540305727ba578f2495af6e328a28773b2aa",
+    "crossfit_sha256": "e785b1e3ea82734842c635aac938540305727ba578f2495af6e328a28773b2aa",
+    "distinct_submission_files": 1
+  }
+}
