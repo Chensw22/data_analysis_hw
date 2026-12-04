@@ -1,0 +1,68 @@
+{
+  "reference": 59326492,
+  "method": "Use a three-inner-booking-fold teacher's rowwise transport log odds as fixed offsets. Fit L2-regularized linear spline fields on same deck/side at widths 16, 64 and 256 berths. The primary model shares one half of a residual field between awake and sleeping Earth passengers, the other half is task-specific. The matched control trains the identical marginal field on Earth sleepers alone. The negative control shifts the awake coordinates by half a track before joint fitting. Apply half the real-versus-sleeper-only contrast only to Earth sleepers with observed cabins.",
+  "gate": "Require gains over 59326492 and shifted coordinates, and positive pooled proper-score improvement over 59326492 on the two pilot folds and on the complete five folds.",
+  "folds": {
+    "4": {
+      "train_sleepers": 1178,
+      "train_awake": 2577,
+      "query_sleepers": 168,
+      "delta": {
+        "rows": 168,
+        "correct_before": 116,
+        "correct_after": 116,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.5690875031151158,
+        "after_log_loss": 0.5675209500202082
+      }
+    },
+    "0": {
+      "train_sleepers": 855,
+      "train_awake": 1948,
+      "query_sleepers": 291,
+      "delta": {
+        "rows": 291,
+        "correct_before": 210,
+        "correct_after": 210,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.5545633854678014,
+        "after_log_loss": 0.5527936475221285
+      }
+    }
+  },
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2398,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.3701319064464527
+  },
+  "shifted": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2398,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3703024865240257,
+    "after_log_loss": 0.3701319064464527
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 847,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3882802673851471
+  },
+  "status": "retired"
+}
