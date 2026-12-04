@@ -1,0 +1,134 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "versus_champion": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 844,
+        "fixed": 1,
+        "harmed": 4,
+        "net": -3,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3873608854704742
+      },
+      "versus_uniform": {
+        "rows": 1033,
+        "correct_before": 846,
+        "correct_after": 844,
+        "fixed": 2,
+        "harmed": 4,
+        "net": -2,
+        "before_log_loss": 0.38723455212988506,
+        "after_log_loss": 0.3873608854704742
+      },
+      "map_discrepancies": [
+        [
+          0.00481837243244631,
+          0.06455602748298428
+        ],
+        [
+          0.0058350178145712955,
+          0.11110522635966533
+        ],
+        [
+          0.0061558159083364575,
+          0.058323235491363805
+        ],
+        [
+          0.006259828077272808,
+          0.06347474402732065
+        ],
+        [
+          0.005827832090372393,
+          0.08310288524885602
+        ],
+        [
+          0.006053639685897393,
+          0.09219945460933567
+        ]
+      ]
+    },
+    "0": {
+      "versus_champion": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1552,
+        "fixed": 4,
+        "harmed": 3,
+        "net": 1,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3564382728476434
+      },
+      "versus_uniform": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1552,
+        "fixed": 3,
+        "harmed": 2,
+        "net": 1,
+        "before_log_loss": 0.355115746591813,
+        "after_log_loss": 0.3564382728476434
+      },
+      "map_discrepancies": [
+        [
+          0.0054451749280938965,
+          0.054831172597137004
+        ],
+        [
+          0.005696712812590241,
+          0.10682119069422757
+        ],
+        [
+          0.005925214921941649,
+          0.06289629451533776
+        ],
+        [
+          0.006619604044742931,
+          0.06049045511592474
+        ],
+        [
+          0.0057042071947974735,
+          0.10221325549924923
+        ],
+        [
+          0.006169472744770423,
+          0.05952205918695659
+        ]
+      ]
+    }
+  },
+  "method": "Within each fixed native region select 2048 representatives of its nearest 4096 training passengers. Recursively split 32-PC coordinates at their median to make pairs and choose one member per pair to match the wide pool in a 128-coordinate random Fourier map. Pool its native probability equally with the original expert. Compare with a uniform half sample from the same 4096 before scoring.",
+  "gate": "After folds 4 and 0 retire if the pooled forecast fails to beat both the champion and the uniform alternative in correct predictions. Require both improvements over five folds to export.",
+  "champion": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2396,
+    "fixed": 5,
+    "harmed": 7,
+    "net": -2,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.3675411782488892
+  },
+  "uniform": {
+    "rows": 2877,
+    "correct_before": 2397,
+    "correct_after": 2396,
+    "fixed": 5,
+    "harmed": 6,
+    "net": -1,
+    "before_log_loss": 0.3666481505267551,
+    "after_log_loss": 0.3675411782488892
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 844,
+    "fixed": 1,
+    "harmed": 4,
+    "net": -3,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3873608854704742
+  },
+  "status": "retired"
+}

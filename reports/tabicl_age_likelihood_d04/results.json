@@ -1,0 +1,212 @@
+{
+  "reference": "59326492",
+  "method": "On the original uniform 2048 context, keep rows with observed integer age for every fit. Four-view direct TabICL classification uses 15 columns; the matched prior excludes Age. A four-member TabICL regressor predicts age given the same 14 columns and the binary transport hypothesis. At query time evaluate both hypotheses. Average the four raw CDFs, condition on the feasible integer-age support above -0.5, take probability between max(-0.5, age-2.5) and age+2.5, and apply the likelihood ratio to prior odds. Age contact with the lower endpoint uses the same floor CDF. No query maximum is used to bound the upper tail. Preserve the champion for missing ages. Other rows get half the log-odds contrast between posterior and direct classifier, with 1e-7 numerical clipping.",
+  "gate": "Only continue after the two pilot folds if pooled raw Bayes accuracy exceeds direct matched classification and the downstream score gains against 59326492. Apply the same rule to five folds before fitting the full export.",
+  "folds": {
+    "4": {
+      "parent_support": 2048,
+      "training_rows": 2010,
+      "eligible": 1011,
+      "missing": 22,
+      "intervals_touching_zero": 6,
+      "min_mass": 0.0008509096359286891,
+      "probability_floor_used": 0,
+      "runtime": {
+        "direct": {
+          "seconds": 22.8,
+          "rss_mib": 788,
+          "sha256": "04f49793b48d67e458d74ac2de61e3945fdef6c9bfbb6266c3d858a2f8243740"
+        },
+        "prior": {
+          "seconds": 20.8,
+          "rss_mib": 805,
+          "sha256": "c464a8306a309d0bbaf3e4f633821cd7d5c50ed8da50bd91a4781f21846760a9"
+        },
+        "likelihood": {
+          "seconds": 84.6,
+          "rss_mib": 993,
+          "sha256": "99c3c0819dd78cd9e11d44dbd78705acd67a24e3453dd32353081a197e8589bb"
+        }
+      },
+      "native_bayes_vs_direct": {
+        "rows": 1011,
+        "correct_before": 784,
+        "correct_after": 784,
+        "fixed": 9,
+        "harmed": 9,
+        "net": 0,
+        "before_log_loss": 0.4421184850723899,
+        "after_log_loss": 0.4429998503991862
+      },
+      "native_bayes_vs_no_age": {
+        "rows": 1011,
+        "correct_before": 782,
+        "correct_after": 784,
+        "fixed": 3,
+        "harmed": 1,
+        "net": 2,
+        "before_log_loss": 0.4436825957013342,
+        "after_log_loss": 0.4429998503991862
+      },
+      "direct_vs_no_age": {
+        "rows": 1011,
+        "correct_before": 782,
+        "correct_after": 784,
+        "fixed": 11,
+        "harmed": 9,
+        "net": 2,
+        "before_log_loss": 0.4436825957013342,
+        "after_log_loss": 0.4421184850723899
+      },
+      "eligible_vs_59326492": {
+        "rows": 1011,
+        "correct_before": 828,
+        "correct_after": 828,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.38945408782612256,
+        "after_log_loss": 0.38968664615892695
+      },
+      "overall_vs_59326492": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.38876264627615353
+      }
+    },
+    "0": {
+      "parent_support": 2048,
+      "training_rows": 2012,
+      "eligible": 1805,
+      "missing": 39,
+      "intervals_touching_zero": 77,
+      "min_mass": 0.00029890388870811794,
+      "probability_floor_used": 0,
+      "runtime": {
+        "direct": {
+          "seconds": 21.1,
+          "rss_mib": 1234,
+          "sha256": "36e900377ed200930c2f207384ccd6f925f1a2a45405016e46fd7398fc4db3d1"
+        },
+        "prior": {
+          "seconds": 28.4,
+          "rss_mib": 960,
+          "sha256": "4af464e7f79c614ac84234a7f46a5bcf92cadaf8aa0e6d0eb66ceda8d5796ad5"
+        },
+        "likelihood": {
+          "seconds": 136.0,
+          "rss_mib": 1130,
+          "sha256": "4cb154fe08618f31e9a5a3d4e67e20fb740f5fb4afebe159752d38f65ade9efb"
+        }
+      },
+      "native_bayes_vs_direct": {
+        "rows": 1805,
+        "correct_before": 1462,
+        "correct_after": 1465,
+        "fixed": 19,
+        "harmed": 16,
+        "net": 3,
+        "before_log_loss": 0.39668804132108165,
+        "after_log_loss": 0.3954987750344812
+      },
+      "native_bayes_vs_no_age": {
+        "rows": 1805,
+        "correct_before": 1469,
+        "correct_after": 1465,
+        "fixed": 7,
+        "harmed": 11,
+        "net": -4,
+        "before_log_loss": 0.3967995232395137,
+        "after_log_loss": 0.3954987750344812
+      },
+      "direct_vs_no_age": {
+        "rows": 1805,
+        "correct_before": 1469,
+        "correct_after": 1462,
+        "fixed": 17,
+        "harmed": 24,
+        "net": -7,
+        "before_log_loss": 0.3967995232395137,
+        "after_log_loss": 0.39668804132108165
+      },
+      "eligible_vs_59326492": {
+        "rows": 1805,
+        "correct_before": 1518,
+        "correct_after": 1515,
+        "fixed": 1,
+        "harmed": 4,
+        "net": -3,
+        "before_log_loss": 0.3610336294560508,
+        "after_log_loss": 0.36177949603368553
+      },
+      "overall_vs_59326492": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1548,
+        "fixed": 1,
+        "harmed": 4,
+        "net": -3,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3609746537702869
+      }
+    }
+  },
+  "combined": {
+    "native_bayes_vs_direct": {
+      "rows": 2816,
+      "correct_before": 2246,
+      "correct_after": 2249,
+      "fixed": 28,
+      "harmed": 25,
+      "net": 3,
+      "before_log_loss": 0.4129984740741259,
+      "after_log_loss": 0.4125526057140681
+    },
+    "native_bayes_vs_no_age": {
+      "rows": 2816,
+      "correct_before": 2251,
+      "correct_after": 2249,
+      "fixed": 10,
+      "harmed": 12,
+      "net": -2,
+      "before_log_loss": 0.41363147858713456,
+      "after_log_loss": 0.4125526057140681
+    },
+    "direct_vs_no_age": {
+      "rows": 2816,
+      "correct_before": 2251,
+      "correct_after": 2246,
+      "fixed": 28,
+      "harmed": 33,
+      "net": -5,
+      "before_log_loss": 0.41363147858713456,
+      "after_log_loss": 0.4129984740741259
+    },
+    "eligible_vs_59326492": {
+      "rows": 2816,
+      "correct_before": 2346,
+      "correct_after": 2343,
+      "fixed": 1,
+      "harmed": 4,
+      "net": -3,
+      "before_log_loss": 0.3712371391904764,
+      "after_log_loss": 0.3717987179003826
+    },
+    "overall_vs_59326492": {
+      "rows": 2877,
+      "correct_before": 2398,
+      "correct_after": 2395,
+      "fixed": 1,
+      "harmed": 4,
+      "net": -3,
+      "before_log_loss": 0.37040238773325673,
+      "after_log_loss": 0.3709520594910239
+    }
+  },
+  "status": "retired"
+}

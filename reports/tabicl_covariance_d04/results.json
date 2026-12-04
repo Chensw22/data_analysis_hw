@@ -1,0 +1,186 @@
+{
+  "reference": "59326492",
+  "method": "Use the identical label-aware anchor features, 32 train-only principal components, six query routes and six 2048-row supports of 59326492. All train and query embeddings came from the same query path before row target injection. Within each region keep empirical category means and priors fixed. Estimate each class covariance by Ledoit-Wolf. The LDA comparator pools the two matrices by training class counts. The QDA uses the same class means and a distinct regularized covariance per class. Both are Gaussian with normalized determinants and both probabilities are clipped to [.001,.999] before adding half the QDA-minus-LDA log odds to the champion.",
+  "gate": "Require a positive difference in pooled threshold accuracy in both native and transferred forecasts after folds 4 and 0, and again across five folds, before full fit. No fit or threshold tuning on a query fold.",
+  "folds": {
+    "4": {
+      "support_sha256": "52d94e7f461b4caa9769b83ec21a61081d4b34c388d57cf2c78e7a28a30a2079",
+      "geometry_sha256": "ea55594874efb2fa617e273b37dd04b4e723217bc64b109638d70d807d4aaf54",
+      "clipped_lda": 0,
+      "clipped_qda": 326,
+      "region_class_counts": [
+        [
+          380,
+          1668
+        ],
+        [
+          1426,
+          622
+        ],
+        [
+          1136,
+          912
+        ],
+        [
+          1278,
+          770
+        ],
+        [
+          1178,
+          870
+        ],
+        [
+          515,
+          1533
+        ]
+      ],
+      "shrinkage": [
+        [
+          0.014920539481538356,
+          0.003967209343448502
+        ],
+        [
+          0.008542616632615387,
+          0.020139285716199717
+        ],
+        [
+          0.010433209200169206,
+          0.010284307318872915
+        ],
+        [
+          0.00715525405645639,
+          0.017887318540646784
+        ],
+        [
+          0.010032431894655516,
+          0.013587071583553026
+        ],
+        [
+          0.010988495829243643,
+          0.0038116722548354413
+        ]
+      ],
+      "native_qda_vs_lda": {
+        "rows": 1033,
+        "correct_before": 807,
+        "correct_after": 812,
+        "fixed": 62,
+        "harmed": 57,
+        "net": 5,
+        "before_log_loss": 0.45598954733258124,
+        "after_log_loss": 0.6578126563643752
+      },
+      "transfer_vs_59326492": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 849,
+        "fixed": 26,
+        "harmed": 24,
+        "net": 2,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.4602394053183122
+      }
+    },
+    "0": {
+      "support_sha256": "f451fc20b0ea530da1e8cbda516becf77ff59dae9a0a736db999f0c2a994b80f",
+      "geometry_sha256": "c5b6208b7c9e31a5c774726685589592f8467b06cd3b1bc59bb26cc835009b83",
+      "clipped_lda": 0,
+      "clipped_qda": 941,
+      "region_class_counts": [
+        [
+          1344,
+          704
+        ],
+        [
+          493,
+          1555
+        ],
+        [
+          1280,
+          768
+        ],
+        [
+          606,
+          1442
+        ],
+        [
+          1111,
+          937
+        ],
+        [
+          1223,
+          825
+        ]
+      ],
+      "shrinkage": [
+        [
+          0.006644667479896663,
+          0.013866639909960492
+        ],
+        [
+          0.017545862268269905,
+          0.004883084179379498
+        ],
+        [
+          0.010605308848304606,
+          0.01436720526886272
+        ],
+        [
+          0.013942784336130179,
+          0.004814702672254612
+        ],
+        [
+          0.011052136736027616,
+          0.011389523868724601
+        ],
+        [
+          0.007698199542593318,
+          0.011426304411992896
+        ]
+      ],
+      "native_qda_vs_lda": {
+        "rows": 1844,
+        "correct_before": 1474,
+        "correct_after": 1463,
+        "fixed": 72,
+        "harmed": 83,
+        "net": -11,
+        "before_log_loss": 0.4232254477238362,
+        "after_log_loss": 0.9716390436575569
+      },
+      "transfer_vs_59326492": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1519,
+        "fixed": 50,
+        "harmed": 82,
+        "net": -32,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.553073930644768
+      }
+    }
+  },
+  "combined": {
+    "native_qda_vs_lda": {
+      "rows": 2877,
+      "correct_before": 2281,
+      "correct_after": 2275,
+      "fixed": 134,
+      "harmed": 140,
+      "net": -6,
+      "before_log_loss": 0.43498954744432067,
+      "after_log_loss": 0.8589582448831891
+    },
+    "transfer_vs_59326492": {
+      "rows": 2877,
+      "correct_before": 2398,
+      "correct_after": 2368,
+      "fixed": 76,
+      "harmed": 106,
+      "net": -30,
+      "before_log_loss": 0.37040238773325673,
+      "after_log_loss": 0.5197412700044381
+    }
+  },
+  "status": "retired"
+}
