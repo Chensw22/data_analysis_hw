@@ -156,6 +156,14 @@ def load_representation():
     np.testing.assert_array_equal(official.PassengerId, ids[n:])
     np.testing.assert_array_equal(official.Transported, test >= .5)
     full = np.full(len(ids), np.nan)
+    for query, base, local in representation_contexts(ids, n, known):
+        full[query] = regional(parent[query], base, local, weight, clip)
+    np.testing.assert_array_equal(full[n:], test)
+    np.testing.assert_array_equal(np.isfinite(full[:n]), known)
+    return ids, y, full, known, later
+
+
+def representation_contexts(ids, n, known):
     with np.load(ART / "dec02_three_action_repair_policy/design.npz") as z:
         np.testing.assert_array_equal(z["ids"], ids)
         fold = z["folds"][0, :n]
@@ -179,10 +187,7 @@ def load_representation():
                 np.testing.assert_array_equal(z["support"], support)
                 local[selected] = z["p"]
         assert np.isfinite(local).all()
-        full[query] = regional(parent[query], base, local, weight, clip)
-    np.testing.assert_array_equal(full[n:], test)
-    np.testing.assert_array_equal(np.isfinite(full[:n]), known)
-    return ids, y, full, known, later
+        yield query, base, local
 
 
 if __name__ == "__main__":
