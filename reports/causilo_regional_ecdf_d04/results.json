@@ -1,0 +1,91 @@
+{
+  "source_ref": "59325896",
+  "fields": [
+    "Age",
+    "CabinNumber",
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck",
+    "TotalPaid"
+  ],
+  "members": 8,
+  "seed": 441,
+  "checkpoint_sha256": "b378d856b0d4cf894426b5d2023db186c44b5e0d1b9261046ccb1f433bc99bf2",
+  "method": "Transform only positive values to midrank percentiles relative to all eligible training passengers in each outer fold. Keep zeros and missing entries; route original queries to the same six original 2048-person supports. Keep the ordinary denominator and all other model contributions fixed. Replace only the native eight-member regional probabilities in the existing half-strength contrast.",
+  "pilot_folds": [
+    4,
+    0
+  ],
+  "folds": {
+    "4": {
+      "native": {
+        "rows": 1033,
+        "correct_before": 842,
+        "correct_after": 840,
+        "fixed": 3,
+        "harmed": 5,
+        "net": -2,
+        "before_log_loss": 0.3590149393013746,
+        "after_log_loss": 0.36539793028112516
+      },
+      "champion": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 845,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.3816168809786785,
+        "after_log_loss": 0.38359228096749276
+      }
+    },
+    "0": {
+      "native": {
+        "rows": 1844,
+        "correct_before": 1539,
+        "correct_after": 1543,
+        "fixed": 16,
+        "harmed": 12,
+        "net": 4,
+        "before_log_loss": 0.3320648243085649,
+        "after_log_loss": 0.3357796426288779
+      },
+      "champion": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1546,
+        "fixed": 2,
+        "harmed": 5,
+        "net": -3,
+        "before_log_loss": 0.34938136694120686,
+        "after_log_loss": 0.35169715546802927
+      }
+    }
+  },
+  "pilot": {
+    "native": {
+      "rows": 2877,
+      "correct_before": 2381,
+      "correct_after": 2383,
+      "fixed": 19,
+      "harmed": 17,
+      "net": 2,
+      "before_log_loss": 0.3417413862785241,
+      "after_log_loss": 0.346414224187714
+    },
+    "champion": {
+      "rows": 2877,
+      "correct_before": 2396,
+      "correct_after": 2391,
+      "fixed": 2,
+      "harmed": 7,
+      "net": -5,
+      "before_log_loss": 0.36095567559630176,
+      "after_log_loss": 0.3631492460627272
+    }
+  },
+  "status": "retired",
+  "peak_worker_rss_mib": 8296.359375
+}
