@@ -1,0 +1,235 @@
+{
+  "reference": "59325896",
+  "previous_reference": "59260190",
+  "seeds": [
+    441,
+    17771
+  ],
+  "members_per_seed": 8,
+  "model_sha256": "b378d856b0d4cf894426b5d2023db186c44b5e0d1b9261046ccb1f433bc99bf2",
+  "weight": 0.5,
+  "clip": 1e-07,
+  "support": 2048,
+  "folds": {
+    "4": {
+      "candidate_vs_59325896": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 846,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.3816168809786785,
+        "after_log_loss": 0.3818291205242585
+      },
+      "candidate_vs_59260190": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 846,
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "before_log_loss": 0.381805710035655,
+        "after_log_loss": 0.3818291205242585
+      },
+      "second_seed_only_vs_champion": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 845,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.3816168809786785,
+        "after_log_loss": 0.38206926071900893
+      },
+      "native_mean_vs_441": {
+        "rows": 1033,
+        "correct_before": 842,
+        "correct_after": 841,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3590149393013746,
+        "after_log_loss": 0.35944415222321574
+      },
+      "native_mean_vs_four": {
+        "rows": 1033,
+        "correct_before": 841,
+        "correct_after": 841,
+        "fixed": 5,
+        "harmed": 5,
+        "net": 0,
+        "before_log_loss": 0.3588375099189393,
+        "after_log_loss": 0.35944415222321574
+      },
+      "native_second_vs_441": {
+        "rows": 1033,
+        "correct_before": 842,
+        "correct_after": 840,
+        "fixed": 1,
+        "harmed": 3,
+        "net": -2,
+        "before_log_loss": 0.3590149393013746,
+        "after_log_loss": 0.35999443971731143
+      },
+      "transfer_vs_59326492": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3887620288152273
+      }
+    },
+    "0": {
+      "candidate_vs_59325896": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1547,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.34938136694120686,
+        "after_log_loss": 0.34954694903444516
+      },
+      "candidate_vs_59260190": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1547,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.3489553685595969,
+        "after_log_loss": 0.34954694903444516
+      },
+      "second_seed_only_vs_champion": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1547,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.34938136694120686,
+        "after_log_loss": 0.3497653265646764
+      },
+      "native_mean_vs_441": {
+        "rows": 1844,
+        "correct_before": 1539,
+        "correct_after": 1540,
+        "fixed": 3,
+        "harmed": 2,
+        "net": 1,
+        "before_log_loss": 0.3320648243085649,
+        "after_log_loss": 0.3324231501526733
+      },
+      "native_mean_vs_four": {
+        "rows": 1844,
+        "correct_before": 1536,
+        "correct_after": 1540,
+        "fixed": 9,
+        "harmed": 5,
+        "net": 4,
+        "before_log_loss": 0.33132452887966257,
+        "after_log_loss": 0.3324231501526733
+      },
+      "native_second_vs_441": {
+        "rows": 1844,
+        "correct_before": 1539,
+        "correct_after": 1539,
+        "fixed": 6,
+        "harmed": 6,
+        "net": 0,
+        "before_log_loss": 0.3320648243085649,
+        "after_log_loss": 0.332971463597432
+      },
+      "transfer_vs_59326492": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1551,
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.36039866485114785
+      }
+    }
+  },
+  "peak_rss_mib": 8289,
+  "formula": "Average the two seed probabilities before replacing the regional term. All other components match the scored model.",
+  "gate": "Evaluate folds 4 and 0 first. Stop when net vs champion is negative with no positive fold, or nonpositive with non-improving native mean log loss. After five folds require net gains against both scored forecasts, and a nonnegative later fold or at least three positive folds.",
+  "pooled": {
+    "candidate_vs_59325896": {
+      "rows": 2877,
+      "correct_before": 2396,
+      "correct_after": 2393,
+      "fixed": 0,
+      "harmed": 3,
+      "net": -3,
+      "before_log_loss": 0.36095567559630176,
+      "after_log_loss": 0.3611380102610621
+    },
+    "candidate_vs_59260190": {
+      "rows": 2877,
+      "correct_before": 2394,
+      "correct_after": 2393,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.3607504338167286,
+      "after_log_loss": 0.3611380102610621
+    },
+    "second_seed_only_vs_champion": {
+      "rows": 2877,
+      "correct_before": 2396,
+      "correct_after": 2392,
+      "fixed": 0,
+      "harmed": 4,
+      "net": -4,
+      "before_log_loss": 0.36095567559630176,
+      "after_log_loss": 0.3613642017754604
+    },
+    "native_mean_vs_441": {
+      "rows": 2877,
+      "correct_before": 2381,
+      "correct_after": 2381,
+      "fixed": 4,
+      "harmed": 4,
+      "net": 0,
+      "before_log_loss": 0.3417413862785241,
+      "after_log_loss": 0.3421251644518983
+    },
+    "native_mean_vs_four": {
+      "rows": 2877,
+      "correct_before": 2377,
+      "correct_after": 2381,
+      "fixed": 14,
+      "harmed": 10,
+      "net": 4,
+      "before_log_loss": 0.3412031904763163,
+      "after_log_loss": 0.3421251644518983
+    },
+    "native_second_vs_441": {
+      "rows": 2877,
+      "correct_before": 2381,
+      "correct_after": 2379,
+      "fixed": 7,
+      "harmed": 9,
+      "net": -2,
+      "before_log_loss": 0.3417413862785241,
+      "after_log_loss": 0.3426741866880943
+    },
+    "transfer_vs_59326492": {
+      "rows": 2877,
+      "correct_before": 2398,
+      "correct_after": 2398,
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "before_log_loss": 0.37040238773325673,
+      "after_log_loss": 0.37058266032382564
+    }
+  },
+  "status": "retired_after_pilot"
+}
