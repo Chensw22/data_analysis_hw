@@ -1,0 +1,92 @@
+{
+  "reference": 59326492,
+  "method": "Fit each release with four members on every eligible training booking. The regional specialist uses eight members on the same 2048 passengers in both releases. Compare the local-minus-full-population log-odds difference between releases. Apply a quarter of this difference to the champion. A diagnostic replaces the full-context 1.5 probability by an equal 1.0/1.5 arithmetic mean.",
+  "gate": "At two folds and at five, require positive accuracy gain with the real local-minus-population contrast and a better log loss than the champion. Evaluate the global blend as a separate diagnostic.",
+  "folds": {
+    "4": {
+      "contrast": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 845,
+        "fixed": 1,
+        "harmed": 3,
+        "net": -2,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.39054592052235887
+      },
+      "global_blend": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 844,
+        "fixed": 0,
+        "harmed": 3,
+        "net": -3,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.39024001523540547
+      }
+    },
+    "0": {
+      "contrast": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1548,
+        "fixed": 2,
+        "harmed": 5,
+        "net": -3,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3634727753871281
+      },
+      "global_blend": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1542,
+        "fixed": 2,
+        "harmed": 11,
+        "net": -9,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.36414453581217243
+      }
+    }
+  },
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2393,
+    "fixed": 3,
+    "harmed": 8,
+    "net": -5,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.37319351189206146
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 845,
+    "fixed": 1,
+    "harmed": 3,
+    "net": -2,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.39054592052235887
+  },
+  "global_blend": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2386,
+    "fixed": 2,
+    "harmed": 14,
+    "net": -12,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.37351423697456365
+  },
+  "v1_vs_v15_global": {
+    "rows": 2877,
+    "correct_before": 2380,
+    "correct_after": 2333,
+    "fixed": 63,
+    "harmed": 110,
+    "net": -47,
+    "before_log_loss": 0.3488225319293211,
+    "after_log_loss": 0.3817710217397733
+  },
+  "status": "retired"
+}

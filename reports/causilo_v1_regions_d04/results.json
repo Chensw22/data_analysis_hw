@@ -1,0 +1,92 @@
+{
+  "reference": 59326492,
+  "method": "Use the earlier Causilo 1.0 classifier with the same eight members, seed and each 2048-row regional support of 1.5. Average both regional probabilities, leaving the independent ordinary and TabICL components at their scored values. Transfer half the new-minus-old regional log odds. The pure 1.0 output is diagnostic.",
+  "gate": "Stop after folds 4 and 0 if neither combined native accuracy nor combined transferred accuracy improves. Require positive transferred gain with either nonnegative late gain or at least three improving folds at five before export.",
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 845,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.39023818337313615
+      },
+      "native": {
+        "rows": 1033,
+        "correct_before": 842,
+        "correct_after": 838,
+        "fixed": 10,
+        "harmed": 14,
+        "net": -4,
+        "before_log_loss": 0.3590149393013746,
+        "after_log_loss": 0.37436588665530346
+      }
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1544,
+        "fixed": 2,
+        "harmed": 9,
+        "net": -7,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.364795413189514
+      },
+      "native": {
+        "rows": 1844,
+        "correct_before": 1539,
+        "correct_after": 1533,
+        "fixed": 21,
+        "harmed": 27,
+        "net": -6,
+        "before_log_loss": 0.3320648243085649,
+        "after_log_loss": 0.3444430102064061
+      }
+    }
+  },
+  "native": {
+    "rows": 2877,
+    "correct_before": 2381,
+    "correct_after": 2371,
+    "fixed": 31,
+    "harmed": 41,
+    "net": -10,
+    "before_log_loss": 0.3417413862785241,
+    "after_log_loss": 0.35518695576487364
+  },
+  "v1_only": {
+    "rows": 2877,
+    "correct_before": 2381,
+    "correct_after": 2319,
+    "fixed": 55,
+    "harmed": 117,
+    "net": -62,
+    "before_log_loss": 0.3417413862785241,
+    "after_log_loss": 0.38162893294539013
+  },
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2389,
+    "fixed": 2,
+    "harmed": 11,
+    "net": -9,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.3739307561160629
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 845,
+    "fixed": 0,
+    "harmed": 2,
+    "net": -2,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.39023818337313615
+  },
+  "status": "retired"
+}
