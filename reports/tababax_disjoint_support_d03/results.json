@@ -1,0 +1,391 @@
+{
+  "ingredients": {
+    "seed": 441,
+    "members": 8,
+    "target_support": 2048,
+    "weight": 0.5,
+    "clip": 0.001
+  },
+  "decision": "Stop if both initial folds lose to the frozen single support. Export only if all-five net correct is positive against both the frozen single support and 59298023.",
+  "status": "stopped_at_five_fold_gate",
+  "folds": {
+    "fold4": {
+      "partition": {
+        "pool": 7659,
+        "block_sizes": [
+          2048,
+          1870,
+          1870,
+          1871
+        ],
+        "queries": 1033,
+        "query_group_overlap": 0,
+        "anchor_bookings_with_leftovers": 718
+      },
+      "metrics": {
+        "vs_59298023": {
+          "rows": 1033,
+          "correct_before": 847,
+          "correct_after": 848,
+          "repaired": 1,
+          "harmed": 0,
+          "net": 1,
+          "log_loss_before": 0.3887775529653494,
+          "log_loss_after": 0.3877920596947865
+        },
+        "vs_frozen_single_support": {
+          "rows": 1033,
+          "correct_before": 848,
+          "correct_after": 848,
+          "repaired": 0,
+          "harmed": 0,
+          "net": 0,
+          "log_loss_before": 0.3886204433822424,
+          "log_loss_after": 0.3877920596947865
+        },
+        "covered_native_architectures": {
+          "rows": 1033,
+          "correct_before": 811,
+          "correct_after": 812,
+          "repaired": 9,
+          "harmed": 8,
+          "net": 1,
+          "log_loss_before": 0.4309186559680986,
+          "log_loss_after": 0.4254347271485758
+        },
+        "tabicl_coverage": {
+          "rows": 1033,
+          "correct_before": 805,
+          "correct_after": 811,
+          "repaired": 32,
+          "harmed": 26,
+          "net": 6,
+          "log_loss_before": 0.44305682138845043,
+          "log_loss_after": 0.4309186559680986
+        },
+        "tababax_coverage": {
+          "rows": 1033,
+          "correct_before": 807,
+          "correct_after": 812,
+          "repaired": 35,
+          "harmed": 30,
+          "net": 5,
+          "log_loss_before": 0.43921976301756877,
+          "log_loss_after": 0.4254347271485758
+        }
+      }
+    },
+    "fold0": {
+      "partition": {
+        "pool": 5769,
+        "block_sizes": [
+          2048,
+          1862,
+          1859
+        ],
+        "queries": 1844,
+        "query_group_overlap": 0,
+        "anchor_bookings_with_leftovers": 622
+      },
+      "metrics": {
+        "vs_59298023": {
+          "rows": 1844,
+          "correct_before": 1553,
+          "correct_after": 1548,
+          "repaired": 3,
+          "harmed": 8,
+          "net": -5,
+          "log_loss_before": 0.3597623932621106,
+          "log_loss_after": 0.3604921608411447
+        },
+        "vs_frozen_single_support": {
+          "rows": 1844,
+          "correct_before": 1550,
+          "correct_after": 1548,
+          "repaired": 4,
+          "harmed": 6,
+          "net": -2,
+          "log_loss_before": 0.35934628802115953,
+          "log_loss_after": 0.3604921608411447
+        },
+        "covered_native_architectures": {
+          "rows": 1844,
+          "correct_before": 1495,
+          "correct_after": 1498,
+          "repaired": 18,
+          "harmed": 15,
+          "net": 3,
+          "log_loss_before": 0.38503535876549533,
+          "log_loss_after": 0.38164115708231566
+        },
+        "tabicl_coverage": {
+          "rows": 1844,
+          "correct_before": 1500,
+          "correct_after": 1495,
+          "repaired": 30,
+          "harmed": 35,
+          "net": -5,
+          "log_loss_before": 0.39667320866350686,
+          "log_loss_after": 0.38503535876549533
+        },
+        "tababax_coverage": {
+          "rows": 1844,
+          "correct_before": 1494,
+          "correct_after": 1498,
+          "repaired": 29,
+          "harmed": 25,
+          "net": 4,
+          "log_loss_before": 0.39428374794589066,
+          "log_loss_after": 0.38164115708231566
+        }
+      }
+    },
+    "fold1": {
+      "partition": {
+        "pool": 5747,
+        "block_sizes": [
+          2048,
+          1850,
+          1849
+        ],
+        "queries": 1877,
+        "query_group_overlap": 0,
+        "anchor_bookings_with_leftovers": 604
+      },
+      "metrics": {
+        "vs_59298023": {
+          "rows": 1877,
+          "correct_before": 1621,
+          "correct_after": 1624,
+          "repaired": 4,
+          "harmed": 1,
+          "net": 3,
+          "log_loss_before": 0.3299195094618117,
+          "log_loss_after": 0.33079404101433946
+        },
+        "vs_frozen_single_support": {
+          "rows": 1877,
+          "correct_before": 1624,
+          "correct_after": 1624,
+          "repaired": 2,
+          "harmed": 2,
+          "net": 0,
+          "log_loss_before": 0.33157398225981544,
+          "log_loss_after": 0.33079404101433946
+        },
+        "covered_native_architectures": {
+          "rows": 1877,
+          "correct_before": 1553,
+          "correct_after": 1570,
+          "repaired": 29,
+          "harmed": 12,
+          "net": 17,
+          "log_loss_before": 0.3760141082329913,
+          "log_loss_after": 0.3717418948658825
+        },
+        "tabicl_coverage": {
+          "rows": 1877,
+          "correct_before": 1532,
+          "correct_after": 1553,
+          "repaired": 50,
+          "harmed": 29,
+          "net": 21,
+          "log_loss_before": 0.39343455762629403,
+          "log_loss_after": 0.3760141082329913
+        },
+        "tababax_coverage": {
+          "rows": 1877,
+          "correct_before": 1538,
+          "correct_after": 1570,
+          "repaired": 59,
+          "harmed": 27,
+          "net": 32,
+          "log_loss_before": 0.38868594134431295,
+          "log_loss_after": 0.3717418948658825
+        }
+      }
+    },
+    "fold2": {
+      "partition": {
+        "pool": 5710,
+        "block_sizes": [
+          2048,
+          1831,
+          1831
+        ],
+        "queries": 1909,
+        "query_group_overlap": 0,
+        "anchor_bookings_with_leftovers": 601
+      },
+      "metrics": {
+        "vs_59298023": {
+          "rows": 1909,
+          "correct_before": 1610,
+          "correct_after": 1610,
+          "repaired": 4,
+          "harmed": 4,
+          "net": 0,
+          "log_loss_before": 0.35356316609210314,
+          "log_loss_after": 0.35372218782278786
+        },
+        "vs_frozen_single_support": {
+          "rows": 1909,
+          "correct_before": 1613,
+          "correct_after": 1610,
+          "repaired": 1,
+          "harmed": 4,
+          "net": -3,
+          "log_loss_before": 0.3540693848849221,
+          "log_loss_after": 0.35372218782278786
+        },
+        "covered_native_architectures": {
+          "rows": 1909,
+          "correct_before": 1568,
+          "correct_after": 1567,
+          "repaired": 24,
+          "harmed": 25,
+          "net": -1,
+          "log_loss_before": 0.3769169174863703,
+          "log_loss_after": 0.3725628710754765
+        },
+        "tabicl_coverage": {
+          "rows": 1909,
+          "correct_before": 1560,
+          "correct_after": 1568,
+          "repaired": 36,
+          "harmed": 28,
+          "net": 8,
+          "log_loss_before": 0.3822396893522469,
+          "log_loss_after": 0.3769169174863703
+        },
+        "tababax_coverage": {
+          "rows": 1909,
+          "correct_before": 1563,
+          "correct_after": 1567,
+          "repaired": 39,
+          "harmed": 35,
+          "net": 4,
+          "log_loss_before": 0.3801069433132936,
+          "log_loss_after": 0.3725628710754765
+        }
+      }
+    },
+    "fold3": {
+      "partition": {
+        "pool": 5751,
+        "block_sizes": [
+          2048,
+          1852,
+          1851
+        ],
+        "queries": 1869,
+        "query_group_overlap": 0,
+        "anchor_bookings_with_leftovers": 641
+      },
+      "metrics": {
+        "vs_59298023": {
+          "rows": 1869,
+          "correct_before": 1567,
+          "correct_after": 1567,
+          "repaired": 1,
+          "harmed": 1,
+          "net": 0,
+          "log_loss_before": 0.3503890591059925,
+          "log_loss_after": 0.3521062631877532
+        },
+        "vs_frozen_single_support": {
+          "rows": 1869,
+          "correct_before": 1568,
+          "correct_after": 1567,
+          "repaired": 3,
+          "harmed": 4,
+          "net": -1,
+          "log_loss_before": 0.35318885812682727,
+          "log_loss_after": 0.3521062631877532
+        },
+        "covered_native_architectures": {
+          "rows": 1869,
+          "correct_before": 1513,
+          "correct_after": 1510,
+          "repaired": 27,
+          "harmed": 30,
+          "net": -3,
+          "log_loss_before": 0.3852907507460288,
+          "log_loss_after": 0.383191149736982
+        },
+        "tabicl_coverage": {
+          "rows": 1869,
+          "correct_before": 1507,
+          "correct_after": 1513,
+          "repaired": 42,
+          "harmed": 36,
+          "net": 6,
+          "log_loss_before": 0.3995305828330368,
+          "log_loss_after": 0.3852907507460288
+        },
+        "tababax_coverage": {
+          "rows": 1869,
+          "correct_before": 1503,
+          "correct_after": 1510,
+          "repaired": 47,
+          "harmed": 40,
+          "net": 7,
+          "log_loss_before": 0.3985080641236756,
+          "log_loss_after": 0.383191149736982
+        }
+      }
+    }
+  },
+  "evaluated": {
+    "vs_59298023": {
+      "rows": 8532,
+      "correct_before": 7198,
+      "correct_after": 7197,
+      "repaired": 13,
+      "harmed": 14,
+      "net": -1,
+      "log_loss_before": 0.35326971638388227,
+      "log_loss_after": 0.3539122620360189
+    },
+    "vs_frozen_single_support": {
+      "rows": 8532,
+      "correct_before": 7203,
+      "correct_after": 7197,
+      "repaired": 10,
+      "harmed": 16,
+      "net": -6,
+      "log_loss_before": 0.3542513208404717,
+      "log_loss_after": 0.3539122620360189
+    },
+    "covered_native_architectures": {
+      "rows": 8532,
+      "correct_before": 6940,
+      "correct_after": 6957,
+      "repaired": 107,
+      "harmed": 90,
+      "net": 17,
+      "log_loss_before": 0.38684545979345436,
+      "log_loss_after": 0.38307391973851784
+    },
+    "tabicl_coverage": {
+      "rows": 8532,
+      "correct_before": 6904,
+      "correct_after": 6940,
+      "repaired": 190,
+      "harmed": 154,
+      "net": 36,
+      "log_loss_before": 0.39897304081372653,
+      "log_loss_after": 0.38684545979345436
+    },
+    "tababax_coverage": {
+      "rows": 8532,
+      "correct_before": 6905,
+      "correct_after": 6957,
+      "repaired": 209,
+      "harmed": 157,
+      "net": 52,
+      "log_loss_before": 0.3962461890465159,
+      "log_loss_after": 0.38307391973851784
+    }
+  }
+}

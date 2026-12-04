@@ -110,6 +110,37 @@ def load_four_member():
     return ids, y, np.r_[local, out], known, later
 
 
+def load_eight_region():
+    from experiments.tabicl_cluster_context_d02.freeze_rebased_increment import replay as regional
+
+    ids, y, parent, known, later = load_four_member()
+    n = len(y)
+    name = "proposal_rank_first_eight_region_four_ordinary"
+    packet, official = verified_packet(name, "prediction_packet.npz", "59325896", "0.83422")
+    ordinary_region = np.full(len(ids), np.nan)
+    eight_region = np.full(len(ids), np.nan)
+    for tag in ["fold0", "fold1", "fold2", "fold3", "fold4", "full"]:
+        for cluster in range(6):
+            file = f"{tag}_cluster{cluster}.npz"
+            source = ART / "causilo_four_member_context_d02" / file
+            with np.load(source) as old, np.load(ART / "causilo_eight_context_members_d03" / file) as new:
+                query = old["query"]
+                assert new["source_sha256"].item() == sha256(source)
+                np.testing.assert_array_equal(query, new["q"])
+                np.testing.assert_array_equal(ids[query], new["ids"])
+                assert np.isnan(eight_region[query]).all()
+                ordinary_region[query], eight_region[query] = old["p"], new["p"]
+    with np.load(packet) as z:
+        for key, expected in (("ids", ids[n:]), ("parent", parent[n:]),
+                              ("old_region", ordinary_region[n:]), ("new_region", eight_region[n:])):
+            np.testing.assert_array_equal(z[key], expected)
+        scores = regional(parent, ordinary_region, eight_region, z["weight"].item(), z["clip"].item())
+    np.testing.assert_array_equal(np.isfinite(scores[:n]), known)
+    np.testing.assert_array_equal(official.PassengerId, ids[n:])
+    np.testing.assert_array_equal(official.Transported, scores[n:] >= .5)
+    return ids, y, scores, known, later
+
+
 def load_representation():
     from experiments.tabicl_cluster_context_d02.freeze_rebased_increment import replay as regional
 
@@ -163,6 +194,8 @@ if __name__ == "__main__":
                           help="Replay the scored four-member replacement 59260190")
     versions.add_argument("--representation", action="store_const", const=load_representation, dest="loader",
                           help="Replay the scored four-view TabICL representation model 59298023")
+    versions.add_argument("--eight-region", action="store_const", const=load_eight_region, dest="loader",
+                          help="Replay public-best eight-member regional Causilo 59325896")
     parser.set_defaults(loader=load)
     loader = parser.parse_args().loader
     ids, y, probability, known, later = loader()
