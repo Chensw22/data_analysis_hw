@@ -1,0 +1,79 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3865058234996633,
+      "after_log_loss": 0.3852545640290835
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 2,
+      "harmed": 2,
+      "net": 0,
+      "before_log_loss": 0.359207599137336,
+      "after_log_loss": 0.3589533212379704
+    }
+  },
+  "source": "e541edc8e1be94740e1162752f3fb28bdcecd5dc9131ddab6f296906d639cf11",
+  "method": "Change only training features in otherwise identical supervised fits: peer-only, globally reconstructed cabins, or matched displacement of the reconstructions. The queries always retain the peer-only values and an original-cabin-missing flag. Average the log odds of ordinary CatBoost and the four-view TabICL context before transferring half the difference.",
+  "gate": "Require net gains versus incumbent and displaced transfer, a positive native gain, and either a nonnegative late fold or three positive folds. Stop after the two pilot folds if the physical transfer is nonpositive versus both the incumbent and displacement and the native accuracy has not improved.",
+  "all": {
+    "rows": 2877,
+    "correct_before": 2401,
+    "correct_after": 2401,
+    "fixed": 2,
+    "harmed": 2,
+    "net": 0,
+    "before_log_loss": 0.36900915136753554,
+    "after_log_loss": 0.3683969026780885
+  },
+  "query_without_reconstructed_fields": {
+    "rows": 2809,
+    "correct_before": 2344,
+    "correct_after": 2344,
+    "fixed": 2,
+    "harmed": 2,
+    "net": 0,
+    "before_log_loss": 0.36839413269246274,
+    "after_log_loss": 0.3677352245685515
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.3852545640290835
+  },
+  "control": {
+    "rows": 2877,
+    "correct_before": 2402,
+    "correct_after": 2401,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3686629955762606,
+    "after_log_loss": 0.3683969026780885
+  },
+  "native": {
+    "rows": 2877,
+    "correct_before": 2324,
+    "correct_after": 2314,
+    "fixed": 9,
+    "harmed": 19,
+    "net": -10,
+    "before_log_loss": 0.3946882895423506,
+    "after_log_loss": 0.3930939027684538
+  },
+  "status": "retired"
+}

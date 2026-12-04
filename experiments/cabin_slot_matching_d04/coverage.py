@@ -14,6 +14,33 @@ from experiments.error_coverage_d04.new_families_afternoon import coverage
 from scored_context_incumbent import load_label_sensitive
 
 
+def support_coverage(held, joined, unanimous, wrong, decision):
+    forecasts = np.full((len(held), 3, 3), np.nan)
+    study = json.loads((REPORT / "support_forecasts.json").read_text())
+    assert study["status"] in ("eligible", "retired")
+    for k in study["folds"]:
+        for arm, name in enumerate(("peer", "reconstructed", "displaced")):
+            with np.load(OUT / f"fold{k}_supports_{name}.npz") as z:
+                rows = np.array([joined[pid] for pid in z["ids"]])
+                p = np.column_stack([z["native"], z["boosted"]])
+                assert np.isnan(forecasts[rows, arm]).all()
+                forecasts[rows, arm, :2] = p
+                forecasts[rows, arm, 2] = expit(logit(p.clip(1e-7, 1 - 1e-7)).mean(axis=1))
+    eligible = unanimous & np.isfinite(forecasts[:, 0, 0])
+    result = dict(previously_unreached_in_scope=int((eligible & wrong).sum()), folds=list(study["folds"]))
+    for j, model in enumerate(("tabicl", "catboost", "pooled")):
+        base, revised, displaced = (forecasts[:, a, j] >= 0.5 for a in range(3))
+        new_vote = eligible & (revised != decision)
+        physical = new_vote & (base == decision) & (displaced == decision)
+        result[model] = dict(
+            any_repairs=int((new_vote & wrong).sum()),
+            any_harms=int((new_vote & ~wrong).sum()),
+            unique_to_true_support_repairs=int((physical & wrong).sum()),
+            unique_to_true_support_harms=int((physical & ~wrong).sum()),
+        )
+    return result
+
+
 def main():
     inventory, observed, decision, unanimous = coverage()
     previous = json.loads((ROOT / "reports/error_coverage_d04/afternoon_native_families.json").read_text())
@@ -49,6 +76,7 @@ def main():
     report = dict(
         prior_unreached=404,
         counts=counts,
+        support_only=support_coverage(observed, joined, unanimous, wrong, decision),
         scope="Use the frozen passenger order and consensus of the earlier coverage audit. Among its remaining unanimous rows, count native predictions disagreeing after imputation. The exclusive counts also require the corresponding booking-peer-only forecast to have agreed with the historical decision. Only passengers for whom the reconstruction experiment has actual predictions are eligible.",
     )
     (REPORT / "error_coverage.json").write_text(json.dumps(report, indent=2) + "\n")
