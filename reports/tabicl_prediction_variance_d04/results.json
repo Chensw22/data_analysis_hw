@@ -1,0 +1,124 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 845,
+        "fixed": 0,
+        "harmed": 2,
+        "net": -2,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.39346090729334143
+      },
+      "designed_random_probability_variance": [
+        [
+          0.0012534063589013638,
+          0.001672235108221547
+        ],
+        [
+          0.0018447888885784252,
+          0.002377288940200888
+        ],
+        [
+          0.0026725459312577533,
+          0.003449392353261607
+        ],
+        [
+          0.001936224996460367,
+          0.0026112133941984146
+        ],
+        [
+          0.0019155713684286006,
+          0.0024804275083215896
+        ],
+        [
+          0.0017116905297205787,
+          0.002334927929989013
+        ]
+      ]
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1550,
+        "fixed": 2,
+        "harmed": 3,
+        "net": -1,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.362457053442894
+      },
+      "designed_random_probability_variance": [
+        [
+          0.0015799477301914483,
+          0.002090761481956654
+        ],
+        [
+          0.0011249700119432403,
+          0.001472566831481803
+        ],
+        [
+          0.0021802442802419195,
+          0.0028315847799988687
+        ],
+        [
+          0.001897465247879383,
+          0.0025449829255620154
+        ],
+        [
+          0.0023878362176764987,
+          0.003115806944650076
+        ],
+        [
+          0.0020605916993910083,
+          0.002782666453743256
+        ]
+      ]
+    }
+  },
+  "method": "In each of the six original PC regions, take the nearest 3072 training passengers. Estimate a ridge-logistic probability surface. Remove observations in sixteen batches by the smallest Sherman-Morrison increase in average delta-method probability variance over the region's training passengers. Keep identical class counts in each of four distance annuli in a random control of the same size. Fit four native TabICL members on each set of 2048 passengers. Transfer one quarter of the designed versus original regional log-odds difference.",
+  "gate": "Stop the two-fold pilot if neither native improvement over random nor transferred improvement over the scored parent is positive. Require both five-fold gains plus a nonnegative late fold or three positive folds to export.",
+  "pooled": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2395,
+    "fixed": 2,
+    "harmed": 5,
+    "net": -3,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.3735891288782475
+  },
+  "native_over_random": {
+    "rows": 2877,
+    "correct_before": 2312,
+    "correct_after": 2310,
+    "fixed": 58,
+    "harmed": 60,
+    "net": -2,
+    "before_log_loss": 0.39985317753530697,
+    "after_log_loss": 0.42029944435387406
+  },
+  "native_over_original": {
+    "rows": 2877,
+    "correct_before": 2317,
+    "correct_after": 2310,
+    "fixed": 53,
+    "harmed": 60,
+    "net": -7,
+    "before_log_loss": 0.3942480569585774,
+    "after_log_loss": 0.42029944435387406
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 845,
+    "fixed": 0,
+    "harmed": 2,
+    "net": -2,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.39346090729334143
+  },
+  "status": "retired"
+}
