@@ -146,11 +146,41 @@ def run():
     freeze(ids[q], champion[q], prev, updated, pred, report)
 
 
+def transfer_to_crossed():
+    from scored_context_incumbent import load_crossed_region, representation_contexts
+    info = json.loads((REPORT/"results.json").read_text())
+    if info["status"] != "eligible":
+        return
+    ids, y, parent, known, late = load_eight_region()
+    _, _, crossed, _, _ = load_crossed_region()
+    n = len(y)
+    coupled = np.full(len(ids), np.nan)
+    for k, (q, ordinary, learned) in enumerate(representation_contexts(ids,n,known)):
+        tag = "full" if k == 5 else f"fold{k}"
+        assert all((CACHE/f"{tag}_{c}.npz").exists() for c in range(6))
+        rows, _, _, adjusted = forecast(tag, ids, y, parent)
+        np.testing.assert_array_equal(rows, q)
+        np.testing.assert_array_equal(replay(parent[q],ordinary,learned,.5,1e-7),crossed[q])
+        coupled[q] = replay(adjusted,ordinary,learned,.5,1e-7)
+    report = dict(reference=59326492, original_report=sha256(REPORT/"results.json"),
+                  method="Apply the scored four-view TabICL representation correction to the fitted "
+                         "class-matched background forecast, leaving its component strengths fixed.")
+    for name,m in (("all",known),("later",late)):
+        report[name]=comparison(y[m],crossed[:n][m],coupled[:n][m])
+    report["changed_vs_59326492"]=int(((coupled[n:]>=.5)!=(crossed[n:]>=.5)).sum())
+    report["eligible"]=report["all"]["net"]>0 and report["changed_vs_59326492"]>0
+    (REPORT/"crossed.json").write_text(json.dumps(report,indent=2)+"\n")
+    if report["eligible"]:
+        freeze(ids[q],adjusted,ordinary,learned,coupled[q],report,version="rank_first_crossed_regional_background")
+
+
 if __name__ == "__main__":
     CACHE.mkdir(exist_ok=True)
     REPORT.mkdir(exist_ok=True)
     with threadpool_limits(2):
-        if len(sys.argv) == 3:
+        if sys.argv[1:] == ["--crossed"]:
+            transfer_to_crossed()
+        elif len(sys.argv) == 3:
             fit(sys.argv[1], int(sys.argv[2]))
         else:
             run()
