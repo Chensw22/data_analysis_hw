@@ -1,4 +1,5 @@
 """Use a class-matched background sample inside each scored regional context."""
+import fcntl
 import json
 from pathlib import Path
 import subprocess
@@ -76,7 +77,9 @@ def forecast(tag, ids, y, champion):
         support, q, native = context(tag, c, y)
         path = CACHE / f"{tag}_{c}.npz"
         if not path.exists():
-            subprocess.run([str(ROOT/".venv-mitra/bin/python"), "-Bu", __file__, tag, str(c)], check=True)
+            with (ART/"causilo_regional_fit.lock").open("a") as slot:
+                fcntl.flock(slot, fcntl.LOCK_EX)
+                subprocess.run([str(ROOT/".venv-mitra/bin/python"), "-Bu", __file__, tag, str(c)], check=True)
         with np.load(path) as z:
             np.testing.assert_array_equal(z["support"], ids[support])
             np.testing.assert_array_equal(z["labels"], y[support])

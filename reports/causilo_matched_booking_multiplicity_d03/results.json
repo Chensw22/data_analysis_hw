@@ -1,0 +1,158 @@
+{
+  "reference": 59260190,
+  "folds": {
+    "4": {
+      "native": {
+        "rows": 1033,
+        "correct_before": 833,
+        "correct_after": 845,
+        "fixed": 24,
+        "harmed": 12,
+        "net": 12,
+        "before_log_loss": 0.37187835757452603,
+        "after_log_loss": 0.3603616565074281
+      },
+      "transfer": {
+        "rows": 1033,
+        "correct_before": 845,
+        "correct_after": 849,
+        "fixed": 5,
+        "harmed": 1,
+        "net": 4,
+        "before_log_loss": 0.381805710035655,
+        "after_log_loss": 0.3812154596511839
+      }
+    },
+    "0": {
+      "native": {
+        "rows": 1844,
+        "correct_before": 1545,
+        "correct_after": 1536,
+        "fixed": 25,
+        "harmed": 34,
+        "net": -9,
+        "before_log_loss": 0.341835054956233,
+        "after_log_loss": 0.34288482543685844
+      },
+      "transfer": {
+        "rows": 1844,
+        "correct_before": 1549,
+        "correct_after": 1545,
+        "fixed": 1,
+        "harmed": 5,
+        "net": -4,
+        "before_log_loss": 0.3489553685595969,
+        "after_log_loss": 0.3507215996173459
+      }
+    },
+    "1": {
+      "native": {
+        "rows": 1877,
+        "correct_before": 1603,
+        "correct_after": 1604,
+        "fixed": 29,
+        "harmed": 28,
+        "net": 1,
+        "before_log_loss": 0.32708162078741165,
+        "after_log_loss": 0.32741481907383047
+      },
+      "transfer": {
+        "rows": 1877,
+        "correct_before": 1620,
+        "correct_after": 1615,
+        "fixed": 1,
+        "harmed": 6,
+        "net": -5,
+        "before_log_loss": 0.32891431958454087,
+        "after_log_loss": 0.3300880468919
+      }
+    },
+    "2": {
+      "native": {
+        "rows": 1909,
+        "correct_before": 1581,
+        "correct_after": 1605,
+        "fixed": 50,
+        "harmed": 26,
+        "net": 24,
+        "before_log_loss": 0.34570328825942875,
+        "after_log_loss": 0.33791376051295746
+      },
+      "transfer": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1612,
+        "fixed": 5,
+        "harmed": 2,
+        "net": 3,
+        "before_log_loss": 0.3470239558491018,
+        "after_log_loss": 0.3459905627626866
+      }
+    },
+    "3": {
+      "native": {
+        "rows": 1869,
+        "correct_before": 1552,
+        "correct_after": 1546,
+        "fixed": 30,
+        "harmed": 36,
+        "net": -6,
+        "before_log_loss": 0.3416448775449087,
+        "after_log_loss": 0.3353006895728752
+      },
+      "transfer": {
+        "rows": 1869,
+        "correct_before": 1567,
+        "correct_after": 1567,
+        "fixed": 2,
+        "harmed": 2,
+        "net": 0,
+        "before_log_loss": 0.3450747190554532,
+        "after_log_loss": 0.3437229836186222
+      }
+    }
+  },
+  "method": "Double the frequency of single-person bookings when scoring a solo passenger and of accompanied passengers when scoring a member of a party. Both contrasts use the class-preserving shuffled frequencies fitted on identical support rows; all eligible bookings are retained. Apply half of the conditional-versus-shuffled log-odds difference to the scored parent.",
+  "pilot": "Evaluate later and early fold zero first. Complete five folds unless both solo and accompanied contrasts harm accuracy in the pilot. Full fit requires a gain over the champion on five folds.",
+  "overall": {
+    "rows": 8532,
+    "correct_before": 7190,
+    "correct_after": 7188,
+    "fixed": 14,
+    "harmed": 16,
+    "net": -2,
+    "before_log_loss": 0.3472415093274131,
+    "after_log_loss": 0.3472826657556644
+  },
+  "solo": {
+    "rows": 4735,
+    "correct_before": 3913,
+    "correct_after": 3912,
+    "fixed": 9,
+    "harmed": 10,
+    "net": -1,
+    "before_log_loss": 0.3797825128052408,
+    "after_log_loss": 0.38008859553435087
+  },
+  "accompanied": {
+    "rows": 3797,
+    "correct_before": 3277,
+    "correct_after": 3276,
+    "fixed": 5,
+    "harmed": 6,
+    "net": -1,
+    "before_log_loss": 0.3066616695940674,
+    "after_log_loss": 0.30637245308722083
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 845,
+    "correct_after": 849,
+    "fixed": 5,
+    "harmed": 1,
+    "net": 4,
+    "before_log_loss": 0.381805710035655,
+    "after_log_loss": 0.3812154596511839
+  },
+  "status": "retired"
+}

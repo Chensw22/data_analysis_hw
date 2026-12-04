@@ -163,6 +163,29 @@ def load_representation():
     return ids, y, full, known, later
 
 
+def load_crossed_region():
+    from experiments.tabicl_cluster_context_d02.freeze_rebased_increment import replay as regional
+
+    ids, y, parent, known, later = load_eight_region()
+    n = len(y)
+    name = "proposal_rank_first_eight_region_plus_tabicl_representation"
+    packet, official = verified_packet(name, "prediction_packet.npz", "59326492", "0.83493")
+    scores = np.full(len(ids), np.nan)
+    with np.load(packet) as z:
+        np.testing.assert_array_equal(z["ids"], ids[n:])
+        np.testing.assert_array_equal(z["parent"], parent[n:])
+        weight, clip = z["weight"].item(), z["clip"].item()
+        for q, ordinary, expert in representation_contexts(ids, n, known):
+            scores[q] = regional(parent[q], ordinary, expert, weight, clip)
+            if q[0] >= n:
+                np.testing.assert_array_equal(ordinary, z["old"])
+                np.testing.assert_array_equal(expert, z["new"])
+    np.testing.assert_array_equal(official.PassengerId, ids[n:])
+    np.testing.assert_array_equal(official.Transported, scores[n:] >= .5)
+    np.testing.assert_array_equal(np.isfinite(scores[:n]), known)
+    return ids, y, scores, known, later
+
+
 def representation_contexts(ids, n, known):
     with np.load(ART / "dec02_three_action_repair_policy/design.npz") as z:
         np.testing.assert_array_equal(z["ids"], ids)
@@ -201,6 +224,8 @@ if __name__ == "__main__":
                           help="Replay the scored four-view TabICL representation model 59298023")
     versions.add_argument("--eight-region", action="store_const", const=load_eight_region, dest="loader",
                           help="Replay public-best eight-member regional Causilo 59325896")
+    versions.add_argument("--crossed-region", action="store_const", const=load_crossed_region, dest="loader",
+                          help="Replay combined Causilo and TabICL regions 59326492")
     parser.set_defaults(loader=load)
     loader = parser.parse_args().loader
     ids, y, probability, known, later = loader()
