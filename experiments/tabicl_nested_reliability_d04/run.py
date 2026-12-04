@@ -24,20 +24,21 @@ REPORT=ROOT/"reports"/OUT.name
 EPS=1e-7
 
 
-def native(path,x,y,ids,s,q):
+def native(path,x,y,ids,s,q,*,members=4):
     if not path.exists():
         p=np.empty(len(q))
         if len(q):
-            model=estimator(4,False)
+            model=estimator(members,False)
             model.fit(x.iloc[s],y[s])
             np.testing.assert_array_equal(model.classes_,[0,1])
             for i in range(0,len(q),256):
                 chunk=q[i:i+256]
                 p[i:i+len(chunk)]=model.predict_proba(x.iloc[chunk])[:,1]
         tmp=path.with_suffix(".tmp.npz")
-        np.savez_compressed(tmp,training=ids[s],labels=y[s],ids=ids[q],p=p)
+        np.savez_compressed(tmp,training=ids[s],labels=y[s],ids=ids[q],p=p,members=members)
         tmp.replace(path)
     with np.load(path) as z:
+        assert (int(z["members"]) if "members" in z else 4)==members
         for key,value in (("training",ids[s]),("labels",y[s]),("ids",ids[q])):
             np.testing.assert_array_equal(z[key],value)
         p=z["p"]
