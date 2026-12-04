@@ -1,0 +1,288 @@
+{
+  "reference": 59326492,
+  "method": "Subtract Jaccard of the two 2048-person regional supports times the smaller signed absolute half-logit regional contrast when both contrasts agree; keep all other evidence unchanged.",
+  "controls": "Query-passenger mean overlap for each split, and fixed seed 441 permutation within equal observed booking sizes in that split. Within each size, form a cycle after shuffling bookings; within each booking keep observed passenger order.",
+  "gate": "Freeze only for positive pooled net correct against the scored parent, mean and shuffled controls.",
+  "folds": {
+    "fold0": {
+      "rows": 1844,
+      "concordant": 1047,
+      "overlap_min": 0.05730511099638617,
+      "overlap_max": 0.7429787234042553,
+      "overlap_mean": 0.5280834653842712,
+      "shuffled_different": 1579,
+      "distinct_support_pairs": 31,
+      "donor_from_other_booking": 1844,
+      "vs_champion": {
+        "actual": {
+          "rows": 1844,
+          "correct_before": 1551,
+          "correct_after": 1551,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.3602445620280793,
+          "after_log_loss": 0.35796678935309906
+        },
+        "mean": {
+          "rows": 1844,
+          "correct_before": 1551,
+          "correct_after": 1551,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.3602445620280793,
+          "after_log_loss": 0.358061072432183
+        },
+        "shuffled": {
+          "rows": 1844,
+          "correct_before": 1551,
+          "correct_after": 1551,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.3602445620280793,
+          "after_log_loss": 0.3578125250521494
+        }
+      }
+    },
+    "fold1": {
+      "rows": 1877,
+      "concordant": 1157,
+      "overlap_min": 0.06141487431977196,
+      "overlap_max": 0.7024106400665004,
+      "overlap_mean": 0.5262277529579021,
+      "shuffled_different": 1612,
+      "distinct_support_pairs": 28,
+      "donor_from_other_booking": 1877,
+      "vs_champion": {
+        "actual": {
+          "rows": 1877,
+          "correct_before": 1624,
+          "correct_after": 1624,
+          "fixed": 1,
+          "harmed": 1,
+          "net": 0,
+          "before_log_loss": 0.32936039354699603,
+          "after_log_loss": 0.32769727845469115
+        },
+        "mean": {
+          "rows": 1877,
+          "correct_before": 1624,
+          "correct_after": 1624,
+          "fixed": 1,
+          "harmed": 1,
+          "net": 0,
+          "before_log_loss": 0.32936039354699603,
+          "after_log_loss": 0.3278914662504174
+        },
+        "shuffled": {
+          "rows": 1877,
+          "correct_before": 1624,
+          "correct_after": 1625,
+          "fixed": 1,
+          "harmed": 0,
+          "net": 1,
+          "before_log_loss": 0.32936039354699603,
+          "after_log_loss": 0.3277586651623234
+        }
+      }
+    },
+    "fold2": {
+      "rows": 1909,
+      "concordant": 1114,
+      "overlap_min": 0.06141487431977196,
+      "overlap_max": 0.7902097902097902,
+      "overlap_mean": 0.5601602283874079,
+      "shuffled_different": 1693,
+      "distinct_support_pairs": 31,
+      "donor_from_other_booking": 1909,
+      "vs_champion": {
+        "actual": {
+          "rows": 1909,
+          "correct_before": 1609,
+          "correct_after": 1607,
+          "fixed": 1,
+          "harmed": 3,
+          "net": -2,
+          "before_log_loss": 0.35341412160618696,
+          "after_log_loss": 0.3515515987959711
+        },
+        "mean": {
+          "rows": 1909,
+          "correct_before": 1609,
+          "correct_after": 1606,
+          "fixed": 1,
+          "harmed": 4,
+          "net": -3,
+          "before_log_loss": 0.35341412160618696,
+          "after_log_loss": 0.3514610651650071
+        },
+        "shuffled": {
+          "rows": 1909,
+          "correct_before": 1609,
+          "correct_after": 1607,
+          "fixed": 2,
+          "harmed": 4,
+          "net": -2,
+          "before_log_loss": 0.35341412160618696,
+          "after_log_loss": 0.3513018319150794
+        }
+      }
+    },
+    "fold3": {
+      "rows": 1869,
+      "concordant": 1112,
+      "overlap_min": 0.06555671175858481,
+      "overlap_max": 0.7754659731252709,
+      "overlap_mean": 0.5763140590015897,
+      "shuffled_different": 1568,
+      "distinct_support_pairs": 27,
+      "donor_from_other_booking": 1869,
+      "vs_champion": {
+        "actual": {
+          "rows": 1869,
+          "correct_before": 1568,
+          "correct_after": 1569,
+          "fixed": 3,
+          "harmed": 2,
+          "net": 1,
+          "before_log_loss": 0.3495845955535817,
+          "after_log_loss": 0.34782931512312304
+        },
+        "mean": {
+          "rows": 1869,
+          "correct_before": 1568,
+          "correct_after": 1569,
+          "fixed": 3,
+          "harmed": 2,
+          "net": 1,
+          "before_log_loss": 0.3495845955535817,
+          "after_log_loss": 0.3480594591034309
+        },
+        "shuffled": {
+          "rows": 1869,
+          "correct_before": 1568,
+          "correct_after": 1569,
+          "fixed": 3,
+          "harmed": 2,
+          "net": 1,
+          "before_log_loss": 0.3495845955535817,
+          "after_log_loss": 0.3480011223591317
+        }
+      }
+    },
+    "fold4": {
+      "rows": 1033,
+      "concordant": 613,
+      "overlap_min": 0.001466992665036675,
+      "overlap_max": 0.8012313104661389,
+      "overlap_mean": 0.5107698957991118,
+      "shuffled_different": 898,
+      "distinct_support_pairs": 24,
+      "donor_from_other_booking": 1033,
+      "vs_champion": {
+        "actual": {
+          "rows": 1033,
+          "correct_before": 847,
+          "correct_after": 848,
+          "fixed": 2,
+          "harmed": 1,
+          "net": 1,
+          "before_log_loss": 0.3885350407829635,
+          "after_log_loss": 0.38693841340061713
+        },
+        "mean": {
+          "rows": 1033,
+          "correct_before": 847,
+          "correct_after": 847,
+          "fixed": 2,
+          "harmed": 2,
+          "net": 0,
+          "before_log_loss": 0.3885350407829635,
+          "after_log_loss": 0.38713676558760507
+        },
+        "shuffled": {
+          "rows": 1033,
+          "correct_before": 847,
+          "correct_after": 847,
+          "fixed": 2,
+          "harmed": 2,
+          "net": 0,
+          "before_log_loss": 0.3885350407829635,
+          "after_log_loss": 0.3873775117492374
+        }
+      }
+    },
+    "full": {
+      "rows": 4277,
+      "concordant": 2535,
+      "overlap_min": 0.0,
+      "overlap_max": 0.7217318200924758,
+      "overlap_mean": 0.5036258671314736,
+      "shuffled_different": 3696,
+      "distinct_support_pairs": 32,
+      "donor_from_other_booking": 4277,
+      "test_changes": {
+        "actual": 6,
+        "mean": 9,
+        "shuffled": 8
+      }
+    }
+  },
+  "vs_champion": {
+    "actual": {
+      "rows": 8532,
+      "correct_before": 7199,
+      "correct_after": 7199,
+      "fixed": 7,
+      "harmed": 7,
+      "net": 0,
+      "before_log_loss": 0.35301198961933267,
+      "after_log_loss": 0.35115927383216516
+    },
+    "mean": {
+      "rows": 8532,
+      "correct_before": 7199,
+      "correct_after": 7197,
+      "fixed": 7,
+      "harmed": 9,
+      "net": -2,
+      "before_log_loss": 0.35301198961933267,
+      "after_log_loss": 0.3512765448937277
+    },
+    "shuffled": {
+      "rows": 8532,
+      "correct_before": 7199,
+      "correct_after": 7199,
+      "fixed": 8,
+      "harmed": 8,
+      "net": 0,
+      "before_log_loss": 0.35301198961933267,
+      "after_log_loss": 0.35117435245638895
+    }
+  },
+  "actual_vs_controls": {
+    "shuffled": {
+      "rows": 8532,
+      "correct_before": 7199,
+      "correct_after": 7199,
+      "fixed": 2,
+      "harmed": 2,
+      "net": 0,
+      "before_log_loss": 0.35117435245638895,
+      "after_log_loss": 0.35115927383216516
+    },
+    "mean": {
+      "rows": 8532,
+      "correct_before": 7197,
+      "correct_after": 7199,
+      "fixed": 3,
+      "harmed": 1,
+      "net": 2,
+      "before_log_loss": 0.3512765448937277,
+      "after_log_loss": 0.35115927383216516
+    }
+  },
+  "eligible": false
+}
