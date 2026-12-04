@@ -1,0 +1,104 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "queries": 1033,
+      "route_changes": 293,
+      "mean_context_overlap": 0.758056640625,
+      "old_to_new": [
+        0,
+        3,
+        1,
+        4,
+        5,
+        2
+      ],
+      "delta": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 848,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3865058234996633,
+        "after_log_loss": 0.3841792402194248
+      }
+    },
+    "0": {
+      "queries": 1844,
+      "route_changes": 161,
+      "mean_context_overlap": 0.859130859375,
+      "old_to_new": [
+        3,
+        5,
+        4,
+        2,
+        0,
+        1
+      ],
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1551,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.359207599137336,
+        "after_log_loss": 0.358998426758813
+      }
+    }
+  },
+  "method": "Match the six old and new regions one-to-one by maximum overlap of training passenger IDs. Evaluate the two missing cells of the two-by-two experiment on every passenger whose matched route changed: new support on the old route and old support on the new route. Remove only the support-by-route interaction from the original quarter log-odds replacement, keeping the two measured main effects. Both single changes and the scored joint change serve as controls.",
+  "gate": "Stop after two folds if both pooled native and transferred gains over the scored joint model are nonpositive. At five folds require positive transferred gain over the public best, no loss against either single-change transfer, and a nonnegative late fold or three improved folds.",
+  "all": {
+    "rows": 2877,
+    "correct_before": 2401,
+    "correct_after": 2399,
+    "fixed": 1,
+    "harmed": 3,
+    "net": -2,
+    "before_log_loss": 0.36900915136753554,
+    "after_log_loss": 0.3680397129266309
+  },
+  "native": {
+    "rows": 2877,
+    "correct_before": 2314,
+    "correct_after": 2290,
+    "fixed": 26,
+    "harmed": 50,
+    "net": -24,
+    "before_log_loss": 0.3947074045702385,
+    "after_log_loss": 0.4085745575405194
+  },
+  "support": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2399,
+    "fixed": 3,
+    "harmed": 2,
+    "net": 1,
+    "before_log_loss": 0.3684843687930907,
+    "after_log_loss": 0.3680397129266309
+  },
+  "route": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2399,
+    "fixed": 2,
+    "harmed": 1,
+    "net": 1,
+    "before_log_loss": 0.36983167375174897,
+    "after_log_loss": 0.3680397129266309
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 848,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.3841792402194248
+  },
+  "status": "retired"
+}
