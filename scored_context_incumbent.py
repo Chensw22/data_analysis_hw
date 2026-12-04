@@ -186,6 +186,18 @@ def load_crossed_region():
     return ids, y, scores, known, later
 
 
+def load_label_sensitive():
+    from experiments.tabicl_label_sensitive_distance_d04.replay import EXPORT, STUDY, reconstruct
+
+    _, submitted = verified_packet(EXPORT, "prediction_packet.npz", "59334900", "0.83539")
+    ids, y, scores, known, later, hashes = reconstruct()
+    evidence = json.loads((ROOT / "reports" / STUDY / "replay.json").read_text())
+    assert hashes == evidence["source_sha256"]
+    np.testing.assert_array_equal(submitted.PassengerId, ids[len(y):])
+    np.testing.assert_array_equal(submitted.Transported, scores[len(y):] >= .5)
+    return ids, y, scores, known, later
+
+
 def representation_contexts(ids, n, known):
     with np.load(ART / "dec02_three_action_repair_policy/design.npz") as z:
         np.testing.assert_array_equal(z["ids"], ids)
@@ -226,6 +238,8 @@ if __name__ == "__main__":
                           help="Replay public-best eight-member regional Causilo 59325896")
     versions.add_argument("--crossed-region", action="store_const", const=load_crossed_region, dest="loader",
                           help="Replay combined Causilo and TabICL regions 59326492")
+    versions.add_argument("--label-sensitive", action="store_const", const=load_label_sensitive, dest="loader",
+                          help="Replay label-conditioned regional retrieval release 59334900")
     parser.set_defaults(loader=load)
     loader = parser.parse_args().loader
     ids, y, probability, known, later = loader()
