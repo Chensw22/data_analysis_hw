@@ -20,12 +20,12 @@ VERSION = "rank_first_regional_support_overlap"
 CLIP = 1e-7
 
 
-def shuffled_by_booking(values, groups, ids):
+def shuffled_by_booking(values, groups, ids, seed=441):
     """Permute whole passenger vectors between equal-size bookings (fixed-point-free where possible)."""
     unique, first, sizes = np.unique(groups, return_index=True, return_counts=True)
     assert np.all(first == np.r_[0, sizes.cumsum()[:-1]])
     assert np.all(ids[1:] > ids[:-1])
-    rng = np.random.default_rng(441)
+    rng = np.random.default_rng(seed)
     src = np.arange(len(values))
     for size in np.unique(sizes):
         slots = np.flatnonzero(sizes == size)
