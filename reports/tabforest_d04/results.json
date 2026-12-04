@@ -1,0 +1,82 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3878688533935682
+      },
+      "native": {
+        "rows": 1033,
+        "correct_before": 760,
+        "correct_after": 764,
+        "fixed": 16,
+        "harmed": 12,
+        "net": 4,
+        "before_log_loss": 0.5559247732162476,
+        "after_log_loss": 0.5426744818687439
+      }
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1550,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3606132123015049
+      },
+      "native": {
+        "rows": 1844,
+        "correct_before": 1395,
+        "correct_after": 1385,
+        "fixed": 23,
+        "harmed": 33,
+        "net": -10,
+        "before_log_loss": 0.5046208500862122,
+        "after_log_loss": 0.49646690487861633
+      }
+    }
+  },
+  "method": "Transfer the 12-layer TabForestPFN body. Its 148 embedding/transformer tensors strictly match. Omit the entire published output head and fit a new standardized logistic readout on independent bookings. Compare real and permuted labels in the fixed 512-passenger context, with identical readout data, features, and regularization. Add one quarter of the within-body log odds contrast.",
+  "gate": "After two folds stop unless either native or transferred accuracy rises. After five require both to rise and late accuracy nonnegative or three positive folds.",
+  "native": {
+    "rows": 2877,
+    "correct_before": 2155,
+    "correct_after": 2149,
+    "fixed": 39,
+    "harmed": 45,
+    "net": -6,
+    "before_log_loss": 0.5230417582581353,
+    "after_log_loss": 0.5130579548304653
+  },
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2397,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.37039947481387936
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 847,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3878688533935682
+  },
+  "status": "retired"
+}
