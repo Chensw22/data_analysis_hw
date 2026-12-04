@@ -1,0 +1,130 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 849,
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3865058234996633
+      },
+      "real_null_pca_radii": [
+        19.57559217870224,
+        19.492990198136386
+      ]
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1552,
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.359207599137336
+      },
+      "real_null_pca_radii": [
+        16.183808820558603,
+        14.118009715670652
+      ]
+    },
+    "1": {
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.32936039354699603,
+        "after_log_loss": 0.3289820417339873
+      },
+      "real_null_pca_radii": [
+        18.050294656882624,
+        13.682658431302162
+      ]
+    },
+    "2": {
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1608,
+        "fixed": 3,
+        "harmed": 4,
+        "net": -1,
+        "before_log_loss": 0.35341412160618696,
+        "after_log_loss": 0.35269394248123326
+      },
+      "real_null_pca_radii": [
+        16.684806012476,
+        16.948330803696592
+      ]
+    },
+    "3": {
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1568,
+        "fixed": 3,
+        "harmed": 3,
+        "net": 0,
+        "before_log_loss": 0.3495845955535817,
+        "after_log_loss": 0.3484464946327319
+      },
+      "real_null_pca_radii": [
+        19.200425662737846,
+        16.291397153422633
+      ]
+    }
+  },
+  "method": "Use identical anchor rows, raw inputs and frozen TabICL weights to encode each passenger three times under true outcomes and two whole-booking permutations of those outcomes. Augment the original learned coordinates with 32 PCA coordinates from true-minus-permuted representations, giving both spaces equal mean squared radius. The matched control uses two different permuted representations in the difference. Each arm learns six regions from its eligible training pool and fits a four-view classifier on the 2048 nearest real labeled examples. Transfer one quarter of the true arm versus original regional log odds to the scored parent.",
+  "gate": "Stop at the two-fold pilot if neither native nor transferred pooled accuracy increases. At five folds require positive transferred gains over the scored and the displaced control, with nonnegative late accuracy or three folds improved.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7199,
+    "correct_after": 7201,
+    "fixed": 9,
+    "harmed": 7,
+    "net": 2,
+    "before_log_loss": 0.35301198961933267,
+    "after_log_loss": 0.35204850626867606
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6960,
+    "correct_after": 6946,
+    "fixed": 116,
+    "harmed": 130,
+    "net": -14,
+    "before_log_loss": 0.37832075040471885,
+    "after_log_loss": 0.3791396600538819
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7198,
+    "correct_after": 7201,
+    "fixed": 11,
+    "harmed": 8,
+    "net": 3,
+    "before_log_loss": 0.3517718762015386,
+    "after_log_loss": 0.35204850626867606
+  },
+  "late": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 849,
+    "fixed": 2,
+    "harmed": 0,
+    "net": 2,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3865058234996633
+  },
+  "status": "eligible",
+  "changed_vs_59326492": 14,
+  "version": "rank_first_label_sensitive_retrieval"
+}
