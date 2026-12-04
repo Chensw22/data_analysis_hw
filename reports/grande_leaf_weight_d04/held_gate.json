@@ -1,0 +1,118 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 848,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.3865058234996633,
+        "after_log_loss": 0.3871794611707051
+      },
+      "training_half_sizes": [
+        3870,
+        3789
+      ]
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1550,
+        "fixed": 1,
+        "harmed": 3,
+        "net": -2,
+        "before_log_loss": 0.359207599137336,
+        "after_log_loss": 0.36008166904329
+      },
+      "training_half_sizes": [
+        2894,
+        2875
+      ]
+    },
+    "1": {
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1625,
+        "fixed": 3,
+        "harmed": 2,
+        "net": 1,
+        "before_log_loss": 0.3289820417339873,
+        "after_log_loss": 0.3310829194920027
+      },
+      "training_half_sizes": [
+        2884,
+        2863
+      ]
+    },
+    "2": {
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1608,
+        "correct_after": 1603,
+        "fixed": 0,
+        "harmed": 5,
+        "net": -5,
+        "before_log_loss": 0.35269394248123326,
+        "after_log_loss": 0.35472686396641523
+      },
+      "training_half_sizes": [
+        2872,
+        2838
+      ]
+    },
+    "3": {
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1571,
+        "fixed": 4,
+        "harmed": 1,
+        "net": 3,
+        "before_log_loss": 0.3484464946327319,
+        "after_log_loss": 0.34878352667068874
+      },
+      "training_half_sizes": [
+        2904,
+        2847
+      ]
+    }
+  },
+  "method": "Split the outer training pool in two by booking. Grow an upstream GRANDE ensemble with tree-wide weights on one half, freezing the resulting hard splits and leaf votes. Fit new mixing weights only on the other bookings. Allow leaf-specific weights in the treatment and tree-wide weights in the matched control with the same Gaussian shrinkage. Swap both halves, average their log odds, and transfer a quarter of the contrast. No held query books occur in either half.",
+  "gate": "Stop after two folds if neither native nor transferred accuracy improves. Require both five-fold gains plus a nonnegative late fold or three positive folds before freezing.",
+  "native": {
+    "rows": 8532,
+    "correct_before": 6809,
+    "correct_after": 6867,
+    "fixed": 205,
+    "harmed": 147,
+    "net": 58,
+    "before_log_loss": 0.43447650316109576,
+    "after_log_loss": 0.4153339477972918
+  },
+  "all": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7197,
+    "fixed": 8,
+    "harmed": 12,
+    "net": -4,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3533098471227213
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 848,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.3871794611707051
+  },
+  "status": "retired"
+}
