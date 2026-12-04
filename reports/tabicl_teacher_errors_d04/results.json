@@ -1,0 +1,81 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "native": {
+        "rows": 1033,
+        "correct_before": 818,
+        "correct_after": 822,
+        "fixed": 19,
+        "harmed": 15,
+        "net": 4,
+        "before_log_loss": 0.41339330813980535,
+        "after_log_loss": 0.4086321910102193
+      },
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 846,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3866466708791568
+      }
+    },
+    "0": {
+      "native": {
+        "rows": 1844,
+        "correct_before": 1512,
+        "correct_after": 1508,
+        "fixed": 25,
+        "harmed": 29,
+        "net": -4,
+        "before_log_loss": 0.37334130658744014,
+        "after_log_loss": 0.3736027266198779
+      },
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1546,
+        "fixed": 5,
+        "harmed": 10,
+        "net": -5,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3608997099598057
+      }
+    }
+  },
+  "method": "Add one held-booking CatBoost transport probability as a feature to four-view TabICL on the frozen ordinary support. One fit predicts the passenger label, the other predicts whether the tree's hard decision is wrong. Decode the error probability to transport probability and use half the log odds contrast. For query passengers the risk is the mean from the three inner teachers.",
+  "native": {
+    "rows": 2877,
+    "correct_before": 2330,
+    "correct_after": 2330,
+    "fixed": 44,
+    "harmed": 44,
+    "net": 0,
+    "before_log_loss": 0.38772216081183825,
+    "after_log_loss": 0.386180215919573
+  },
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2392,
+    "fixed": 6,
+    "harmed": 12,
+    "net": -6,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.37014427396039296
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 846,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3866466708791568
+  },
+  "status": "retired"
+}

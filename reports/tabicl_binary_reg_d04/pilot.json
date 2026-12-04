@@ -1,0 +1,192 @@
+{
+  "reference": 59326492,
+  "method": "Four regression members on float 0/1 targets. Native predictor mean is clipped to [.001,.999]; the diagnostic averages each member's native 1-CDF at the support-scaled threshold corresponding to .5. Each contrast subtracts the logits of matched ordinary four-view classification and adds half the difference to 59326492. Clip both experimental probabilities symmetrically to [.001,.999]; preserve the scored parent's original 1e-7 logit clip.",
+  "gate": "Expand when primary native mean and primary transferred mean each have positive pooled net correct across folds 4 and 0. CDF is diagnostic only.",
+  "folds": {
+    "fold4": {
+      "scores": {
+        "native_mean": {
+          "rows": 1033,
+          "before_correct": 802,
+          "after_correct": 795,
+          "before_accuracy": 0.7763794772507261,
+          "after_accuracy": 0.7696030977734754,
+          "repairs": 17,
+          "harms": 24,
+          "net": -7,
+          "before_log_loss": 0.44283968086379505,
+          "after_log_loss": 0.45561012507645826,
+          "before_auc": 0.8659083179018179,
+          "after_auc": 0.8559540455765089
+        },
+        "native_cdf": {
+          "rows": 1033,
+          "before_correct": 802,
+          "after_correct": 795,
+          "before_accuracy": 0.7763794772507261,
+          "after_accuracy": 0.7696030977734754,
+          "repairs": 18,
+          "harms": 25,
+          "net": -7,
+          "before_log_loss": 0.44283968086379505,
+          "after_log_loss": 0.45532699909789304,
+          "before_auc": 0.8659083179018179,
+          "after_auc": 0.8560560825365633
+        },
+        "transferred_mean": {
+          "rows": 1033,
+          "before_correct": 847,
+          "after_correct": 849,
+          "before_accuracy": 0.8199419167473379,
+          "after_accuracy": 0.8218780251694094,
+          "repairs": 2,
+          "harms": 0,
+          "net": 2,
+          "before_log_loss": 0.3885350407829635,
+          "after_log_loss": 0.38684772463203493,
+          "before_auc": 0.912248214353199,
+          "after_auc": 0.9116246551528665
+        },
+        "transferred_cdf": {
+          "rows": 1033,
+          "before_correct": 847,
+          "after_correct": 849,
+          "before_accuracy": 0.8199419167473379,
+          "after_accuracy": 0.8218780251694094,
+          "repairs": 2,
+          "harms": 0,
+          "net": 2,
+          "before_log_loss": 0.3885350407829635,
+          "after_log_loss": 0.3868808295944979,
+          "before_auc": 0.912248214353199,
+          "after_auc": 0.9116700049128906
+        }
+      },
+      "seconds": 29.01073575002374,
+      "peak_mib": 1128.609375,
+      "unbounded_means": 0
+    },
+    "fold0": {
+      "scores": {
+        "native_mean": {
+          "rows": 1844,
+          "before_correct": 1496,
+          "after_correct": 1482,
+          "before_accuracy": 0.8112798264642083,
+          "after_accuracy": 0.8036876355748374,
+          "repairs": 20,
+          "harms": 34,
+          "net": -14,
+          "before_log_loss": 0.39576668904869233,
+          "after_log_loss": 0.40509931527252785,
+          "before_auc": 0.8990587379626613,
+          "after_auc": 0.8934834251925738
+        },
+        "native_cdf": {
+          "rows": 1844,
+          "before_correct": 1496,
+          "after_correct": 1482,
+          "before_accuracy": 0.8112798264642083,
+          "after_accuracy": 0.8036876355748374,
+          "repairs": 19,
+          "harms": 33,
+          "net": -14,
+          "before_log_loss": 0.39576668904869233,
+          "after_log_loss": 0.40550585306875125,
+          "before_auc": 0.8990587379626613,
+          "after_auc": 0.893406088685492
+        },
+        "transferred_mean": {
+          "rows": 1844,
+          "before_correct": 1551,
+          "after_correct": 1550,
+          "before_accuracy": 0.8411062906724512,
+          "after_accuracy": 0.8405639913232104,
+          "repairs": 3,
+          "harms": 4,
+          "net": -1,
+          "before_log_loss": 0.3602445620280793,
+          "after_log_loss": 0.3597338757437421,
+          "before_auc": 0.9257557724913454,
+          "after_auc": 0.9246423629313724
+        },
+        "transferred_cdf": {
+          "rows": 1844,
+          "before_correct": 1551,
+          "after_correct": 1551,
+          "before_accuracy": 0.8411062906724512,
+          "after_accuracy": 0.8411062906724512,
+          "repairs": 4,
+          "harms": 4,
+          "net": 0,
+          "before_log_loss": 0.3602445620280793,
+          "after_log_loss": 0.35973899784343316,
+          "before_auc": 0.9257557724913454,
+          "after_auc": 0.9248478064769029
+        }
+      },
+      "seconds": 46.90692770801252,
+      "peak_mib": 1125.328125,
+      "unbounded_means": 2
+    }
+  },
+  "pooled": {
+    "native_mean": {
+      "rows": 2877,
+      "before_correct": 2298,
+      "after_correct": 2277,
+      "before_accuracy": 0.7987486965589156,
+      "after_accuracy": 0.7914494264859229,
+      "repairs": 37,
+      "harms": 58,
+      "net": -21,
+      "before_log_loss": 0.41266846191800105,
+      "after_log_loss": 0.42323545240407456,
+      "before_auc": 0.8883119594508389,
+      "after_auc": 0.8813565874988885
+    },
+    "native_cdf": {
+      "rows": 2877,
+      "before_correct": 2298,
+      "after_correct": 2277,
+      "before_accuracy": 0.7987486965589156,
+      "after_accuracy": 0.7914494264859229,
+      "repairs": 37,
+      "harms": 58,
+      "net": -21,
+      "before_log_loss": 0.41266846191800105,
+      "after_log_loss": 0.423394363269691,
+      "before_auc": 0.8883119594508389,
+      "after_auc": 0.8813771269171735
+    },
+    "transferred_mean": {
+      "rows": 2877,
+      "before_correct": 2398,
+      "after_correct": 2399,
+      "before_accuracy": 0.8335071254779284,
+      "after_accuracy": 0.8338547097671185,
+      "repairs": 5,
+      "harms": 4,
+      "net": 1,
+      "before_log_loss": 0.3704023877332568,
+      "after_log_loss": 0.3694692271172585,
+      "before_auc": 0.9211117189704967,
+      "after_auc": 0.9201847871053048
+    },
+    "transferred_cdf": {
+      "rows": 2877,
+      "before_correct": 2398,
+      "after_correct": 2400,
+      "before_accuracy": 0.8335071254779284,
+      "after_accuracy": 0.8342022940563086,
+      "repairs": 6,
+      "harms": 4,
+      "net": 2,
+      "before_log_loss": 0.3704023877332568,
+      "after_log_loss": 0.36948439659172994,
+      "before_auc": 0.9211117189704967,
+      "after_auc": 0.920349102451585
+    }
+  },
+  "eligible": false
+}
