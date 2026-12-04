@@ -1,0 +1,78 @@
+{
+  "retired": [
+    "Stanford RT-J November 26 passenger and booking graph fits",
+    "Original TabSTAR November 26 eight-fold readout and supervised fits"
+  ],
+  "evaluated_passengers": 8693,
+  "evaluation_files": [
+    "rtj_order_validation.json",
+    "original_tabstar_probe.json",
+    "original_tabstar_error_coverage.json"
+  ],
+  "restore_scripts": [
+    "rtj_checkpoint_setup_n26.py",
+    "original_tabstar_setup_n26.py"
+  ],
+  "released_weights": [
+    {
+      "file": "artifacts/nov26_rtj_probe/weights_pinned/model.safetensors",
+      "bytes": 171164252,
+      "sha256": "67b06ac8483094fdf80e157683edb50e685f752b7e25706dd9f66c100df55be4",
+      "source": "https://huggingface.co/stanford-star/rt-j/resolve/4ee4c583895304cb3529120bf86fc9e04711b4b6/model.safetensors"
+    },
+    {
+      "file": "artifacts/nov26_rtj_probe/sentence-transformers/all-MiniLM-L12-v2/model.safetensors",
+      "bytes": 133466304,
+      "sha256": "d2d541e5f101695ae495eacd867a8d025ecfe8f9674fb23aa6cf93cdb60a5542",
+      "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2/resolve/a50ef00143b4d5391434df20ae11632588ac25be/model.safetensors"
+    },
+    {
+      "file": "artifacts/nov26_original_tabstar/tabstar.safetensors",
+      "bytes": 189091544,
+      "sha256": "455272659647d442117ea31ca274e9b683d47295738957229a4ffb632f6fa465",
+      "source": "https://huggingface.co/alana89/TabSTAR/resolve/73560fb23d34307f4b6fa849f38f8299a8980a4a/model.safetensors"
+    },
+    {
+      "file": "artifacts/nov26_original_tabstar/e5/model.safetensors",
+      "bytes": 133466304,
+      "sha256": "45bfa60070649aae2244fbc9d508537779b93b6f353c17b0f95ceccb1c5116c1",
+      "source": "https://huggingface.co/intfloat/e5-small-v2/resolve/ffb93f3bd4047442299a41ebb6fa998a38507c52/model.safetensors"
+    }
+  ],
+  "retained_probability_packets": {
+    "artifacts/nov26_rtj_probe/oof/validated_probabilities.npz": "f44960594b5f4fb977d78de6b70a557f03d2c1a26535ffb9c0095102ba2fb960",
+    "artifacts/nov26_rtj_probe/oof/0_edges.npz": "89acd10fb718290e79898b131e2731f317fd27f45c4bd0989f43748c064184e9",
+    "artifacts/nov26_rtj_probe/oof/0_no_edges.npz": "0207a4cf29ff06a6db51005e58f9eaae8b9acd6c9529d256f585168961cdf3e1",
+    "artifacts/nov26_rtj_probe/oof/1_edges.npz": "b93d5b6deb261b70bdffbb35d76ff0d93f7e3761a426ca1b6fbb8f9d02d67fd1",
+    "artifacts/nov26_rtj_probe/oof/1_no_edges.npz": "e41f05963755d7df08103c915c893ed2d02fe60be8b3bcd9f732c02e5613dd96",
+    "artifacts/nov26_rtj_probe/oof/2_edges.npz": "3292779d655a8048da8296f8138509ea6fdff41e02d0b60c22671631b034431e",
+    "artifacts/nov26_rtj_probe/oof/2_no_edges.npz": "1de3cb1fbf23cfc6017fe99153f1ce242a7b0b4808c2405e6b6c08730fc922e3",
+    "artifacts/nov26_rtj_probe/oof/3_edges.npz": "3a8e9724faf75a7cf2499d12672f1d63c90fa70fac79a6bdb72727f1dcaad4bf",
+    "artifacts/nov26_rtj_probe/oof/3_no_edges.npz": "3eeb14a4e9977ca0d5e594a96b897d4172122364f952680505424d004b468a0b",
+    "artifacts/nov26_rtj_probe/oof/4_edges.npz": "9978254c972aaf2d7628a783d6b86a291a24c7422fcfb80374c08016456ee813",
+    "artifacts/nov26_rtj_probe/oof/4_no_edges.npz": "60dc56a500ea7d46ad555cee6bdbeaba9e0057eacdc88b4e58801cc4888a6d31",
+    "artifacts/nov26_rtj_probe/oof/5_edges.npz": "b630be03f06b324fe8ee9819d937fc818eb7b848b8ed7d932619cb7917058502",
+    "artifacts/nov26_rtj_probe/oof/5_no_edges.npz": "fd3f96c10459ca9693acf14761ab28f6f1a6a3920fc1003aa5371d1d90852f0f",
+    "artifacts/nov26_rtj_probe/oof/6_edges.npz": "1f6dd0ab23d21ffbc6cbfe50973f2e074d2b9873d8b4552360072d7224dbad5b",
+    "artifacts/nov26_rtj_probe/oof/6_no_edges.npz": "dbac4a54ba821e0237f4e0e68c65097f182f6d03d7ce696e03acae49aab2c870",
+    "artifacts/nov26_rtj_probe/oof/7_edges.npz": "d8ed6041b36f69520a47cd30641132b9dd61c6629b964fc14c26c735a1b22a8e",
+    "artifacts/nov26_rtj_probe/oof/7_no_edges.npz": "298097b77fdb2cc3df236ed4a21402db34abf8b2db4de1bc5bf09d58320f7444",
+    "artifacts/nov26_original_tabstar/fold0.npz": "a79bb04fe6bc01543742b4ea0b57d8ca4f1618a20559d798b48abc5042dbd03c",
+    "artifacts/nov26_original_tabstar/fold1.npz": "57e5f3c4cbe501a0df32e194fbf3821535bbe2478368092c0282c18a42846dfd",
+    "artifacts/nov26_original_tabstar/fold2.npz": "f5b5a8945546f52b3fa43f24c3cd668876059da79df37465c265c5492331f58f",
+    "artifacts/nov26_original_tabstar/fold3.npz": "ef76fbe9780837103a1bf02609d937cdefc879c46820f657d7a96e559185c215",
+    "artifacts/nov26_original_tabstar/fold4.npz": "1fb8805ee608eb493b2e4770264ff0b6ee84c6298529fdc3d6c0d8586e5aa28b",
+    "artifacts/nov26_original_tabstar/fold5.npz": "73671aff1e30a82b8c68a4001ecc016dc84188f97df51c31649ce50bbaf36a73",
+    "artifacts/nov26_original_tabstar/fold6.npz": "37c6d9a291ccb4772c98698f4690476db20d3eafa65b43247dd41740dee4b4a8",
+    "artifacts/nov26_original_tabstar/fold7.npz": "fdf1307e9b6806326174c6362ba47dfcafcdf3028bb851e8d70ff7a5c46aac74",
+    "artifacts/nov26_original_tabstar/tuned0.npz": "69e7f37dad291d736e7f768f40dc991df3b81bfebea2dea4f74a8499a9451a26",
+    "artifacts/nov26_original_tabstar/tuned1.npz": "b604dec266a8cf6c9882c16f81131142212496f6eecd2b831fcee4bf377546cb",
+    "artifacts/nov26_original_tabstar/tuned2.npz": "c50a35391e6655463280f1c7299be13d8ca38c2b41c807f2bab44e8f8a8ade41",
+    "artifacts/nov26_original_tabstar/tuned3.npz": "19fe3fb26d6cae9d99d9ec377bee607a675e59ec80f5940cd63e1b8eae517c03",
+    "artifacts/nov26_original_tabstar/tuned4.npz": "5bebd5cf58c760f2c1b32a6559d934ea23d635d6cd128d7f8aac852df89c3c22",
+    "artifacts/nov26_original_tabstar/tuned5.npz": "41d4f34e757b70241ad521ff89d84592eb754adfdb166eb01064dea10f266135",
+    "artifacts/nov26_original_tabstar/tuned6.npz": "df3f55b809064e7d4d1a6718cec9648ba1fe15aec341ec0c80b231c6f7bfa019",
+    "artifacts/nov26_original_tabstar/tuned7.npz": "6eedff4ffeca669276190cfe9fba9d3e6a0a6820d51642779efb6a1c83776ea4"
+  },
+  "bytes": 627188404
+}

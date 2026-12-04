@@ -1,5 +1,7 @@
 # 项目约定
 
+- 12 月 4 日释放了 11 月 26 日已完成八折验证的 RT-J、原版 TabSTAR 及其各自文本编码器，四份权重共 627,188,404 字节。已复核保留的预测覆盖全部 8,693 名训练乘客。恢复脚本、固定下载地址及 33 份预测文件的 SHA-256 见 `reports/nov23_matched_learning_curve/rtj_tabstar_checkpoint_retirement_d04.json`。
+
 - 12 月 4 日 11:40 的覆盖复核中，原有 59 份预测一致的 5,903 人里，新增四份完整五折预测出现异议时，能纠正 10 人，也会误改 25 人。再计入仅对部分乘客验证的方案，合计可纠正 24 人、误改 138 人，仍有 448 人被所有对其作出预测的模型判错。按模型族计，两个以上新族同时有异议时纠正 2 人、误改 7 人。见 `reports/error_coverage_d04/independent_families.json`。
 
 - 12 月 4 日上午，在相同的六个区域和 2,048 人对照上下文上，旧版 TabICL v1.1 和原版 TabPFN v2 用局部样本比各自的普通样本多判对 42 和 96 人。把各自的区域增量与主账号最高分版本 `59326492` 的 TabICL 增量取平均后，五折均少判对 12 人。Causilo 1.5 的 16 视图与 8 视图区域对照在前两折持平，未导出。四份淘汰的独立权重共清理 511,921,056 字节，逐项校验见 `reports/causilo_v1_regions_d04/`、`reports/tabicl_v11_context_d04/`、`reports/tabforest_d04/` 和 `reports/tabpfn_v1_local_d04/` 下的 `retirement.json`。
