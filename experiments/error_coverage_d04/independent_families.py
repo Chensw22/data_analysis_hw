@@ -11,15 +11,8 @@ from experiments.error_coverage_d04.run import panels
 from scored_context_incumbent import ART, load_crossed_region
 
 
-def main():
-    ids,y,champ,known,_=load_crossed_region()
+def additional_forecasts(ids,y,known):
     n=len(y)
-    frame,original,added=panels(ids,y,champ,known)
-    prior=np.column_stack([original,*[p>=.5 for p in added.values()]])
-    assert prior.shape==(known.sum(),59)
-    agreed=(prior==prior[:,:1]).all(1)
-    wrong=prior[:,0]!=y[known]
-    assert int((agreed&wrong).sum())==472
     new={}
     def put(name,q,p):
         v=new.setdefault(name,np.full(n,np.nan))
@@ -60,6 +53,18 @@ def main():
                     ART/"causilo_passenger_context_d04"/f"{tag}_plan.npz") as plan:
                 np.testing.assert_array_equal(z["ids"],ids[plan["ask"]])
                 put("causilo_personal",plan["ask"],z["p"][1])
+    return new
+
+
+def main():
+    ids,y,champ,known,_=load_crossed_region()
+    frame,original,added=panels(ids,y,champ,known)
+    prior=np.column_stack([original,*[p>=.5 for p in added.values()]])
+    assert prior.shape==(known.sum(),59)
+    agreed=(prior==prior[:,:1]).all(1)
+    wrong=prior[:,0]!=y[known]
+    assert int((agreed&wrong).sum())==472
+    new=additional_forecasts(ids,y,known)
     full=[name for name,v in new.items() if np.isfinite(v).sum()==known.sum()]
     assert len(full)==4
     # A model with no prediction for a row casts no vote. Families are counted once regardless of views.

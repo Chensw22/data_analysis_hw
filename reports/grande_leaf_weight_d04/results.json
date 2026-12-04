@@ -1,0 +1,97 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.3865058234996633,
+      "after_log_loss": 0.385110485605716
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 4,
+      "harmed": 4,
+      "net": 0,
+      "before_log_loss": 0.359207599137336,
+      "after_log_loss": 0.3623203473838648
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1626,
+      "fixed": 3,
+      "harmed": 1,
+      "net": 2,
+      "before_log_loss": 0.3289820417339873,
+      "after_log_loss": 0.3287802492035944
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1610,
+      "fixed": 5,
+      "harmed": 3,
+      "net": 2,
+      "before_log_loss": 0.35269394248123326,
+      "after_log_loss": 0.3545587251731049
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1568,
+      "correct_after": 1568,
+      "fixed": 2,
+      "harmed": 2,
+      "net": 0,
+      "before_log_loss": 0.3484464946327319,
+      "after_log_loss": 0.3497994378995186
+    }
+  },
+  "source": "https://github.com/s-marton/GRANDE/tree/db79c86060f06c15f46c3bfb9207dc30c3cb91ae",
+  "paper": "https://openreview.net/forum?id=XEFWBxi075",
+  "source_files_sha256": {
+    "GRANDE/model.py": "2dc74a9d733ee83173e9cb008d38a6737906a0d6e803bd6b9c172ad4f5fde508",
+    "GRANDE/_utils.py": "e5f1e93b232fab50b4f2ecc8ff29cd7f3e585776a3d5bbb045f462d39b798478",
+    "LICENSE": "c433b2b805878f09d67ab901d67ee26168779f39ec192dabc414b5ccfc7ab99a"
+  },
+  "license": "MIT",
+  "torch_version": "2.13.0",
+  "method": "Train the authors' PyTorch GRANDE network on each eligible training pool. Compare learned leaf-specific estimator weights with retrained tree-wide weights by projecting each tree's weight gradient onto its constant vector. Both start with identical logits and use the same features, 48 hard depth-four trees, dropout, training order and 24 epochs. Verify both outputs against the authors' independent routing API. Transfer a quarter of the conditional-versus-tree-wide log-odds contrast to the scored parent.",
+  "gate": "Stop at two folds if both native and transferred accuracy fail to improve. Require positive five-fold native and transferred gains with a nonnegative late fold or three positive folds.",
+  "native": {
+    "rows": 8532,
+    "correct_before": 6829,
+    "correct_after": 6858,
+    "fixed": 250,
+    "harmed": 221,
+    "net": 29,
+    "before_log_loss": 0.4221979410783921,
+    "after_log_loss": 0.40739374883093665
+  },
+  "all": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7204,
+    "fixed": 14,
+    "harmed": 11,
+    "net": 3,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3532215348981898
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 848,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.385110485605716
+  },
+  "status": "retired"
+}
