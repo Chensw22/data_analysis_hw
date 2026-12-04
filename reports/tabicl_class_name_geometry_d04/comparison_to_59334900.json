@@ -1,0 +1,112 @@
+{
+  "reference": 59334900,
+  "previous_reference": 59326492,
+  "source_trial": "eligible",
+  "design": "Average the two complete-model log odds equally, sharing the displaced regional expert once. This amounts to adding one eighth of the invariant versus label-sensitive native log-odds contrast to 59334900. The pending invariant trial uses the public best that was available at its launch.",
+  "gate": "Export the equal average only if the source invariant trial passes its original gate, the average beats 59334900 on the five held folds, is at least as accurate as the standalone invariant transfer, and preserves the late-fold accuracy of 59334900.",
+  "folds": {
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1551,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.359207599137336,
+      "after_log_loss": 0.35934368049209225
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3289820417339873,
+      "after_log_loss": 0.3290586670469809
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1607,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.35269394248123326,
+      "after_log_loss": 0.352632553734182
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1568,
+      "correct_after": 1566,
+      "fixed": 1,
+      "harmed": 3,
+      "net": -2,
+      "before_log_loss": 0.3484464946327319,
+      "after_log_loss": 0.3491271050634399
+    },
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3865058234996633,
+      "after_log_loss": 0.386239606410439
+    }
+  },
+  "combined_vs_best": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7197,
+    "fixed": 2,
+    "harmed": 6,
+    "net": -4,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3521978999928162
+  },
+  "combined_vs_standalone": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7197,
+    "fixed": 2,
+    "harmed": 7,
+    "net": -5,
+    "before_log_loss": 0.3525147782969485,
+    "after_log_loss": 0.3521978999928162
+  },
+  "standalone_vs_best": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7202,
+    "fixed": 9,
+    "harmed": 8,
+    "net": 1,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3525147782969485
+  },
+  "late": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.386239606410439
+  },
+  "standalone_late_vs_best": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 847,
+    "fixed": 0,
+    "harmed": 2,
+    "net": -2,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.3861812647897497
+  },
+  "eligible": false,
+  "standalone_sha256": "08f88b5eb5c49621431370cfc05135de8d96c05eca3bc5f2bf16daf9adf59e12",
+  "standalone_test_changes_vs_best": 9
+}
