@@ -1,0 +1,128 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "donors": 1455,
+      "eligible": 397,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.388535407918675
+      }
+    },
+    "0": {
+      "donors": 906,
+      "eligible": 614,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1551,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3602694668933139
+      }
+    },
+    "1": {
+      "donors": 933,
+      "eligible": 642,
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.32936039354699603,
+        "after_log_loss": 0.3293652991831193
+      }
+    },
+    "2": {
+      "donors": 896,
+      "eligible": 679,
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1609,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.35341412160618696,
+        "after_log_loss": 0.3534102454437702
+      }
+    },
+    "3": {
+      "donors": 884,
+      "eligible": 656,
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1568,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3495845955535817,
+        "after_log_loss": 0.34958372000197646
+      }
+    }
+  },
+  "method": "For passengers whose largest personal charge exceeds their largest retail charge, use one training passenger per booking outside the geometry anchors. Predict local deviations from the inner held-booking CatBoost risk using 32 balanced random-projection trees on the frozen 32-component TabICL coordinates. At each node average a common intercept and its two recursively fitted children by their marginal Bernoulli likelihood, with a standard normal prior and equal stop/split odds. Apply half the tree-versus-global log odds contrast to the scored parent. Control displaces paired labels and teacher risks within origin, dominant service and retail-use groups while keeping tree topology fixed.",
+  "gate": "Require five-fold accuracy above the scored parent and the displaced control and nonnegative late accuracy or three improved folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7199,
+    "correct_after": 7199,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.35301198961933267,
+    "after_log_loss": 0.353017436841752
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 847,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.388535407918675
+  },
+  "unanimous": {
+    "rows": 5903,
+    "correct_before": 5431,
+    "correct_after": 5431,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.22716321046491544,
+    "after_log_loss": 0.227169303747486
+  },
+  "target": {
+    "rows": 2988,
+    "correct_before": 2729,
+    "correct_after": 2729,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.26560262581584315,
+    "after_log_loss": 0.26561817993287207
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7199,
+    "correct_after": 7199,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.35301320734095665,
+    "after_log_loss": 0.353017436841752
+  },
+  "status": "retired"
+}
