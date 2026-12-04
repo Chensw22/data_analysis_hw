@@ -1,0 +1,190 @@
+{
+  "reference": 59326492,
+  "anchor_seed": 17771,
+  "encoder_and_expert_seed": 441,
+  "method": "Exclude all training bookings represented in anchor1, then apply the identical 2048-row member-index-zero sampling algorithm with seed 17771. Change only the anchor of the one-view representation model. Keep the ordinary four-view forecast fixed and evaluate four-view regional forecasts on two independently derived six-region partitions. Arithmetic mean is taken on the native regional probabilities.",
+  "gate": "Expand the two-fold trial if pooled mean beats the scored parent and at least ties the second anchor; apply the same rule on the five folds before export.",
+  "folds": {
+    "fold4": {
+      "anchor_overlap": 0,
+      "anchor_booking_overlap": 0,
+      "pool_rows": 4259,
+      "anchor2_bookings": 1815,
+      "repeat_max": 0.0,
+      "pca32_variance": 0.9934418201446533,
+      "region_support_overlap_mean": 1478.6534365924492,
+      "different_routings_after_best_label_alignment": 249,
+      "peak_geometry_mib": 925.078125,
+      "expert_peak_mib": 1038.953125,
+      "metrics": {
+        "mean_vs_59326492": {
+          "rows": 1033,
+          "correct_before": 847,
+          "correct_after": 847,
+          "fixed": 1,
+          "harmed": 1,
+          "net": 0,
+          "before_log_loss": 0.3885350407829635,
+          "after_log_loss": 0.3865862990741853
+        },
+        "mean_vs_second_anchor": {
+          "rows": 1033,
+          "correct_before": 845,
+          "correct_after": 847,
+          "fixed": 2,
+          "harmed": 0,
+          "net": 2,
+          "before_log_loss": 0.385974223306302,
+          "after_log_loss": 0.3865862990741853
+        },
+        "second_vs_59326492": {
+          "rows": 1033,
+          "correct_before": 847,
+          "correct_after": 845,
+          "fixed": 1,
+          "harmed": 3,
+          "net": -2,
+          "before_log_loss": 0.3885350407829635,
+          "after_log_loss": 0.385974223306302
+        },
+        "native_mean_vs_first": {
+          "rows": 1033,
+          "correct_before": 823,
+          "correct_after": 823,
+          "fixed": 10,
+          "harmed": 10,
+          "net": 0,
+          "before_log_loss": 0.41490171533615866,
+          "after_log_loss": 0.40923128849025947
+        },
+        "native_second_vs_first": {
+          "rows": 1033,
+          "correct_before": 823,
+          "correct_after": 828,
+          "fixed": 20,
+          "harmed": 15,
+          "net": 5,
+          "before_log_loss": 0.41490171533615866,
+          "after_log_loss": 0.40896557171877573
+        }
+      }
+    },
+    "fold0": {
+      "anchor_overlap": 0,
+      "anchor_booking_overlap": 0,
+      "pool_rows": 2646,
+      "anchor2_bookings": 1730,
+      "repeat_max": 0.0,
+      "pca32_variance": 0.9926507472991943,
+      "region_support_overlap_mean": 1589.29284164859,
+      "different_routings_after_best_label_alignment": 420,
+      "peak_geometry_mib": 1036.125,
+      "expert_peak_mib": 1042.96875,
+      "metrics": {
+        "mean_vs_59326492": {
+          "rows": 1844,
+          "correct_before": 1551,
+          "correct_after": 1550,
+          "fixed": 1,
+          "harmed": 2,
+          "net": -1,
+          "before_log_loss": 0.3602445620280793,
+          "after_log_loss": 0.35985316780026744
+        },
+        "mean_vs_second_anchor": {
+          "rows": 1844,
+          "correct_before": 1549,
+          "correct_after": 1550,
+          "fixed": 2,
+          "harmed": 1,
+          "net": 1,
+          "before_log_loss": 0.36055120509795363,
+          "after_log_loss": 0.35985316780026744
+        },
+        "second_vs_59326492": {
+          "rows": 1844,
+          "correct_before": 1551,
+          "correct_after": 1549,
+          "fixed": 2,
+          "harmed": 4,
+          "net": -2,
+          "before_log_loss": 0.3602445620280793,
+          "after_log_loss": 0.36055120509795363
+        },
+        "native_mean_vs_first": {
+          "rows": 1844,
+          "correct_before": 1494,
+          "correct_after": 1495,
+          "fixed": 17,
+          "harmed": 16,
+          "net": 1,
+          "before_log_loss": 0.38267797609955284,
+          "after_log_loss": 0.38146071867366427
+        },
+        "native_second_vs_first": {
+          "rows": 1844,
+          "correct_before": 1494,
+          "correct_after": 1498,
+          "fixed": 28,
+          "harmed": 24,
+          "net": 4,
+          "before_log_loss": 0.38267797609955284,
+          "after_log_loss": 0.3842621933951785
+        }
+      }
+    }
+  },
+  "pooled": {
+    "mean_vs_59326492": {
+      "rows": 2877,
+      "correct_before": 2398,
+      "correct_after": 2397,
+      "fixed": 2,
+      "harmed": 3,
+      "net": -1,
+      "before_log_loss": 0.3704023877332568,
+      "after_log_loss": 0.3694518207741837
+    },
+    "mean_vs_second_anchor": {
+      "rows": 2877,
+      "correct_before": 2394,
+      "correct_after": 2397,
+      "fixed": 4,
+      "harmed": 1,
+      "net": 3,
+      "before_log_loss": 0.36967945598749974,
+      "after_log_loss": 0.3694518207741837
+    },
+    "second_vs_59326492": {
+      "rows": 2877,
+      "correct_before": 2398,
+      "correct_after": 2394,
+      "fixed": 3,
+      "harmed": 7,
+      "net": -4,
+      "before_log_loss": 0.3704023877332568,
+      "after_log_loss": 0.36967945598749974
+    },
+    "native_mean_vs_first": {
+      "rows": 2877,
+      "correct_before": 2317,
+      "correct_after": 2318,
+      "fixed": 27,
+      "harmed": 26,
+      "net": 1,
+      "before_log_loss": 0.3942480569585774,
+      "after_log_loss": 0.3914318686981838
+    },
+    "native_second_vs_first": {
+      "rows": 2877,
+      "correct_before": 2317,
+      "correct_after": 2326,
+      "fixed": 48,
+      "harmed": 39,
+      "net": 9,
+      "before_log_loss": 0.3942480569585774,
+      "after_log_loss": 0.3931320542948225
+    }
+  },
+  "status": "retired"
+}
