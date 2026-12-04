@@ -1,0 +1,92 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.38767292829445177
+      },
+      "control": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.38651432200710034,
+        "after_log_loss": 0.38767292829445177
+      }
+    },
+    "0": {
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1549,
+        "fixed": 3,
+        "harmed": 5,
+        "net": -2,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.36030956463584113
+      },
+      "control": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1549,
+        "fixed": 3,
+        "harmed": 6,
+        "net": -3,
+        "before_log_loss": 0.35870363663494964,
+        "after_log_loss": 0.36030956463584113
+      }
+    }
+  },
+  "method": "Cross the binary transport label with a CatBoost decision predicted on an inner held booking. Fit the target-aware TabICL column encoder on those four anchor classes. Apply the original 32-component PCA, six-region and 2048-nearest selection, then fit four-view binary experts on true transport labels. Add a quarter of the new-versus-original regional log odds. Control permutes teacher decisions within each true anchor class, preserving the exact four class sizes.",
+  "gate": "Stop after two folds if native and transferred pooled gains are both nonpositive. At five folds require improved accuracy against the scored parent and the permuted control, plus a nonnegative late fold or three positive folds.",
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2396,
+    "fixed": 4,
+    "harmed": 6,
+    "net": -2,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.3701345054281056
+  },
+  "native": {
+    "rows": 2877,
+    "correct_before": 2317,
+    "correct_after": 2313,
+    "fixed": 39,
+    "harmed": 43,
+    "net": -4,
+    "before_log_loss": 0.3942480569585774,
+    "after_log_loss": 0.3928507643633204
+  },
+  "control": {
+    "rows": 2877,
+    "correct_before": 2399,
+    "correct_after": 2396,
+    "fixed": 3,
+    "harmed": 6,
+    "net": -3,
+    "before_log_loss": 0.368689190333049,
+    "after_log_loss": 0.3701345054281056
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 847,
+    "fixed": 1,
+    "harmed": 1,
+    "net": 0,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.38767292829445177
+  },
+  "status": "retired"
+}
