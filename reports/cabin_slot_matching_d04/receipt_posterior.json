@@ -1,0 +1,116 @@
+{
+  "arms": [
+    "uniform",
+    "registration",
+    "receipts"
+  ],
+  "ambiguous_masked": 317,
+  "pooled": {
+    "uniform": {
+      "correct": 180,
+      "log_loss": 0.7532771071491374
+    },
+    "registration": {
+      "correct": 254,
+      "log_loss": 0.36815601908198964
+    },
+    "receipts": {
+      "correct": 255,
+      "log_loss": 0.35756415007573655
+    }
+  },
+  "batches": [
+    {
+      "ambiguous": 82,
+      "largest_component_assignments": 12,
+      "results": {
+        "uniform": {
+          "correct": 41,
+          "mass_loss": 62.62855418217707
+        },
+        "registration": {
+          "correct": 66,
+          "mass_loss": 27.9736011235863
+        },
+        "receipts": {
+          "correct": 67,
+          "mass_loss": 26.56404782415794
+        }
+      }
+    },
+    {
+      "ambiguous": 56,
+      "largest_component_assignments": 18,
+      "results": {
+        "uniform": {
+          "correct": 41,
+          "mass_loss": 38.919405303424966
+        },
+        "registration": {
+          "correct": 49,
+          "mass_loss": 19.039131850389722
+        },
+        "receipts": {
+          "correct": 49,
+          "mass_loss": 17.202130901163788
+        }
+      }
+    },
+    {
+      "ambiguous": 59,
+      "largest_component_assignments": 284,
+      "results": {
+        "uniform": {
+          "correct": 38,
+          "mass_loss": 44.31290583272385
+        },
+        "registration": {
+          "correct": 45,
+          "mass_loss": 23.080868792207248
+        },
+        "receipts": {
+          "correct": 44,
+          "mass_loss": 23.870330764211705
+        }
+      }
+    },
+    {
+      "ambiguous": 65,
+      "largest_component_assignments": 126,
+      "results": {
+        "uniform": {
+          "correct": 33,
+          "mass_loss": 47.217441530813986
+        },
+        "registration": {
+          "correct": 50,
+          "mass_loss": 24.77942798237416
+        },
+        "receipts": {
+          "correct": 49,
+          "mass_loss": 24.96891714651911
+        }
+      }
+    },
+    {
+      "ambiguous": 55,
+      "largest_component_assignments": 144,
+      "results": {
+        "uniform": {
+          "correct": 27,
+          "mass_loss": 45.71053611713668
+        },
+        "registration": {
+          "correct": 44,
+          "mass_loss": 21.83242830043328
+        },
+        "receipts": {
+          "correct": 46,
+          "mass_loss": 20.74240893795595
+        }
+      }
+    }
+  ],
+  "method": "Evaluate the whole set of feasible joint completions in each connected group of uncertain passengers. Compare equal weight per feasible assignment to products of individual deck probabilities from registration only or registration and five service bills. The artificial probes are absent from every deck fit; all deck predictions also hold out the passenger's entire booking. The exact-room metric groups unobserved terminal numbers into their feasible lane tail. Score only ambiguous artificial probes. Equal masses use the original ordered room index for ties.",
+  "posterior_sha256": "baf1d9e4111dba91c26da4aa2f93512dd69e86aee24fb5b17322f0223582b3a5"
+}

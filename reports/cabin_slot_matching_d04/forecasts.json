@@ -1,0 +1,114 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "affected": 16,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 849,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3865058234996633,
+        "after_log_loss": 0.38661772174650394
+      }
+    },
+    "0": {
+      "affected": 16,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1551,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.359207599137336,
+        "after_log_loss": 0.35897153764911593
+      }
+    },
+    "1": {
+      "affected": 15,
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3289820417339873,
+        "after_log_loss": 0.3285329236604615
+      }
+    },
+    "2": {
+      "affected": 19,
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1608,
+        "correct_after": 1608,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.35269394248123326,
+        "after_log_loss": 0.35232743288402896
+      }
+    },
+    "3": {
+      "affected": 15,
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1567,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.3484464946327319,
+        "after_log_loss": 0.3478629125661002
+      }
+    }
+  },
+  "imputation_sha256": "1ccb5d2e71b3052cc479704031c024e984223e79ff58f24b605c171071cf849f",
+  "method": "Recover only fields invariant across every complete cabin-slot matching. For the affected passengers, start with the unique observed fields of booking companions. Apply the new information to the queries of an unchanged four-view TabICL fit and unchanged 450-tree CatBoost fit. Compare to reassigning the recovered fields within planet, sleep and field-availability cells. Average each pair of model log odds and transfer half the change. Both models train only on the original measured fields.",
+  "gate": "Require a positive five-fold transfer against the current best and the displaced-field transfer, with a nonnegative later fold or three positive folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7199,
+    "fixed": 0,
+    "harmed": 2,
+    "net": -2,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.35170238779435625
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7200,
+    "correct_after": 7199,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.3520758989645803,
+    "after_log_loss": 0.35170238779435625
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.38661772174650394
+  },
+  "raw_on_recovered": {
+    "rows": 81,
+    "correct_before": 65,
+    "correct_after": 66,
+    "fixed": 2,
+    "harmed": 1,
+    "net": 1,
+    "before_log_loss": 0.4250963946215056,
+    "after_log_loss": 0.3637497264299281
+  },
+  "status": "retired"
+}

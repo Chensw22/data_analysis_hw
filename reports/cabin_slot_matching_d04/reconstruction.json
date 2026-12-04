@@ -1,0 +1,113 @@
+{
+  "real": {
+    "hidden_rows": 299,
+    "required_slots": 189,
+    "compulsory_rows": 140,
+    "edges": 345,
+    "matched_exact": 122
+  },
+  "assumptions": "Within each deck-side lane the cabin numbers do not decrease in PassengerId order and recorded rooms are not shared across bookings. Assume that cabin numbers from zero through the largest observed in that lane were all allocated. Each unrecorded interior cabin needs a distinct resident among the missing rows. Terminal rooms beyond the observed maximum impose no demand.",
+  "check": "Exact compulsory rows and possible slots agreed with exhaustive matching on 72 small graphs.",
+  "artificial_masks": [
+    {
+      "masked": 250,
+      "forced": 102,
+      "exact": {
+        "emitted": 84,
+        "correct": 84
+      },
+      "deck": {
+        "emitted": 87,
+        "correct": 87
+      },
+      "side": {
+        "emitted": 93,
+        "correct": 93
+      },
+      "number": {
+        "emitted": 84,
+        "correct": 84
+      }
+    },
+    {
+      "masked": 250,
+      "forced": 114,
+      "exact": {
+        "emitted": 92,
+        "correct": 92
+      },
+      "deck": {
+        "emitted": 92,
+        "correct": 92
+      },
+      "side": {
+        "emitted": 102,
+        "correct": 102
+      },
+      "number": {
+        "emitted": 92,
+        "correct": 92
+      }
+    },
+    {
+      "masked": 250,
+      "forced": 97,
+      "exact": {
+        "emitted": 81,
+        "correct": 81
+      },
+      "deck": {
+        "emitted": 83,
+        "correct": 83
+      },
+      "side": {
+        "emitted": 89,
+        "correct": 89
+      },
+      "number": {
+        "emitted": 81,
+        "correct": 81
+      }
+    },
+    {
+      "masked": 250,
+      "forced": 106,
+      "exact": {
+        "emitted": 81,
+        "correct": 81
+      },
+      "deck": {
+        "emitted": 89,
+        "correct": 89
+      },
+      "side": {
+        "emitted": 87,
+        "correct": 87
+      },
+      "number": {
+        "emitted": 81,
+        "correct": 81
+      }
+    },
+    {
+      "masked": 250,
+      "forced": 102,
+      "exact": {
+        "emitted": 89,
+        "correct": 89
+      },
+      "deck": {
+        "emitted": 91,
+        "correct": 91
+      },
+      "side": {
+        "emitted": 96,
+        "correct": 96
+      },
+      "number": {
+        "emitted": 89,
+        "correct": 89
+      }
+    }
+  ]
+}

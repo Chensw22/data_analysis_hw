@@ -1,0 +1,104 @@
+{
+  "reference": 59334900,
+  "signature": "baf1d9e4111dba91c26da4aa2f93512dd69e86aee24fb5b17322f0223582b3a5",
+  "folds": {
+    "4": {
+      "ambiguous": 3,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 849,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3865058234996633,
+        "after_log_loss": 0.3865057570164913
+      }
+    },
+    "0": {
+      "ambiguous": 12,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1552,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.359207599137336,
+        "after_log_loss": 0.35920664606324537
+      }
+    },
+    "1": {
+      "ambiguous": 13,
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3289820417339873,
+        "after_log_loss": 0.3289815870491588
+      }
+    },
+    "2": {
+      "ambiguous": 7,
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1608,
+        "correct_after": 1608,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.35269394248123326,
+        "after_log_loss": 0.35266231799488845
+      }
+    },
+    "3": {
+      "ambiguous": 7,
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1568,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3484464946327319,
+        "after_log_loss": 0.34844672384270386
+      }
+    }
+  },
+  "method": "Among passengers with more than one feasible room, predict their transported probability in each alternative room using the same two fits. Marginalize each model over each of the three joint room distributions before pooling model log odds. Transfer half the receipt-versus-registration log odds change; the separate control compares registration to uniform physical completions.",
+  "gate": "The receipt model must beat both comparison models on masked-room log loss before testing. The outcome transfer must have positive five-fold net versus the incumbent and the registration-only control, and nonnegative later-fold net.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7201,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.35204116656636036
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7201,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.351994190420701,
+    "after_log_loss": 0.35204116656636036
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.3865057570164913
+  },
+  "status": "retired"
+}

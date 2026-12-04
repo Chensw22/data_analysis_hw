@@ -1,0 +1,127 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "affected": 21,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 849,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3865058234996633,
+        "after_log_loss": 0.38658231830169676
+      }
+    },
+    "0": {
+      "affected": 47,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1552,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.359207599137336,
+        "after_log_loss": 0.35901793063341114
+      }
+    },
+    "1": {
+      "affected": 42,
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1624,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3289820417339873,
+        "after_log_loss": 0.3284960325229264
+      }
+    },
+    "2": {
+      "affected": 45,
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1608,
+        "correct_after": 1608,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.35269394248123326,
+        "after_log_loss": 0.3527623553255437
+      }
+    },
+    "3": {
+      "affected": 43,
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1567,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.3484464946327319,
+        "after_log_loss": 0.34801730992578056
+      }
+    }
+  },
+  "sources": {
+    "joint_structural.csv": "2f2158014a853a795e6225ab52fa503e3e928acc9db5140878a4bf0b263d8b4c",
+    "joint_planet.csv": "e541edc8e1be94740e1162752f3fb28bdcecd5dc9131ddab6f296906d639cf11"
+  },
+  "method": "Refit both the four-view native TabICL and the ordinary CatBoost using all globally invariant planet-compatible cabin fields and an explicit original-cabin-missing feature. In the same fitted models vary only the query's recovered cabin: booking-companion information alone, structural constraints alone, the full joint constraints, or the matched displaced result. Transfer half the equal-model log-odds contrast against the companion-only baseline.",
+  "gate": "Require positive transferred accuracy against both the scored parent and displaced recovery; also require nonnegative improvement against the structural-only transfer and a nonnegative late fold or three positive folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7200,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3518311463322717
+  },
+  "structural": {
+    "rows": 8532,
+    "correct_before": 7200,
+    "correct_after": 7200,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.35180703499351657,
+    "after_log_loss": 0.3518311463322717
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7200,
+    "correct_after": 7200,
+    "fixed": 1,
+    "harmed": 1,
+    "net": 0,
+    "before_log_loss": 0.35230190870073247,
+    "after_log_loss": 0.3518311463322717
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.38658231830169676
+  },
+  "native_on_recovered": {
+    "rows": 198,
+    "correct_before": 157,
+    "correct_after": 162,
+    "fixed": 5,
+    "harmed": 0,
+    "net": 5,
+    "before_log_loss": 0.41007620419916185,
+    "after_log_loss": 0.38447063952400923
+  },
+  "status": "retired"
+}

@@ -1,0 +1,28 @@
+{
+  "method": "Use complete positive receipts from parties with at least two payers. Give each booking a total weight of one across all passenger pairs. The primary statistic is overlap of both total-budget intervals when each positive service has a rounding error of at most half an integer. A secondary comparison allows a 5% relative difference. Randomize totals within home planet, recorded deck, age band, service count and retail-use cells among the same eligible passengers, with seed 441 and 999 replicates. No outcome labels or leaderboard scores enter the test.",
+  "eligible": 1535,
+  "movable": 1483,
+  "pairs": 1124,
+  "bookings": 679,
+  "pairs_with_overlapping_intervals": 8,
+  "results": {
+    "rounding_interval_overlap": {
+      "observed_party_weight": 7.333333333333333,
+      "null_mean": 5.246298679632013,
+      "null_95pct": [
+        1.5666666666666667,
+        9.783571428571426
+      ],
+      "one_sided_randomization_p": 0.16
+    },
+    "within_five_percent": {
+      "observed_party_weight": 54.647619047619045,
+      "null_mean": 55.036569903236575,
+      "null_95pct": [
+        42.658571428571435,
+        67.03261904761902
+      ],
+      "one_sided_randomization_p": 0.513
+    }
+  }
+}

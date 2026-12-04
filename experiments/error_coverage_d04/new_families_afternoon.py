@@ -13,7 +13,7 @@ from experiments.tabicl_class_name_geometry_d04.compare_scored import CONTROL,ST
 from scored_context_incumbent import ART,load_crossed_region,load_label_sensitive,representation_contexts
 
 
-def main():
+def coverage():
     ids,y,old,known,later=load_crossed_region()
     roster,truth,best,mask,_=load_label_sensitive()
     for a,b in ((ids,roster),(y,truth),(known,mask)):
@@ -73,6 +73,11 @@ def main():
         report["cohorts"][name]=dict(previous=int(np.sum(unanimous&wrong&cohort)),
                                      remaining=int(np.sum(unanimous&wrong&cohort&(changes==0))),
                                      **measures(cohort&(changes>0)))
+    return report, ids[:n][known], old_vote, unanimous & (changes == 0)
+
+
+def main():
+    report, _, _, _ = coverage()
     path=ROOT/"reports/error_coverage_d04/afternoon_native_families.json"
     path.write_text(json.dumps(report,indent=2)+"\n")
     print(report["one_or_more_families"],report["two_or_more_families"],report["surviving_unreached"])
