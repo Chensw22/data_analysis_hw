@@ -1,0 +1,103 @@
+{
+  "reference": 59326492,
+  "folds": {
+    "4": {
+      "rows_tested": 29,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 842,
+        "fixed": 0,
+        "harmed": 5,
+        "net": -5,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3903685476996457
+      }
+    },
+    "0": {
+      "rows_tested": 60,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1552,
+        "fixed": 8,
+        "harmed": 7,
+        "net": 1,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3605715962841365
+      }
+    },
+    "1": {
+      "rows_tested": 60,
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1619,
+        "fixed": 6,
+        "harmed": 11,
+        "net": -5,
+        "before_log_loss": 0.32936039354699603,
+        "after_log_loss": 0.3292905929089022
+      }
+    },
+    "2": {
+      "rows_tested": 60,
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1609,
+        "correct_after": 1613,
+        "fixed": 10,
+        "harmed": 6,
+        "net": 4,
+        "before_log_loss": 0.35341412160618696,
+        "after_log_loss": 0.3536373121380606
+      }
+    },
+    "3": {
+      "rows_tested": 62,
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1568,
+        "fixed": 8,
+        "harmed": 8,
+        "net": 0,
+        "before_log_loss": 0.3495845955535817,
+        "after_log_loss": 0.34831553689659206
+      }
+    }
+  },
+  "method": "Built with original 2022 TabPFN. For reference probabilities between 0.40 and 0.60, use the nearest passenger from each of 128 distinct training bookings within that person's frozen TabICL regional support. Match a uniformly ordered control from that same regional pool to both label counts with exactly 128 distinct bookings. Use the same original network, feature order, training-only normalization and temperature for both contexts. Add one quarter of the log odds contrast to the scored parent.",
+  "gate": "Stop when neither the native contrast nor its transfer improves on the first two folds. On five folds require both positive and either nonnegative late accuracy or three positive fold deltas.",
+  "native": {
+    "rows": 271,
+    "correct_before": 112,
+    "correct_after": 130,
+    "fixed": 52,
+    "harmed": 34,
+    "net": 18,
+    "before_log_loss": 1.1200779170985184,
+    "after_log_loss": 0.8964555441301512
+  },
+  "all": {
+    "rows": 8532,
+    "correct_before": 7199,
+    "correct_after": 7194,
+    "fixed": 32,
+    "harmed": 37,
+    "net": -5,
+    "before_log_loss": 0.35301198961933267,
+    "after_log_loss": 0.3530612451409962
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 842,
+    "fixed": 0,
+    "harmed": 5,
+    "net": -5,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.3903685476996457
+  },
+  "status": "retired"
+}
