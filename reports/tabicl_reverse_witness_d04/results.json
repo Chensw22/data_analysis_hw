@@ -1,0 +1,74 @@
+{
+  "reference": 59326492,
+  "design": "Use the 0.45 to 0.55 band of the frozen parent. Fix 128 distinct anchor bookings from its ordinary training context. Select 16 distinct nearest witness bookings outside the anchors using standardized original numerical fields and one-hot categories. Use one native TabICL member with seed 441. Compare direct conditioning on all 16 witness labels against a reverse update: append the query with each hypothetical binary outcome to the 128 anchors, predict each witness, sum its observed-label log likelihood ratio, and divide by sqrt(16) for correlated witness evidence. Transfer half the reverse-minus-forward log odds to the parent. The placebo permutes labels among the same witnesses and recomputes both directions.",
+  "gate": "Continue if the primary transfer improves on the champion and on identically computed permuted-witness transfer in the first two folds combined. Require the same gains in five folds before test export.",
+  "folds": {
+    "4": {
+      "eligible": 12,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 845,
+        "fixed": 1,
+        "harmed": 3,
+        "net": -2,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.388624362252008
+      }
+    },
+    "0": {
+      "eligible": 26,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1547,
+        "fixed": 4,
+        "harmed": 8,
+        "net": -4,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.36032208606316135
+      }
+    }
+  },
+  "all": {
+    "rows": 2877,
+    "correct_before": 2398,
+    "correct_after": 2392,
+    "fixed": 5,
+    "harmed": 11,
+    "net": -6,
+    "before_log_loss": 0.37040238773325673,
+    "after_log_loss": 0.3704841476909259
+  },
+  "against_permuted": {
+    "rows": 2877,
+    "correct_before": 2396,
+    "correct_after": 2392,
+    "fixed": 5,
+    "harmed": 9,
+    "net": -4,
+    "before_log_loss": 0.37023625179050396,
+    "after_log_loss": 0.3704841476909259
+  },
+  "native": {
+    "rows": 38,
+    "correct_before": 19,
+    "correct_after": 18,
+    "fixed": 1,
+    "harmed": 2,
+    "net": -1,
+    "before_log_loss": 0.8614492578708172,
+    "after_log_loss": 0.8313380799294123
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 847,
+    "correct_after": 845,
+    "fixed": 1,
+    "harmed": 3,
+    "net": -2,
+    "before_log_loss": 0.3885350407829635,
+    "after_log_loss": 0.388624362252008
+  },
+  "status": "retired"
+}

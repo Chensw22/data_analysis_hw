@@ -1,0 +1,287 @@
+{
+  "reference": 59326492,
+  "status": "retired_pilot",
+  "folds": {
+    "fold4": {
+      "mixture_vs_59326492": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 846,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3870042763447153
+      },
+      "attention_vs_59326492": {
+        "rows": 1033,
+        "correct_before": 847,
+        "correct_after": 846,
+        "fixed": 2,
+        "harmed": 3,
+        "net": -1,
+        "before_log_loss": 0.3885350407829635,
+        "after_log_loss": 0.3885357067572361
+      },
+      "native_mixture_vs_row": {
+        "rows": 1033,
+        "correct_before": 823,
+        "correct_after": 823,
+        "fixed": 9,
+        "harmed": 9,
+        "net": 0,
+        "before_log_loss": 0.41490171533615866,
+        "after_log_loss": 0.402626511689137
+      },
+      "native_attention_vs_row": {
+        "rows": 1033,
+        "correct_before": 823,
+        "correct_after": 821,
+        "fixed": 17,
+        "harmed": 19,
+        "net": -2,
+        "before_log_loss": 0.41490171533615866,
+        "after_log_loss": 0.4016353163620095
+      },
+      "anchor_bin_sizes": [
+        75,
+        39,
+        39,
+        59,
+        77,
+        33,
+        41,
+        111,
+        84,
+        51,
+        47,
+        54,
+        74,
+        79,
+        46,
+        99,
+        51,
+        59,
+        73,
+        60,
+        63,
+        167,
+        53,
+        76,
+        35,
+        58,
+        51,
+        76,
+        47,
+        32,
+        63,
+        76
+      ],
+      "train_centers": [
+        2205,
+        1633,
+        677,
+        1038,
+        1129,
+        977
+      ],
+      "query_centers": [
+        394,
+        203,
+        67,
+        88,
+        215,
+        66
+      ],
+      "same_booking_filtered_training_rows": 3400,
+      "reused_ordinary_query_projections": true,
+      "ordinary_probability_replay_error": 4.291534423828125e-06,
+      "signature_replay_error": 2.4748036075994406e-07,
+      "mean_retrieved_rows_shared_with_scored_context": 1072.7318489835432
+    },
+    "fold0": {
+      "mixture_vs_59326492": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1551,
+        "fixed": 2,
+        "harmed": 2,
+        "net": 0,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3585349158727628
+      },
+      "attention_vs_59326492": {
+        "rows": 1844,
+        "correct_before": 1551,
+        "correct_after": 1550,
+        "fixed": 4,
+        "harmed": 5,
+        "net": -1,
+        "before_log_loss": 0.3602445620280793,
+        "after_log_loss": 0.3580908389935368
+      },
+      "native_mixture_vs_row": {
+        "rows": 1844,
+        "correct_before": 1494,
+        "correct_after": 1504,
+        "fixed": 25,
+        "harmed": 15,
+        "net": 10,
+        "before_log_loss": 0.38267797609955284,
+        "after_log_loss": 0.3724227506678123
+      },
+      "native_attention_vs_row": {
+        "rows": 1844,
+        "correct_before": 1494,
+        "correct_after": 1504,
+        "fixed": 39,
+        "harmed": 29,
+        "net": 10,
+        "before_log_loss": 0.38267797609955284,
+        "after_log_loss": 0.3680463004048414
+      },
+      "anchor_bin_sizes": [
+        64,
+        108,
+        34,
+        65,
+        51,
+        110,
+        89,
+        73,
+        50,
+        51,
+        91,
+        38,
+        53,
+        48,
+        33,
+        71,
+        72,
+        66,
+        36,
+        74,
+        52,
+        72,
+        89,
+        26,
+        33,
+        65,
+        59,
+        96,
+        86,
+        63,
+        54,
+        76
+      ],
+      "train_centers": [
+        396,
+        1750,
+        1010,
+        787,
+        1097,
+        729
+      ],
+      "query_centers": [
+        137,
+        561,
+        312,
+        220,
+        358,
+        256
+      ],
+      "same_booking_filtered_training_rows": 3123,
+      "reused_ordinary_query_projections": true,
+      "ordinary_probability_replay_error": 4.76837158203125e-07,
+      "signature_replay_error": 0.0,
+      "mean_retrieved_rows_shared_with_scored_context": 1176.716377440347
+    }
+  },
+  "method": "Assign the frozen 2,048 ordinary anchors to 32 nonempty KMeans bins from their 15 original fields alone (log1p spending, median-fill and z-score numeric fields, missingness and one-hot categoricals). Every passenger enters the four-view model as a query. At its final ICL layer, exclude all same-booking anchor keys prior to each head softmax, then average eight heads and four views into 32 probabilities. Take the elementwise square root and cluster eligible training signatures into six centers. Retrieve 2,048 nearest eligible passengers per center and fit an original native four-view expert on each. Average its probabilities equally with the scored native row expert before the unchanged 0.5 regional-minus-ordinary odds increment.",
+  "scope": "All training and held signatures use query-only inputs. The ordinary encoder is supervised by the fixed training anchor and contextualizes it in earlier layers. Same-order exclusion applies to direct attention mass in the final layer; other keys retain their native contextual information.",
+  "gate": "Proceed past folds 4 and 0 only if the pooled primary accuracy improves. Require positive five-fold primary accuracy versus 59326492 before fitting or freezing test predictions.",
+  "combined": {
+    "mixture_vs_59326492": {
+      "rows": 2877,
+      "correct_before": 2398,
+      "correct_after": 2397,
+      "fixed": 3,
+      "harmed": 4,
+      "net": -1,
+      "before_log_loss": 0.37040238773325673,
+      "after_log_loss": 0.36875696987607415
+    },
+    "attention_vs_59326492": {
+      "rows": 2877,
+      "correct_before": 2398,
+      "correct_after": 2396,
+      "fixed": 6,
+      "harmed": 8,
+      "net": -2,
+      "before_log_loss": 0.37040238773325673,
+      "after_log_loss": 0.369022207919467
+    },
+    "native_mixture_vs_row": {
+      "rows": 2877,
+      "correct_before": 2317,
+      "correct_after": 2327,
+      "fixed": 34,
+      "harmed": 24,
+      "net": 10,
+      "before_log_loss": 0.3942480569585774,
+      "after_log_loss": 0.3832675491158583
+    },
+    "native_attention_vs_row": {
+      "rows": 2877,
+      "correct_before": 2317,
+      "correct_after": 2325,
+      "fixed": 56,
+      "harmed": 48,
+      "net": 8,
+      "before_log_loss": 0.3942480569585774,
+      "after_log_loss": 0.3801065901106998
+    }
+  },
+  "later": {
+    "mixture_vs_59326492": {
+      "rows": 1033,
+      "correct_before": 847,
+      "correct_after": 846,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.3885350407829635,
+      "after_log_loss": 0.3870042763447153
+    },
+    "attention_vs_59326492": {
+      "rows": 1033,
+      "correct_before": 847,
+      "correct_after": 846,
+      "fixed": 2,
+      "harmed": 3,
+      "net": -1,
+      "before_log_loss": 0.3885350407829635,
+      "after_log_loss": 0.3885357067572361
+    },
+    "native_mixture_vs_row": {
+      "rows": 1033,
+      "correct_before": 823,
+      "correct_after": 823,
+      "fixed": 9,
+      "harmed": 9,
+      "net": 0,
+      "before_log_loss": 0.41490171533615866,
+      "after_log_loss": 0.402626511689137
+    },
+    "native_attention_vs_row": {
+      "rows": 1033,
+      "correct_before": 823,
+      "correct_after": 821,
+      "fixed": 17,
+      "harmed": 19,
+      "net": -2,
+      "before_log_loss": 0.41490171533615866,
+      "after_log_loss": 0.4016353163620095
+    }
+  }
+}
