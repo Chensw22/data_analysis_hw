@@ -1,0 +1,6 @@
+{
+  "reference": "59376537",
+  "question": "Does an independent foundation classifier recognize the receipt and registration dependence that the scored four-class tree recognized?",
+  "construction": "Take a fixed 1024-row subsample of the existing ordinary anchor, stratified on the outcome and sleep state. Duplicate these registrations once; replace all charges and TotalPaid with a bijection inside each outcome and sleep stratum from another booking. Train four-view TabICL on the 2048-row context to predict the same four outcome/authenticity classes as the existing tree. Compare with the matched pairwise randomized authenticity labels, interleaving real and artificial rows identically. Score only genuine queries with unseen booking IDs.",
+  "primary": "Take the minimum log-odds interaction common to the independent binary-tree factorization, the scored tree's synthetic-pair discriminator and TabICL. The control randomizes authenticity labels in both four-class models. The two-way TabICL and binary-tree version is diagnostic. Apply the original one-quarter strength to the reference. Full-fit the primary candidate if it improves the reference overall, beats its placebo and is nonnegative on the later fold. Deduplicate the entire test export before submission."
+}
