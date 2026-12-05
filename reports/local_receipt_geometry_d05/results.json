@@ -1,0 +1,98 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38652032335310876
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.359208234080528
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.3294154855434171
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1609,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35276892459861586
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1570,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3485880726672515
+    }
+  },
+  "method": "In each outcome class fit local four-dimensional principal planes at the 25 nearest distinct donor bookings. For every held passenger measure the fraction of squared displacement perpendicular to the closest donor's plane. Fit two extra class-conditional rank features on top of the exact scored radial readout in each direction and average both directions on the log odds scale. Control replaces the plane with another donor's plane from the same class and local-radius decile, preserving centers and displacement vectors.",
+  "gate": "Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus displaced planes all improve, and the late fold is nonnegative or three folds improve.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7204,
+    "fixed": 3,
+    "harmed": 1,
+    "net": 2,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35219354534776126
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6764,
+    "correct_after": 6756,
+    "fixed": 28,
+    "harmed": 36,
+    "net": -8,
+    "before_log_loss": 0.44792926146737083,
+    "after_log_loss": 0.4478538020018616
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7205,
+    "correct_after": 7204,
+    "fixed": 2,
+    "harmed": 3,
+    "net": -1,
+    "before_log_loss": 0.3521608595960986,
+    "after_log_loss": 0.35219354534776126
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38652032335310876
+  },
+  "status": "retired"
+}
