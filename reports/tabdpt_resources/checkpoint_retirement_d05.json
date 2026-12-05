@@ -1,0 +1,29 @@
+{
+  "removed": "artifacts/pretrained/tabdpt-v1.3/tabdpt1_3.safetensors",
+  "removed_bytes": 252233296,
+  "sha256": "97dc3b60bfad6b42ec1a07b7e121d86b0fc7c9fd67c8d2eaac3d815da197eacb",
+  "url": "https://huggingface.co/Layer6/TabDPT/resolve/a5ca6e01c0fa09ec68c73e958e5199d1932abb3a/tabdpt1_3.safetensors",
+  "revision": "a5ca6e01c0fa09ec68c73e958e5199d1932abb3a",
+  "retained": {
+    "proposal_nov16_tabdpt": {
+      "ref": "58423221",
+      "score": "0.80687",
+      "rows": 4277,
+      "model": "5ece646aa04d247451bbc7ef838076a591482f79ffdb2e261aecbf82334703ce",
+      "csv": "e1dc45fb48344e859af1581ed4acf05922d44043ec862366d083e1d29d9807c0",
+      "probabilities": "100646973b0a72b5b194ee141d91579f71e8614e2ecb9e0d154c0c50f9b09a37",
+      "reloaded_probabilities_equal_at_float32": true
+    },
+    "proposal_nov18_retrieval256": {
+      "ref": "58492453",
+      "score": "0.80032",
+      "rows": 4277,
+      "model": "cf9fa31acef3528798f46035bc510ee1c6ba04039d288578b0423213ddbd1e3b",
+      "csv": "47629f775c5d9c2a462b8a88995aaf297ecd3ea2465b6c8fafbeb639c5e4557e",
+      "probabilities": "e4201d6fab94120be9d89156a8117701426907b8744579d0e92adbf3c88900e8",
+      "reloaded_probabilities_equal_at_float32": true
+    }
+  },
+  "restore": "curl --fail --location --output artifacts/pretrained/tabdpt-v1.3/tabdpt1_3.download https://huggingface.co/Layer6/TabDPT/resolve/a5ca6e01c0fa09ec68c73e958e5199d1932abb3a/tabdpt1_3.safetensors && echo '97dc3b60bfad6b42ec1a07b7e121d86b0fc7c9fd67c8d2eaac3d815da197eacb  artifacts/pretrained/tabdpt-v1.3/tabdpt1_3.download' | shasum -a 256 --check && mv artifacts/pretrained/tabdpt-v1.3/tabdpt1_3.download artifacts/pretrained/tabdpt-v1.3/tabdpt1_3.safetensors",
+  "note": "Raw shared TabDPT v1.3 checkpoint. Both scored exports retain their fitted contexts, predictions, original sources, manifests and submission receipts. Fresh inference requires restoring the checkpoint."
+}

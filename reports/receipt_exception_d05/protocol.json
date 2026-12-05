@@ -1,0 +1,10 @@
+{
+  "reference": 59376537,
+  "input": "Frozen compact 15-column manifest with published booking-disjoint folds. All supervised fits use only the training bookings for that fold. No leaderboard labels or public-score feedback in model training.",
+  "target": "Train one binary model to predict the XOR of Transported and absence of any observed positive service charge, then invert its probability where the rule is true. Missing service charges supply no observed positives.",
+  "control": "Use the identical reversible encoding with explicitly reported CryoSleep=True as the gate. Missing sleep status is outside that gate.",
+  "tree": "CatBoost 450 trees, depth 6, seed 441. Compare shared receipt exceptions with the direct compact model, sleep exceptions, and two direct trees fit separately by receipt gate. Fit all five folds. Transfer one quarter of the receipt-versus-direct log-odds difference to the incumbent.",
+  "native": "Four-member TabICL, same 2048-passenger ordinary context and six existing 2048-passenger supervised regions as the archived direct targets. Compare the direct, receipt, and sleep encodings. Average ordinary and regional log odds equally before the quarter transfer. Start with folds 4 and 0, expand if the receipt transfer gains in aggregate or the native mixture improves while the transfer is tied.",
+  "release": "A complete five-fold receipt transfer with positive net and nonnegative later fold qualifies for full fitting and export. If both families qualify they can be evaluated independently. Check full predictions against scored submissions before uploading.",
+  "coverage": "Compare native votes against the remaining unanimous held errors and unanimous correct passengers, with denominators and direction of changes. Historical fold diagnostics, including selection of the question, use the same training labels."
+}
