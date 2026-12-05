@@ -1,0 +1,6 @@
+{
+  "reference": 59376537,
+  "question": "Can the conditional distribution of the allocation between personal services and retail services explain transport decisions after accounting for total spend and the spending pattern within each basket?",
+  "design": "Use complete receipts with at least one personal charge (RoomService, Spa, VRDeck) and one retail charge (FoodCourt, ShoppingMall). Keep registration, total, each service-use flag, and shares within its own basket. Estimate the class-conditional distribution of the personal fraction of the total with the same five-bit graph of 32 training quantile bins. A second binary outcome model sees the observed allocation bin directly. Take the smaller log odds change supported by both fits at quarter strength; keep other passengers unchanged. As a control, permute the observed allocation bin within training outcome, origin, number of used services, and quartile of total spend, then refit and evaluate at the actual observed allocation.",
+  "release": "Full-fit if the common correction improves over zero and the matched control on held decisions, the late net is nonnegative, and held native-class allocation log likelihood exceeds the randomized version. Validate full replay, eligibility and any match to previously scored exports."
+}
