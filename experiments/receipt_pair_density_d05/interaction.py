@@ -11,28 +11,31 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from experiments.causilo_full_control_d03.run import comparison
 from experiments.causilo_regional_background_d04.run import freeze
-from experiments.receipt_pair_density_d05.evaluate import OUT, REPORT, read
+from experiments.receipt_pair_density_d05.evaluate import OUT, REPORT, joint_probabilities
 from experiments.tabicl_cluster_context_d02.freeze_rebased_increment import replay
 from kaggle_workflow import sha256
 from scored_context_incumbent import ART, load_booking_conformity
 
 
 def forecast(tag, ids, y, t, q, second=False):
-    _, real = read(tag, ids, y, t, q, second=second)
-    path = OUT / (f"{tag}_second.npz" if second else f"{tag}.npz")
-    with np.load(path) as z:
-        raw = z["prob"].reshape(2, len(q), 2, 2)
-        fake = raw[:, :, 1, 0] / raw[:, :, :, 0].sum(2)
+    raw = joint_probabilities(tag, ids, y, t, q, second)
     with np.load(OUT / f"{tag}_factors.npz") as z:
         for key, val in (("t", t), ("q", q), ("ids", ids[q]), ("labels", y[t])):
             np.testing.assert_array_equal(z[key], val)
         sleep = z["sleep"]
         reg, fees, joint = z["views"]
 
+    return interaction(raw, sleep, reg, fees, joint)
+
+
+def interaction(raw, prior, reg, fees, joint):
+    real = raw[:, :, 1, 1] / raw[:, :, :, 1].sum(2)
+    fake = raw[:, :, 1, 0] / raw[:, :, :, 0].sum(2)
+
     def odds(v):
         return logit(v.clip(1e-7, 1 - 1e-7))
 
-    together = odds(reg) + odds(fees) - odds(sleep)
+    together = odds(reg) + odds(fees) - odds(prior)
     direct = odds(joint) - together
     density = odds(real) - odds(fake)
     np.testing.assert_allclose(

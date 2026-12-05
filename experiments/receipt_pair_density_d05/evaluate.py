@@ -18,7 +18,7 @@ OUT = ART / "receipt_pair_density_d05"
 REPORT = ROOT / "reports" / OUT.name
 
 
-def read(tag, ids, y, t, q, second=False):
+def joint_probabilities(tag, ids, y, t, q, second=False):
     path = OUT / (f"{tag}_second.npz" if second else f"{tag}.npz")
     with np.load(path) as z:
         for key, v in (("t", t), ("labels", y[t]), ("q", q), ("ids", ids[q])):
@@ -27,6 +27,11 @@ def read(tag, ids, y, t, q, second=False):
         assert np.all(np.array([s[:4] for s in z["donors"]]) != np.array([s[:4] for s in ids[t]]))
         raw = z["prob"].reshape(2, len(q), 2, 2)
     np.testing.assert_allclose(raw.sum(axis=(2, 3)), 1)
+    return raw
+
+
+def read(tag, ids, y, t, q, second=False):
+    raw = joint_probabilities(tag, ids, y, t, q, second)
     return raw[:, :, 1].sum(2), raw[:, :, 1, 1] / raw[:, :, :, 1].sum(2)
 
 

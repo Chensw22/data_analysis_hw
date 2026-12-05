@@ -35,6 +35,26 @@ def donor_permutation(groups, labels, sleep, seed=773):
     return donor
 
 
+def probabilities(train, labels, donor, columns, query):
+    fake = train.copy()
+    fake[columns] = train.iloc[donor][columns].to_numpy()
+    combined = pd.concat([train, fake], ignore_index=True)
+    source = np.r_[np.ones(len(train), int), np.zeros(len(train), int)]
+    flips = np.random.default_rng(721).integers(2, size=len(train))
+    null = source ^ np.tile(flips, 2)
+    packets = []
+    for flags in (source, null):
+        target = 2 * np.tile(labels, 2) + flags
+        np.testing.assert_array_equal(np.bincount(target), np.repeat(np.bincount(labels), 2))
+        model = CatBoostClassifier(**(SETTINGS | dict(loss_function="MultiClass")))
+        model.fit(combined, target, cat_features=[c for c in combined if c in CATEGORIES])
+        np.testing.assert_array_equal(model.classes_, np.arange(4))
+        prob = model.predict_proba(query)
+        np.testing.assert_allclose(prob.sum(1), 1)
+        packets.append(prob)
+    return np.stack(packets)
+
+
 def run(tags, replica=False):
     x, y, groups, ids = load_manifest()
     for c in CATEGORIES:
@@ -69,22 +89,7 @@ def run(tags, replica=False):
                     np.testing.assert_array_equal(z[key], v)
             continue
         columns = [*FEES, "TotalPaid"]
-        fake = train.copy()
-        fake[columns] = train.iloc[donor][columns].to_numpy()
-        combined = pd.concat([train, fake], ignore_index=True)
-        source = np.r_[np.ones(len(t), int), np.zeros(len(t), int)]
-        flips = np.random.default_rng(721).integers(2, size=len(t))
-        null = source ^ np.tile(flips, 2)
-        packets = []
-        for flags in (source, null):
-            target = 2 * np.tile(labels, 2) + flags
-            np.testing.assert_array_equal(np.bincount(target), np.repeat(np.bincount(labels), 2))
-            model = CatBoostClassifier(**(SETTINGS | dict(loss_function="MultiClass")))
-            model.fit(combined, target, cat_features=[c for c in combined if c in CATEGORIES])
-            np.testing.assert_array_equal(model.classes_, np.arange(4))
-            prob = model.predict_proba(x.iloc[q])
-            np.testing.assert_allclose(prob.sum(1), 1)
-            packets.append(prob)
+        packets = probabilities(train, labels, donor, columns, x.iloc[q])
         temp = p.with_suffix(".tmp.npz")
         np.savez_compressed(temp, t=t, q=q, ids=ids[q], labels=labels, donors=ids[t[donor]], prob=packets)
         temp.replace(p)
