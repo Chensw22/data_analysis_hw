@@ -1,0 +1,6 @@
+{
+  "reference": 59376537,
+  "question": "Can a shared tree learn exception evidence specific to each service when the encoding and the amount shown in the focal position refer to the same service?",
+  "design": "Represent each passenger five times, once per service. Each row contains compact15 plus focal service name, its amount, share of observed spending and count of other observed positive services. Give each view one fifth weight. Three 450-tree depth-6 CatBoost fits see the same table in the same order. Direct predicts Transported. Matched predicts XOR of Transported and no observed positive charge in the focal service. Cycled uses the next service gate in the fixed official fee order. All five gates appear once per passenger in both encodings. Decode each individual probability with its own gate, then average the five log odds.",
+  "release": "Consider the matched-versus-direct quarter transfer if it improves the incumbent over five booking-disjoint folds, preserves later-fold accuracy, and has higher net accuracy than the cyclic control. Use the same fixed recipe for full fitting."
+}
