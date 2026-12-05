@@ -1,0 +1,100 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 850,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38744428832802347
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3595662071170684
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.33052968424664536
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1611,
+      "fixed": 3,
+      "harmed": 0,
+      "net": 3,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35216192578544125
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1568,
+      "fixed": 2,
+      "harmed": 3,
+      "net": -1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3487548360215621
+    }
+  },
+  "method": "In each transport class use the nearest 24 distinct donor bookings in the scored TabICL representation. Normalize each vector from the query to a donor. Measure the smallest squared norm of a convex combination of these unit directions, plus 0.35 times its squared deviation from uniform weights. This estimates angular one-sidedness while discouraging reliance on a single donor. In the matched control independently reflect each direction through the query; lengths and the uncentered second-moment matrix stay identical. Use the scored radial readout, both disjoint calibration/readout assignments and the existing quarter-strength transfer.",
+  "gate": "Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus orientation-reflected donors all improve, and the late fold is nonnegative or three folds improve.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7205,
+    "fixed": 7,
+    "harmed": 4,
+    "net": 3,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35252861673070585
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6764,
+    "correct_after": 6775,
+    "fixed": 123,
+    "harmed": 112,
+    "net": 11,
+    "before_log_loss": 0.44792926146737083,
+    "after_log_loss": 0.4422258316546733
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7203,
+    "correct_after": 7205,
+    "fixed": 6,
+    "harmed": 4,
+    "net": 2,
+    "before_log_loss": 0.35211031602318316,
+    "after_log_loss": 0.35252861673070585
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 850,
+    "fixed": 1,
+    "harmed": 0,
+    "net": 1,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38744428832802347
+  },
+  "status": "eligible",
+  "test_changes": 4,
+  "version": "rank_first_angular_booking_depth"
+}

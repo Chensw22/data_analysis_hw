@@ -1,0 +1,98 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38712025501864894
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1551,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3588326657924964
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1623,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.32914206551092795
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1609,
+      "fixed": 3,
+      "harmed": 2,
+      "net": 1,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3525682194012587
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1568,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3487609095355941
+    }
+  },
+  "method": "Split the distinct donor bookings in half. In one half fit a probability calibration on the leave-one-booking-out log ratio of eighth-neighbor radii from both transport classes. For either hypothesized query outcome insert it into that class. Compute the exact change in the sum of Bernoulli log losses on the OTHER half, including witnesses of either outcome, with the calibration fixed. Add the query's own class loss; average the energies after exchanging the two halves. A matched control shuffles witness outcomes in eight spatial clusters and predicted-risk quintiles, preserving the individual classifier, all neighborhoods and the query's class loss. The final readout's fit/calibration bookings are separate from both donor halves.",
+  "gate": "Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus risk-matched witness outcomes all improve, and the late fold is nonnegative or three folds improve.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7200,
+    "fixed": 5,
+    "harmed": 7,
+    "net": -2,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35211781374574164
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6764,
+    "correct_after": 6774,
+    "fixed": 100,
+    "harmed": 90,
+    "net": 10,
+    "before_log_loss": 0.44792926146737083,
+    "after_log_loss": 0.44436303180356096
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7200,
+    "correct_after": 7200,
+    "fixed": 3,
+    "harmed": 3,
+    "net": 0,
+    "before_log_loss": 0.3520522608278907,
+    "after_log_loss": 0.35211781374574164
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38712025501864894
+  },
+  "status": "retired"
+}
