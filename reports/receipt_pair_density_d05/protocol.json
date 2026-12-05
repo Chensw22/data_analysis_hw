@@ -1,0 +1,6 @@
+{
+  "reference": 59376537,
+  "question": "Does the compatibility of a real passenger registration and its complete receipt contribute different evidence under the two possible outcomes?",
+  "construction": "For every outer-training passenger create one synthetic partner by attaching all five service charges and their computed total from a different booking with the same observed outcome and CryoSleep category. Use a bijection in each stratum, retaining every actual receipt exactly once. Pool real and synthetic rows, assigning the four joint classes by outcome and receipt authenticity. As a control randomly exchange the authenticity labels within passenger pairs, retaining the same rows, class counts and booking split. Fit one 450-tree CatBoost multiclass model per arm on outer-training bookings only. Queries always have their original receipts.",
+  "decision": "For each genuine query compare the predicted positive-outcome probability conditional on a real receipt to the model's marginal outcome probability. Transfer one quarter of their log-odds difference to the fixed reference. Evaluate all held bookings. Full-fit if genuine transfer has positive net, beats the within-pair placebo and the later fold net is at least zero. Release only a distinct frozen CSV."
+}

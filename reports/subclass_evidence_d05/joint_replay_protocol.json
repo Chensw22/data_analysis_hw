@@ -1,0 +1,6 @@
+{
+  "reference": ["59376537", "59379002", "59382556"],
+  "question": "Do the calibrated subclass and conditional receipt models correct complementary held booking errors relative to their common parent?",
+  "design": "Replay all three scored probability vectors. Apply the exact pooled subclass log-odds increment to the conditional receipt model at unit strength, preserving each model's original learned shrinkage. Record both constituent changes, the joint transfer, and agreement of the two increments. The equal-weight mean and median of the three probability logits are descriptive ensemble baselines.",
+  "release": "Export the sum of increments only if the complete held probability vector improves the correct count beyond both individual models, with no loss on the later fold relative to the best constituent. Do not submit a previously exported set of hard decisions."
+}
