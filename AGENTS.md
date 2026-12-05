@@ -1,5 +1,11 @@
 # 项目约定
 
+- 12 月 5 日晚，用另一组整单五折重新训练 TabICL、区域 TabICL 和 CatBoost。新划分的 8,693 人与原验证来自同一批训练乘客，分折的调整兰德指数为 0.0004。对邻近订单的方向加权，原划分的原生模型净增 38 人，加入最高分模型持平；新划分的原生模型净增 61 人，加入区域 TabICL 与 CatBoost 的组合后净增 31 人，对照净增 5 人。按距离层扣除随机权重的预期投票后，两套参照分别净少 3 人和净增 19 人。见 `reports/independent_booking_partition_d05/`、`reports/directional_donor_balance_d05/` 和 `reports/directional_vote_permutation_d05/`。
+
+- 每人连接最近的 12 笔不同订单，给邻居之间过大的预测差异降低平滑权重。相对普通平方惩罚，加入主账号最佳后五折改对 1 人、误改 0 人，较晚折持平，对数损失由 0.35219 升至 0.35288。独立分折参照模型改对 16 人、误改 3 人，打乱边权后净少 2 人。全量改判 3 人，稀疏牛顿法独立重算的 4,277 行与导出逐字节相同，与 185 份历史回执均不同。已冻结次日上午的这个候选。见 `reports/booking_graph_variation_d05/`。
+
+- 区域 TabICL 的训练名额按查询乘客分配，加入最高分模型后净少 1 人。用账单预测误差学习斜向投影再给树模型和 TabICL 训练，净增 1 人，打乱误差的对照增 4 人。将四类登记与消费资料和其他真实乘客两两混合，穷举 16 种组合拆出高阶交互，加入最高分后净少 1 人。对上一批的 162 名一致错例核对邻近几何、同名、账单投影等原生模型及其对照，2 人首次获得正确票，也给此前一致判对的 4 人投了错误票。各方案的主模型未覆盖这 162 人。余下 160 人中 120 人单人订票，71 人兼有完整正消费账单。见 `reports/regional_query_assignment_d05/`、`reports/native_receipt_index_d05/`、`reports/manifest_coalition_interactions_d05/` 和 `reports/independent_booking_partition_d05/coverage.json`。
+
 - 北京时间 12 月 5 日 19:51，第十次正式提交 `59389465` 获得 0.83539。主账号今日 10 次均已评分，官方余 0 次，最高 0.83586，公榜第 10 / 2,303。见 `reports/proposal_rank_first_angular_booking_depth/online_attempts/` 与 `reports/rank_first/official.json`。
 
 - 12 月 5 日用同类的 24 笔邻近订单估计乘客是否处在被这些订单包围的位置。保留邻居距离、翻转部分方向的对照净增 1 人；用真实方向，最高分模型五折改对 7 人、误改 4 人，较晚折净增 1 人。原生模型净增 11 人，加入最高分后的对数损失从 0.35219 升至 0.35253。全量改判 4 人，独立的二次规划求解器复算全部 4,277 个判定一致，导出与之前 184 份回执均不同。见 `reports/angular_booking_depth_d05/`。
