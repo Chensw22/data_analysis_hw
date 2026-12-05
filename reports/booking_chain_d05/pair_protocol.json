@@ -1,0 +1,8 @@
+{
+  "reference": 59376537,
+  "question": "Does a physically nearby solo traveler supply additional outcome evidence, and how does that compare with a two-person booking?",
+  "units": "Within each training or held roster separately, use all complete actual two-person bookings and disjoint pairs of solo passengers from the same observed deck and side. Sort solos by cabin number and allow gaps of at most three. First maximize the count of pairs then minimize total gap. Larger groups and passengers without a match retain the incumbent forecast.",
+  "model": "A bivariate Bernoulli distribution is determined by its two individual probabilities and their outcome odds ratio. Fix the individual probabilities at booking-cross-fitted compact CatBoost predictions and fit only the log odds ratio by regularized pair likelihood. Its predictors describe the route, charge patterns, booking relation, ages and individual probabilities. For each passenger integrate P(Y_i | Y_j) against the stronger incumbent probability of their mate. Transfer half the resulting log odds change.",
+  "controls": "Compare against independent outcomes, one constant odds ratio for each relationship type, and reassignment of right-hand mates within relationship type, payment and individual probability bins on outer training bookings. Fit all five folds and verify the analytic pair marginals.",
+  "release": "Full fit the covariate-dependent model if held pair joint likelihood beats independence, incumbent net is at least zero, accuracy or log loss improves, and later-fold net is at least minus one. Model-specific evidence is reported against the reassigned control even if the public exploration qualifies."
+}

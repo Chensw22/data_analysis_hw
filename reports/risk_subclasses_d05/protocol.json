@@ -1,0 +1,7 @@
+{
+  "reference": 59376537,
+  "question": "Can an in-context classifier learn two outcome subclasses per transport label reflecting difficulty rather than only the final binary target?",
+  "labels": "Build a binary low-confidence flag by splitting at the training median absolute CatBoost log odds within each predicted class. Each training teacher probability is held out by booking. Query probabilities average the three inner teachers. Fit the native four-member TabICL to label 2*Transported + low_confidence using the usual 2048-passenger context, identical columns and seed. No teacher score is a model input.",
+  "decoder": "Marginalize class probabilities over the unknown subclass as one forecast, and condition them on the known out-of-sample CatBoost confidence flag as another. Primary forecast is their equal mean in log odds. Transfer one quarter of its log-odds difference from the published four-member direct classifier. Compare with marginalization alone and with reassigning confidence flags within the teacher's predicted class separately in training and query.",
+  "release": "Score five booking-disjoint folds. Full fit a primary transfer if it improves net correct, the later fold loses at most one, and it matches or exceeds the shuffled primary net. Also record native hard-vote coverage on the remaining unanimous panel."
+}

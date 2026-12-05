@@ -1,0 +1,9 @@
+{
+  "reference": 59376537,
+  "upstream": "https://huggingface.co/Tabloop/looped-tabiclv2-u234-stage2-stage3/tree/4c0ddcde95ee841094804fc5e127262595d0f53f",
+  "paper": "https://arxiv.org/abs/2610.14998",
+  "question": "Test a separately pretrained model with recurrent, weight-tied in-context blocks on the very same passenger contexts as the standard TabICL.",
+  "method": "Use the authors' final stage-3 classifier, four tied blocks, six applications of the four-block stack, input injection enabled, original tabicl 2.1.1 runtime. Use existing 2048-row ordinary contexts and four inference views, CPU, seed 441. Reference is the archived untied four-view ordinary model used in the scored lineage. Transfer half the recurrent-versus-ordinary log-odds difference onto 59376537.",
+  "control": "Use the identical recurrent parameters with three loops (12 block applications instead of 24) on the early and later pilot folds. Compare native predictions, the transfer, and the historical unanimous errors.",
+  "release": "The new architecture qualifies for an online-first trial if the two predesignated folds (4,0) lose no more than 1.5 percentage points in aggregate native accuracy versus the archived standard classifier and lose at most four net correct after transfer. Independently complete the other held folds. If the pilot misses, full fit only if the complete transferred model has positive net and does not lose more than one later-fold decision. Use the six-loop model specified by the authors, with no depth selection from competition scores."
+}
