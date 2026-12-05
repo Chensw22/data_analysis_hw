@@ -18,7 +18,18 @@ from experiments.tabicl_row_representation_d03.run import estimator
 OUT = ROOT / "artifacts/tabicl_receipt_auth_d05"
 
 
-def worker(tag):
+def predict(table, labels, x, q):
+    model = estimator(4, False)
+    model.fit(table, labels)
+    np.testing.assert_array_equal(model.classes_, np.unique(labels))
+    p = np.concatenate([model.predict_proba(x.iloc[q[i : i + 512]]) for i in range(0, len(q), 512)]).astype(
+        float
+    )
+    np.testing.assert_allclose(p.sum(1), 1, atol=1e-6)
+    return p
+
+
+def worker(tag, binary=False):
     x, y, ids, t, q, anchor, *_ = inputs(tag)
     groups = np.array([v[:4] for v in ids])
     sleep = x.CryoSleep.fillna("__MISSING__").astype(str).to_numpy()
@@ -28,7 +39,7 @@ def worker(tag):
     labels = y[s].astype(int)
     donor = donor_permutation(groups[s], labels, sleep[s], 773)
     assert not np.intersect1d(groups[s], groups[q]).size
-    target = OUT / f"{tag}.npz"
+    target = OUT / (f"{tag}_binary.npz" if binary else f"{tag}.npz")
     if target.exists():
         with np.load(target) as z:
             for key, v in (
@@ -49,17 +60,16 @@ def worker(tag):
     truth = np.r_[np.ones(len(s), int), np.zeros(len(s), int)]
     fake = truth ^ np.tile(np.random.default_rng(721).integers(2, size=len(s)), 2)
     out = []
-    for source in (truth, fake):
-        training = (2 * np.tile(labels, 2) + source)[order]
-        np.testing.assert_array_equal(np.bincount(training), np.repeat(np.bincount(labels), 2))
-        model = estimator(4, False)
-        model.fit(table, training)
-        np.testing.assert_array_equal(model.classes_, np.arange(4))
-        p = np.concatenate(
-            [model.predict_proba(x.iloc[q[i : i + 512]]) for i in range(0, len(q), 512)]
-        ).astype(float)
-        np.testing.assert_allclose(p.sum(1), 1, atol=1e-6)
-        out.append(p)
+    if binary:
+        with np.load(OUT / f"{tag}.npz") as z:
+            for key, v in (("s", s), ("q", q), ("labels", labels), ("donors", ids[s[donor]])):
+                np.testing.assert_array_equal(z[key], v)
+        out = [predict(genuine, labels, x, q)[:, 1], predict(table, np.tile(labels, 2)[order], x, q)[:, 1]]
+    else:
+        for source in (truth, fake):
+            training = (2 * np.tile(labels, 2) + source)[order]
+            np.testing.assert_array_equal(np.bincount(training), np.repeat(np.bincount(labels), 2))
+            out.append(predict(table, training, x, q))
     temp = target.with_suffix(".tmp.npz")
     np.savez_compressed(temp, s=s, labels=labels, donors=ids[s[donor]], q=q, ids=ids[q], prob=out)
     temp.replace(target)
@@ -71,5 +81,5 @@ if __name__ == "__main__":
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     with threadpool_limits(2):
-        for tag in sys.argv[1:]:
-            worker(tag)
+        for tag in [t for t in sys.argv[1:] if t != "--binary"]:
+            worker(tag, binary="--binary" in sys.argv)

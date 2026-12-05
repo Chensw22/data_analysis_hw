@@ -61,7 +61,17 @@ def forecast(tag, ids, y, t, q):
     return expit(prior), expit(prior + np.stack([delta, joint]))
 
 
-def evaluate(family, reader, methods, releases):
+def evaluate(
+    family,
+    reader,
+    methods,
+    releases,
+    *,
+    protocol="protocol.json",
+    output="results.json",
+    full_file="full.npz",
+    full_dependencies=(),
+):
     ids, y, parent, known, later = load_booking_conformity()
     subgroups = groups_for_report(ids)
     report_dir = ROOT / "reports" / family
@@ -69,7 +79,7 @@ def evaluate(family, reader, methods, releases):
         folds, res = z["folds"][0, : len(y)], z["reserved"][: len(y)]
     base = np.full(len(y), np.nan)
     native, held = (np.full((len(methods), 2, len(y)), np.nan) for _ in range(2))
-    report = dict(reference=59376537, protocol=sha256(report_dir / "protocol.json"), folds={})
+    report = dict(reference=59376537, protocol=sha256(report_dir / protocol), folds={})
     for k in range(5):
         t, q = np.flatnonzero(~res & (folds != k)), np.flatnonzero(known & (folds == k))
         old, new = reader(f"fold{k}", ids, y, t, q)
@@ -102,7 +112,7 @@ def evaluate(family, reader, methods, releases):
         and report["later"][m]["true"]["transfer"]["net"] >= 0
     ]
     report["selected"] = eligible[0] if eligible else None
-    if eligible and (ART / family / "full.npz").exists():
+    if eligible and all(p.is_file() for p in (ART / family / full_file, *full_dependencies)):
         q = np.arange(len(y), len(ids))
         old, new = reader("full", ids, y, np.arange(len(y)), q)
         method = eligible[0]
@@ -110,7 +120,7 @@ def evaluate(family, reader, methods, releases):
         pred = replay(parent[q], old, result, 0.25, 1e-7)
         report["test_changes"] = int(((pred >= 0.5) != (parent[q] >= 0.5)).sum())
         freeze(ids[q], parent[q], old, result, pred, report, version=releases[method], weight=0.25)
-    (report_dir / "results.json").write_text(json.dumps(report, indent=2) + "\n")
+    (report_dir / output).write_text(json.dumps(report, indent=2) + "\n")
     print(
         {m: [v["transfer"]["net"] for v in report["overall"][m].values()] for m in methods},
         report["selected"],

@@ -1,0 +1,5 @@
+{
+  "question": "Does asking TabICL to distinguish real from exchanged receipts improve its native outcome probability beyond ordinary supervised learning on the identical augmented context?",
+  "design": "Refit two four-view binary TabICL classifiers: the original 1024 genuine passengers and the same 2048 real/synthetic training rows in the exact same order as the archived four-class fit, labeled only by outcome. Take P(outcome | real) from each genuine-query four-class prediction. The first transfer is the real-conditional four-class probability minus the augmented binary probability in log-odds units. In a second comparison also require the direction to agree with the four-class minus genuine-only binary prediction, and use the smaller magnitude. Apply a quarter of the change to the reference. Use the exact same paired authenticity-placebo four-class head with both binary baselines for the control.",
+  "release": "Direct first, shared with genuine-only second. Require positive held net above the matched placebo and a nonnegative later net. Report native differences on each receipt population. Use frozen whole-file duplicate checks before upload."
+}

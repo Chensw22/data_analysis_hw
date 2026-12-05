@@ -1,0 +1,57 @@
+{
+  "reason": "Retired three-fold denoising and scratch models; the recorded model and its fixed ensemble did not qualify. All fold probabilities, full OOF file, training packets, preprocessing and source remain available.",
+  "deleted": [
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold0_scratch.pt",
+      "bytes": 112423,
+      "sha256": "91e5f3d350a9343b8e2f1e5d130429886f5c37d3d32aa5c4da3124f25ef6c980"
+    },
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold0_denoising.pt",
+      "bytes": 112499,
+      "sha256": "dcbed65220e865894ff02d522f09a0b23c8f1c77a704b8c51f640360658cc207"
+    },
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold1_scratch.pt",
+      "bytes": 112423,
+      "sha256": "3ce6d384dfa4434e2ae27bcef235cf97ebffac864946cad4f5aa107371187bd8"
+    },
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold1_denoising.pt",
+      "bytes": 112499,
+      "sha256": "9ac22e41bf95a6c07aa1c6841698f8c480fa7ca87c2c607f863b8b7a1aa616dd"
+    },
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold2_scratch.pt",
+      "bytes": 112423,
+      "sha256": "94828121d9772b1378a9ff8218044bef4d9b232fbb1f1030f9a463534a119b36"
+    },
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold2_denoising.pt",
+      "bytes": 112499,
+      "sha256": "7d1db3215090a1bd4eb8ab888e808c53085534711d0359c1cc85a6397af50e51"
+    }
+  ],
+  "bytes": 674766,
+  "retained": [
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold0.npz",
+      "sha256": "fc2b14bb670467b5d8489fe146ad35669ba4df3bc56a7765b0eb7a3224e2d2c4"
+    },
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold1.npz",
+      "sha256": "72cb7533ff326a95677b61bd1d41117c0c3344cc6727673412d823af8b58f2b0"
+    },
+    {
+      "path": "artifacts/mixed_denoising_autoencoder/fold2.npz",
+      "sha256": "3261de755fd07573721315fc42f6f01f108d4e36b45c76dd32bcd88f2c747a99"
+    }
+  ],
+  "oof_sha256": "cb6371d149f16fb304a01950ad9ad45ca8219894ad078a23630e9735962ffc48",
+  "source": "mixed_denoising_autoencoder.py",
+  "retraining_arguments": [
+    "--worker 0",
+    "--worker 1",
+    "--worker 2"
+  ]
+}
