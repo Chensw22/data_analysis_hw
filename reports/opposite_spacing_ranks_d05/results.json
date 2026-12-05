@@ -1,0 +1,98 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3865555913568208
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1553,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3591178227177606
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.3293270924527923
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1609,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35299645611256025
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1571,
+      "fixed": 2,
+      "harmed": 0,
+      "net": 2,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3482997159565924
+    }
+  },
+  "method": "For each candidate class, estimate the percentile of the spacing to the opposite donor class among actual calibration bookings of the candidate class. This measures distance from opponents in addition to the scored readout's two within-class spacings. Fit both added rank coefficients jointly on the held readout bookings, in both calibration directions. The comparison uses the exact expected calibration class weights under arbitrary within-planet-and-sleep label permutations, preserving class counts, sparse-cell pooling, smoothing and both input spacings.",
+  "gate": "Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus calibration with displaced class membership all improve, and the late fold is nonnegative or three folds improve.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7206,
+    "fixed": 4,
+    "harmed": 0,
+    "net": 4,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3521465714180481
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6764,
+    "correct_after": 6759,
+    "fixed": 44,
+    "harmed": 49,
+    "net": -5,
+    "before_log_loss": 0.44792926146737083,
+    "after_log_loss": 0.44853436493315824
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7205,
+    "correct_after": 7206,
+    "fixed": 1,
+    "harmed": 0,
+    "net": 1,
+    "before_log_loss": 0.3522613700361285,
+    "after_log_loss": 0.3521465714180481
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3865555913568208
+  },
+  "status": "retired"
+}

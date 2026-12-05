@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.lookahead_boost_d05.run import OUT, REPORT, SEEDS, load_booking_conformity, remaining_panel
 
 
-def main():
+def remaining_forests():
     previous, held, old, eligible = remaining_panel()
     ids, y, _, known, _ = load_booking_conformity()
     np.testing.assert_array_equal(ids[: len(y)][known], held)
@@ -67,6 +67,11 @@ def main():
         ),
         scope="Retrospective coverage on the 396 missed passengers and corresponding previously unanimous correct predictions; every arm includes the full five held folds. Union counts include the comparison arms.",
     )
+    return report, held, old, eligible & ~any_vote
+
+
+def main():
+    report, _, _, _ = remaining_forests()
     (REPORT / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print(
         report["all_forecasts"],

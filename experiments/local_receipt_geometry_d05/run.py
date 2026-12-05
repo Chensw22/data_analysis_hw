@@ -52,7 +52,17 @@ def geometry(z, donors, y, ask):
     return np.column_stack(real), np.column_stack(control)
 
 
-def forecast(tag, ids, y, states):
+def forecast(
+    tag,
+    ids,
+    y,
+    states,
+    *,
+    measure=geometry,
+    out=OUT,
+    calibrators=(rank_features, rank_features),
+    donor_offset=None,
+):
     file = ART / "tabicl_hierarchical_regions_d04" / f"{tag}_geometry.npz"
     pos = pd.Index(ids)
     groups = np.array([s[:4] for s in ids])
@@ -76,7 +86,8 @@ def forecast(tag, ids, y, states):
         assert not set(groups[t]).intersection(groups[q])
         ask = np.r_[cal, fit, q]
         radial, offset = spacing(coords, donor, y, ask)
-        tangent, null = geometry(coords, donor, y, ask)
+        model_offset = offset if donor_offset is None else donor_offset(tag, ids, y, donor, ask)
+        measured, null = (radial, radial) if measure is None else measure(coords, donor, y, ask)
         predictions = []
         role1 = np.arange(len(cal))
         role2 = np.arange(len(cal), len(cal) + len(fit))
@@ -84,17 +95,26 @@ def forecast(tag, ids, y, states):
         for held, training, packet in ((role1, role2, a), (role2, role1, b)):
             test = np.r_[training, query]
 
-            def features(v):
-                return rank_features(v[held], v[test], y[ask[held]], states[ask[held]], states[ask[test]])
+            def features(v, transform=rank_features):
+                return transform(v[held], v[test], y[ask[held]], states[ask[held]], states[ask[test]])
 
             base = features(radial)
-            arrays = [base, np.c_[base, features(tangent)[:, 1:]], np.c_[base, features(null)[:, 1:]]]
-            results = [readout(v, offset[test], y[ask[training]], len(training)) for v in arrays]
-            np.testing.assert_allclose(results[0], packet["real"], atol=4e-7, rtol=1e-6)
+            arrays = [
+                base,
+                np.c_[base, features(measured, calibrators[0])[:, 1:]],
+                np.c_[base, features(null, calibrators[1])[:, 1:]],
+            ]
+            results = [readout(v, model_offset[test], y[ask[training]], len(training)) for v in arrays]
+            original = (
+                results[0]
+                if donor_offset is None
+                else readout(base, offset[test], y[ask[training]], len(training))
+            )
+            np.testing.assert_allclose(original, packet["real"], atol=4e-7, rtol=1e-6)
             predictions.append(results)
         base, real, displaced = mean_odds(*np.asarray(predictions))
     np.savez_compressed(
-        OUT / f"{tag}.npz",
+        out / f"{tag}.npz",
         ids=ids[q],
         q=q,
         donors=ids[donor],
@@ -106,7 +126,16 @@ def forecast(tag, ids, y, states):
     return q, base, real, displaced
 
 
-def main():
+def main(
+    *,
+    measure=geometry,
+    out=OUT,
+    method=None,
+    version="rank_first_local_booking_planes",
+    control="displaced planes",
+    calibrators=(rank_features, rank_features),
+    donor_offset=None,
+):
     ids, y, best, known, later = load_booking_conformity()
     df = pd.concat(
         [
@@ -119,21 +148,25 @@ def main():
     states = (
         df.HomePlanet.fillna("?") + "/" + df.CryoSleep.map({True: "S", False: "A"}).fillna("?")
     ).to_numpy(str)
-    OUT.mkdir(exist_ok=True)
-    REPORT.mkdir(exist_ok=True)
+    out.mkdir(exist_ok=True)
+    report_dir = ROOT / "reports" / out.name
+    report_dir.mkdir(exist_ok=True)
     n = len(y)
     oof = np.full((4, n), np.nan)
     report = dict(
         reference=59376537,
         folds={},
-        method="In each outcome class fit local four-dimensional principal planes at the 25 nearest distinct donor bookings. For every held passenger measure the fraction of squared displacement perpendicular to the closest donor's plane. Fit two extra class-conditional rank features on top of the exact scored radial readout in each direction and average both directions on the log odds scale. Control replaces the plane with another donor's plane from the same class and local-radius decile, preserving centers and displacement vectors.",
-        gate="Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus displaced planes all improve, and the late fold is nonnegative or three folds improve.",
+        method=method
+        or "In each outcome class fit local four-dimensional principal planes at the 25 nearest distinct donor bookings. For every held passenger measure the fraction of squared displacement perpendicular to the closest donor's plane. Fit two extra class-conditional rank features on top of the exact scored radial readout in each direction and average both directions on the log odds scale. Control replaces the plane with another donor's plane from the same class and local-radius decile, preserving centers and displacement vectors.",
+        gate=f"Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus {control} all improve, and the late fold is nonnegative or three folds improve.",
     )
     for k in (4, 0, 1, 2, 3, "full"):
         tag = "full" if k == "full" else f"fold{k}"
-        q, old, real, displaced = forecast(tag, ids, y, states)
+        q, old, real, displaced = forecast(
+            tag, ids, y, states, measure=measure, out=out, calibrators=calibrators, donor_offset=donor_offset
+        )
         updated = replay(best[q], old, real, 0.25, 1e-7)
-        control = replay(best[q], old, displaced, 0.25, 1e-7)
+        comparison_score = replay(best[q], old, displaced, 0.25, 1e-7)
         if k == "full":
             assert np.array_equal(q, np.arange(n, len(ids)))
             report["test_changes"] = int(((updated >= 0.5) != (best[q] >= 0.5)).sum())
@@ -144,11 +177,11 @@ def main():
                 real,
                 updated,
                 report,
-                version="rank_first_local_booking_planes",
+                version=version,
                 weight=0.25,
             )
             return
-        oof[:, q] = [updated, control, old, real]
+        oof[:, q] = [updated, comparison_score, old, real]
         report["folds"][k] = comparison(y[q], best[q], updated)
         if k == 3:
             np.testing.assert_array_equal(np.isfinite(oof[0]), known)
@@ -161,7 +194,7 @@ def main():
                 report["later"]["net"] >= 0 or sum(f["net"] > 0 for f in report["folds"].values()) >= 3
             )
             report["status"] = "eligible" if eligible else "retired"
-            (REPORT / "results.json").write_text(json.dumps(report, indent=2) + "\n")
+            (report_dir / "results.json").write_text(json.dumps(report, indent=2) + "\n")
             print(report["status"], gains, report["later"]["net"])
             if not eligible:
                 return

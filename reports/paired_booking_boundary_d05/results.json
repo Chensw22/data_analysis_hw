@@ -1,0 +1,98 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38706514650847257
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1553,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3591880659478233
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1623,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.329205354917292
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1609,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35273593124324726
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1569,
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3485071197198898
+    }
+  },
+  "method": "Pair mutually closest negative and positive donors in the frozen embedding, with one donor per booking. Each pair's perpendicular bisector is a local separating plane. At a query take the median of the signed distances to the eight nearest midpoints, normalized by half of each pair's length. Calibrate both directions of this margin on held bookings and add the two rank features to the frozen radial readout. Swap calibration and readout roles and average the log odds before transfer. The matched control displaces the oriented unit normals within pair-length decile while preserving every midpoint, pair length and queried neighbor.",
+  "gate": "Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus displaced planes all improve, and the late fold is nonnegative or three folds improve.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7203,
+    "fixed": 3,
+    "harmed": 2,
+    "net": 1,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3521838069187328
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6764,
+    "correct_after": 6762,
+    "fixed": 53,
+    "harmed": 55,
+    "net": -2,
+    "before_log_loss": 0.44792926146737083,
+    "after_log_loss": 0.44710870929425167
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7204,
+    "correct_after": 7203,
+    "fixed": 3,
+    "harmed": 4,
+    "net": -1,
+    "before_log_loss": 0.352228396865545,
+    "after_log_loss": 0.3521838069187328
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38706514650847257
+  },
+  "status": "retired"
+}

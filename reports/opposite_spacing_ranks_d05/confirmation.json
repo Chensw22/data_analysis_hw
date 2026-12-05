@@ -1,0 +1,128 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38667798335463366
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3592138429312602
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.32922004765283264
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1609,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35265243653210915
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1570,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3484508189085082
+    }
+  },
+  "method": "Subtract each donor model's own permuted-calibration log odds from its genuine opposite-class spacing log odds. Use the mean residual only where the neighbor-vote and CatBoost residuals have the same sign, and add one quarter of it to the parent. Compare against either donor alone, the unfiltered mean and a control that reassigns the CatBoost residual within planet/sleep/incumbent-probability decile. Distinct from transferring either augmented readout versus its base, because even the control carries information about the opposite spacing.",
+  "gate": "Require positive transfer, a gain over reassigned residuals, a positive native real-versus-control gain after equal model pooling, nonnegative transfer against both single models and the unfiltered mean, no late decline and at least two improving folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7204,
+    "fixed": 2,
+    "harmed": 0,
+    "net": 2,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3521147204049163
+  },
+  "neighbor": {
+    "rows": 8532,
+    "correct_before": 7205,
+    "correct_after": 7204,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3520885827893484,
+    "after_log_loss": 0.3521147204049163
+  },
+  "tree": {
+    "rows": 8532,
+    "correct_before": 7204,
+    "correct_after": 7204,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.35213957559709974,
+    "after_log_loss": 0.3521147204049163
+  },
+  "unfiltered": {
+    "rows": 8532,
+    "correct_before": 7204,
+    "correct_after": 7204,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.35211382971853,
+    "after_log_loss": 0.3521147204049163
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7204,
+    "correct_after": 7204,
+    "fixed": 2,
+    "harmed": 2,
+    "net": 0,
+    "before_log_loss": 0.35213521724237434,
+    "after_log_loss": 0.3521147204049163
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6855,
+    "correct_after": 6852,
+    "fixed": 12,
+    "harmed": 15,
+    "net": -3,
+    "before_log_loss": 0.4162831196479607,
+    "after_log_loss": 0.41591914491668247
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38667798335463366
+  },
+  "status": "retired"
+}

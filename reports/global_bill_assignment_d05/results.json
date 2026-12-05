@@ -1,0 +1,114 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38593366648757294
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1549,
+      "fixed": 1,
+      "harmed": 4,
+      "net": -3,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3590892090842522
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1625,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.33054127868781713
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1606,
+      "fixed": 3,
+      "harmed": 5,
+      "net": -2,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3533009467757219
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1569,
+      "fixed": 3,
+      "harmed": 3,
+      "net": 0,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3483359874949862
+    }
+  },
+  "eligible_test": 2085,
+  "method": "Condition on complete receipts with at least two distinct positive charges and no ties. Fit a separate assignment likelihood in each outcome class, preserving the active service names and the unordered multiset of charges. All arms share utilities for centered log charge and relative rank varying with registration, counts and maximum charge. Compare a globally normalized one-to-one assignment, a descending-charge sequential choice without replacement, and independent service choices with replacement. Add each likelihood ratio to the same assignment-blind tree prior and transfer one quarter of global versus sequential log odds to the scored parent.",
+  "gate": "Require positive five-fold transfer against both incumbent and independent-choice transfer, improved native accuracy against sequential choice, and nonnegative late net or three improving folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7198,
+    "fixed": 8,
+    "harmed": 12,
+    "net": -4,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3524082779129206
+  },
+  "independent_control": {
+    "rows": 8532,
+    "correct_before": 7192,
+    "correct_after": 7198,
+    "fixed": 10,
+    "harmed": 4,
+    "net": 6,
+    "before_log_loss": 0.3531925984683334,
+    "after_log_loss": 0.3524082779129206
+  },
+  "native_sequential": {
+    "rows": 4235,
+    "correct_before": 3434,
+    "correct_after": 3410,
+    "fixed": 110,
+    "harmed": 134,
+    "net": -24,
+    "before_log_loss": 0.43758459010888473,
+    "after_log_loss": 0.4520101601693945
+  },
+  "native_blind": {
+    "rows": 4235,
+    "correct_before": 3093,
+    "correct_after": 3410,
+    "fixed": 518,
+    "harmed": 201,
+    "net": 317,
+    "before_log_loss": 0.5562865156443922,
+    "after_log_loss": 0.4520101601693945
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38593366648757294
+  },
+  "unresolved": {
+    "rows": 199,
+    "unique_fix": 3,
+    "unique_harm": 32
+  },
+  "status": "retired"
+}

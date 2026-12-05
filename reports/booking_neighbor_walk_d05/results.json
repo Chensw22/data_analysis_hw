@@ -1,0 +1,98 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3872720964234923
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3592236691811562
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1623,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.32982454175697357
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1610,
+      "fixed": 2,
+      "harmed": 0,
+      "net": 2,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35271067984497734
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1568,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.34872329684936665
+    }
+  },
+  "method": "Use one training representative per booking. Compare a direct Gaussian-weighted 16-donor vote with a second step from every selected donor to its own 16 distinct nearest donor bookings. A donor cannot vote for itself on this step. Compute the change in log odds at the query and rank both signs against disjoint outcome-specific calibration bookings. Add the ranks to the frozen radial readout, with both calibration/readout directions averaged. The control keeps each first-step neighborhood, donor label and radius decile fixed and permutes the donor's onward probability within that cell. No held booking or test passenger participates as a bridge.",
+  "gate": "Export only if five-fold native accuracy, transfer versus incumbent, and transfer versus displaced onward votes all improve, and the late fold is nonnegative or three folds improve.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 2,
+    "harmed": 2,
+    "net": 0,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35239448149189956
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6764,
+    "correct_after": 6751,
+    "fixed": 40,
+    "harmed": 53,
+    "net": -13,
+    "before_log_loss": 0.44792926146737083,
+    "after_log_loss": 0.4476076291202185
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7203,
+    "correct_after": 7202,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3525249797949903,
+    "after_log_loss": 0.35239448149189956
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3872720964234923
+  },
+  "status": "retired"
+}

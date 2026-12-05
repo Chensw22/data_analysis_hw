@@ -1,0 +1,120 @@
+{
+  "reference": 59376537,
+  "weights": "70d6aee8fd13416300afead71a5145a40edb790952e2417d87f27b3f7e57793d",
+  "source_model": "https://huggingface.co/nvidia/Kumo-Tabular",
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 847,
+      "fixed": 2,
+      "harmed": 4,
+      "net": -2,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.39038462057081347
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1551,
+      "fixed": 5,
+      "harmed": 6,
+      "net": -1,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3641741287004733
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1625,
+      "fixed": 5,
+      "harmed": 4,
+      "net": 1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.332408171745724
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1606,
+      "fixed": 5,
+      "harmed": 7,
+      "net": -2,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3560330933798816
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1567,
+      "fixed": 4,
+      "harmed": 6,
+      "net": -2,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.35202515133873946
+    }
+  },
+  "method": "Use two NVIDIA Kumo Medium views with the same 2,048 training passengers per region as the stored TabICL experiment. Fix the Kumo input table and all outcome labels. Compare a region geometry derived from true-versus-permuted anchor embeddings to the geometry from two permutations, and to a fixed ordinary anchor. Transfer one quarter of the true-regional versus ordinary Kumo log odds. The matched control transfers permuted-regional versus ordinary log odds.",
+  "gate": "Stop after folds 4 and 0 if the transfer and both native comparisons are nonpositive. Export only with positive five-fold accuracy against the incumbent and permuted transfer, positive native accuracy against the ordinary model, and nonnegative late net or three positive folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7196,
+    "fixed": 21,
+    "harmed": 27,
+    "net": -6,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35587631596980135
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7195,
+    "correct_after": 7196,
+    "fixed": 12,
+    "harmed": 11,
+    "net": 1,
+    "before_log_loss": 0.3554612356112048,
+    "after_log_loss": 0.35587631596980135
+  },
+  "native_ordinary": {
+    "rows": 8532,
+    "correct_before": 6961,
+    "correct_after": 7009,
+    "fixed": 321,
+    "harmed": 273,
+    "net": 48,
+    "before_log_loss": 0.3796683590428872,
+    "after_log_loss": 0.36800072797311795
+  },
+  "native_permuted": {
+    "rows": 8532,
+    "correct_before": 7020,
+    "correct_after": 7009,
+    "fixed": 151,
+    "harmed": 162,
+    "net": -11,
+    "before_log_loss": 0.3690756466582746,
+    "after_log_loss": 0.36800072797311795
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 847,
+    "fixed": 2,
+    "harmed": 4,
+    "net": -2,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.39038462057081347
+  },
+  "any_native": {
+    "corrected": 4,
+    "harmed": 12,
+    "in_scope": 392
+  },
+  "true_only": {
+    "corrected": 2,
+    "harmed": 0,
+    "in_scope": 392
+  },
+  "status": "retired"
+}
