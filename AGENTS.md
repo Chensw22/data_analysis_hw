@@ -1,5 +1,7 @@
 # 项目约定
 
+- 北京时间 12 月 5 日 19:51，第十次正式提交 `59389465` 获得 0.83539。主账号今日 10 次均已评分，官方余 0 次，最高 0.83586，公榜第 10 / 2,303。见 `reports/proposal_rank_first_angular_booking_depth/online_attempts/` 与 `reports/rank_first/official.json`。
+
 - 12 月 5 日用同类的 24 笔邻近订单估计乘客是否处在被这些订单包围的位置。保留邻居距离、翻转部分方向的对照净增 1 人；用真实方向，最高分模型五折改对 7 人、误改 4 人，较晚折净增 1 人。原生模型净增 11 人，加入最高分后的对数损失从 0.35219 升至 0.35253。全量改判 4 人，独立的二次规划求解器复算全部 4,277 个判定一致，导出与之前 184 份回执均不同。见 `reports/angular_booking_depth_d05/`。
 
 - 从不同订单抽取 6 名相似乘客，枚举相同传送人数下的所有结果组合。由另一个训练组提供已知结局的 5 名参照，再将其结局全部边缘化比较，两种读法一致的增量加入最高分后持平。把所有同名乘客的证据合并，分别按二点和连续分布估计跨订单的关联，合并两次训练划分后也未提升。比较插入乘客引起的同类最小生成树总长、近邻半径和独立参照乘客预测损失的变化，最高分模型五折分别为 −6、+1、−2 人，近邻半径方案与打乱半径的对照持平。见 `reports/matched_set_likelihood_d05/`、`reports/crossfit_name_effect_d05/`、`reports/booking_spanning_tree_d05/`、`reports/booking_density_insertion_d05/` 和 `reports/booking_witness_insertion_d05/`。
