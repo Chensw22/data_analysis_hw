@@ -1,0 +1,103 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3875034980926363
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1553,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.36010953176057886
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1625,
+      "fixed": 2,
+      "harmed": 1,
+      "net": 1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.33023584486246194
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1607,
+      "fixed": 2,
+      "harmed": 3,
+      "net": -1,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3542430883708261
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1569,
+      "fixed": 2,
+      "harmed": 2,
+      "net": 0,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3497827611015396
+    }
+  },
+  "method": "Start both boosting paths at CatBoost log odds instead of the global outcome rate. All training offsets exclude the passenger's booking and use only other outer training bookings. For outer queries, average the predictions from the three inner teachers. Fit the same 160 updates and three paired subspace seeds as the ordinary experiment, transferring one quarter of the lookahead correction relative to the teacher.",
+  "gate": "Positive full-panel native and transferred accuracy over the teacher and incumbent; strictly better transfer than greedy residual trees, and nonnegative late transfer or three positive outer folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 7,
+    "harmed": 7,
+    "net": 0,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3532793960503664
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7195,
+    "correct_after": 7202,
+    "fixed": 9,
+    "harmed": 2,
+    "net": 7,
+    "before_log_loss": 0.3531164684146079,
+    "after_log_loss": 0.3532793960503664
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6955,
+    "correct_after": 7001,
+    "fixed": 138,
+    "harmed": 92,
+    "net": 46,
+    "before_log_loss": 0.3815564077894911,
+    "after_log_loss": 0.374350641761474
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 848,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3875034980926363
+  },
+  "coverage": {
+    "only_after_correction": 0,
+    "harmed": 0,
+    "unreached_initial": 396
+  },
+  "status": "retired"
+}

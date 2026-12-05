@@ -1,0 +1,110 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3869582133434806
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1551,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3593642651504922
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1623,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.32944411929181494
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1608,
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3529232935973181
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1569,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3485932424435142
+    }
+  },
+  "method": "Measure eight-minus-four TabICL log odds on identical 2,048-person supports in both raw-feature and learned regional partitions. Subtract the matching ordinary-support eight-minus-four change in each case. Keep the signed minimum absolute regional change when both geometries agree, else zero. Transfer one quarter of this replicated term. Comparator arms transfer either individual regional change or their unconditional average at the same coefficient.",
+  "gate": "Export only when the replicated transfer improves five-fold and preserves late accuracy, does at least as well as the unconditional average and both single geometries, and improves at least two folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7200,
+    "fixed": 1,
+    "harmed": 3,
+    "net": -2,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.352322256075512
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3869582133434806
+  },
+  "comparators": {
+    "average": {
+      "rows": 8532,
+      "correct_before": 7200,
+      "correct_after": 7200,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3523693889494336,
+      "after_log_loss": 0.352322256075512
+    },
+    "raw": {
+      "rows": 8532,
+      "correct_before": 7200,
+      "correct_after": 7200,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3524081257758369,
+      "after_log_loss": 0.352322256075512
+    },
+    "learned": {
+      "rows": 8532,
+      "correct_before": 7200,
+      "correct_after": 7200,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.35233750466221125,
+      "after_log_loss": 0.352322256075512
+    }
+  },
+  "status": "retired"
+}

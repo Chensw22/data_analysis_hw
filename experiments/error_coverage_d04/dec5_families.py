@@ -15,7 +15,7 @@ from experiments.booking_conformity_ranks_d04.crossfit import mean_odds
 from scored_context_incumbent import ART, load_booking_conformity
 
 
-def main():
+def remaining_panel():
     earlier, rows, old, mask = coverage()
     idx = pd.Index(rows)
     prior = json.loads((ROOT / "reports/error_coverage_d04/afternoon_native_families.json").read_text())
@@ -84,6 +84,11 @@ def main():
         individual={k: counts(v) for k, v in dissent.items()},
         scope="Retrospective union of the named predictions only, including the constant and displaced controls, on the previously frozen unresolved panel. Unobserved predictions cast no vote. Individual coverage selects the correct direction using held labels after prediction and is not an attainable validation score.",
     )
+    return report, rows, old, mask & ~union
+
+
+def main():
+    report, _, _, _ = remaining_panel()
     (ROOT / "reports/error_coverage_d04/dec5_families.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report["union"], report["remaining"], report["unique_against_both_controls"])
 

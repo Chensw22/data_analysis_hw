@@ -1,0 +1,98 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3864869668009225
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1550,
+      "fixed": 2,
+      "harmed": 4,
+      "net": -2,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.357883610887884
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1626,
+      "fixed": 4,
+      "harmed": 2,
+      "net": 2,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.3267692851842436
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1610,
+      "fixed": 3,
+      "harmed": 1,
+      "net": 2,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35259782887913
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1568,
+      "fixed": 3,
+      "harmed": 4,
+      "net": -1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3486068448106962
+    }
+  },
+  "method": "Split the outer training bookings in two. Grow an entire 160-step two-level lookahead forest on the first half. Hold every tree and predicate fixed and jointly refit its leaf-logit corrections on the second half, with a ridge penalty of 16 times the squared coefficient norm around the original predictions. Compare identical refitting on the structure-learning half. Swap the two booking sets, average the two directional logits, and transfer one quarter of the disjoint-versus-same estimation effect.",
+  "gate": "Require five-fold gains for independent versus same-booking refit, for independent versus original native forecast, and for transfer versus the scored incumbent. Require nonnegative late transfer or three improving folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 12,
+    "harmed": 12,
+    "net": 0,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35128689776780203
+  },
+  "original": {
+    "rows": 8532,
+    "correct_before": 6907,
+    "correct_after": 6910,
+    "fixed": 197,
+    "harmed": 194,
+    "net": 3,
+    "before_log_loss": 0.3997197571562479,
+    "after_log_loss": 0.3867663835534994
+  },
+  "self_fit": {
+    "rows": 8532,
+    "correct_before": 6929,
+    "correct_after": 6910,
+    "fixed": 163,
+    "harmed": 182,
+    "net": -19,
+    "before_log_loss": 0.38798093875920275,
+    "after_log_loss": 0.3867663835534994
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 848,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3864869668009225
+  },
+  "status": "retired"
+}

@@ -1,0 +1,106 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3873701487967565
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 2,
+      "harmed": 2,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.35973931292072586
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1623,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.3301632506160173
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1611,
+      "fixed": 5,
+      "harmed": 2,
+      "net": 3,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35420679408592237
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1568,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3492491667087144
+    }
+  },
+  "seeds": [
+    441,
+    883,
+    1621
+  ],
+  "method": "At each of 160 shrinkage-.08 Newton updates compare every depth-two tree over 40 sampled binary predicates against greedy root selection with optimal children. Both use the same predicate library from training passengers, minimum leaf count 18, leaf penalty four and paired random subspaces. Select a distinct split for each child or stop at that node. Pool logits over three fixed seeds before transferring one quarter of the lookahead-versus-greedy contrast.",
+  "gate": "Require positive pooled native and transferred accuracy, at least two nonnegative individual-seed transfer nets, and a nonnegative later fold or three positive held folds. Count prior unanimous errors independently.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 9,
+    "harmed": 9,
+    "net": 0,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35304225745754164
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6886,
+    "correct_after": 6911,
+    "fixed": 148,
+    "harmed": 123,
+    "net": 25,
+    "before_log_loss": 0.41337201982181554,
+    "after_log_loss": 0.3971349078146093
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 848,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3873701487967565
+  },
+  "seed_nets": [
+    0,
+    3,
+    -4
+  ],
+  "either": {
+    "corrected": 2,
+    "harmed": 6
+  },
+  "lookahead_only": {
+    "corrected": 0,
+    "harmed": 1
+  },
+  "status": "retired"
+}
