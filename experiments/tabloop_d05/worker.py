@@ -21,13 +21,11 @@ from experiments.tabicl_hierarchical_regions_d04.worker import inputs
 from experiments.tabloop_d05.source import FILES
 
 
-def run(tag):
+def context(tag, x, y, ids, s, q, depths):
     from inference import load_classifier
     from looped_patch import set_eval_loops
 
-    x, y, ids, t, q, s, *_ = inputs(tag)
-    path = OUT / f"{tag}_loop.npz"
-    depths = [6, 3] if tag in ("fold4", "fold0") else [6]
+    path = OUT / f"{tag}.npz"
     if path.exists():
         with np.load(path) as z:
             for key, val in (
@@ -57,8 +55,11 @@ def run(tag):
     probs = []
     for depth in depths:
         set_eval_loops(model.model_, depth)
-        p = np.concatenate([model.predict_proba(x.iloc[q[i : i + 512]])[:, 1] for i in range(0, len(q), 512)])
-        assert enc.last_loops == depth and np.isfinite(p).all() and ((p >= 0) & (p <= 1)).all()
+        chunks = [model.predict_proba(x.iloc[q[i : i + 512]])[:, 1] for i in range(0, len(q), 512)]
+        p = np.concatenate(chunks) if chunks else np.empty(0)
+        assert (
+            (not len(q) or enc.last_loops == depth) and np.isfinite(p).all() and ((p >= 0) & (p <= 1)).all()
+        )
         probs.append(p.astype(float))
         print(tag, depth, len(q), flush=True)
     tmp = path.with_suffix(".tmp.npz")
@@ -76,6 +77,19 @@ def run(tag):
     tmp.replace(path)
 
 
+def run(tag, regions):
+    x, y, ids, t, q, s, *_ = inputs(tag)
+    if not regions:
+        context(tag + "_loop", x, y, ids, s, q, [6, 3] if tag in ("fold4", "fold0") else [6])
+        return
+    with np.load(ART / "tabicl_label_sensitive_distance_d04" / f"{tag}_geometry.npz") as z:
+        np.testing.assert_array_equal(z["train"], t)
+        np.testing.assert_array_equal(z["q"], q)
+        for c, support in enumerate(z["supports"][0]):
+            assert np.isin(support, t).all() and len(np.unique(support)) == 2048
+            context(f"{tag}_region{c}", x, y, ids, support, q[z["assignments"][0] == c], [6])
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     assert Path(tabicl.__file__).resolve().is_relative_to(PACKAGE)
@@ -88,5 +102,5 @@ if __name__ == "__main__":
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     with threadpool_limits(2):
-        for tag in sys.argv[1:]:
-            run(tag)
+        for tag in (arg for arg in sys.argv[1:] if arg != "--regions"):
+            run(tag, "--regions" in sys.argv)

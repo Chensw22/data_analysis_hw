@@ -1,0 +1,72 @@
+"""Split each observed outcome into equally common, teacher-defined easy and hard examples."""
+
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import torch
+import numpy as np
+from scipy.special import logit
+from threadpoolctl import threadpool_limits
+from experiments.tabicl_hierarchical_regions_d04.worker import inputs
+from experiments.tabicl_row_representation_d03.run import estimator
+from kaggle_workflow import sha256
+
+OUT = ROOT / "artifacts/risk_subclasses_d05"
+
+
+def fit(tag):
+    x, y, ids, t, q, s, *_ = inputs(tag)
+    path = OUT / f"{tag}_balanced.npz"
+    source = ROOT / "artifacts/tabicl_support_prevalence_d04" / f"{tag}_teacher.npz"
+    with np.load(source) as z:
+        np.testing.assert_array_equal(z["support"], ids[t])
+        teacher = z["scores"][np.searchsorted(t, s)]
+        np.testing.assert_array_equal(t[np.searchsorted(t, s)], s)
+    margin = (2 * y[s].astype(int) - 1) * logit(teacher.clip(1e-7, 1 - 1e-7))
+    thresholds = [np.median(margin[y[s] == k]) for k in (0, 1)]
+    hard = margin < np.asarray(thresholds)[y[s].astype(int)]
+    fake = hard.copy()
+    rng = np.random.default_rng(441)
+    for k in (0, 1):
+        sel = np.flatnonzero(y[s] == k)
+        fake[sel] = hard[rng.permutation(sel)]
+    labels = np.stack([2 * y[s].astype(int) + v for v in (hard, fake)])
+    np.testing.assert_array_equal(np.bincount(labels[0]), np.bincount(labels[1]))
+    if not path.exists():
+        rows = []
+        for enc in labels:
+            model = estimator(4, False)
+            model.fit(x.iloc[s], enc)
+            np.testing.assert_array_equal(model.classes_, np.arange(4))
+            row = np.concatenate(
+                [model.predict_proba(x.iloc[q[i : i + 512]]) for i in range(0, len(q), 512)]
+            ).astype(float)
+            np.testing.assert_allclose(row.sum(1), 1, atol=1e-5)
+            rows.append(row)
+        tmp = path.with_suffix(".tmp.npz")
+        np.savez_compressed(
+            tmp,
+            joint=rows,
+            labels=labels,
+            s=s,
+            train=ids[s],
+            q=q,
+            ids=ids[q],
+            thresholds=thresholds,
+            source=sha256(source),
+        )
+        tmp.replace(path)
+    with np.load(path) as z:
+        for key, expected in (("labels", labels), ("train", ids[s]), ("q", q), ("ids", ids[q])):
+            np.testing.assert_array_equal(z[key], expected)
+    print(tag, flush=True)
+
+
+if __name__ == "__main__":
+    torch.set_num_threads(2)
+    torch.set_num_interop_threads(1)
+    with threadpool_limits(2):
+        for tag in sys.argv[1:]:
+            fit(tag)

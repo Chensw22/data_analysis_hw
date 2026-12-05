@@ -1,0 +1,6 @@
+{
+  "reference": 59376537,
+  "motivation": "The initial difficulty-stratified four-class model improved native held correctness by 36 when subclass probabilities were marginalized. Its quarter-strength transfer gained one and its matched placebo lost three. Explicit conditioning lost one.",
+  "method": "Replace the initial binary uncertainty flag by a training-label-specific flag. At the 2048 ordinary support rows, take the out-of-booking teacher log odds, point them toward each observed transport label, and split within each of the two true labels at its own median. This balances the four training subclasses. Fit the same four-member TabICL and marginalize at inference. Test-time subclass or teacher predictions are unnecessary. Control assigns the same number of hard/easy labels randomly within each true support class.",
+  "release": "Replicate through all five disjoint-booking folds. The fixed candidate averages old and balanced marginal forecasts in log odds and transfers a quarter of their change from standard TabICL. Full fit if the average improves the incumbent, matches or exceeds the two-placebo average, and loses at most one later-fold decision. Report the balanced model alone separately."
+}
