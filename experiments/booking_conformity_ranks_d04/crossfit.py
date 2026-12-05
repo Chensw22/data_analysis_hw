@@ -18,6 +18,10 @@ from kaggle_workflow import sha256
 from scored_context_incumbent import ART,load_label_sensitive
 
 
+def mean_odds(a,b):
+    return expit((logit(a.clip(1e-7,1-1e-7))+logit(b.clip(1e-7,1-1e-7)))/2)
+
+
 def main():
     ids,y,best,known,later = load_label_sensitive()
     n=len(y)
@@ -38,8 +42,6 @@ def main():
             np.testing.assert_array_equal(first["calibration"],second["readout"])
             np.testing.assert_array_equal(first["readout"],second["calibration"])
             real1,control1=first["real"],first["control"]
-        def mean_odds(a,b):
-            return expit((logit(a.clip(1e-7,1-1e-7))+logit(b.clip(1e-7,1-1e-7)))/2)
         real,control=mean_odds(real1,real2),mean_odds(control1,control2)
         single=replay(best[q],control1,real1,.25,1e-7)
         swap=replay(best[q],control2,real2,.25,1e-7)

@@ -198,6 +198,38 @@ def load_label_sensitive():
     return ids, y, scores, known, later
 
 
+def load_booking_conformity():
+    from experiments.booking_conformity_ranks_d04.crossfit import mean_odds
+    from experiments.booking_conformity_ranks_d04.run import OUT
+    from experiments.tabicl_cluster_context_d02.freeze_rebased_increment import replay as update
+
+    name = "proposal_rank_first_crossfit_conformity_ranks"
+    packet, submitted = verified_packet(name, "prediction_packet.npz", "59376537", "0.83586")
+    ids, y, prior, known, later = load_label_sensitive()
+    scores = np.full(len(ids), np.nan)
+    with np.load(packet) as frozen, np.load(ART / "dec02_three_action_repair_policy/design.npz") as plan:
+        np.testing.assert_array_equal(plan["ids"], ids)
+        fold = plan["folds"][0, :len(y)]
+        for k in (0, 1, 2, 3, 4, "full"):
+            tag = "full" if k == "full" else f"fold{k}"
+            q = np.arange(len(y), len(ids)) if k == "full" else np.flatnonzero(known & (fold == k))
+            with np.load(OUT / f"{tag}.npz") as a, np.load(OUT / f"{tag}_reversed.npz") as b:
+                for record in (a, b):
+                    np.testing.assert_array_equal(record["ids"], ids[q])
+                    np.testing.assert_array_equal(record["q"], q)
+                for first, second in (("donors","donors"),("calibration","readout"),("readout","calibration")):
+                    np.testing.assert_array_equal(a[first], b[second])
+                old, new = (mean_odds(a[key], b[key]) for key in ("control", "real"))
+            scores[q] = update(prior[q], old, new, frozen["weight"].item(), frozen["clip"].item())
+            if k == "full":
+                for key, expected in (("ids", ids[q]), ("parent", prior[q]), ("old", old), ("new", new)):
+                    np.testing.assert_array_equal(frozen[key], expected)
+    np.testing.assert_array_equal(np.isfinite(scores[:len(y)]), known)
+    np.testing.assert_array_equal(submitted.PassengerId, ids[len(y):])
+    np.testing.assert_array_equal(submitted.Transported, scores[len(y):] >= .5)
+    return ids, y, scores, known, later
+
+
 def representation_contexts(ids, n, known):
     with np.load(ART / "dec02_three_action_repair_policy/design.npz") as z:
         np.testing.assert_array_equal(z["ids"], ids)
@@ -240,6 +272,8 @@ if __name__ == "__main__":
                           help="Replay combined Causilo and TabICL regions 59326492")
     versions.add_argument("--label-sensitive", action="store_const", const=load_label_sensitive, dest="loader",
                           help="Replay label-conditioned regional retrieval release 59334900")
+    versions.add_argument("--booking-conformity", action="store_const", const=load_booking_conformity, dest="loader",
+                          help="Replay cross-fitted booking conformity release 59376537")
     parser.set_defaults(loader=load)
     loader = parser.parse_args().loader
     ids, y, probability, known, later = loader()

@@ -1,0 +1,129 @@
+{
+  "reference": 59334900,
+  "folds": {
+    "4": {
+      "mixed": 516,
+      "delta": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 846,
+        "fixed": 3,
+        "harmed": 6,
+        "net": -3,
+        "before_log_loss": 0.3865058234996633,
+        "after_log_loss": 0.38774228008301237
+      }
+    },
+    "0": {
+      "mixed": 827,
+      "delta": {
+        "rows": 1844,
+        "correct_before": 1552,
+        "correct_after": 1554,
+        "fixed": 3,
+        "harmed": 1,
+        "net": 2,
+        "before_log_loss": 0.359207599137336,
+        "after_log_loss": 0.3587586550676373
+      }
+    },
+    "1": {
+      "mixed": 844,
+      "delta": {
+        "rows": 1877,
+        "correct_before": 1624,
+        "correct_after": 1623,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3289820417339873,
+        "after_log_loss": 0.33049006819479043
+      }
+    },
+    "2": {
+      "mixed": 870,
+      "delta": {
+        "rows": 1909,
+        "correct_before": 1608,
+        "correct_after": 1608,
+        "fixed": 5,
+        "harmed": 5,
+        "net": 0,
+        "before_log_loss": 0.35269394248123326,
+        "after_log_loss": 0.3540189305444672
+      }
+    },
+    "3": {
+      "mixed": 831,
+      "delta": {
+        "rows": 1869,
+        "correct_before": 1568,
+        "correct_after": 1566,
+        "fixed": 2,
+        "harmed": 4,
+        "net": -2,
+        "before_log_loss": 0.3484464946327319,
+        "after_log_loss": 0.3473479002490703
+      }
+    }
+  },
+  "eligible_test": 1900,
+  "stochtree_version": "0.4.5",
+  "design_sha256": "e812087e5014d761b1ff76f40df86d089fa75b6dc13530296ca1229670d93b1a",
+  "upstream": "https://stochtree.ai/about/bart.html",
+  "sampler": {
+    "trees": 48,
+    "chains": 2,
+    "grow_from_root": 6,
+    "burn_in": 24,
+    "retained_per_chain": 32,
+    "seed": 441
+  },
+  "method": "Complete, positive retail and personal spending only. The split features always include both service blocks and their standardized log ratio. Compare probit BART with constant leaves to local intercept-and-slope leaves in this ratio, and to equally large leaves with slopes for ratios displaced within origin and fold-training total-spend quartiles. Transfer half the physical-versus-constant log-odds difference to the scored incumbent. Integrate both posterior chains before transfer.",
+  "gate": "Stop at the two-fold pilot if neither native nor transferred accuracy beats the constant-leaf comparator and the transfer fails to beat displacement. For export require positive native, incumbent, and displacement five-fold gains, nonnegative late transfer or three positive folds, and a nonnegative transferred net using each posterior chain separately.",
+  "native": {
+    "rows": 3888,
+    "correct_before": 3141,
+    "correct_after": 3149,
+    "fixed": 76,
+    "harmed": 68,
+    "net": 8,
+    "before_log_loss": 0.43394276530545145,
+    "after_log_loss": 0.4274562917064314
+  },
+  "all": {
+    "rows": 8532,
+    "correct_before": 7201,
+    "correct_after": 7197,
+    "fixed": 14,
+    "harmed": 18,
+    "net": -4,
+    "before_log_loss": 0.35204850626867606,
+    "after_log_loss": 0.3524887432310123
+  },
+  "displaced": {
+    "rows": 8532,
+    "correct_before": 7191,
+    "correct_after": 7197,
+    "fixed": 22,
+    "harmed": 16,
+    "net": 6,
+    "before_log_loss": 0.3525734461085121,
+    "after_log_loss": 0.3524887432310123
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 846,
+    "fixed": 3,
+    "harmed": 6,
+    "net": -3,
+    "before_log_loss": 0.3865058234996633,
+    "after_log_loss": 0.38774228008301237
+  },
+  "chain_net": [
+    -4,
+    -4
+  ],
+  "status": "retired"
+}
