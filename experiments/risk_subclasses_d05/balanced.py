@@ -16,14 +16,7 @@ from kaggle_workflow import sha256
 OUT = ROOT / "artifacts/risk_subclasses_d05"
 
 
-def fit(tag):
-    x, y, ids, t, q, s, *_ = inputs(tag)
-    path = OUT / f"{tag}_balanced.npz"
-    source = ROOT / "artifacts/tabicl_support_prevalence_d04" / f"{tag}_teacher.npz"
-    with np.load(source) as z:
-        np.testing.assert_array_equal(z["support"], ids[t])
-        teacher = z["scores"][np.searchsorted(t, s)]
-        np.testing.assert_array_equal(t[np.searchsorted(t, s)], s)
+def context(x, y, ids, q, s, teacher, source, path):
     margin = (2 * y[s].astype(int) - 1) * logit(teacher.clip(1e-7, 1 - 1e-7))
     thresholds = [np.median(margin[y[s] == k]) for k in (0, 1)]
     hard = margin < np.asarray(thresholds)[y[s].astype(int)]
@@ -40,9 +33,8 @@ def fit(tag):
             model = estimator(4, False)
             model.fit(x.iloc[s], enc)
             np.testing.assert_array_equal(model.classes_, np.arange(4))
-            row = np.concatenate(
-                [model.predict_proba(x.iloc[q[i : i + 512]]) for i in range(0, len(q), 512)]
-            ).astype(float)
+            parts = [model.predict_proba(x.iloc[q[i : i + 512]]) for i in range(0, len(q), 512)]
+            row = np.concatenate(parts).astype(float) if parts else np.empty((0, 4))
             np.testing.assert_allclose(row.sum(1), 1, atol=1e-5)
             rows.append(row)
         tmp = path.with_suffix(".tmp.npz")
@@ -61,12 +53,36 @@ def fit(tag):
     with np.load(path) as z:
         for key, expected in (("labels", labels), ("train", ids[s]), ("q", q), ("ids", ids[q])):
             np.testing.assert_array_equal(z[key], expected)
-    print(tag, flush=True)
+    print(path.stem, flush=True)
+
+
+def fit(tag, regional=False):
+    x, y, ids, t, q, s, *_ = inputs(tag)
+    source = ROOT / "artifacts/tabicl_support_prevalence_d04" / f"{tag}_teacher.npz"
+    with np.load(source) as z:
+        np.testing.assert_array_equal(z["support"], ids[t])
+        teacher = z["scores"]
+    if regional:
+        dest = ROOT / "artifacts/regional_difficulty_d05"
+        dest.mkdir(exist_ok=True)
+        with np.load(ROOT / "artifacts/tabicl_label_sensitive_distance_d04" / f"{tag}_geometry.npz") as z:
+            np.testing.assert_array_equal(z["train"], t)
+            np.testing.assert_array_equal(z["q"], q)
+            plans = [
+                (support, q[z["assignments"][0] == c], dest / f"{tag}_region{c}.npz")
+                for c, support in enumerate(z["supports"][0])
+            ]
+    else:
+        plans = [(s, q, OUT / f"{tag}_balanced.npz")]
+    for support, query, path in plans:
+        positions = np.searchsorted(t, support)
+        np.testing.assert_array_equal(t[positions], support)
+        context(x, y, ids, query, support, teacher[positions], source, path)
 
 
 if __name__ == "__main__":
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
     with threadpool_limits(2):
-        for tag in sys.argv[1:]:
-            fit(tag)
+        for tag in (v for v in sys.argv[1:] if v != "--regional"):
+            fit(tag, "--regional" in sys.argv)

@@ -1,0 +1,7 @@
+{
+  "reference": 59376537,
+  "question": "Does subdividing each outcome into balanced easy and hard support examples improve the incumbent's geographically selected contexts?",
+  "model": "Use each of the same six 2048-passenger contexts and fixed query routes as the incumbent's label-sensitive TabICL. For each true outcome separately, take the median signed teacher margin within that context. Teacher scores exclude their own training bookings. Predict four subclasses with four native ensemble members, summing the appropriate two probabilities for the transport outcome. Match with randomly reassigned difficulty flags within each observed class, preserving the four class counts.",
+  "transfer": "Primary: transfer one quarter of the difference in log odds between local subclass and matched binary forecasts. Secondary: subtract the corresponding change already present on the ordinary context before quarter transfer. Compute both formulas for the true and placebo subclasses, using the same incumbent.",
+  "release": "A transfer with positive fivefold net, at least its placebo's net, and later-fold net at least minus one qualifies. Prefer the primary if both qualify; evaluate the five outer booking folds before full fit. Check official export uniqueness before submission."
+}

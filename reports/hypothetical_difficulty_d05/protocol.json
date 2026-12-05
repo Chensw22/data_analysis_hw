@@ -1,0 +1,7 @@
+{
+  "reference": 59376537,
+  "question": "Each hypothetical transport outcome implies its own easy/hard subclass given the observed teacher margin. Can selecting the two compatible joint cells improve on simply marginalizing four cells?",
+  "decoder": "For each query, evaluate the transport=0 and transport=1 hypotheses separately. Compute their signed log odds from the same booking-held teacher and compare each to its corresponding training outcome's median. Select the two compatible cells in the four-class TabICL forecast and renormalize. The primary readout uses an equal log-odds mean of this result and the ordinary marginal; no true query label enters decoding. Check that the identical computation applied to support scores and true support outcomes reconstructs the genuine training codes.",
+  "study": "Apply the decoder to both the ordinary and all six fixed regional balanced-subclass models. Controls run the identical decoder on their within-class shuffled four-class models. Transfer half of the decoder-minus-marginal log-odds difference to 59376537. Pool ordinary and regional increments equally in log odds for the primary candidate. Report the two individual transfers and incompatible mass separately.",
+  "release": "Full fit the pooled true-label decoder if fivefold net is positive, at least the pooled placebo's net, and the later fold loses at most one. If the pooled version fails, the regional version alone qualifies only if it independently improves both overall and later accuracy and beats its placebo."
+}

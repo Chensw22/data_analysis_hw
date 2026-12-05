@@ -1,0 +1,7 @@
+{
+  "reference": 59376537,
+  "motivation": "The preliminary regional compatibility decoder gained four correct overall and lost two on the 1033-person later fold. The prior predefined release criteria excluded it. A threshold on one ensemble mean can assign the wrong subclass when independently fitted teachers disagree.",
+  "method": "Refit the three original CatBoost teachers, verifying every inner-fold forecast against its archive and their outer mean against its archive. For each hypothetical outcome, each of the three teachers votes for its implied regional difficulty subclass. Mix the two joint-cell probabilities in proportion to those votes, separately for each outcome, then normalize. Average the resulting and marginalized log odds, and transfer half the average-minus-marginal correction. Only the six local contexts are used.",
+  "controls": "Use the original randomly subdivided classes and, separately, reassign the vectors of teacher deviations within bins of mean teacher probability, preserving each recipient's mean exactly. Report comparison with the prior plug-in decoder. This is a follow-up on the same outer bookings.",
+  "release": "Use an online exploratory submission if the integrated real candidate has positive fivefold net, exceeds the shuffled-subclass transfer, and loses no more than two later-fold decisions. Require the full decision CSV to be unique. Record differences versus the other controls even if they tie the primary."
+}

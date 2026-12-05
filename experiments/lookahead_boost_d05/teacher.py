@@ -13,7 +13,7 @@ from experiments.lightpfn_d02.run import load_manifest
 from kaggle_workflow import sha256
 
 
-def main(tag):
+def members(tag):
     x, y, groups, ids = load_manifest()
     for col in CATEGORIES:
         x[col] = x[col].fillna("__MISSING__").astype(str)
@@ -37,9 +37,14 @@ def main(tag):
                 model.predict_proba(x.iloc[t[hold]])[:, 1], ref["scores"][hold], atol=1e-10, rtol=0
             )
             parts.append(model.predict_proba(x.iloc[q])[:, 1])
-    path = art / "lookahead_boost_d05" / f"{tag}_held_teacher.npz"
+    return q, ids[q], source, np.stack(parts)
+
+
+def main(tag):
+    q, passengers, source, parts = members(tag)
+    path = ROOT / "artifacts/lookahead_boost_d05" / f"{tag}_held_teacher.npz"
     tmp = path.with_suffix(".tmp.npz")
-    np.savez_compressed(tmp, q=q, ids=ids[q], source=sha256(source), p=np.mean(parts, axis=0))
+    np.savez_compressed(tmp, q=q, ids=passengers, source=sha256(source), p=np.mean(parts, axis=0))
     tmp.replace(path)
 
 
