@@ -98,6 +98,7 @@ def report(ids, y, known):
 
     parents = np.full((6, len(y)), np.nan)
     transfers = np.full((3, 2, len(y)), np.nan)
+    single_transfers = transfers.copy()
     for k in range(5):
         src = OUT / f"fold{k}.npz"
         with (
@@ -118,7 +119,9 @@ def report(ids, y, known):
             moves = np.stack([odds(pr[1:3]) - odds(pr[0]), odds(pr[3:5]) - odds(pr[0])])
             lo, hi = read(f"alt{k}", ids, y, t, q)
             transfers[:2, :, q] = expit(odds(stronger) + 0.25 * moves)
-            transfers[2, :, q] = replay(stronger, lo[0], hi[0], 0.25, 1e-7)
+            transfers[2][:, q] = replay(stronger, lo[0], hi[0], 0.25, 1e-7)
+            single_transfers[:2, :, q] = expit(odds(head[2]) + 0.25 * moves)
+            single_transfers[2][:, q] = replay(head[2], lo[0], hi[0], 0.25, 1e-7)
     assert np.isfinite(parents).all() and np.isfinite(transfers).all()
     result = dict(protocol=sha256(REPORT / "context_protocol.json"))
     for label, mask in (("all", np.ones(len(y), bool)), ("previously_evaluated", known)):
@@ -141,6 +144,16 @@ def report(ids, y, known):
                 for name, pair in zip(("angular", "balanced", "graph_variation"), transfers, strict=True)
             },
         )
+        result[label]["posthoc_causilo_only"] = {
+            name: {
+                arm: comparison(y[mask], parents[2, mask], v[mask])
+                for v, arm in zip(pair, ("real", "sham"), strict=True)
+            }
+            for name, pair in zip(("angular", "balanced", "graph_variation"), single_transfers, strict=True)
+        }
+    result["sensitivity_note"] = (
+        "Causilo alone was inspected after observing the individual scores; it uses the same labeled rows and is not an additional validation population."
+    )
     (REPORT / "context_reference.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result["all"]["parents"], flush=True)
     print({n: [h["net"] for h in v.values()] for n, v in result["all"]["transfer"].items()}, flush=True)

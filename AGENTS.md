@@ -1,5 +1,13 @@
 # 项目约定
 
+- 北京时间 12 月 5 日 21:08，官方显示主账号最高 0.83586，第 10 / 2,304，今日余 0 次。10 份当日回执均已评分，13:24 首次刷新个人最高，另有 3 次追平。见 `reports/rank_first/official.json`。
+
+- 在相同的 2,048 名训练乘客和 8,532 名留出乘客上比较单成员模型，Inpriora 对比原 TabICL 净增 3 人，较晚折净增 9 人，但将差异加入最高分模型后净少 5 人。PredictLM v2 原生净少 3 人，转移后净少 2 人。另把不含训练上下文订单的图预测作为 TabICL 和 Causilo 的输入，转移后改对 1 人、误改 0 人，对照持平，已安排在另一组整单五折上复算。区域 Causilo 让每个成员同时读入 4,096 名乘客，对比从同批上下文抽样 2,048 人，前两个指定折的原生模型合计净增 14 人，转移后净少 2 人，正继续原定五折。见 `reports/new_foundation_models_d05/`、`reports/native_graph_context_d05/` 和 `reports/causilo_joint_4096_d05/pilot.json`。
+
+- 在新的整单五折上完成六区域 Causilo 和含同行特征的 CatBoost。区域 Causilo 单独判对 7,196 / 8,693 人；四模型等权对数赔率组合判对 7,143，先前的双模型参照判对 7,066。相同的图平滑修正加到三个参照上分别为 0、−1、+13 人。它加到当日四个同分正式模型的原五折上依次为 +1、+1、−2、−3；没有一名验证或测试乘客在四个参照上全部改判。不同参照对该修正的支持不一致。四个同分模型直接平均概率比首个最高分模型五折净增 3 人，加入图修正后净增 1 人。12 月 6 日 09:05 的已定候选及指纹已由 macOS 日历触发器实机加载，通过到期前的文件校验。见 `reports/independent_booking_partition_d05/context_reference.json` 和 `reports/booking_graph_variation_d05/`。
+
+- 另把发现图边界和估计预测修正的订单分开，原五折最高分模型持平；在相似订单的生成树上对二元隐状态做精确推断，原生模型净增 17 人，加到最高分后与对照都净增 1 人。在不同订单上先学五项消费的交互方向、再拟合幅度，两个训练组对方向的一致率为 53.1%，原生净增 10 人，转移后净少 4 人。扣除教师概率和局部距离能解释的方向投票成分后，主模型净增 1 人、打乱对照净增 3 人。本批纳入覆盖复核的五项图与账单实验中，原生预测均未覆盖上一轮的 160 名一致错例。已核对 Orion 的作者固定版本、权重哈希和 3 组留出划分的 15 份预测文件，释放 314,653,437 字节。见 `reports/booking_latent_forest_d05/`、`reports/crossfit_graph_conductance_d05/`、`reports/receipt_cross_partials_d05/`、`reports/orthogonal_donor_votes_d05/` 和 `reports/nov23_orion_readout/weight_retirement_d05.json`。
+
 - 12 月 5 日晚，用另一组整单五折重新训练 TabICL、区域 TabICL 和 CatBoost。新划分的 8,693 人与原验证来自同一批训练乘客，分折的调整兰德指数为 0.0004。对邻近订单的方向加权，原划分的原生模型净增 38 人，加入最高分模型持平；新划分的原生模型净增 61 人，加入区域 TabICL 与 CatBoost 的组合后净增 31 人，对照净增 5 人。按距离层扣除随机权重的预期投票后，两套参照分别净少 3 人和净增 19 人。见 `reports/independent_booking_partition_d05/`、`reports/directional_donor_balance_d05/` 和 `reports/directional_vote_permutation_d05/`。
 
 - 每人连接最近的 12 笔不同订单，给邻居之间过大的预测差异降低平滑权重。相对普通平方惩罚，加入主账号最佳后五折改对 1 人、误改 0 人，较晚折持平，对数损失由 0.35219 升至 0.35288。独立分折参照模型改对 16 人、误改 3 人，打乱边权后净少 2 人。全量改判 3 人，稀疏牛顿法独立重算的 4,277 行与导出逐字节相同，与 185 份历史回执均不同。已冻结次日上午的这个候选。见 `reports/booking_graph_variation_d05/`。
