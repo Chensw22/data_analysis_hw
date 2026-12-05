@@ -5,7 +5,6 @@ from pathlib import Path
 import sys
 
 import numpy as np
-from scipy.special import logit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -51,10 +50,6 @@ def decode(file, ids, y, t, query, training_logit, odds):
 def forecast(tag, ids, y, t, q):
     v = teacher_offset(tag, t, q, ids)
     learn, ask = v[: len(t)], v[len(t) :]
-    # The stored median and binary comparison use the original teacher probability without a round trip.
-    with np.load(ART / "tabicl_support_prevalence_d04" / f"{tag}_teacher.npz") as z:
-        np.testing.assert_array_equal(z["support"], ids[t])
-        learn = logit(z["scores"].clip(1e-7, 1 - 1e-7))
     ordinary = decode(ART / "risk_subclasses_d05" / f"{tag}_balanced.npz", ids, y, t, q, learn, ask)
     with np.load(ART / "tabicl_label_sensitive_distance_d04" / f"{tag}_geometry.npz") as z:
         np.testing.assert_array_equal(z["q"], q)

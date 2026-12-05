@@ -46,11 +46,12 @@ def remaining():
             add("anchor_teacher", z["teacher"][n:])
             for arm, p in zip(ARMS, z["joint"][:, n:, 2:].sum(2)):
                 add("anchor_marginal_" + arm, p)
-        for mode, (a, b, _) in variants(tag, ids, y, q).items():
-            for i, arm in enumerate(ARMS):
-                if i != 2:
-                    add(f"{mode}_base_{arm}", a[i])
-                add(f"{mode}_expanded_{arm}", b[i])
+        for label, compatible in (("", False), ("compatible_", True)):
+            for mode, (a, b, _) in variants(tag, ids, y, q, compatible=compatible).items():
+                for i, arm in enumerate(ARMS):
+                    if i != 2:
+                        add(f"{label}{mode}_base_{arm}", a[i])
+                    add(f"{label}{mode}_expanded_{arm}", b[i])
         with np.load(ART / "hypothetical_difficulty_d05" / f"{tag}.npz") as z:
             np.testing.assert_array_equal(z["ids"], ids[q])
             for view, raw in zip(("pooled", "ordinary", "region"), z["new"]):
@@ -74,6 +75,7 @@ def remaining():
         "region_true",
         "first_expanded_true",
         "pooled_expanded_true",
+        "compatible_pooled_expanded_true",
         "hypothesis_pooled_true",
         "mixture_true",
         "neighbors_true",

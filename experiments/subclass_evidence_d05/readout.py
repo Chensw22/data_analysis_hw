@@ -51,7 +51,7 @@ def calibration_packet(tag, ids, y, q, second=False):
         return s, cal, z["binary"], z["teacher"], z["joint"]
 
 
-def forecast(tag, ids, y, q, calibration="first"):
+def forecast(tag, ids, y, q, calibration="first", *, compatible=False):
     if calibration not in ("first", "second", "pooled"):
         raise ValueError(calibration)
     s, cal, binary, teacher, joint = calibration_packet(tag, ids, y, q, second=calibration == "second")
@@ -73,6 +73,13 @@ def forecast(tag, ids, y, q, calibration="first"):
         cal = np.r_[cal, cal2]
     d = logit(binary.clip(1e-7, 1 - 1e-7))
     h = logit(teacher.clip(1e-7, 1 - 1e-7))
+    if compatible:
+        with np.load(OUT / f"{tag}.npz") as z:
+            outcomes = y[s].astype(int)
+            margins = (2 * outcomes - 1) * logit(z["support_teacher"].clip(1e-7, 1 - 1e-7))
+            cuts = np.array([np.median(margins[outcomes == c]) for c in (0, 1)])
+            np.testing.assert_array_equal(2 * outcomes + (margins < cuts[outcomes]), z["encodings"][0])
+        flags = np.column_stack([-h, h]) < cuts
     n = len(cal)
     base, expanded, notes = [], [], []
     for arm, raw in enumerate(joint):
@@ -80,6 +87,10 @@ def forecast(tag, ids, y, q, calibration="first"):
         total = logit(mass[:, 1, :].sum(1).clip(1e-7, 1 - 1e-7))
         ratios = np.log(mass[:, :, 1] / mass[:, :, 0])
         x = np.column_stack([d, h - d, total - d])
+        if compatible:
+            conditional = mass / mass.sum(2, keepdims=True)
+            ratios = np.log(np.take_along_axis(conditional, flags.astype(int)[:, :, None], axis=2)[:, :, 0])
+            x = np.column_stack([x, flags])
         x = (x - x[:n].mean(0)) / x[:n].std(0).clip(0.02)
         x = np.c_[np.ones(len(x)), x]
         projection = np.linalg.lstsq(x[:n], ratios[:n], rcond=None)[0]
@@ -103,6 +114,8 @@ def forecast(tag, ids, y, q, calibration="first"):
             rng = np.random.default_rng(441)
             shuffled = extra.copy()
             bins = (h[:n] >= 0).astype(int) * 4 + np.digitize(np.abs(h[:n]), [0.5, 1.2, 2.4])
+            if compatible:
+                bins = 4 * bins + 2 * flags[:n, 0] + flags[:n, 1]
             for group_id in np.unique(bins):
                 ix = np.flatnonzero(bins == group_id)
                 shuffled[ix] = extra[rng.permutation(ix)]
