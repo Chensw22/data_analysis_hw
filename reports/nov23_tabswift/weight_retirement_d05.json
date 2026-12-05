@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-12-05T10:01:51.234890+00:00",
+  "retired": "artifacts/nov23_tabswift/swift.ckpt",
+  "bytes": 32947079,
+  "sha256": "16e324177be2ab9e2bac15e5edf7867329e6595e134a5c4c9b6d79d3b657b363",
+  "upstream": "https://huggingface.co/LAMDA-Tabular/TabSwift/resolve/b829456edb7c41ad93a2851a8df245db362e1c83/swift.ckpt",
+  "restore_command": ".venv/bin/python setup_tabswift_n23.py weights",
+  "reason": "The standalone model lost accuracy on two of three booking splits and its quarter-weight blend did not improve aggregate correct count. Historical out-of-fold predictions and readout reports were retained.",
+  "replayed": [
+    {
+      "path": "artifacts/nov23_tabswift/20261112_views16.npz",
+      "rows": 6954,
+      "sha256": "384343eb722a9ec1928a14284756fbca731a3425dce1fcb7602ac8a75237dc38"
+    },
+    {
+      "path": "artifacts/nov23_tabswift/20261112_views4.npz",
+      "rows": 6954,
+      "sha256": "e9f0204ccb04e7c40fa99f8c52a07273715a7d84937337ad4b9957604b0c23c0"
+    },
+    {
+      "path": "artifacts/nov23_tabswift/20261115_views16.npz",
+      "rows": 6954,
+      "sha256": "c20252a433e1860ed9c10cb459d57578b08a4c13b4d5bf1a108e5c1b10d047a7"
+    },
+    {
+      "path": "artifacts/nov23_tabswift/20261116_views16.npz",
+      "rows": 6954,
+      "sha256": "07717566b459741b58de3fb7707d0551f46f80a5dfa7cea230d6599e7003550b"
+    }
+  ]
+}

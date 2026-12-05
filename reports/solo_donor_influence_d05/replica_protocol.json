@@ -1,0 +1,6 @@
+{
+  "reference": 59376537,
+  "question": "Does the candidate based on fractional grouped targets reproduce when singleton guide halves are redrawn?",
+  "design": "Keep every estimator, feature map, outcome-preserving transfer and calibration constant. Draw the two target guide halves again with seed 9599, independent of the original seed 1711. Recalculate both inverse-Hessian influence models and fit all four CatBoost outcomes. Verify that the unmodified binary-target CatBoost reproduces the original baseline. Use two prespecified comparisons: the second partition alone, and the smaller same-sign log-odds change supported by both partitions' two-guide results. Compare these with the analogous shuffled-target controls.",
+  "release": "Full-fit the jointly supported version if the replica alone improves held decisions above zero and its control, the joint rule does too, the joint late net is nonnegative, and its native solo loss or accuracy improves. Retain the separately frozen original prediction packet whichever result occurs."
+}

@@ -1,0 +1,6 @@
+{
+  "reference": 59376537,
+  "question": "Does averaging fractional training targets before fitting the classifier stabilize the singleton-guided adaptation?",
+  "design": "Build two banks of four randomly drawn singleton partitions with new fixed seeds; use both directions of every partition. Each guide provides the original, class-mass-preserving soft source targets, as well as the matched permutation within source class, home, sleep and size. Average these fractional targets within each bank and across all sixteen guides. Fit one continuous cross-entropy CatBoost per averaged target, using the same input order, class masses, model parameters and unchanged solo training rows as the original. Compare each to the original hard-target cross-entropy baseline and transfer a quarter of the pooled shift. Keep all decisions for nonsingleton queries fixed.",
+  "release": "Require positive pooled held net above placebo and nonnegative late net, plus nonnegative held net for each of the two independent real banks. Pooled native solo log loss or accuracy must improve. Compare the predicted changes to the original two-guide packet after full fitting."
+}
