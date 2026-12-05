@@ -6,20 +6,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import numpy as np
-import torch
 from scipy.special import expit
 from sklearn.decomposition import PCA
 from sklearn.model_selection import train_test_split
 from threadpoolctl import threadpool_limits
 from experiments.booking_graph_variation_d05.run import graph, curvature, solve, WIDTHS, odds
-from experiments.independent_booking_partition_d05.worker import (
-    four,
-    predict,
-    folds,
-    representations,
-    estimator,
-)
-from experiments.catboost_single_missing_d03.run import fit, CATEGORIES
 from experiments.receipt_index_directions_d05.run import get_rows
 from experiments.independent_booking_partition_d05.assess import assess
 from kaggle_workflow import sha256
@@ -56,6 +47,9 @@ def plan(tag, ids):
 
 
 def graph_inputs(x, y, g, d, s, q):
+    from experiments.independent_booking_partition_d05.worker import folds, representations, estimator
+    from experiments.catboost_single_missing_d03.run import fit, CATEGORIES
+
     ix = np.r_[d, s, q]
     hold = np.r_[s, q]
     n = len(d)
@@ -131,6 +125,8 @@ def causilo(x, y, s, q):
 
 
 def run(tag, x, y, g, ids, hashes):
+    from experiments.independent_booking_partition_d05.worker import predict
+
     t, q, s, d, source = plan(tag, ids)
     if (OUT / f"{tag}.npz").exists():
         read(tag, ids, y, t, q)
@@ -198,6 +194,9 @@ def read(tag, ids, y, t, q):
 
 
 if __name__ == "__main__":
+    import torch
+    from experiments.independent_booking_partition_d05.worker import four
+
     OUT.mkdir(exist_ok=True)
     x, y, g, ids = four.load_manifest()
     for c in x.select_dtypes(include=["object", "string"]):

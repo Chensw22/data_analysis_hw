@@ -1,5 +1,9 @@
 # 项目约定
 
+- TabSil 1.5 单成员使用与 TabICL 完全相同的 2,048 名训练乘客，原五折在 8,532 人中多判对 110 人（328 修、218 损），对数损失从 0.40116 降到 0.37077。把这项相对改进加入主账号最高分模型，五折净增 2 人，较晚折净少 4 人。直接混入 20% 的 TabSil 对数赔率净少 11 人。按原生六个注意力头所依赖的独立订单数调整权重，主模型持平，打乱对照净增 1 人。全训练集八成员版本已在 150 名训练、32 名查询乘客上核实逐成员计算与作者标准集成一致，另排队运行完整验证。见 `reports/tabsil_matched_d05/`、`reports/tabsil_attention_reliability_d05/`、`reports/tabsil_full_ensemble_d05/` 与 `reports/author_ensemble_forecasts_d05/`。
+
+- 按五种服务的全部 120 种顺序估计每类乘客的联合账单分布，留出账单平均对数似然从 −4.733 升至 −4.600。运输概率的对数损失也从 0.4769 降至 0.4746，但单独预测净少判对 38 人，加入主账号最高分后正确人数持平。本轮 71 份原生预测及对照使此前 160 名一致错例中的 15 人首次获得正确票，亦使原来一致判对的 102 人收到错误票；只看各方案主模型则为 2 人与 1 人。余下 145 名一致错例中，106 人为单人订单，66 人兼有完整正消费账单。已核对 iLTM r128bn 的固定官方版本、4,277 个已评分判定和 7 份资源探针概率，释放原始权重 306,936,952 字节。见 `reports/service_chain_likelihood_d05/`、`reports/author_ensemble_forecasts_d05/coverage.json` 与 `reports/proposal_online_first_iltm/weight_retirement_d05.json`。
+
 - 北京时间 12 月 5 日 21:08，官方显示主账号最高 0.83586，第 10 / 2,304，今日余 0 次。10 份当日回执均已评分，13:24 首次刷新个人最高，另有 3 次追平。见 `reports/rank_first/official.json`。
 
 - 在相同的 2,048 名训练乘客和 8,532 名留出乘客上比较单成员模型，Inpriora 对比原 TabICL 净增 3 人，较晚折净增 9 人，但将差异加入最高分模型后净少 5 人。PredictLM v2 原生净少 3 人，转移后净少 2 人。另把不含训练上下文订单的图预测作为 TabICL 和 Causilo 的输入，转移后改对 1 人、误改 0 人，对照持平，已安排在另一组整单五折上复算。区域 Causilo 让每个成员同时读入 4,096 名乘客，对比从同批上下文抽样 2,048 人，前两个指定折的原生模型合计净增 14 人，转移后净少 2 人，正继续原定五折。见 `reports/new_foundation_models_d05/`、`reports/native_graph_context_d05/` 和 `reports/causilo_joint_4096_d05/pilot.json`。
