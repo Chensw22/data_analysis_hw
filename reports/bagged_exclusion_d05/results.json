@@ -1,0 +1,125 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3867541410029393
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1553,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3590753820090531
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.32930375270454576
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1610,
+      "fixed": 2,
+      "harmed": 0,
+      "net": 2,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3527996113832632
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1570,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.34854356511043383
+    }
+  },
+  "seeds": [
+    27121,
+    39097,
+    58123
+  ],
+  "method": "Average the unfiltered opposite-spacing log-odds increment from six half-sized models fitted on three new complementary booking assignments. Exclude the exploratory partition 6083 entirely. Each half has separate donor, calibration and readout bookings. Measure each new assignment and its exact expected label-displacement control. Shares the same outer passengers and anchor representation as earlier work.",
+  "gate": "Export for exploration if the pooled candidate beats the scored parent and its pooled displaced control, the late fold is nonnegative and at least two of the three new assignments improve versus the incumbent.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7206,
+    "fixed": 4,
+    "harmed": 0,
+    "net": 4,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35216567712484914
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7206,
+    "correct_after": 7206,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3521903293379636,
+    "after_log_loss": 0.35216567712484914
+  },
+  "repeats": [
+    {
+      "rows": 8532,
+      "correct_before": 7202,
+      "correct_after": 7207,
+      "fixed": 5,
+      "harmed": 0,
+      "net": 5,
+      "before_log_loss": 0.3521936372284131,
+      "after_log_loss": 0.35215234809243307
+    },
+    {
+      "rows": 8532,
+      "correct_before": 7202,
+      "correct_after": 7205,
+      "fixed": 3,
+      "harmed": 0,
+      "net": 3,
+      "before_log_loss": 0.3521936372284131,
+      "after_log_loss": 0.35219303033483584
+    },
+    {
+      "rows": 8532,
+      "correct_before": 7202,
+      "correct_after": 7205,
+      "fixed": 4,
+      "harmed": 1,
+      "net": 3,
+      "before_log_loss": 0.3521936372284131,
+      "after_log_loss": 0.35216504567928103
+    }
+  ],
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3867541410029393
+  },
+  "status": "retired"
+}

@@ -1,0 +1,118 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38678688124323063
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.35918496256305227
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.3292626283933225
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1608,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.35278924563413533
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1569,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.34858650814650755
+    }
+  },
+  "method": "Fit class- and home-specific marginal laws for six training-quantile bins per positive service. For each co-active pair fit two mirrored Clayton copulas that share latent Kendall concordance and discrete margins. Reflect one coordinate for negative association. The fitted mixtures can differ in concordance. Estimate the upper versus lower tail weight on separate calibration bookings. Controls use symmetric tails and randomly reassign second-service amounts within calibration class and home. Average the coherent pair-density products over all spanning trees on each passenger's active services. Average both fit/calibration role assignments on log odds. Use the same registration and service occurrence prior in all arms.",
+  "gate": "Require positive accuracy gain over the scored parent and shuffled calibration, positive native gain versus symmetric dependence, and a nonnegative later fold or three improving folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3521913650288536
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3521992714654516,
+    "after_log_loss": 0.3521913650288536
+  },
+  "native": {
+    "rows": 4754,
+    "correct_before": 3840,
+    "correct_after": 3838,
+    "fixed": 2,
+    "harmed": 4,
+    "net": -2,
+    "before_log_loss": 0.44322774141581384,
+    "after_log_loss": 0.44314739312573415
+  },
+  "native_independent": {
+    "rows": 4754,
+    "correct_before": 3833,
+    "correct_after": 3838,
+    "fixed": 64,
+    "harmed": 59,
+    "net": 5,
+    "before_log_loss": 0.4444969857880931,
+    "after_log_loss": 0.44314739312573415
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38678688124323063
+  },
+  "any": {
+    "fixed": 3,
+    "harmed": 22,
+    "eligible_misses": 200
+  },
+  "asymmetric": {
+    "fixed": 2,
+    "harmed": 14,
+    "eligible_misses": 200
+  },
+  "status": "retired"
+}

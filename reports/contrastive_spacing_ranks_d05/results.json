@@ -1,0 +1,98 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.38668407196473364
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.3593819259197489
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.32938389629203557
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1608,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3527580777979698
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1568,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.3483444101089512
+    }
+  },
+  "method": "Replace only the scored class-calibration evidence. Preserve all original donors, calibrators, readout bookings and within-state label permutations. Append the 32 noise-normalized contrastive coordinates to the native 32-dimensional embedding with equal training-set energy. Compare against geometry built with the rotated noise covariance. Recompute class spacing, neighbor offsets and real and displaced calibration readouts in each geometry, in both role directions. Subtract the original real-minus-displaced log odds and add the new evidence at the original quarter coefficient.",
+  "gate": "Require positive five-fold transfer versus both the official model and the rotated-covariance control, and either a nonnegative later fold or three improving folds.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7201,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3521881580034801
+  },
+  "control": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7201,
+    "fixed": 0,
+    "harmed": 1,
+    "net": -1,
+    "before_log_loss": 0.35209046074350026,
+    "after_log_loss": 0.3521881580034801
+  },
+  "native": {
+    "rows": 8532,
+    "correct_before": 6764,
+    "correct_after": 6771,
+    "fixed": 186,
+    "harmed": 179,
+    "net": 7,
+    "before_log_loss": 0.44792926146737083,
+    "after_log_loss": 0.4452357218193539
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.38668407196473364
+  },
+  "status": "retired"
+}

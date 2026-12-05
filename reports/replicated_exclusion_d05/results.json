@@ -1,0 +1,118 @@
+{
+  "reference": 59376537,
+  "folds": {
+    "4": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3867449004597422,
+      "after_log_loss": 0.3866879370959606
+    },
+    "0": {
+      "rows": 1844,
+      "correct_before": 1552,
+      "correct_after": 1552,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.3592121539982813,
+      "after_log_loss": 0.35914973121504334
+    },
+    "1": {
+      "rows": 1877,
+      "correct_before": 1624,
+      "correct_after": 1624,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.32926140445127283,
+      "after_log_loss": 0.3293037736061465
+    },
+    "2": {
+      "rows": 1909,
+      "correct_before": 1608,
+      "correct_after": 1608,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.35280728731337574,
+      "after_log_loss": 0.3528834986786447
+    },
+    "3": {
+      "rows": 1869,
+      "correct_before": 1569,
+      "correct_after": 1569,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.348576057275978,
+      "after_log_loss": 0.34852669312721074
+    }
+  },
+  "method": "Split each of the original donor, calibration and readout booking sets into two random halves. Each replica uses just its own three sets and swaps calibration/readout roles. Transfer the average class-exclusion log-odds change of the two replicas only where both agree in sign with the original fitted direction. All predictors share the pre-existing anchor-trained embedding. Controls use expected class membership under label displacement, or omit the full-model sign check.",
+  "gate": "For an exploratory release require a positive overall change across at least two improving folds, a nonnegative late fold and neither half alone losing correct predictions. The candidate must match or beat both the displaced-class control and the unconfirmed half average.",
+  "all": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3521888085878685
+  },
+  "null": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7202,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3522134507957552
+  },
+  "half_a": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7204,
+    "fixed": 2,
+    "harmed": 0,
+    "net": 2,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3521665253773271
+  },
+  "half_b": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7203,
+    "fixed": 2,
+    "harmed": 1,
+    "net": 1,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.3523236596713246
+  },
+  "mean": {
+    "rows": 8532,
+    "correct_before": 7202,
+    "correct_after": 7206,
+    "fixed": 4,
+    "harmed": 0,
+    "net": 4,
+    "before_log_loss": 0.3521936372284131,
+    "after_log_loss": 0.35223639302299975
+  },
+  "later": {
+    "rows": 1033,
+    "correct_before": 849,
+    "correct_after": 849,
+    "fixed": 0,
+    "harmed": 0,
+    "net": 0,
+    "before_log_loss": 0.3867449004597422,
+    "after_log_loss": 0.3866879370959606
+  },
+  "status": "retired"
+}
