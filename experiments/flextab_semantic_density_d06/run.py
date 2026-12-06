@@ -142,6 +142,18 @@ def measure(y, center, scores):
     metrics["quadratic_vs_lda"] = comparison(y, scores["lda"], scores["quadratic"])
     metrics["quadratic_vs_flextab"] = comparison(y, scores["native_flextab"], scores["quadratic"])
     metrics["quadratic_vs_shuffle"] = comparison(y, scores["shuffle"], scores["quadratic"])
+    center_good = (center >= .5) == y
+    native_good = (scores["native_flextab"] >= .5) == y
+    linear_good = (scores["lda"] >= .5) == y
+    quadratic_good = (scores["quadratic"] >= .5) == y
+    metrics["unanimous_before_quadratic"] = dict(
+        center_and_native_wrong=int((~center_good & ~native_good).sum()),
+        quadratic_right_among_both_wrong=int((~center_good & ~native_good & quadratic_good).sum()),
+        quadratic_wrong_among_both_right=int((center_good & native_good & ~quadratic_good).sum()),
+        center_native_linear_wrong=int((~center_good & ~native_good & ~linear_good).sum()),
+        quadratic_right_among_three_wrong=int((~center_good & ~native_good & ~linear_good & quadratic_good).sum()),
+        quadratic_wrong_among_three_right=int((center_good & native_good & linear_good & ~quadratic_good).sum()),
+    )
     return metrics
 
 

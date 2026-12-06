@@ -1,0 +1,177 @@
+{
+  "tag": "fold4",
+  "source": "e7aaa76e5a5b6c63af81a086e841b895475bf9812df10cec4546d45a1868bb3d",
+  "protocol": "4c74e2bfab2f95fb3482428c04010c90daa2acfeab82f9656d2a4d7d13ae7b92",
+  "metrics": {
+    "lda": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 781,
+      "fixed": 37,
+      "harmed": 105,
+      "net": -68,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.5017331982874053
+    },
+    "quadratic": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 780,
+      "fixed": 34,
+      "harmed": 103,
+      "net": -69,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.4891079395430795
+    },
+    "shuffle": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 780,
+      "fixed": 37,
+      "harmed": 106,
+      "net": -69,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.5021776062605527
+    },
+    "native_flextab": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 794,
+      "fixed": 33,
+      "harmed": 88,
+      "net": -55,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.4369892179965973
+    },
+    "transfer": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.3860772736210798
+    },
+    "transfer_shuffle": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.38649322714341544
+    },
+    "mixture": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 846,
+      "fixed": 0,
+      "harmed": 3,
+      "net": -3,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.38401431653123
+    },
+    "mixture_shuffle": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 845,
+      "fixed": 0,
+      "harmed": 4,
+      "net": -4,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.38522772051440246
+    },
+    "mixture_lda": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 845,
+      "fixed": 0,
+      "harmed": 4,
+      "net": -4,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.3852087583930763
+    },
+    "mixture_native": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 845,
+      "fixed": 0,
+      "harmed": 4,
+      "net": -4,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.3765044679272367
+    },
+    "quadratic_vs_lda": {
+      "rows": 1033,
+      "correct_before": 781,
+      "correct_after": 780,
+      "fixed": 22,
+      "harmed": 23,
+      "net": -1,
+      "before_log_loss": 0.5017331982874053,
+      "after_log_loss": 0.4891079395430795
+    },
+    "quadratic_vs_flextab": {
+      "rows": 1033,
+      "correct_before": 794,
+      "correct_after": 780,
+      "fixed": 47,
+      "harmed": 61,
+      "net": -14,
+      "before_log_loss": 0.4369892179965973,
+      "after_log_loss": 0.4891079395430795
+    },
+    "quadratic_vs_shuffle": {
+      "rows": 1033,
+      "correct_before": 780,
+      "correct_after": 780,
+      "fixed": 23,
+      "harmed": 23,
+      "net": 0,
+      "before_log_loss": 0.5021776062605527,
+      "after_log_loss": 0.4891079395430795
+    },
+    "unanimous_before_quadratic": {
+      "center_and_native_wrong": 151,
+      "quadratic_right_among_both_wrong": 16,
+      "quadratic_wrong_among_both_right": 46,
+      "center_native_linear_wrong": 132,
+      "quadratic_right_among_three_wrong": 4,
+      "quadratic_wrong_among_three_right": 8
+    }
+  },
+  "calibration": [
+    {
+      "pca_explained": 0.784730663402083,
+      "shared_shrinkage": 0.04477040070744038,
+      "class_shrinkage": [
+        0.05882175938492888,
+        0.07506571031368262
+      ],
+      "density_rows": 1348,
+      "calibration_rows": 700
+    },
+    {
+      "pca_explained": 0.7846977396423578,
+      "shared_shrinkage": 0.043243106659546046,
+      "class_shrinkage": [
+        0.0542870921677849,
+        0.07883678297492859
+      ],
+      "density_rows": 1371,
+      "calibration_rows": 677
+    },
+    {
+      "pca_explained": 0.7858036847402661,
+      "shared_shrinkage": 0.04408660140409556,
+      "class_shrinkage": [
+        0.05651761025412543,
+        0.07755004544528986
+      ],
+      "density_rows": 1377,
+      "calibration_rows": 671
+    }
+  ]
+}
