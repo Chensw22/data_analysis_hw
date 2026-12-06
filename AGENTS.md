@@ -1,5 +1,9 @@
 # 项目约定
 
+- 用只在训练订单上拟合的七节点隐状态模型分别学习两种运输结果下的登记和账单联合分布。保持两侧各自的完整边际分布，恢复两侧关联后，两套划分都更能解释留出乘客的字段；将关联增量加入两套强参照后分别净少判对 15 人、多判对 15 人。再用独立校准订单专门学习改善 CatBoost 的关联，两套强参照分别为 −1、−7。旧消费分支扣除九个主干及末端修订能解释的部分后，历史净正确数 −6。见 `reports/manifest_circuit_d06/`、`reports/manifest_circuit_coupling_d06/` 和 `reports/spending_sibling_residual_d06/`。
+
+- CatBoost 的原生乘客图用实际相邻舱连接全船，历史与另一次整单划分相对强参照为 −1、+7，逐人保持邻居数的置乱为 +3、+16。监督多变量切分森林单独比普通森林净多判对 39、31 人，固定混入强参照后为 −34、−21。按跨单同风险小组的精确阳性人数训练提升树为 −6、−2；用其他订单的账单估计本订单的运输比例偏移为 0、−8。见 `reports/catboost_cabin_graph_d06/`、`reports/ydf_hellinger_forest_d06/`、`reports/cross_booking_count_boost_d06/` 和 `reports/basket_prevalence_shift_d06/`。
+
 - 固定每个模型的训练人数为 2,048，分别检验按区域选人、按消费状态选人和二者同时选人。两者同时使用，相对于单独效应相加，原生分类在历史和另一套整单划分中分别净多判对 105、69 人。把交互效应加入两套强参照后变为 −6、+9，打乱消费状态为 −12、+18。另用 Cubist、Causilo 和订单模型的一致意见修正四模型均值，在 8,532 人中仅多判对 1 人，后段独立校准给出的修正权重为零。见 `reports/regional_spend_interaction_d06/results.json` 和 `reports/native_contrast_concordance_d06/replay_check.json`。
 
 - 将历史六次主干修订和三个末端分支在真实四成员概率均值内联合拟合，8,532 人的对数损失由 0.35209 降至 0.34953，分类却修正 7 人、改错 16 人。另检验主干六个系数各自上下变化最多一半时能改变哪些投票，精确可达 287 人。8,193 组系数组合在这批标签上即使事后挑选也最多净增 5 人；只用训练订单的正确数为这些组合赋权，保留了全部 4,277 个测试判定。见 `reports/scored_ancestry_refit_d06/` 和 `reports/ancestry_boundary_vote_d06/`。
