@@ -1,5 +1,7 @@
 # 项目约定
 
+- 固定每个模型的训练人数为 2,048，分别检验按区域选人、按消费状态选人和二者同时选人。两者同时使用，相对于单独效应相加，原生分类在历史和另一套整单划分中分别净多判对 105、69 人。把交互效应加入两套强参照后变为 −6、+9，打乱消费状态为 −12、+18。另用 Cubist、Causilo 和订单模型的一致意见修正四模型均值，在 8,532 人中仅多判对 1 人，后段独立校准给出的修正权重为零。见 `reports/regional_spend_interaction_d06/results.json` 和 `reports/native_contrast_concordance_d06/replay_check.json`。
+
 - 将历史六次主干修订和三个末端分支在真实四成员概率均值内联合拟合，8,532 人的对数损失由 0.35209 降至 0.34953，分类却修正 7 人、改错 16 人。另检验主干六个系数各自上下变化最多一半时能改变哪些投票，精确可达 287 人。8,193 组系数组合在这批标签上即使事后挑选也最多净增 5 人；只用训练订单的正确数为这些组合赋权，保留了全部 4,277 个测试判定。见 `reports/scored_ancestry_refit_d06/` 和 `reports/ancestry_boundary_vote_d06/`。
 
 - 在 Causilo 最后一层分别将已传送支持乘客的注意力赔率乘三或除三，和原模型中直接修改注意力的计算核对，五折概率最大误差 1.20×10⁻⁶。用留出校准订单学习对这种改动的敏感性，原生净多判对 1 人，加入四强均值修正 2 人、改错 6 人。Causilo 梯度压缩样本在四强均值上 15 修 15 伤，按母星分开消费模型则 16 修 17 伤。见 `reports/causilo_class_attention_d06/`、`reports/gradient_context_d06/native_results.json` 和 `reports/planet_spending_experts_d06/causilo_results.json`。
