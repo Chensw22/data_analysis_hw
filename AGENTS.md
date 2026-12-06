@@ -1,5 +1,9 @@
 # 项目约定
 
+- 12 月 6 日北京时间 14:28，六区域 Causilo 的长上下文超出两种短上下文区间时，正式版本改变四模型均值的 3 个测试判定，提交 `59426455` 得 0.83563。14:29 官方已用 3 次、余 7 次，主账号最佳 0.83586，第 11 / 2,313。按查询到聚类中心的距离选择上下文大小，五折主模型持平；让另两组订单分别学习两种模型意见冲突时该信哪一个，净少判对 2 人。实验见 `reports/causilo_context_radius_d06/` 和 `reports/causilo_disputed_capacity_d06/`。
+
+- 本轮 17 项原生预测与对照在此前的 145 名一致错例中均未首次给出正确预测。54 名为完整混合消费单人订单，全部漏判为未传送；其中 52 人在个人服务上的支出高于餐饮和零售。该子群在一致判定区共有 636 人。另核对旧版 Mitra 3,072 行方案两列概率和全部 4,277 个正式判定后，移除其 303,464,041 字节本地模型。见 `reports/causilo_capacity_interval_d06/coverage.json` 与 `reports/proposal_nov17_support3072_lifecycle/retired_model_d06.json`。
+
 - 12 月 6 日北京时间 14:06，四个同分方案的等权概率平均正式提交 `59425633`，公榜 0.83586，追平个人最高。第一份订单图模型 `59421538` 得 0.83563。14:07 官方记录当日已用 2 次，余 8 次，主账号第 11 / 2,312。四模型均值的 4,277 条概率可从四份已评分预测逐行重放，见 `experiments/booking_graph_variation_d05/export_tied_mean.py` 和 `reports/proposal_rank_first_tied_probability_mean/`。
 
 - 以两种 2,048 行短上下文预测划出概率区间，仅采纳 4,096 行 Causilo 超出区间的部分，原生五折净增 14 人，加入四模型均值后 2 修、1 伤，较晚折净增 1 人，打乱对照净少 4 人。直接让长上下文占五分之一则净少 5 人。进一步减去全训练集上的上下文效应净少 3 人。见 `reports/causilo_capacity_interval_d06/` 和 `reports/causilo_capacity_interaction_d06/`。
