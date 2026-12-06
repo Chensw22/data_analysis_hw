@@ -1,5 +1,11 @@
 # 项目约定
 
+- 12 月 6 日北京时间 14:06，四个同分方案的等权概率平均正式提交 `59425633`，公榜 0.83586，追平个人最高。第一份订单图模型 `59421538` 得 0.83563。14:07 官方记录当日已用 2 次，余 8 次，主账号第 11 / 2,312。四模型均值的 4,277 条概率可从四份已评分预测逐行重放，见 `experiments/booking_graph_variation_d05/export_tied_mean.py` 和 `reports/proposal_rank_first_tied_probability_mean/`。
+
+- 以两种 2,048 行短上下文预测划出概率区间，仅采纳 4,096 行 Causilo 超出区间的部分，原生五折净增 14 人，加入四模型均值后 2 修、1 伤，较晚折净增 1 人，打乱对照净少 4 人。直接让长上下文占五分之一则净少 5 人。进一步减去全训练集上的上下文效应净少 3 人。见 `reports/causilo_capacity_interval_d06/` 和 `reports/causilo_capacity_interaction_d06/`。
+
+- Comb 将近邻训练行权重加倍后，五折原生和最高分回放各净少 5 人。两种 Comb 实验的十份预测已归档，核对原版下载与哈希后移除 110,256,816 字节权重。另在固定账单总额与消费项目的二维网格上约束个人服务和零售服务之间的金额转移，950 名乘客的原生概率发生修正，最高分回放的判定持平。见 `reports/comb_local_weight_d05/` 和 `reports/receipt_monotone_paths_d06/`。
+
 - 六区域 Causilo 的完整五折已跑完。每成员同时读入 4,096 人，原生判对由 7,137 提高到 7,162，对数损失从 0.33372 降到 0.32972；加入当前最高分模型则净少判对 1 人。改为从相同的 4,096 人中每成员抽 2,048 人，加入最高分后净少 6 人。PredictLM v2 八成员读入全部可用训练订单，单独判对 6,979 / 8,532 人，按 20% 混合后净少 15 人。另用 Comb 的精确分片按有无正消费分开训练样本，合并后的单元计数、表示总和和抽查概率均复原；分开预测的原生模型净少 32 人，加入最高分后净增 1 人，打乱分片净少 14 人。见 `reports/causilo_joint_4096_d05/results.json`、`reports/author_ensemble_forecasts_d05/predictlm.json`、`reports/editable_booking_context_d05/results.json`。
 
 - TabSil 1.5 单成员使用与 TabICL 完全相同的 2,048 名训练乘客，原五折在 8,532 人中多判对 110 人（328 修、218 损），对数损失从 0.40116 降到 0.37077。把这项相对改进加入主账号最高分模型，五折净增 2 人，较晚折净少 4 人。直接混入 20% 的 TabSil 对数赔率净少 11 人。按原生六个注意力头所依赖的独立订单数调整权重，主模型持平，打乱对照净增 1 人。全训练集八成员版本已在 150 名训练、32 名查询乘客上核实逐成员计算与作者标准集成一致，另排队运行完整验证。见 `reports/tabsil_matched_d05/`、`reports/tabsil_attention_reliability_d05/`、`reports/tabsil_full_ensemble_d05/` 与 `reports/author_ensemble_forecasts_d05/`。
