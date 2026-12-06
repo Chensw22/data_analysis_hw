@@ -1,0 +1,145 @@
+{
+  "version": "rank_first_booking_relative_distill",
+  "reference": "59446939",
+  "protocol_sha256": "d7259809f844f14871945a7db45af36af81f68c5fa174d3dfab61906aca9b62c",
+  "results_sha256": "7d1590232e6e1b6bdf3a4f9da886e05ba7be598a90bb9106af3beacac0be3d7d",
+  "protocol": "reports/booking_relative_distill_d06/protocol.json",
+  "validation": "reports/booking_relative_distill_d06/results.json",
+  "full": {
+    "packet_sha256": "b5488c028db2cd802093155a47352faa28da68bd69eda9601bd2ae705f35c6af",
+    "rows": 4277,
+    "eligible_rows": 1937,
+    "eligible_orders": 723,
+    "training_rows": 8693,
+    "mixed_training_orders": 797,
+    "observed_pairs": 2005,
+    "max_count_error": 1.7763568394002505e-15,
+    "self_stationary_error": 0.0,
+    "banks": [
+      {
+        "recipient_rows": 976,
+        "donor_rows": 961,
+        "donor_orders": 360,
+        "source_pairs": 1051,
+        "donor_orders_reassigned": 360,
+        "mean_abs_soft_target_difference": 0.4369259134184972
+      },
+      {
+        "recipient_rows": 961,
+        "donor_rows": 976,
+        "donor_orders": 363,
+        "source_pairs": 1082,
+        "donor_orders_reassigned": 363,
+        "mean_abs_soft_target_difference": 0.4298265300179284
+      }
+    ],
+    "file": {
+      "rows": 4277,
+      "sha256": "27886ac3c335bb914661f760b665436fdb27a5f4e0176e7ac38f9a0382668c76",
+      "valid": true
+    },
+    "frozen_utc": "2026-12-06T15:52:43.304050+00:00",
+    "vector_sha256": "e46d62bbc1e8e773a45196439f64dbc1cd742e14d65924dc5e920f6838f32c28",
+    "changes": 1,
+    "official_matches": [],
+    "receipts_checked": 191,
+    "distinct_receipt_vectors": 191,
+    "local_matches": [],
+    "local_exports_checked": 219
+  },
+  "mechanism": "Within-booking relative soft odds learned exclusively from the opposite query bank. Apply a quarter real-minus-self score to the recipient and enforce original expected order total.",
+  "partitions": {
+    "fold": {
+      "overall": {
+        "real": {
+          "rows": 8532,
+          "correct_before": 7206,
+          "correct_after": 7208,
+          "fixed": 2,
+          "harmed": 0,
+          "net": 2,
+          "logloss": 0.3513105776895432,
+          "logloss_minus_parent": -4.856547833109737e-06
+        },
+        "sham": {
+          "rows": 8532,
+          "correct_before": 7206,
+          "correct_after": 7206,
+          "fixed": 4,
+          "harmed": 4,
+          "net": 0,
+          "logloss": 0.35078404608268676,
+          "logloss_minus_parent": -0.0005313881546895605
+        }
+      },
+      "historical_late_cohort": {
+        "real": {
+          "rows": 1033,
+          "correct_before": 849,
+          "correct_after": 849,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "logloss": 0.3861118074426085,
+          "logloss_minus_parent": 7.076022589497244e-05
+        },
+        "sham": {
+          "rows": 1033,
+          "correct_before": 849,
+          "correct_after": 849,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "logloss": 0.3860178376673564,
+          "logloss_minus_parent": -2.320954935708386e-05
+        }
+      }
+    },
+    "alt": {
+      "overall": {
+        "real": {
+          "rows": 8693,
+          "correct_before": 7149,
+          "correct_after": 7151,
+          "fixed": 7,
+          "harmed": 5,
+          "net": 2,
+          "logloss": 0.3583296535548022,
+          "logloss_minus_parent": 5.798168916049118e-06
+        },
+        "sham": {
+          "rows": 8693,
+          "correct_before": 7149,
+          "correct_after": 7151,
+          "fixed": 26,
+          "harmed": 24,
+          "net": 2,
+          "logloss": 0.35865889439422816,
+          "logloss_minus_parent": 0.0003350390083420307
+        }
+      },
+      "historical_late_cohort": {
+        "real": {
+          "rows": 1033,
+          "correct_before": 843,
+          "correct_after": 843,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "logloss": 0.3862233628187332,
+          "logloss_minus_parent": -8.378746353587818e-05
+        },
+        "sham": {
+          "rows": 1033,
+          "correct_before": 843,
+          "correct_after": 843,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "logloss": 0.38632457618137894,
+          "logloss_minus_parent": 1.742589910985748e-05
+        }
+      }
+    }
+  }
+}
