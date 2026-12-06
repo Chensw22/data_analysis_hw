@@ -1,0 +1,96 @@
+{
+  "protocol_sha256": "1070b036f6dfdd0820469d742f3b116e14e5e1b7b6c5ef1ae65551b6eccb38d6",
+  "data_sha256": "e9d3d0dd1e9cbfb2efc933fcdbb8b265ce7f1d067147bd04253c2cc4897ec3f5",
+  "support_rows": 512,
+  "query_rows": 256,
+  "support_bookings": 496,
+  "query_bookings": 237,
+  "columns": [
+    "HomePlanet",
+    "CryoSleep",
+    "Destination",
+    "Age",
+    "VIP",
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck",
+    "Deck",
+    "CabinNumber",
+    "Side",
+    "BookingSize",
+    "TotalPaid"
+  ],
+  "label_positive": 129,
+  "support_positive": 274,
+  "backbone_tensors": 46,
+  "backbone_parameters": 780096,
+  "different_pretrained_parameters": 780096,
+  "cpu_threads": 1,
+  "metrics": {
+    "tabicl": {
+      "correct": 212,
+      "accuracy": 0.828125,
+      "brier": 0.10718444792434856,
+      "log_loss": 0.33838509730467836
+    },
+    "iter_0": {
+      "correct": 206,
+      "accuracy": 0.8046875,
+      "brier": 0.14897851884903043,
+      "log_loss": 0.4584272369903073
+    },
+    "iter_2k": {
+      "correct": 196,
+      "accuracy": 0.765625,
+      "brier": 0.1544143976236768,
+      "log_loss": 0.4676392999840264
+    },
+    "iter_0_mix20": {
+      "correct": 219,
+      "accuracy": 0.85546875,
+      "brier": 0.10773345441118694,
+      "log_loss": 0.3478381209361968
+    },
+    "iter_2k_mix20": {
+      "correct": 219,
+      "accuracy": 0.85546875,
+      "brier": 0.10757397315336903,
+      "log_loss": 0.3440232689594832
+    }
+  },
+  "paired": {
+    "2k_vs_0": {
+      "fixed": 13,
+      "lost": 23,
+      "net": -10
+    },
+    "2k_vs_tabicl": {
+      "fixed": 21,
+      "lost": 37,
+      "net": -16
+    },
+    "2k_mix20_vs_tabicl": {
+      "fixed": 9,
+      "lost": 2,
+      "net": 7
+    },
+    "0_mix20_vs_tabicl": {
+      "fixed": 9,
+      "lost": 2,
+      "net": 7
+    }
+  },
+  "seconds_by_model": {
+    "iter_0": 2.679833707981743,
+    "iter_2k": 2.814354500034824
+  },
+  "reorder_max_abs": {
+    "iter_0": 1.1920928955078125e-07,
+    "iter_2k": 1.7881393432617188e-07
+  },
+  "torch": "2.13.0",
+  "peak_rss_mib": 379.859375,
+  "elapsed_seconds": 6.641779791912995
+}

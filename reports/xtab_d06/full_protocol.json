@@ -1,0 +1,8 @@
+{
+  "frozen": "2026-12-06 after the 512/256 pilot, before any 2048-support run",
+  "source_selection": "Use both official XTab zero-step and 2000-step checkpoints, identical pilot.py training recipe via run.fit_predict. Use all 2048 rows in each fold's archived ordinary support, in archived order. Hold out every archived query row from every training and tokenizer fit.",
+  "pilot_overlap": "Primary scope excludes the original 256 pilot outcomes by PassengerId. Also explicitly report all 8532 known rows, the 256 exploration passengers after retraining with 2048 samples, five folds, and the independently held 1033-person last fold. All five supports are booking-disjoint from their own queries.",
+  "scoring": "Compare four official 0.83586-score members' mean with the fixed 80/20 probability blend with each XTab variant, and compare both variants directly. Report native XTab, matched TabICL support and its 20% blends, classification accuracy, fixes, losses, log loss, Brier, voting unanimity-error slices. No parameter search.",
+  "replay": "For each zero- and 2000-step blend independently, prepare the 4277-passenger full-test replay only if excluding the pilot improves accuracy against the four-member mean, all-known net gain is positive, and the late-fold net is nonnegative. Compare 2000 vs zero on the same cases before interpreting any gain as pretraining benefit. Formal predictions are local only.",
+  "reproduce": [".venv-tabpfn/bin/python -B experiments/xtab_d06/folds.py", ".venv/bin/python -B experiments/xtab_d06/evaluate.py", "If eligible, run .venv-tabpfn/bin/python -B experiments/xtab_d06/folds.py full and repeat the evaluation for export."]
+}

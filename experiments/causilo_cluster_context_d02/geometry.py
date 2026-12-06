@@ -11,7 +11,7 @@ CATEGORICAL = ["HomePlanet", "Destination", "Deck", "Side", "CryoSleep", "VIP"]
 SPENDING = ["RoomService", "Spa", "VRDeck", "FoodCourt", "ShoppingMall", "TotalPaid"]
 
 
-def distances(x, train, query, *, query_radius=False):
+def manifest_coordinates(x, train):
     num = x.drop(columns=CATEGORICAL).copy()
     num[SPENDING] = np.log1p(num[SPENDING])
     impute = SimpleImputer(strategy="median").fit(num.iloc[train])
@@ -20,7 +20,11 @@ def distances(x, train, query, *, query_radius=False):
     scaler = StandardScaler().fit(filled[train])
     cat = x[CATEGORICAL].astype("string").fillna("?").to_numpy(str)
     enc = OneHotEncoder(sparse_output=False, handle_unknown="ignore").fit(cat[train])
-    fields = np.c_[scaler.transform(filled), missing, enc.transform(cat)]
+    return np.c_[scaler.transform(filled), missing, enc.transform(cat)]
+
+
+def distances(x, train, query, *, query_radius=False):
+    fields = manifest_coordinates(x, train)
     km = KMeans(n_clusters=K, n_init=10, random_state=SEED, algorithm="lloyd").fit(fields[train])
     training_distance = km.transform(fields[train])
     assignment = km.predict(fields[query])

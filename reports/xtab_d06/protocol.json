@@ -1,0 +1,12 @@
+{
+  "frozen": "2026-12-06 prior to local outcome evaluation",
+  "pretraining": "BingzhaoZhu/XTab official iter_2k vs its official iter_0, release dec064be0b3639b24be9ff895ae3612e243c5142",
+  "split": "fold3_ordinary archived support/query; exclude test and reserved rows from query; sorted independent uniform samples of 512 training and 256 evaluation passengers, NumPy generator seed 60412 in that order; must be booking-disjoint",
+  "features": "Existing 15-column label-free manifest; full public manifest booking size; numeric support-only z-score clipped +/-8 with a per-column missing token, categorical support-only vocabulary including missing and unseen separately",
+  "model": "Original strictly loaded three-block shared FT_Transformer, CLS token and binary task head, preset GEGLU/8 heads/192 width/0.2 attention and 0.1 FFN dropout; fresh trainable affine numeric tokens and categorical embeddings",
+  "fit": "One CPU thread, float32; fixed torch seed 60412 for initialization, dropout and identical row permutations; 3 epochs, minibatch 32, fused weight/tokenizer/head optimization with AdamW lr 0.0003, weight_decay 0.0001; no validation selection",
+  "readout": "At threshold 0.5, compare the author's 2k vs its 0-step checkpoint and archived TabICL probabilities; record accuracy, paired fixes and losses, log loss, Brier and fixed 20% probability mix with TabICL vs TabICL alone. Re-predict in inverse row order at batch 17 and assert max difference below 1e-5.",
+  "resource_limit": "2 GiB single-process peak RSS",
+  "activation_rule": "Probe only. Compare accuracy as primary and log loss as secondary; any full-scale run would be a new decision.",
+  "pre_fit_amendment": "The initial fold4 manifest had zero eligible nonreserved validation rows (all 1033 query rows belonged to the reserved fold). Before fitting any model or evaluating outcomes, switched to fold3, the last nonreserved fold, preserving eligibility, sample sizes and all model choices."
+}
