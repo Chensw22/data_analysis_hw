@@ -1,0 +1,53 @@
+{
+  "official_checkpoint": "7e29ba95006837583919952b98db563c2f7eaa07b7c8ac7e37e176d7f0f85c1a",
+  "source_python_and_project_files_verified": 39,
+  "compared_archived_weight_sizes_bytes": {
+    "tabswift": 32947079,
+    "lattice_tiny": 40850668,
+    "lattice_standard": 149604608,
+    "retro": 123168058
+  },
+  "previous_weights_status": "Three previously retired original files; comparison made to their actual archived local SHA-256 and size records.",
+  "previous_evidence": {
+    "reports/lattice_tiny_d03/release.json": "3587e039ebb0e3dae0dcbbc85b06245abf2516632ed4f5534bbd337a3115ed74",
+    "reports/nov23_tabswift/weight_retirement_d05.json": "cc1c1975467e1ee0a9ae42ffd572695a31c153e10331173f032ba57ec9c37b04"
+  },
+  "tensors": 464,
+  "values": 30753378,
+  "configuration": {
+    "max_classes": 10,
+    "num_quantiles": 999,
+    "embed_dim": 128,
+    "col_num_blocks": 3,
+    "col_nhead": 8,
+    "col_num_inds": 128,
+    "col_affine": false,
+    "col_feature_group": "same",
+    "col_feature_group_size": 3,
+    "col_target_aware": true,
+    "col_ssmax": "qassmax-mlp-elementwise",
+    "row_num_blocks": 3,
+    "row_nhead": 8,
+    "row_num_cls": 4,
+    "row_rope_base": 100000.0,
+    "row_rope_interleaved": false,
+    "icl_num_blocks": 12,
+    "icl_nhead": 8,
+    "icl_ssmax": "qassmax-mlp-elementwise",
+    "ff_factor": 2,
+    "dropout": 0.0,
+    "activation": "gelu",
+    "norm_first": true,
+    "bias_free_ln": false,
+    "zero_init": false,
+    "recompute": true,
+    "fourier_num_frequencies": 32,
+    "fourier_sigma": 1.0,
+    "fourier_include_raw": true,
+    "attn_res_block_size": 2,
+    "icl_gated_attn": true
+  },
+  "authors_pretraining": "Section 6 reports synthetic tasks drawn with the TabICLv2 structural causal data generator.",
+  "paper": "https://arxiv.org/html/2610.10317v1#S6",
+  "ablation": "The architecture has six completed two-layer residual groups and an initial encoding before the output head."
+}
