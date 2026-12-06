@@ -1,0 +1,14 @@
+{
+  "version": "rank_first_cross_booking_partner_features",
+  "decision": "Post-evaluation online exploration authorized after seeing real_vs_raw in both whole-booking partitions. The original main real_vs_distance comparison failed: fixed-strength transfer -3 historical and 0 alternative. The two partitions reuse the same underlying labeled passengers; the reference forecasts differ by partition.",
+  "chosen_comparison": "Use exactly the original secondary real_vs_raw comparison. Fit the published 15-field ordinary CatBoost and that model plus the ten previously defined, outcome-free observed attributes of its assigned partner order. Use the existing frozen one-to-one real assignment; no changes to inputs, training parameters, pairing, missing values, strength or threshold.",
+  "forecast": "Final probability = sigmoid(logit(59425633 native four-member arithmetic probability mean) + 0.25 * (logit(real-partner tree) - logit(no-partner tree))). Clip each probability to [0.0000001, 0.9999999] before logit; hard threshold 0.5. Historical replay uses that mean. Alternative replay uses its pre-existing independent four-learner reference.",
+  "inference": "Fit all 8693 official training passengers and predict all 4277 official test passengers in their published order. Partner features use only the visible official passenger manifest. This evaluates a supervised predictor with partner attributes; the relationships between separate orders are inferred and have no verified family labels.",
+  "source_protocol": "reports/booking_party_matching_d06/protocol.json",
+  "source_results": "reports/booking_party_matching_d06/results.json",
+  "source_version": "experiments/booking_party_matching_d06/run.py",
+  "source_ordinary_version": "experiments/catboost_cabin_graph_d06/run.py",
+  "frozen_links": "artifacts/booking_party_matching_d06/pairs.npz",
+  "frozen_links_sha256": "038b4b5faae3f65c12f00ea95e80a1cbe3b766850b076dfd6caebff6ee1d4f33",
+  "authorization_scope": "Prepare the frozen export for independent review."
+}
