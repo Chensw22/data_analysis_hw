@@ -1,5 +1,7 @@
 # 项目约定
 
+- 12 月 6 日 23:05（北京时间），Kaggle 回执 `59446939` 将公榜最高分从 0.83586 提升到 0.83633，名次 11 / 2,313。将跨订单搭档的十个无标签特征加入 15 字段 CatBoost，再把两棵树的对数赔率差以四分之一强度加入四模型均值，测试 4,277 人中有 4 个判定改变。该公式来自观察后的次级比较，历史和另一次整单验证净多判对 1、6 人。两套划分重用乘客。用 `scored_partner_incumbent.load()` 重建历史及已提交的全量概率，`load(alternate=True)` 重建另一套整单验证。见 `reports/proposal_rank_first_cross_booking_partner_features/`。
+
 - 用只在训练订单上拟合的七节点隐状态模型分别学习两种运输结果下的登记和账单联合分布。保持两侧各自的完整边际分布，恢复两侧关联后，两套划分都更能解释留出乘客的字段；将关联增量加入两套强参照后分别净少判对 15 人、多判对 15 人。再用独立校准订单专门学习改善 CatBoost 的关联，两套强参照分别为 −1、−7。旧消费分支扣除九个主干及末端修订能解释的部分后，历史净正确数 −6。见 `reports/manifest_circuit_d06/`、`reports/manifest_circuit_coupling_d06/` 和 `reports/spending_sibling_residual_d06/`。
 
 - CatBoost 的原生乘客图用实际相邻舱连接全船，历史与另一次整单划分相对强参照为 −1、+7，逐人保持邻居数的置乱为 +3、+16。监督多变量切分森林单独比普通森林净多判对 39、31 人，固定混入强参照后为 −34、−21。按跨单同风险小组的精确阳性人数训练提升树为 −6、−2；用其他订单的账单估计本订单的运输比例偏移为 0、−8。见 `reports/catboost_cabin_graph_d06/`、`reports/ydf_hellinger_forest_d06/`、`reports/cross_booking_count_boost_d06/` 和 `reports/basket_prevalence_shift_d06/`。
