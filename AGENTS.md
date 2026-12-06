@@ -1,5 +1,17 @@
 # 项目约定
 
+- 汇总新原生模型后，此前一致判错的 138 人中有 49 人收到正确异议，此前一致判对的 2,681 人中有 792 人收到错误异议，均来自 ICED。对 31 名地球休眠且完整零账单的旧错例，ICED 给其中 10 人正确票，同时对该组原判正确的 179 人给出 35 张错票。FlexTab 的五折读出结果可从已校验的特征块重建，已释放其专用权重 700,141,054 字节。见 `reports/native_family_coverage_d06/` 和 `reports/flextab_d06/retired_weights_d06.json`。
+
+- 对四个公榜最高分模型的均值、原始 CatBoost 和六区域 Causilo 的预测拟合单调分类规则，并逐笔删除校准订单检查判定是否稳定。历史划分多判对 1 人，置乱也多判对 1 人；另一划分多判对 11 人，置乱持平。只采纳另一划分改动的判定，应用到公榜四强均值，两种校准划分分别少判对 1 人和 5 人。见 `reports/booking_stable_frontier_d06/`。
+
+- Inpriora 的八成员模型用足各折训练数据后原生判对 7,057 / 8,532 人，混入最早的最高分模型少判对 18 人。Inpriora 和 PredictLM 都因扩大训练量而支持的修正，使原生组合多判对 66 人，加入最高分模型则少判对 3 人。按母星、休眠和正消费状态固定四模型均值的预测传送人数，仅用两种模型扩大训练量后带来的排序变化重新分配名额，两次校准都维持原判。见 `reports/author_ensemble_forecasts_d05/inpriora.json`、`reports/foundation_scale_agreement_d05/` 和 `reports/foundation_booking_ranking_d06/`。
+
+- FlexTab 以全部外层训练乘客训练读出树后，加入其 32 个语义主成分使原始树正确数从 6,958 降到 6,932，加入四模型均值后从 7,205 降到 7,192。ICED 分别估计登记和账单的两种结局赔率，再扣除重复共有的登记字段，加入四模型均值后少判对 17 人。已校验概率缓存并释放 ICED 独占权重 109,289,488 字节。见 `reports/flextab_full_readout_d06/`、`reports/iced_density_d06/blocks/` 和 `reports/iced_density_d06/retired_weights_d06.json`。
+
+- 按实际无标签查询的 Fisher 信息从每区 4,096 人选出 2,048 人，两次划分的估计预测方差均降低约 18%，在各自强参照上分别少判对 4 人和持平。另用高斯 copula 表示订单内共同风险阈值，严格保留单人概率，整单联合训练相对独立训练在四模型均值上维持原判，另一划分真实和置乱均多判对 1 人。见 `reports/query_fisher_context_d06/` 和 `reports/booking_gaussian_copula_d06/`。
+
+- 用姓名字符预测登记字段，同时隔离订单、姓氏连通分量和相同的名字。在 8,144 名已知母星者中，名字和姓氏合用判对 94.72%，对同一母星内的未成年或舱层预测未优于先验。测试集中旧关系图无法补全的 5 名乘客里有 4 人有姓名，将母星预测用于其运输判定后，四模型均值的 4,277 个结果均维持原判。见 `reports/name_registry_proxy_d06/`。
+
 - ICED 改用 15 个原始登记和消费字段后，在此前 138 名所有模型均判错的乘客中首次判对 17 人，同时对 2,681 名一致判对的乘客新增 213 个错误。以四字段 ICED、CatBoost 和四个公榜最高分模型为参照，独立校准后将十五字段增量加入四模型平均时，在 8,532 人中修正 3 人、改错 6 人，置乱对照的计数相同。见 `reports/iced_density_d06/manifest15/crossfit_results.json` 和 `reports/iced_wide_calibration_d06/results.json`。
 
 - 用同一组三个概率分量表示整单停留、整单传送或各自传送，再比较按整单和按个人拟合的结果。历史划分的 1,330 笔完整多人订单上，真实整单模型的平均对数损失为 0.8944，以相同单人概率独立预测为 0.8984。将两种训练方式之差加入参照后，历史划分少判对 2 人，另一次整单划分少判对 1 人。见 `reports/booking_shared_shock_d06/results.json`。

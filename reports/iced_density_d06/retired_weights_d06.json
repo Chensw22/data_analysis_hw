@@ -1,0 +1,275 @@
+{
+  "status": "retired",
+  "verified_before_unlink_utc": "2026-12-06T08:13:46.136554+00:00",
+  "retired_file": "artifacts/iced_density_d06/inference_delta.npz",
+  "bytes": 109289488,
+  "sha256": "0db1ed6f905bd3394c8095e21567c1c31204191d1e979544aacfff261f59ef8a",
+  "rationale": "All five archived screening decisions were negative. Fifteen fold-level evaluations (four-field, fifteen-field, four-block joint) replayed without loading ICED or TabICL. The block suite includes twenty five-fold component packets (4 blocks x 5 folds).",
+  "process_check": "No running ICED inference/evaluation Python process; each of the 30 primary energy packets is complete, and all three five-fold suites have finished reports.",
+  "restoration": {
+    "script": "experiments/iced_density_d06/prepare.py",
+    "script_sha256": "b72b1234abfd6f4933d170a339c758b5172d0ed1a4482d917267b8d326330dd5",
+    "command": ".venv-tabpfn/bin/python -B experiments/iced_density_d06/prepare.py",
+    "release_manifest": "reports/iced_density_d06/release.json",
+    "release_manifest_sha256": "a6d66465516cc0c66787e99bf007dc70861892d9f999bbc64f8befa3c7681cb9",
+    "official_checkpoint_url": "https://drive.usercontent.google.com/download?id=1iD28qjrxoxgEIA5HHtn197zJ-GnBjpjm&export=download&authuser=0&confirm=t",
+    "source_commit": "8580c8bfe2fad7d80c0295c613cd69d2473f6a0e",
+    "source_url": "https://github.com/gmum/iced/tree/8580c8bfe2fad7d80c0295c613cd69d2473f6a0e",
+    "source_files_verified": 8,
+    "official_release_bytes": 433181969,
+    "http_size_check": "Live GET Range bytes=0-0 returned HTTP 206, Content-Range bytes 0-0/433181969, one byte 0x50; no full checkpoint fetched.",
+    "verified_delta_sha256": "0db1ed6f905bd3394c8095e21567c1c31204191d1e979544aacfff261f59ef8a",
+    "verified_delta_bytes": 109289488,
+    "tensor_keys": {
+      "total": 541,
+      "reused_encoder": 249,
+      "recovered_changed_encoder": 142,
+      "recovered_other": 150
+    },
+    "wheel_sha256": "cb4405cc93335c688bc9bcb703c7944032fcf542b43ebb66820f1a5acb5651b1"
+  },
+  "retained_encoder": {
+    "file": "artifacts/pretrained/tabicl-classifier-v2-20260212.ckpt",
+    "bytes": 110368038,
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "canonical_link": "artifacts/iced_density_d06/upstream/checkpoints/tabicl/tabicl-classifier-v2-20260212.ckpt"
+  },
+  "cache_verification": {
+    "held_passengers": 8532,
+    "folds": 5,
+    "bit_exact_calibration_for_each_energy_packet": true,
+    "maximum_error_either_arm": 0,
+    "four_block_odds_identity_absolute_tolerance": 1e-13,
+    "all_reported_primary_fix_harm_and_nll_replayed": true
+  },
+  "final_reports": {
+    "reports/iced_density_d06/crossfit_results.json": "147386719c48dfd77ac5af053311f2975900d10501b8fe4997ec87a6bb2d56d8",
+    "reports/iced_density_d06/manifest15/crossfit_results.json": "9de8194e6b8b5c078ee39be42c03fe49ad381abfb3f11f52adc23484d2ac9b3e",
+    "reports/iced_density_d06/blocks/results.json": "771395042c20079a8805e585976f6061fc553e3577f8b630e6dfe419661cc4bf",
+    "reports/iced_tree_readout_d06/results.json": "7b0a7cd9ccdc3489dc74eb3ef17ca2a7b46908bf5444ec363210326a832e9c3e",
+    "reports/iced_wide_calibration_d06/results.json": "6156ac164c85fbed461583ca6e48c44fe658bb4f96f04260bfe0ed0526defb3c"
+  },
+  "retained_prediction_files": {
+    "artifacts/iced_density_d06/fold0_calibrated.npz": {
+      "sha256": "aa29e573d9280300012c878b06a718005984f2b5358ad2b5ec09186b2e6488b5",
+      "rows": 1844,
+      "scope": "4"
+    },
+    "artifacts/iced_density_d06/manifest15/fold0_calibrated.npz": {
+      "sha256": "c40367e76ff6e29578ed3125c27d24c3d32077cd71e23ec7d36927ace3d95824",
+      "rows": 1844,
+      "scope": "15"
+    },
+    "artifacts/iced_density_d06/blocks/h/fold0_calibrated.npz": {
+      "sha256": "54352a687de466436c218f41af9df42a6f6acb4ce8896669bc8b743d496bc084",
+      "rows": 1844,
+      "scope": "h"
+    },
+    "artifacts/iced_density_d06/blocks/hr/fold0_calibrated.npz": {
+      "sha256": "0544938279187f892193227b0322c6c76141a987a93f3ee714995b07b6c24553",
+      "rows": 1844,
+      "scope": "hr"
+    },
+    "artifacts/iced_density_d06/blocks/hb/fold0_calibrated.npz": {
+      "sha256": "c924563bd6e450715914cba4838036dc68bad614d661db9d292f2903e9ae4c89",
+      "rows": 1844,
+      "scope": "hb"
+    },
+    "artifacts/iced_density_d06/blocks/b/fold0_calibrated.npz": {
+      "sha256": "0856e71ad3cf00ef729d614a7485541a6a6f4bb845fceaf8180a2e2caf7f0a84",
+      "rows": 1844,
+      "scope": "b"
+    },
+    "artifacts/iced_tree_readout_d06/fold0.npz": {
+      "sha256": "d1c8bcf235bfda9f43d21981dc277235f5205d023b3e8e10e02700eafcac500b",
+      "rows": 1844,
+      "scope": "four-arm tree"
+    },
+    "artifacts/iced_density_d06/fold1_calibrated.npz": {
+      "sha256": "c322d25acce7b80cdbdb17eaf75b43aba703f102b4a5a368a168374a6877b9c9",
+      "rows": 1877,
+      "scope": "4"
+    },
+    "artifacts/iced_density_d06/manifest15/fold1_calibrated.npz": {
+      "sha256": "6fb4dacc6ebfbd645b50f262df60f94a6eb615c3138b6775a89ff82315f97d57",
+      "rows": 1877,
+      "scope": "15"
+    },
+    "artifacts/iced_density_d06/blocks/h/fold1_calibrated.npz": {
+      "sha256": "f8b444ff1e18035c69d3dfc17fef7869f8f04b8a1f0144d5e556082f19dad44c",
+      "rows": 1877,
+      "scope": "h"
+    },
+    "artifacts/iced_density_d06/blocks/hr/fold1_calibrated.npz": {
+      "sha256": "683d3d64da294ac0afd50bc7e41b835f2c143fc5bdd5392ffe49e8c00133236a",
+      "rows": 1877,
+      "scope": "hr"
+    },
+    "artifacts/iced_density_d06/blocks/hb/fold1_calibrated.npz": {
+      "sha256": "655fe7a30b470c7b956c113c0a6b7c5082db3f8f9708c2e74e6504409f1eba4e",
+      "rows": 1877,
+      "scope": "hb"
+    },
+    "artifacts/iced_density_d06/blocks/b/fold1_calibrated.npz": {
+      "sha256": "314f4d43303556118c4a73055e1601e817cf7b9dd49701f2299dc36b7f52143d",
+      "rows": 1877,
+      "scope": "b"
+    },
+    "artifacts/iced_tree_readout_d06/fold1.npz": {
+      "sha256": "5696fae2adc4e8401fc105f7f2aff259d576589c991c00b7ded39e41d1f5f02d",
+      "rows": 1877,
+      "scope": "four-arm tree"
+    },
+    "artifacts/iced_density_d06/fold2_calibrated.npz": {
+      "sha256": "9c05dc2607c9249a9751b6e074dc727be8993bdfc4de3a95a10f72354cb6aa4a",
+      "rows": 1909,
+      "scope": "4"
+    },
+    "artifacts/iced_density_d06/manifest15/fold2_calibrated.npz": {
+      "sha256": "22e5bfb5afb1a156b97fbcc4ed61447104a211bba803b1a7fe6335d1c094fe34",
+      "rows": 1909,
+      "scope": "15"
+    },
+    "artifacts/iced_density_d06/blocks/h/fold2_calibrated.npz": {
+      "sha256": "836c21f912b771b70a5ba7f5f283f618babf1cbf5286e11fba0cbdbd73b323a3",
+      "rows": 1909,
+      "scope": "h"
+    },
+    "artifacts/iced_density_d06/blocks/hr/fold2_calibrated.npz": {
+      "sha256": "92deb2827513f0622a30ccfcbbbd73921bd2437843c7e5197b61e8c5b11c8af0",
+      "rows": 1909,
+      "scope": "hr"
+    },
+    "artifacts/iced_density_d06/blocks/hb/fold2_calibrated.npz": {
+      "sha256": "291ae1434f2740c3c8e0e030bdfa30750b2e4162aafccf800399ec3c8a40d9db",
+      "rows": 1909,
+      "scope": "hb"
+    },
+    "artifacts/iced_density_d06/blocks/b/fold2_calibrated.npz": {
+      "sha256": "fa6f6c71ce5f3421a4cdcb5d60239946485d118d1b801055e2028851809bc88d",
+      "rows": 1909,
+      "scope": "b"
+    },
+    "artifacts/iced_tree_readout_d06/fold2.npz": {
+      "sha256": "066e2103c27c2da7dcbdce09f1d39c5da59de1bd7e5afa84666788ab6fdffeb7",
+      "rows": 1909,
+      "scope": "four-arm tree"
+    },
+    "artifacts/iced_density_d06/fold3_calibrated.npz": {
+      "sha256": "2d3e0d0ef04c7d1d5ec38906b7beb4e68c60a1b9d82ff00e8d90226be92c8c15",
+      "rows": 1869,
+      "scope": "4"
+    },
+    "artifacts/iced_density_d06/manifest15/fold3_calibrated.npz": {
+      "sha256": "1d36edb512b9d0aa87a7095347a04984cbd01773ce5bd050ff569d9fc909a10e",
+      "rows": 1869,
+      "scope": "15"
+    },
+    "artifacts/iced_density_d06/blocks/h/fold3_calibrated.npz": {
+      "sha256": "72543ecd8095acd0fcded1cf6a252db01fa6e82b8620dfdc2337b992fa5b6f7e",
+      "rows": 1869,
+      "scope": "h"
+    },
+    "artifacts/iced_density_d06/blocks/hr/fold3_calibrated.npz": {
+      "sha256": "91f50c774307e0298199a93e33280939e362e7677895218467eb6fb2b073c11c",
+      "rows": 1869,
+      "scope": "hr"
+    },
+    "artifacts/iced_density_d06/blocks/hb/fold3_calibrated.npz": {
+      "sha256": "d48897360629c785becdc543d1bcf166d4545cd6a8d93882631cdd8148753cb8",
+      "rows": 1869,
+      "scope": "hb"
+    },
+    "artifacts/iced_density_d06/blocks/b/fold3_calibrated.npz": {
+      "sha256": "079a506df086a35286c30ef66da352085e2052b04e83ba16ffc6269a38eacef0",
+      "rows": 1869,
+      "scope": "b"
+    },
+    "artifacts/iced_tree_readout_d06/fold3.npz": {
+      "sha256": "e7f533bbbfbb6b66ad3b69545013805dc054fa9f68baad7067ffc4b614e99987",
+      "rows": 1869,
+      "scope": "four-arm tree"
+    },
+    "artifacts/iced_density_d06/fold4_calibrated.npz": {
+      "sha256": "b196c6c7f107dcbf6e4f8b12a84a0c90f6f3bbdd01c07acab98ad73a95f7e343",
+      "rows": 1033,
+      "scope": "4"
+    },
+    "artifacts/iced_density_d06/manifest15/fold4_calibrated.npz": {
+      "sha256": "40bb02349d19b09618873c80d06ac76991e40bab01bb578f8e7f0066be32cce0",
+      "rows": 1033,
+      "scope": "15"
+    },
+    "artifacts/iced_density_d06/blocks/h/fold4_calibrated.npz": {
+      "sha256": "ab954348cbc179e04a883bf4bf51063d9071b5f44289b3b52a29e1e2376eec76",
+      "rows": 1033,
+      "scope": "h"
+    },
+    "artifacts/iced_density_d06/blocks/hr/fold4_calibrated.npz": {
+      "sha256": "93b35def08024ca8561d2706e05e9601ae69191c15b082767e33154fd78db939",
+      "rows": 1033,
+      "scope": "hr"
+    },
+    "artifacts/iced_density_d06/blocks/hb/fold4_calibrated.npz": {
+      "sha256": "3dd1830ddeb8f2bf11c12af94f2ba99ab6c18c56695981c7ee2acbcb56a94981",
+      "rows": 1033,
+      "scope": "hb"
+    },
+    "artifacts/iced_density_d06/blocks/b/fold4_calibrated.npz": {
+      "sha256": "2671a2ad10d18cfae47679fba90cdd1c1542241dc3d45ebebc2770702059ef33",
+      "rows": 1033,
+      "scope": "b"
+    },
+    "artifacts/iced_tree_readout_d06/fold4.npz": {
+      "sha256": "c115f9a06d7bedbe4b5a3fed61ec8d7d0e819b1c06f24a701c88bd4325ab8d8a",
+      "rows": 1033,
+      "scope": "four-arm tree"
+    },
+    "artifacts/iced_wide_calibration_d06/held.npz": {
+      "sha256": "6686b618edc97a484cd51fbf1b429defddf46d6fe7995445b2eb16164db111d2",
+      "rows": 8532,
+      "scope": "wide-calibration OOF"
+    },
+    "artifacts/iced_density_d06/blocks/probe/h/fold4_calibrated.npz": {
+      "sha256": "c8c0cbdb11f953b2fcead40b402c5dd2220e66142625379a701e635a3bd1d479",
+      "rows": 96,
+      "scope": "block probe h"
+    },
+    "artifacts/iced_density_d06/blocks/probe/hr/fold4_calibrated.npz": {
+      "sha256": "bb44b8d65e317ee8b90f8866d7fd83a45957d2d900530bcb794795647dc53076",
+      "rows": 96,
+      "scope": "block probe hr"
+    },
+    "artifacts/iced_density_d06/blocks/probe/hb/fold4_calibrated.npz": {
+      "sha256": "936a1a63e2a1c51cfc8f41240e47eaf85541a77657d8980518ddd7ff8e677396",
+      "rows": 96,
+      "scope": "block probe hb"
+    },
+    "artifacts/iced_density_d06/blocks/probe/b/fold4_calibrated.npz": {
+      "sha256": "499f5b65d69710071ba7432a5d1fd6c8c6e14a263e6f1d080e900fddf1e99b44",
+      "rows": 96,
+      "scope": "block probe b"
+    },
+    "reports/iced_density_d06/paired_scores.npz": {
+      "sha256": "52267ae13ae4f1a4e9036fceccf82ae307363a252290c15fbb024f57ed32197a",
+      "scope": "first synthetic/real probe",
+      "arrays": [
+        "synthetic_true",
+        "synthetic_shuffled",
+        "synthetic_truth",
+        "real_true",
+        "real_shuffled",
+        "real_truth"
+      ]
+    }
+  },
+  "primary_real_vs_strong_net": {
+    "four_fields": -20,
+    "fifteen_fields": -9,
+    "four_block_joint": -17,
+    "four_field_tree": -2,
+    "wide_calibration": -3
+  },
+  "removed_utc": "2026-12-06T08:13:46.490134+00:00",
+  "removed_file_count": 1
+}

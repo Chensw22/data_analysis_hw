@@ -1,0 +1,333 @@
+{
+  "known_origin": {
+    "all": {
+      "given_only": {
+        "rows": 8144,
+        "correct": 7165,
+        "accuracy": 0.8797888015717092,
+        "log_loss": 0.38174531436923953
+      },
+      "surname_only": {
+        "rows": 8144,
+        "correct": 7393,
+        "accuracy": 0.9077848722986247,
+        "log_loss": 0.32293475474118183
+      },
+      "given_plus_surname": {
+        "rows": 8144,
+        "correct": 7714,
+        "accuracy": 0.9472003929273084,
+        "log_loss": 0.25410558878896955
+      }
+    },
+    "earlier": {
+      "given_only": {
+        "rows": 7158,
+        "correct": 6287,
+        "accuracy": 0.878317965912266,
+        "log_loss": 0.38524191041129163
+      },
+      "surname_only": {
+        "rows": 7158,
+        "correct": 6478,
+        "accuracy": 0.9050013970382789,
+        "log_loss": 0.3308060280583004
+      },
+      "given_plus_surname": {
+        "rows": 7158,
+        "correct": 6767,
+        "accuracy": 0.9453758032970103,
+        "log_loss": 0.26038341547459615
+      }
+    },
+    "later": {
+      "given_only": {
+        "rows": 986,
+        "correct": 878,
+        "accuracy": 0.8904665314401623,
+        "log_loss": 0.3563613037515836
+      },
+      "surname_only": {
+        "rows": 986,
+        "correct": 915,
+        "accuracy": 0.9279918864097363,
+        "log_loss": 0.2657921843517957
+      },
+      "given_plus_surname": {
+        "rows": 986,
+        "correct": 947,
+        "accuracy": 0.960446247464503,
+        "log_loss": 0.20853085915842676
+      }
+    },
+    "parts_agree": {
+      "given_only": {
+        "rows": 6624,
+        "correct": 6550,
+        "accuracy": 0.9888285024154589,
+        "log_loss": 0.2497217288316166
+      },
+      "surname_only": {
+        "rows": 6624,
+        "correct": 6550,
+        "accuracy": 0.9888285024154589,
+        "log_loss": 0.23101843353308782
+      },
+      "given_plus_surname": {
+        "rows": 6624,
+        "correct": 6521,
+        "accuracy": 0.9844504830917874,
+        "log_loss": 0.1824964263442326
+      }
+    }
+  },
+  "masked_origin_transport": {
+    "all": {
+      "observed_oracle": {
+        "rows": 8144,
+        "correct_before": 6593,
+        "correct_after": 6638,
+        "fixed": 287,
+        "harmed": 242,
+        "net": 45,
+        "before_log_loss": 0.4304002470568673,
+        "after_log_loss": 0.3758090737513119
+      },
+      "masked": {
+        "rows": 8144,
+        "correct_before": 6593,
+        "correct_after": 6593,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.4304002470568673,
+        "after_log_loss": 0.4304002470568673
+      },
+      "prior_expected": {
+        "rows": 8144,
+        "correct_before": 6593,
+        "correct_after": 6620,
+        "fixed": 148,
+        "harmed": 121,
+        "net": 27,
+        "before_log_loss": 0.4304002470568673,
+        "after_log_loss": 0.4153888474820762
+      },
+      "real_expected": {
+        "rows": 8144,
+        "correct_before": 6593,
+        "correct_after": 6639,
+        "fixed": 227,
+        "harmed": 181,
+        "net": 46,
+        "before_log_loss": 0.4304002470568673,
+        "after_log_loss": 0.38475691304575993
+      },
+      "shuffled_expected": {
+        "rows": 8144,
+        "correct_before": 6593,
+        "correct_after": 6636,
+        "fixed": 163,
+        "harmed": 120,
+        "net": 43,
+        "before_log_loss": 0.4304002470568673,
+        "after_log_loss": 0.4153196032054608
+      }
+    },
+    "earlier": {
+      "observed_oracle": {
+        "rows": 7158,
+        "correct_before": 5821,
+        "correct_after": 5855,
+        "fixed": 243,
+        "harmed": 209,
+        "net": 34,
+        "before_log_loss": 0.4259596728871052,
+        "after_log_loss": 0.3710018210787223
+      },
+      "masked": {
+        "rows": 7158,
+        "correct_before": 5821,
+        "correct_after": 5821,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.4259596728871052,
+        "after_log_loss": 0.4259596728871052
+      },
+      "prior_expected": {
+        "rows": 7158,
+        "correct_before": 5821,
+        "correct_after": 5837,
+        "fixed": 116,
+        "harmed": 100,
+        "net": 16,
+        "before_log_loss": 0.4259596728871052,
+        "after_log_loss": 0.4119000146413933
+      },
+      "real_expected": {
+        "rows": 7158,
+        "correct_before": 5821,
+        "correct_after": 5850,
+        "fixed": 185,
+        "harmed": 156,
+        "net": 29,
+        "before_log_loss": 0.4259596728871052,
+        "after_log_loss": 0.3804955369134311
+      },
+      "shuffled_expected": {
+        "rows": 7158,
+        "correct_before": 5821,
+        "correct_after": 5850,
+        "fixed": 128,
+        "harmed": 99,
+        "net": 29,
+        "before_log_loss": 0.4259596728871052,
+        "after_log_loss": 0.41177508949777536
+      }
+    },
+    "later": {
+      "observed_oracle": {
+        "rows": 986,
+        "correct_before": 772,
+        "correct_after": 783,
+        "fixed": 44,
+        "harmed": 33,
+        "net": 11,
+        "before_log_loss": 0.4626371942243692,
+        "after_log_loss": 0.41070797297078043
+      },
+      "masked": {
+        "rows": 986,
+        "correct_before": 772,
+        "correct_after": 772,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.4626371942243692,
+        "after_log_loss": 0.4626371942243692
+      },
+      "prior_expected": {
+        "rows": 986,
+        "correct_before": 772,
+        "correct_after": 783,
+        "fixed": 32,
+        "harmed": 21,
+        "net": 11,
+        "before_log_loss": 0.4626371942243692,
+        "after_log_loss": 0.4407165000922267
+      },
+      "real_expected": {
+        "rows": 986,
+        "correct_before": 772,
+        "correct_after": 789,
+        "fixed": 42,
+        "harmed": 25,
+        "net": 17,
+        "before_log_loss": 0.4626371942243692,
+        "after_log_loss": 0.4156929478887721
+      },
+      "shuffled_expected": {
+        "rows": 986,
+        "correct_before": 772,
+        "correct_after": 786,
+        "fixed": 35,
+        "harmed": 21,
+        "net": 14,
+        "before_log_loss": 0.4626371942243692,
+        "after_log_loss": 0.4410514785803212
+      }
+    },
+    "parts_agree": {
+      "observed_oracle": {
+        "rows": 6624,
+        "correct_before": 5307,
+        "correct_after": 5346,
+        "fixed": 252,
+        "harmed": 213,
+        "net": 39,
+        "before_log_loss": 0.4465411140400292,
+        "after_log_loss": 0.3885745961782527
+      },
+      "masked": {
+        "rows": 6624,
+        "correct_before": 5307,
+        "correct_after": 5307,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.4465411140400292,
+        "after_log_loss": 0.4465411140400292
+      },
+      "prior_expected": {
+        "rows": 6624,
+        "correct_before": 5307,
+        "correct_after": 5332,
+        "fixed": 127,
+        "harmed": 102,
+        "net": 25,
+        "before_log_loss": 0.4465411140400292,
+        "after_log_loss": 0.4256617473010329
+      },
+      "real_expected": {
+        "rows": 6624,
+        "correct_before": 5307,
+        "correct_after": 5348,
+        "fixed": 206,
+        "harmed": 165,
+        "net": 41,
+        "before_log_loss": 0.4465411140400292,
+        "after_log_loss": 0.3938238787141189
+      },
+      "shuffled_expected": {
+        "rows": 6624,
+        "correct_before": 5307,
+        "correct_after": 5343,
+        "fixed": 140,
+        "harmed": 104,
+        "net": 36,
+        "before_log_loss": 0.4465411140400292,
+        "after_log_loss": 0.425241039966413
+      }
+    }
+  },
+  "test_unresolved_named": [
+    {
+      "id": "0616_01",
+      "given": "Europa",
+      "surname": "Earth",
+      "both": "Europa",
+      "given_max": 0.9045289130853099,
+      "surname_max": 0.7716486433332959,
+      "both_max": 0.7317406163107886
+    },
+    {
+      "id": "4052_01",
+      "given": "Europa",
+      "surname": "Earth",
+      "both": "Europa",
+      "given_max": 0.9211930645569095,
+      "surname_max": 0.5464815912693504,
+      "both_max": 0.817479575518035
+    },
+    {
+      "id": "7065_01",
+      "given": "Mars",
+      "surname": "Europa",
+      "both": "Europa",
+      "given_max": 0.49112783137228727,
+      "surname_max": 0.8538516793907813,
+      "both_max": 0.722425724193697
+    },
+    {
+      "id": "8775_01",
+      "given": "Europa",
+      "surname": "Europa",
+      "both": "Europa",
+      "given_max": 0.8639395269725952,
+      "surname_max": 0.8538516793907813,
+      "both_max": 0.908015319052253
+    }
+  ],
+  "method": "Same outer training rows, family-component and exact-given-name exclusions. Separate character namespaces fit with identical fixed C=2. No candidate was selected from observed outcomes. For the masked carrier test only the held passenger's HomePlanet is hidden; prior real-manifest information in unrelated tree inputs remains."
+}

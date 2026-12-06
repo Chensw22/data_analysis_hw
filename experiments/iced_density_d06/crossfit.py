@@ -40,15 +40,19 @@ def encode(c,cat,support):
     return np.column_stack([np.nan_to_num(v),~np.isfinite(c),cat]).astype("float32")
 
 
+MANIFEST_NUMERIC=["Age","CabinNumber","RoomService","FoodCourt","ShoppingMall","Spa","VRDeck","TotalPaid","BookingSize"]
+MANIFEST_STATES={"HomePlanet":["Earth","Europa","Mars"],"CryoSleep":["False","True"],
+              "Destination":["TRAPPIST-1e","55 Cancri e","PSO J318.5-22"],"VIP":["False","True"],
+              "Deck":list("ABCDEFGT"),"Side":["P","S"]}
+
+
 def manifest_features():
     from experiments.lightpfn_d02.run import load_manifest
     frame,y,_,ids=load_manifest()
-    numeric=["Age","CabinNumber","RoomService","FoodCourt","ShoppingMall","Spa","VRDeck","TotalPaid","BookingSize"]
+    numeric=MANIFEST_NUMERIC
+    codebook=MANIFEST_STATES
     c=frame[numeric].to_numpy(dtype=float).copy()
     c[:,2:8]=np.log1p(c[:,2:8])
-    codebook={"HomePlanet":["Earth","Europa","Mars"],"CryoSleep":["False","True"],
-              "Destination":["TRAPPIST-1e","55 Cancri e","PSO J318.5-22"],"VIP":["False","True"],
-              "Deck":list("ABCDEFGT"),"Side":["P","S"]}
     assert set(frame.columns)==set(numeric)|set(codebook)
     blocks=[]
     for name,states in codebook.items():
@@ -205,9 +209,9 @@ def calibrated(e,fit):
     return expit(fit["bias"]+fit["slope"]*(d-fit["mean"])/fit["sd"])
 
 
-def fold(model,tag,ids,y,g,continuous,cat,*,transform,report_dir,out_dir):
+def fold(model,tag,ids,y,g,continuous,cat,*,transform,report_dir,out_dir,rows=None):
     proto=digest(report_dir/"crossfit_protocol.json")
-    t,q,s,cal=layout(tag,ids,y,g,2048)
+    t,q,s,cal=layout(tag,ids,y,g,2048) if rows is None else rows
     dest=out_dir/f"{tag}_calibrated.npz"
     if dest.exists():
         with np.load(dest) as z:
