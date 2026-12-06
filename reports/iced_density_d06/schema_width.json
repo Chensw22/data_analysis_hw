@@ -1,0 +1,51 @@
+{
+  "release": "8580c8bfe2fad7d80c0295c613cd69d2473f6a0e",
+  "architecture": "TabICLv2 column and row feature extractor accepts variable input width; each row presented to the ICED density transformer is 512-dimensional.",
+  "release_default_numeric_dimension_range": [
+    2,
+    50
+  ],
+  "categorical_fields_per_synthetic_table": [
+    1,
+    5
+  ],
+  "states_per_categorical_field": [
+    2,
+    5
+  ],
+  "representation": "One-hot, interleaved among numeric fields. The synthetic categorical generator overwrites its nominal remaining-dimension budget with 1000. 50 is the maximum default continuous dimension, not a global input limit. With 5x5 categorical states the theoretical maximum is 75 expanded columns. The released checkpoint does not record the training CLI dimension in its four top-level entries.",
+  "four_variable_expanded_width": 11,
+  "manifest_15": {
+    "numeric": [
+      "Age",
+      "RoomService",
+      "FoodCourt",
+      "ShoppingMall",
+      "Spa",
+      "VRDeck",
+      "CabinNumber",
+      "BookingSize",
+      "TotalPaid"
+    ],
+    "missing_masks": 8,
+    "categorical_state_counts_including_missing": {
+      "HomePlanet": 4,
+      "CryoSleep": 3,
+      "Destination": 4,
+      "VIP": 3,
+      "Deck": 9,
+      "Side": 3
+    },
+    "candidate_outcome_columns": 2,
+    "expanded_joint_width": 45,
+    "limitations": "Deck has eight observed categories plus missing and the table has more categorical groups than each default synthetic draw. TotalPaid is a deterministic sum when all five services are observed. These scores are learned joint energies on the encoded manifest, not an absolutely normalized likelihood on continuous space."
+  },
+  "sources": [
+    "https://github.com/gmum/iced/blob/8580c8bfe2fad7d80c0295c613cd69d2473f6a0e/src/configs.py#L66",
+    "https://github.com/gmum/iced/blob/8580c8bfe2fad7d80c0295c613cd69d2473f6a0e/src/prior/gaussian_mixture.py#L81",
+    "https://github.com/gmum/iced/blob/8580c8bfe2fad7d80c0295c613cd69d2473f6a0e/src/prior/heavy_mixture.py#L107",
+    "https://github.com/gmum/iced/blob/8580c8bfe2fad7d80c0295c613cd69d2473f6a0e/src/prior/datasets.py#L84",
+    "https://github.com/gmum/iced/blob/8580c8bfe2fad7d80c0295c613cd69d2473f6a0e/src/prior/categorical.py#L5",
+    "https://arxiv.org/html/2608.09348v1"
+  ]
+}

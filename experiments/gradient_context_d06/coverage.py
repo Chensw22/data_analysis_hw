@@ -33,7 +33,7 @@ PRIMARY = (
 )
 
 
-def audit():
+def remaining_cohort():
     previous, held, vote, eligible = remaining()
     ids, y, members, known, _ = load_members()
     rows = np.flatnonzero(known)
@@ -105,6 +105,11 @@ def audit():
     )
     report["previous_sha256"] = sha256(past.REPORT / "coverage.json")
     report["input_hashes"] = hashes
+    return report, held, vote, left
+
+
+def audit():
+    report, *_ = remaining_cohort()
     (gradient.REPORT / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report["prior"], report["any_native"], report["primary"], report["remaining"]["all"], flush=True)
 
