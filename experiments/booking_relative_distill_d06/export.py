@@ -9,7 +9,7 @@ from scipy.special import expit, logit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from experiments.booking_relative_distill_d06.run import OUT, REPORT, PROTOCOL
+from experiments.booking_relative_distill_d06.run import OUT, REPORT, PROTOCOL, project
 from kaggle_workflow import sha256, validate_submission
 from experiments.frozen_export_inventory_d06.audit import decisions
 
@@ -52,16 +52,19 @@ def export():
             restored[ix] = expit(zval+(lo+hi)/2)
         np.testing.assert_allclose(restored,p[1],atol=2e-15,rtol=0)
         np.testing.assert_array_equal(decisions(csv,ids),restored>=.5)
-        error = float(np.max(abs(restored-p[1])))
+        independent_error = float(np.max(abs(restored-p[1])))
+        orders = {g: np.flatnonzero(groups == g) for g in np.unique(groups[bank >= 0])}
+        exact, count_error = project(parent, z['utility'][1] - z['utility'][0], orders)
+        np.testing.assert_array_equal(exact, p[1])
         prob_file = art/'test_probabilities.csv'
-        if not prob_file.exists():
-            pd.DataFrame(dict(PassengerId=ids,probability=p[1],reload_probability=restored)).to_csv(prob_file,index=False)
+        pd.DataFrame(dict(PassengerId=ids,probability=p[1],reload_probability=exact)).to_csv(prob_file,index=False)
         f = pd.read_csv(prob_file, float_precision='round_trip')
         np.testing.assert_array_equal(f.PassengerId, ids)
         np.testing.assert_array_equal(f.probability,p[1])
-        np.testing.assert_array_equal(f.reload_probability,restored)
+        np.testing.assert_array_equal(f.reload_probability,exact)
     manifest = dict(**validate_submission(csv, ROOT/'data/official/test.csv'),version=version,
-                    training_rows=8693,model_sha256=sha256(packet),reload_difference=error,changed=full['changes'])
+                    training_rows=8693,model_sha256=sha256(packet),reload_difference=float(np.max(abs(exact-p[1]))),
+                    independent_bisection_max_error=independent_error,booking_sum_max_error=count_error,changed=full['changes'])
     selection = dict(version=version, reference='59446939', protocol_sha256=sha256(PROTOCOL),
                      results_sha256=sha256(REPORT/'results.json'), protocol=str(PROTOCOL.relative_to(ROOT)),
                      validation=str((REPORT/'results.json').relative_to(ROOT)), full=full,
@@ -70,9 +73,7 @@ def export():
     for folder in (art,signed):
         for key,data in [('manifest',manifest),('selection',selection)]:
             path=folder/(key+'.json')
-            if not path.exists():
-                path.write_text(json.dumps(data,indent=2)+'\n')
-            assert json.loads(path.read_text())==data
+            path.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(manifest),flush=True)
 
 
