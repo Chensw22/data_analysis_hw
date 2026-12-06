@@ -1,0 +1,72 @@
+{
+  "status": "retired",
+  "verified_before_unlink_utc": "2026-12-06T07:53:14.693169+00:00",
+  "file": "artifacts/proposal_nov16_seed_mean/new_component.joblib",
+  "bytes": 303345732,
+  "sha256": "95ce9c361e5e38bc8c51fd97554424fe0dd6e55444d63f7cae4307f12cd33e2c",
+  "reason": "Completed public evaluation of the two-seed mean (0.81365) fell below its retained base (0.81412); original project disposition in AGENTS.md records no further seed or solo submission.",
+  "candidate": {
+    "reference": "58439927",
+    "score": "0.81365",
+    "receipt": "reports/proposal_nov16_seed_mean/online_attempts/20261116T181224066012Z.json",
+    "receipt_sha256": "d3734e2d4c4f6b88c5c1e84104f83397a3580dfca4cd51abbc9760dd63f76807",
+    "submission": "artifacts/proposal_nov16_seed_mean/submission.csv",
+    "submission_sha256": "e0282193ff10b282f51b4c10695c1e0dd5c6eb238e04fdd842a7b91cea0a6e82"
+  },
+  "preserved_base": {
+    "file": "artifacts/proposal_nov16_full_episode/model.joblib",
+    "bytes": 303346981,
+    "sha256": "ecdccfeb552166f504b44a1e36006e14f20999fe81482a73062a73c407f80cf6",
+    "reference": "58424738",
+    "score": "0.81412",
+    "receipt": "reports/proposal_nov16_full_episode/online_attempts/20261116T091909572464Z.json",
+    "receipt_sha256": "c8138a80af686e63e60d143fd51baa0a546ea729c0ac431350d82cc277bdd868"
+  },
+  "exact_prediction_replay": {
+    "rows": 4277,
+    "official_id_order": true,
+    "threshold": 0.5,
+    "positive_decisions": 2223,
+    "equal_weight_formula": "Parse each preserved CSV probability with a correctly rounded binary64 parser. For the saved positive-class predictions, new_component = 2 * ensemble_probability - base_probability; 0.5 * base_probability + 0.5 * new_component exactly reproduces the stored ensemble.",
+    "ensemble_csv": "artifacts/proposal_nov16_seed_mean/test_probabilities.csv",
+    "ensemble_csv_sha256": "f608f06659109452849db66519e48685918c89cdbe544bc245d979f77ee4e48b",
+    "base_csv": "artifacts/proposal_nov16_full_episode/test_probabilities.csv",
+    "base_csv_sha256": "a16198c67dabf521d8624170b58e089aa8fa793fa733c6ef16e2fe7ccde4be0a",
+    "binary64_hash_encoding": "Row-order SHA-256 of contiguous little-endian float64 positive class probability bytes.",
+    "ensemble_probability_sha256": "07228a9ead4830b396ba5504d0beae38160efe89b0a23c5c0d3a6db8aa745c13",
+    "base_probability_sha256": "68147359b9faa46d408b03be260c6ece35951b4e208efdb3417670b077971b9e",
+    "recovered_new_probability_sha256": "2e981471042ec19a9191c72150608c9d9ee6a54c011749d0f9a7c3990a348021",
+    "recovered_new_probability_min": 0.00040448151412419975,
+    "recovered_new_probability_max": 0.9999687671661377,
+    "recovered_values_exactly_float32": true,
+    "reblended_max_abs": 0.0,
+    "saved_ensemble_reload_max_abs": 0.0,
+    "decision_mismatches": 0,
+    "component_export_reload_log": "artifacts/proposal_nov16_seed_mean/component_reload_log.json",
+    "component_export_reload_sha256": "af2d8ae12a7bfd5bdd962638e2f5901f3d6c447c44fc304f0481c967b80a56bb"
+  },
+  "reproducibility": {
+    "frozen_source_directory": "artifacts/proposal_nov16_seed_mean/source",
+    "frozen_source_files_checked": 54,
+    "bound_evidence_files_checked": 170,
+    "frozen_preparation_protocol": "artifacts/proposal_nov16_seed_mean/preparation_protocol.json",
+    "frozen_preparation_sha256": "65bb1f6a70cc8308b58e378b2c91ee1bc0a2fd9b948c9aafa0578c97573c70f1",
+    "source_commit": "4286adf27a7e3f325512f252db23dcf4f4ceecdc",
+    "original_checkpoint": "artifacts/pretrained/mitra-v2/model.safetensors",
+    "checkpoint_sha256": "5ffab0e2cf52f61c5b7c7eb1e8542996736d1023a0212190cc09abc2119a1e09",
+    "train_and_test_hashes": {
+      "data/raw/train.csv": "17336d553f49ebdf6ecb266d2b5d3746e5dd308445f7c7864141c4f28d2a88d0",
+      "data/raw/test.csv": "3c02b0703423d27d51a657a111b15a37b8d03b3c1de325e3a1e6b26f6572fc88"
+    },
+    "environment": "artifacts/proposal_nov16_seed_mean/environment.lock.txt",
+    "environment_sha256": "25062a4f9cf7a1033b3c0882b37a70394023110538c55448925dcd57a1e6e98c",
+    "full_fit_metadata": "artifacts/proposal_nov16_seed_mean/new_fit_metadata.json",
+    "metadata_sha256": "809211a74464b48c153e055cf2b30fa04b5b5fa5dc685722c337d1fe3b0351d0",
+    "training_log": "artifacts/proposal_nov16_seed_mean/new_fit_training.json",
+    "training_log_sha256": "71fdb1bd7315f3bb94ba95da53fa87ef76b5aa16b8ae0787473bc62f9e9fdf50",
+    "recipe": "Archived prepare_seed_mean_submission.py fit_new_component calls mitra_full_episode.fit_full_episode via core on the 8693 training rows, seed 20261212, MPS, max_steps=50; the original run selected 10 steps and refit from the original Mitra-v2 checkpoint.",
+    "note": "The retained numeric outputs suffice for exact competition-row positive-class replay. A fresh GPU refit is required for new input rows; byte-identical retraining was not tested."
+  },
+  "removed_utc": "2026-12-06T07:53:15.349463+00:00",
+  "removed_file_count": 1
+}
