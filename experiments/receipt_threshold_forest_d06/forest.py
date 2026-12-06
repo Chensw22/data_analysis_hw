@@ -61,16 +61,8 @@ def leaf_curves(base, bins, labels, rng):
     return np.stack([mu, cdf(count, observed, mu, 4.0), cdf(count, simulated, mu, 4.0)])
 
 
-def forecast(x, balance, y, discover, estimate, q, seed):
-    cuts = np.quantile(balance[discover], np.arange(1, BINS) / BINS)
-    assert np.all(np.diff(cuts) > 0)
-    ix = np.searchsorted(cuts, balance)
-    obs = ix[discover]
-    n = np.bincount(obs, minlength=BINS)
-    yes = np.bincount(obs, weights=y[discover], minlength=BINS)
-    base = cdf(n, yes, 0.5, 2)
+def forest_leaves(x, obs, residual, discover, estimate, q, seed):
     pos = (obs + 0.5) / BINS * 2 - 1
-    residual = y[discover] - base[obs]
     target = np.column_stack([residual, residual * pos, residual * (pos**2 - 1 / 3)])
     target /= target.std(0).clip(0.01)
     forest = ExtraTreesRegressor(
@@ -81,7 +73,18 @@ def forecast(x, balance, y, discover, estimate, q, seed):
         random_state=seed,
     )
     forest.fit(x[discover], target)
-    train_leaves, query_leaves = forest.apply(x[estimate]).T, forest.apply(x[q]).T
+    return forest.apply(x[estimate]).T, forest.apply(x[q]).T
+
+
+def forecast(x, balance, y, discover, estimate, q, seed):
+    cuts = np.quantile(balance[discover], np.arange(1, BINS) / BINS)
+    assert np.all(np.diff(cuts) > 0)
+    ix = np.searchsorted(cuts, balance)
+    obs = ix[discover]
+    n = np.bincount(obs, minlength=BINS)
+    yes = np.bincount(obs, weights=y[discover], minlength=BINS)
+    base = cdf(n, yes, 0.5, 2)
+    train_leaves, query_leaves = forest_leaves(x, obs, y[discover] - base[obs], discover, estimate, q, seed)
     out = np.zeros((3, len(q)))
     root = leaf_curves(
         base, ix[estimate], y[estimate], np.random.default_rng(seed + 177)

@@ -60,7 +60,7 @@ def design(ids):
     return matrix, np.log1p(retail) - np.log1p(personal), eligible
 
 
-def fold(tag, ids, y, center, x, balance, eligible):
+def fold(tag, ids, y, center, x, balance, eligible, *, output=OUT, prepare=None):
     t, q = get_rows(tag)
     group = ids.astype("U4")
     a, b = partition(ids, t, eligible)
@@ -75,13 +75,14 @@ def fold(tag, ids, y, center, x, balance, eligible):
         else center[q]
     )
     p = np.broadcast_to(prior, (3, len(q))).copy()
+    predictor, sources = (forecast, {}) if prepare is None else prepare(tag, ids, t, q)
     p[:, valid] = (
-        forecast(x, balance, y, a, b, ask, 8134)
-        + forecast(x, balance, y, b, a, ask, 7551)
+        predictor(x, balance, y, a, b, ask, 8134)
+        + predictor(x, balance, y, b, a, ask, 7551)
     ) * 0.5
     moved = np.broadcast_to(prior, (2, len(q))).copy()
     moved[:, valid] = replay(prior[valid], p[0, valid], p[1:, valid], 0.25, 1e-7)
-    path = OUT / f"{tag}.npz"
+    path = output / f"{tag}.npz"
     np.savez_compressed(
         path,
         ids=ids[q],
@@ -94,7 +95,8 @@ def fold(tag, ids, y, center, x, balance, eligible):
         p=p,
         parent=prior,
         moved=moved,
-        protocol=sha256(REPORT / "protocol.json"),
+        protocol=sha256(ROOT / "reports" / output.name / "protocol.json"),
+        **sources,
     )
     with np.load(path) as z:
         check = replay(z["parent"], z["p"][0], z["p"][1:], 0.25, 1e-7)
@@ -102,7 +104,7 @@ def fold(tag, ids, y, center, x, balance, eligible):
     return q, p, prior, moved, sha256(path)
 
 
-def evaluate(prefix, common, mask, late):
+def evaluate(prefix, common, mask, late, fold_fn):
     ids, y, center, x, ratio, eligible = common
     native = np.full((3, len(y)), np.nan)
     moved = np.full((2, len(y)), np.nan)
@@ -110,7 +112,7 @@ def evaluate(prefix, common, mask, late):
     results = dict(files={})
     for k in range(5):
         tag = f"{prefix}{k}"
-        q, p, base, transfer, digest = fold(tag, *common)
+        q, p, base, transfer, digest = fold_fn(tag, *common)
         native[:, q] = p
         moved[:, q] = transfer
         parent[q] = base
@@ -132,12 +134,12 @@ def evaluate(prefix, common, mask, late):
     return results
 
 
-def main():
+def main(fold_fn=fold, report_dir=REPORT, version="rank_first_receipt_threshold_forest"):
     verify()
     ids, y, members, known, late = load_members()
     common = (ids, y, members.mean(0), *design(ids))
-    hist = evaluate("fold", common, known, late)
-    alt = evaluate("alt", common, np.ones_like(known), late)
+    hist = evaluate("fold", common, known, late, fold_fn)
+    alt = evaluate("alt", common, np.ones_like(known), late, fold_fn)
 
     def passes(d):
         r, s = [d["overall"][k]["transfer"]["net"] for k in ("real", "sham")]
@@ -151,13 +153,13 @@ def main():
         and (native["net"] > 0 or native["after_log_loss"] < native["before_log_loss"])
     )
     report = dict(
-        protocol=sha256(REPORT / "protocol.json"),
+        protocol=sha256(report_dir / "protocol.json"),
         historical=hist,
         alternate=alt,
         eligible=eligible,
     )
     if eligible:
-        q, p, base, moved, h = fold("full", *common)
+        q, p, base, moved, h = fold_fn("full", *common)
         report["full_sha256"] = h
         pred = replay(base, p[0], p[1], 0.25, 1e-7)
         np.testing.assert_array_equal(pred >= 0.5, moved[0] >= 0.5)
@@ -168,10 +170,10 @@ def main():
             p[1],
             pred,
             report,
-            version="rank_first_receipt_threshold_forest",
+            version=version,
             weight=0.25,
         )
-    (REPORT / "results.json").write_text(json.dumps(report, indent=2) + "\n")
+    (report_dir / "results.json").write_text(json.dumps(report, indent=2) + "\n")
     print("eligible", eligible, flush=True)
 
 

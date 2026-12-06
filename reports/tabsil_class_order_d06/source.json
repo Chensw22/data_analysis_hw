@@ -1,0 +1,13 @@
+{
+  "model_source": "https://huggingface.co/aiden-jeon/tabsil-1-5/tree/f84c806325528bdb3129d559e6a1569173fc4813",
+  "distribution": "tabsil 0.2.2, source bytes checked against the published wheel by the original author loader",
+  "source_sha256": {
+    "inference/ensemble.py": "7ac76adf0ffd282633631f70c56296f5671eda4ab0b7f93a6b83dfdde72bc1e8",
+    "inference/preprocessing.py": "6907594eecba7909f834066072aada729e82ef1913ab88c8d4422076cd9722d0",
+    "models/column_row_transformer.py": "7ee9af0fc4003b189b5fc972962505aad79baedcd1d36a753a61d9823c69eede"
+  },
+  "classification": "EnsembleClassifier.fit_members maps true class indices to member.class_permutation[y]. At prediction member_logits slices raw logits to the fitted classes and indexes them by the same original-to-shuffled map, then predict_proba applies temperature-scaled softmax. Cell and ICL modules inject learned class-indexed target embeddings before computing representations and decoder keys. The retrieval decoder mixes support-label one-hots using attention derived from those representations. Reversing the value one-hots alone would reverse output columns with constant attention; the two native fits also use different class embeddings.",
+  "prior_tabicl": "experiments/tabicl_class_name_geometry_d04/run.py reverses labels for a learned geometry and then assigns regional support rows. The current study holds support fixed, and corrects output-class indices before averaging direct TabSil probabilities.",
+  "prior_tabsil": "experiments/tabsil_full_ensemble_d05/run.py verifies the full ensemble averages class-aligned outputs while changing feature preprocessing, seed and class order across its eight members. experiments/tabsil_attention_reliability_d05/run.py checks heads against the same fixed original order. These are different from switching only the class encoding of one TabSil member.",
+  "reproduction": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv-tabpfn/bin/python -uB experiments/tabsil_class_order_d06/run.py"
+}
