@@ -1,0 +1,182 @@
+{
+  "tag": "benchmark",
+  "source": "1285db7b1dad12189f1742067e3d220c4384f8cb450d5f4369cbe4e778672c91",
+  "protocol": "4c74e2bfab2f95fb3482428c04010c90daa2acfeab82f9656d2a4d7d13ae7b92",
+  "metrics": {
+    "lda": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 37,
+      "fixed": 5,
+      "harmed": 3,
+      "net": 2,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5651463295148279
+    },
+    "quadratic": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 36,
+      "fixed": 6,
+      "harmed": 5,
+      "net": 1,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5308860936393769
+    },
+    "shuffle": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 36,
+      "fixed": 6,
+      "harmed": 5,
+      "net": 1,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5438498045214275
+    },
+    "native_flextab": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 34,
+      "fixed": 5,
+      "harmed": 6,
+      "net": -1,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5166919827461243
+    },
+    "transfer": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 35,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5454844014666381
+    },
+    "transfer_shuffle": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 35,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5518460677525722
+    },
+    "mixture": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 35,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5003202587373333
+    },
+    "mixture_shuffle": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 35,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.5064147325775483
+    },
+    "mixture_lda": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 35,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.514907412247907
+    },
+    "mixture_native": {
+      "rows": 48,
+      "correct_before": 35,
+      "correct_after": 35,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.5603376625725655,
+      "after_log_loss": 0.510003037108052
+    },
+    "quadratic_vs_lda": {
+      "rows": 48,
+      "correct_before": 37,
+      "correct_after": 36,
+      "fixed": 2,
+      "harmed": 3,
+      "net": -1,
+      "before_log_loss": 0.5651463295148279,
+      "after_log_loss": 0.5308860936393769
+    },
+    "quadratic_vs_flextab": {
+      "rows": 48,
+      "correct_before": 34,
+      "correct_after": 36,
+      "fixed": 6,
+      "harmed": 4,
+      "net": 2,
+      "before_log_loss": 0.5166919827461243,
+      "after_log_loss": 0.5308860936393769
+    },
+    "quadratic_vs_shuffle": {
+      "rows": 48,
+      "correct_before": 36,
+      "correct_after": 36,
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "before_log_loss": 0.5438498045214275,
+      "after_log_loss": 0.5308860936393769
+    }
+  },
+  "calibration": [
+    {
+      "pca_explained": 0.8572185349513617,
+      "shared_shrinkage": 0.4254073664869872,
+      "class_shrinkage": [
+        0.5317652203589417,
+        0.506740068185538
+      ],
+      "density_rows": 128,
+      "calibration_rows": 64
+    },
+    {
+      "pca_explained": 0.8600890664827068,
+      "shared_shrinkage": 0.4087695161757105,
+      "class_shrinkage": [
+        0.5415565109154796,
+        0.48907959881427565
+      ],
+      "density_rows": 126,
+      "calibration_rows": 66
+    },
+    {
+      "pca_explained": 0.8608347070541064,
+      "shared_shrinkage": 0.3845510526764192,
+      "class_shrinkage": [
+        0.5436730181249235,
+        0.4292055249257379
+      ],
+      "density_rows": 130,
+      "calibration_rows": 62
+    }
+  ],
+  "verified": {
+    "support_rows": 192,
+    "query_rows": 48,
+    "independent_check": "Both Gaussian log posterior odds matched scipy.stats.multivariate_normal on nine dispersed evaluation rows in each of three density fits.",
+    "implementation": "SAP FlexTab apply_embeddings slices off the final target column before forward_encoder. The embedding layer injects target values into that last column and normalizes only the hidden axis. The separate decoder consumes this target column after row-token projection. Single bag with no context truncation preserves the original support order. The tokenizer concatenates support then query.",
+    "archive_inference": "40aa16e6409b382d1f9e3b393fc3a5143442d2f9de19b0529b1d2071e40912cc",
+    "original_source": {
+      "model/embeddings.py": "64d4e72f35acf8c617bdf88c7d5cc4f1c283ee6970dcfd4a9a47583717603783",
+      "model/torch_model.py": "2a190f63aa5fc1d826d51565069ad5c22c82541fce844707f3f8d8405d67edb1",
+      "data/tokenizer.py": "b647e654860ccbb67918565245bc31b26c75f052cf22bc50f2543bf51a586076",
+      "flextab.py": "f71310528d25e8bbd8fe34ec98ee3a734de6b1b521b5b6f68d3fcd77bb8e4ba4"
+    }
+  }
+}

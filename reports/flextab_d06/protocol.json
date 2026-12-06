@@ -1,0 +1,11 @@
+{
+  "support": "For the five historical holdouts and the full export, use exactly the original 2048 rows in each archived single-member TabICL context. Each query booking is disjoint from all outer training bookings. Retain the original fifteen manifest fields and missing values. Use one native SAP FlexTab classification member, unmodified MiniLM text embeddings, seed 42, and FP32 on CPU.",
+  "inference": "Within every encoder and decoder layer, calculate context keys and values once for each column, then reuse them for every query chunk. Keep the upstream horizontal attention, feed-forward/residuals, row tokens, compression, weight tensors and class-order mapping. Check cached predictions against the original library, and check different query chunks or order. Cache each complete fold's positive-class probabilities, IDs, labels and input hashes.",
+  "comparisons": [
+    "The native positive-class probability",
+    "Four fifths of the arithmetic mean of the four tied reference forecasts plus one fifth FlexTab probability",
+    "Add one quarter of the FlexTab-minus-matched-TabICL log odds to the four-way reference log odds"
+  ],
+  "controls": "For native and direct mixture, shuffle the FlexTab probabilities within fold, HomePlanet/CryoSleep and reference-score decile. For the matched substitution, move its log-odds shifts within fold, HomePlanet/CryoSleep and matched-TabICL-score decile. Keep labels, reference forecasts, class priors and query passengers fixed.",
+  "selection": "Report five-fold aggregate, every fold, and the late fold. A recipe can qualify on a positive aggregate accuracy change against the four-way reference that beats its control, with nonnegative late change. The native classifier must additionally beat the matched TabICL on held accuracy or log loss for the matched substitution. For each qualified recipe, run the same final 2048-context model, freeze the recipe and source probabilities, reload and verify all 4277 passenger decisions. Distinct files are available for the main agent's submission decision."
+}
