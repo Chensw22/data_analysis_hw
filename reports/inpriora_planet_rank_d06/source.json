@@ -1,0 +1,20 @@
+{
+  "official_source": "https://github.com/ai-for-data/inpriora/tree/4b0d403c22100751e38765388273d3f32858d61c",
+  "official_release": "https://huggingface.co/ai-for-data/inpriora/tree/8c41fb1a17dc775cf5c2d76bbe91097d55a040c9/classifier",
+  "source_bytes_match_commit": {
+    "src/inpriora/features/encode.py": "f15ae70af6ecb8d8ea498c0817210a73d57085ba44f0b1b6dfb318639e6fcd95",
+    "src/inpriora/features/ensemble.py": "7e1db2a511648353aa6771fcf284791ca86cfd75d75eb7c33e04d965f3d7da08",
+    "src/inpriora/features/rank.py": "d4b4d460982f5516f0ad7acfc32d4f7f158ef89b63b1999d26a388c6a77007fc",
+    "src/inpriora/estimators/classifier.py": "516f3d30c1b61e7406e83cfe59e3a57f56c103fdeb76dcbcc08f418b2f37e2ba",
+    "src/inpriora/core/embedding.py": "6723cea0a8b232e764197294679ea27efa91a1edbe37f25613009b6ba6d20bd2",
+    "src/inpriora/core/model.py": "7bb216629cd970ce696dbbfaf3d076db72e639e9467e43a602956875cf03cb50"
+  },
+  "config_sha256": "d00707bedbcfda184ad8d6be4618ab1edce990e16f6c5584c18fc509310b714a",
+  "weight_sha256": "415dff13b63b75bcb86df21d09439c518a1d61a748ffe807974084dd3dd5163f",
+  "parameters": 118031410,
+  "rank_channel": true,
+  "author_rank_construction": "After categorical encoding and constant-feature filtering, RankReference fits the sorted values of each support column, with nonfinite values replaced by its support mean. Its inclusive mid-CDF (left+right)/(2*n) is computed for both support and query from this reference, cast to float32 and permuted exactly with the normalized columns. A zero receives its tied midpoint, not literal rank zero; missing values take the author support-mean rank. Exact matches share a rank.",
+  "tensor_path": "InprioraClassifier passes normalized X, labels, and ranks separately to model.build_cache, and X plus ranks to model.predict_query. GroupWindows of width 3 and stride 2 produce size-4 sine/cosine rank waveforms (levels 1 through 4) and a learned separate rank projection. The value waveform projection, missing indicator and rank projection are added at embedding. No new columns or modified model weights.",
+  "prior_art": "tababax_fare_ecdf_d03 appends five tabular rank columns to a different estimator. cross_planet_receipt_ranks_d06 transforms two bill subtotals for a supervised tree. This intervention retains the published 15 input columns and modifies a separate native rank tensor at the author model boundary.",
+  "reproduction": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv-tabpfn/bin/python -B experiments/inpriora_planet_rank_d06/run.py"
+}

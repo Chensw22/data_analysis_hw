@@ -1,0 +1,588 @@
+{
+  "tags": [
+    "fold4",
+    "fold0"
+  ],
+  "parents": [
+    "59376537",
+    "59379002",
+    "59382556",
+    "59382812"
+  ],
+  "protocol_sha256": "eb60baa6e98f5630d363be33d9082032a57dbc69ae8d8f9c7bffb9fd7f1228bb",
+  "tree_settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "Logloss",
+    "random_seed": 441,
+    "thread_count": 1,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "ridge_sum_loss": 8.0,
+  "histogram_pseudocount_per_bin": 0.5,
+  "cluster_shrink_to_class_global": 32.0,
+  "bill_log_floor": 1e-12,
+  "weight": 0.25,
+  "native_scope": "Mixed bills only. Outside this scope the four-parent transfer equals its original probability.",
+  "folds": {
+    "fold4": {
+      "rows": 1033,
+      "eligible": 516,
+      "eligible_classes": [
+        352,
+        164
+      ],
+      "histogram_calibration_vs_raw_tree": {
+        "rows": 516,
+        "correct_before": 406,
+        "correct_after": 406,
+        "fixed": 6,
+        "harmed": 6,
+        "net": 0,
+        "before_log_loss": 0.45975258934072155,
+        "after_log_loss": 0.455241732617274
+      },
+      "arms": {
+        "histogram": {
+          "bill_nll": 2.5840900076234083,
+          "bill_nll_by_outcome": [
+            2.6989150040850487,
+            2.33763635668135
+          ],
+          "true_observed_bin_probability_below_floor": 0,
+          "native_eligible": {
+            "rows": 516,
+            "correct_before": 406,
+            "correct_after": 406,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.455241732617274,
+            "after_log_loss": 0.455241732617274
+          },
+          "transfer_eligible": {
+            "rows": 516,
+            "correct_before": 434,
+            "correct_after": 434,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.377866350916018,
+            "after_log_loss": 0.377866350916018
+          },
+          "transfer_all": {
+            "rows": 1033,
+            "correct_before": 849,
+            "correct_after": 849,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.38647040901799684,
+            "after_log_loss": 0.38647040901799684
+          }
+        },
+        "real": {
+          "bill_nll": 2.4981384651135814,
+          "bill_nll_by_outcome": [
+            2.6075444112858572,
+            2.263315946499918
+          ],
+          "true_observed_bin_probability_below_floor": 0,
+          "native_eligible": {
+            "rows": 516,
+            "correct_before": 406,
+            "correct_after": 408,
+            "fixed": 5,
+            "harmed": 3,
+            "net": 2,
+            "before_log_loss": 0.455241732617274,
+            "after_log_loss": 0.4518165258990871
+          },
+          "transfer_eligible": {
+            "rows": 516,
+            "correct_before": 434,
+            "correct_after": 434,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.377866350916018,
+            "after_log_loss": 0.37750659921573015
+          },
+          "transfer_all": {
+            "rows": 1033,
+            "correct_before": 849,
+            "correct_after": 849,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.38647040901799684,
+            "after_log_loss": 0.38629070729742715
+          }
+        },
+        "sham": {
+          "bill_nll": 2.670298611636392,
+          "bill_nll_by_outcome": [
+            2.6988221338954035,
+            2.6090773931292444
+          ],
+          "true_observed_bin_probability_below_floor": 0,
+          "native_eligible": {
+            "rows": 516,
+            "correct_before": 406,
+            "correct_after": 409,
+            "fixed": 3,
+            "harmed": 0,
+            "net": 3,
+            "before_log_loss": 0.455241732617274,
+            "after_log_loss": 0.4545238896745114
+          },
+          "transfer_eligible": {
+            "rows": 516,
+            "correct_before": 434,
+            "correct_after": 434,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.377866350916018,
+            "after_log_loss": 0.37782708571658974
+          },
+          "transfer_all": {
+            "rows": 1033,
+            "correct_before": 849,
+            "correct_after": 849,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.38647040901799684,
+            "after_log_loss": 0.3864507954237036
+          }
+        }
+      }
+    },
+    "fold0": {
+      "rows": 1844,
+      "eligible": 827,
+      "eligible_classes": [
+        548,
+        279
+      ],
+      "histogram_calibration_vs_raw_tree": {
+        "rows": 827,
+        "correct_before": 655,
+        "correct_after": 656,
+        "fixed": 6,
+        "harmed": 5,
+        "net": 1,
+        "before_log_loss": 0.45483167811684017,
+        "after_log_loss": 0.44915227306988675
+      },
+      "arms": {
+        "histogram": {
+          "bill_nll": 2.6101654639443317,
+          "bill_nll_by_outcome": [
+            2.6807751882241098,
+            2.4714768298750913
+          ],
+          "true_observed_bin_probability_below_floor": 0,
+          "native_eligible": {
+            "rows": 827,
+            "correct_before": 656,
+            "correct_after": 656,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.44915227306988675,
+            "after_log_loss": 0.44915227306988675
+          },
+          "transfer_eligible": {
+            "rows": 827,
+            "correct_before": 695,
+            "correct_after": 695,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.3796049105431114,
+            "after_log_loss": 0.3796049105431114
+          },
+          "transfer_all": {
+            "rows": 1844,
+            "correct_before": 1552,
+            "correct_after": 1552,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.35877121259399214,
+            "after_log_loss": 0.35877121259399214
+          }
+        },
+        "real": {
+          "bill_nll": 2.536872120854784,
+          "bill_nll_by_outcome": [
+            2.6147633805755346,
+            2.383881402836967
+          ],
+          "true_observed_bin_probability_below_floor": 0,
+          "native_eligible": {
+            "rows": 827,
+            "correct_before": 656,
+            "correct_after": 661,
+            "fixed": 7,
+            "harmed": 2,
+            "net": 5,
+            "before_log_loss": 0.44915227306988675,
+            "after_log_loss": 0.44662782977618126
+          },
+          "transfer_eligible": {
+            "rows": 827,
+            "correct_before": 695,
+            "correct_after": 694,
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1,
+            "before_log_loss": 0.3796049105431114,
+            "after_log_loss": 0.37961213083954737
+          },
+          "transfer_all": {
+            "rows": 1844,
+            "correct_before": 1552,
+            "correct_after": 1551,
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1,
+            "before_log_loss": 0.35877121259399214,
+            "after_log_loss": 0.35877445076381453
+          }
+        },
+        "sham": {
+          "bill_nll": 2.693848956726117,
+          "bill_nll_by_outcome": [
+            2.707632597450765,
+            2.6667757125787803
+          ],
+          "true_observed_bin_probability_below_floor": 0,
+          "native_eligible": {
+            "rows": 827,
+            "correct_before": 656,
+            "correct_after": 656,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.44915227306988675,
+            "after_log_loss": 0.44934606408471633
+          },
+          "transfer_eligible": {
+            "rows": 827,
+            "correct_before": 695,
+            "correct_after": 695,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.3796049105431114,
+            "after_log_loss": 0.37963068062138855
+          },
+          "transfer_all": {
+            "rows": 1844,
+            "correct_before": 1552,
+            "correct_after": 1552,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.35877121259399214,
+            "after_log_loss": 0.3587827699989461
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "rows": 2877,
+    "eligible": 1343,
+    "eligible_classes": [
+      900,
+      443
+    ],
+    "histogram_calibration_vs_raw_tree": {
+      "rows": 1343,
+      "correct_before": 1061,
+      "correct_after": 1062,
+      "fixed": 12,
+      "harmed": 11,
+      "net": 1,
+      "before_log_loss": 0.4567223632929554,
+      "after_log_loss": 0.45149193139189103
+    },
+    "arms": {
+      "histogram": {
+        "bill_nll": 2.6001468969587798,
+        "bill_nll_by_outcome": [
+          2.6878698717608325,
+          2.4219286637266184
+        ],
+        "true_observed_bin_probability_below_floor": 0,
+        "native_eligible": {
+          "rows": 1343,
+          "correct_before": 1062,
+          "correct_after": 1062,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.45149193139189103,
+          "after_log_loss": 0.45149193139189103
+        },
+        "transfer_eligible": {
+          "rows": 1343,
+          "correct_before": 1129,
+          "correct_after": 1129,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.37893693082041585,
+          "after_log_loss": 0.37893693082041585
+        },
+        "transfer_all": {
+          "rows": 2877,
+          "correct_before": 2401,
+          "correct_after": 2401,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.3687167356756733,
+          "after_log_loss": 0.3687167356756733
+        }
+      },
+      "real": {
+        "bill_nll": 2.52199009080083,
+        "bill_nll_by_outcome": [
+          2.611939961475572,
+          2.33924768988149
+        ],
+        "true_observed_bin_probability_below_floor": 0,
+        "native_eligible": {
+          "rows": 1343,
+          "correct_before": 1062,
+          "correct_after": 1069,
+          "fixed": 12,
+          "harmed": 5,
+          "net": 7,
+          "before_log_loss": 0.45149193139189103,
+          "after_log_loss": 0.44862140177872734
+        },
+        "transfer_eligible": {
+          "rows": 1343,
+          "correct_before": 1129,
+          "correct_after": 1128,
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "before_log_loss": 0.37893693082041585,
+          "after_log_loss": 0.3788031551747002
+        },
+        "transfer_all": {
+          "rows": 2877,
+          "correct_before": 2401,
+          "correct_after": 2400,
+          "fixed": 0,
+          "harmed": 1,
+          "net": -1,
+          "before_log_loss": 0.3687167356756733,
+          "after_log_loss": 0.36865428844168097
+        }
+      },
+      "sham": {
+        "bill_nll": 2.684800573951509,
+        "bill_nll_by_outcome": [
+          2.704186727260223,
+          2.6454156123762433
+        ],
+        "true_observed_bin_probability_below_floor": 0,
+        "native_eligible": {
+          "rows": 1343,
+          "correct_before": 1062,
+          "correct_after": 1065,
+          "fixed": 3,
+          "harmed": 0,
+          "net": 3,
+          "before_log_loss": 0.45149193139189103,
+          "after_log_loss": 0.45133545947141346
+        },
+        "transfer_eligible": {
+          "rows": 1343,
+          "correct_before": 1129,
+          "correct_after": 1129,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.37893693082041585,
+          "after_log_loss": 0.3789377134055462
+        },
+        "transfer_all": {
+          "rows": 2877,
+          "correct_before": 2401,
+          "correct_after": 2401,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.3687167356756733,
+          "after_log_loss": 0.36871710099087324
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "fold4": {
+      "support": 1725,
+      "cal": 1658,
+      "sha256": "a8edbd3a93d9b3cf5695e1eae7869cc1ea8081a500ef13491b5fea05d218265e",
+      "source": "aa611c52c28e5b52449489cabed8a2d7f6f4a9f085f2a7cd7718db84725127e6"
+    },
+    "fold0": {
+      "support": 1268,
+      "cal": 1284,
+      "sha256": "bdc7c1d15b04f01c7f751dd85f073b9089a520b5788e887bf9abdaac5386dd75",
+      "source": "dfb5ec02235274909c068c3b0d9579410b0cbd783fe0810e6d5393bba895f1cd"
+    }
+  },
+  "late": {
+    "rows": 1033,
+    "eligible": 516,
+    "eligible_classes": [
+      352,
+      164
+    ],
+    "histogram_calibration_vs_raw_tree": {
+      "rows": 516,
+      "correct_before": 406,
+      "correct_after": 406,
+      "fixed": 6,
+      "harmed": 6,
+      "net": 0,
+      "before_log_loss": 0.45975258934072155,
+      "after_log_loss": 0.455241732617274
+    },
+    "arms": {
+      "histogram": {
+        "bill_nll": 2.5840900076234083,
+        "bill_nll_by_outcome": [
+          2.6989150040850487,
+          2.33763635668135
+        ],
+        "true_observed_bin_probability_below_floor": 0,
+        "native_eligible": {
+          "rows": 516,
+          "correct_before": 406,
+          "correct_after": 406,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.455241732617274,
+          "after_log_loss": 0.455241732617274
+        },
+        "transfer_eligible": {
+          "rows": 516,
+          "correct_before": 434,
+          "correct_after": 434,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.377866350916018,
+          "after_log_loss": 0.377866350916018
+        },
+        "transfer_all": {
+          "rows": 1033,
+          "correct_before": 849,
+          "correct_after": 849,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.38647040901799684,
+          "after_log_loss": 0.38647040901799684
+        }
+      },
+      "real": {
+        "bill_nll": 2.4981384651135814,
+        "bill_nll_by_outcome": [
+          2.6075444112858572,
+          2.263315946499918
+        ],
+        "true_observed_bin_probability_below_floor": 0,
+        "native_eligible": {
+          "rows": 516,
+          "correct_before": 406,
+          "correct_after": 408,
+          "fixed": 5,
+          "harmed": 3,
+          "net": 2,
+          "before_log_loss": 0.455241732617274,
+          "after_log_loss": 0.4518165258990871
+        },
+        "transfer_eligible": {
+          "rows": 516,
+          "correct_before": 434,
+          "correct_after": 434,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.377866350916018,
+          "after_log_loss": 0.37750659921573015
+        },
+        "transfer_all": {
+          "rows": 1033,
+          "correct_before": 849,
+          "correct_after": 849,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.38647040901799684,
+          "after_log_loss": 0.38629070729742715
+        }
+      },
+      "sham": {
+        "bill_nll": 2.670298611636392,
+        "bill_nll_by_outcome": [
+          2.6988221338954035,
+          2.6090773931292444
+        ],
+        "true_observed_bin_probability_below_floor": 0,
+        "native_eligible": {
+          "rows": 516,
+          "correct_before": 406,
+          "correct_after": 409,
+          "fixed": 3,
+          "harmed": 0,
+          "net": 3,
+          "before_log_loss": 0.455241732617274,
+          "after_log_loss": 0.4545238896745114
+        },
+        "transfer_eligible": {
+          "rows": 516,
+          "correct_before": 434,
+          "correct_after": 434,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.377866350916018,
+          "after_log_loss": 0.37782708571658974
+        },
+        "transfer_all": {
+          "rows": 1033,
+          "correct_before": 849,
+          "correct_after": 849,
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "before_log_loss": 0.38647040901799684,
+          "after_log_loss": 0.3864507954237036
+        }
+      }
+    }
+  },
+  "screen": {
+    "lower_bill_nll_than_sham": true,
+    "positive_pooled_native_or_transfer": true,
+    "nonnegative_late_transfer": true,
+    "expand": true
+  }
+}

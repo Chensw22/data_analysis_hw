@@ -9,13 +9,10 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
 
 import numpy as np
 from threadpoolctl import threadpool_limits
-import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from experiments.catboost_single_missing_d03.run import CATEGORIES, FEES, fit
-from experiments.tabicl_hierarchical_regions_d04.worker import inputs
-from experiments.tabicl_nested_reliability_d04.run import native
 from kaggle_workflow import sha256
 
 ART = ROOT / "artifacts"
@@ -41,6 +38,8 @@ def write(tag, family, ids, t, q, p, source):
 
 
 def run(tag, family):
+    from experiments.tabicl_hierarchical_regions_d04.worker import inputs
+
     x, y, ids, t, q, anchor, _, _, source = inputs(tag)
     gates = rules(x)
     y_bin = {key: np.logical_xor(y, gate[: len(y)]).astype(int) for key, gate in gates.items()}
@@ -59,6 +58,8 @@ def run(tag, family):
         p["separate"] = separate
         write(tag, family, ids, t, q, p, source)
         return
+    from experiments.tabicl_nested_reliability_d04.run import native
+
     geom = ART / "tabicl_label_sensitive_distance_d04" / f"{tag}_geometry.npz"
     with np.load(geom) as z:
         for key, expected in (("train", t), ("q", q), ("anchor", anchor)):
@@ -99,6 +100,8 @@ def run(tag, family):
 
 
 if __name__ == "__main__":
+    import torch
+
     OUT.mkdir(exist_ok=True)
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
