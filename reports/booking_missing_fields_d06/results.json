@@ -1,0 +1,212 @@
+{
+  "fingerprint": {
+    "data/official/train.csv": "17336d553f49ebdf6ecb266d2b5d3746e5dd308445f7c7864141c4f28d2a88d0",
+    "artifacts/xtab_consensus_gate_d06/held.npz": "0c9d13b545651ea28d3c786f9bdd25d3d32f56e6bf2b9c28b7647f7ab4c42f0c",
+    "reports/booking_missing_fields_d06/protocol.json": "5b3f6bd4fc34a73b9e1f8e6437347d7016e2e475f1b62d883d3c10fbf0afe367",
+    "experiments/booking_missing_fields_d06/run.py": "5db07e9f9e060c392f2881f4b2bfbce351935d1fffc4ec968757682be9f6de83"
+  },
+  "missing_fields": [
+    "HomePlanet",
+    "CryoSleep",
+    "Cabin",
+    "Destination",
+    "Age",
+    "VIP",
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck",
+    "Name"
+  ],
+  "split": {
+    "train": {
+      "passengers": 6951,
+      "bookings": 4950,
+      "with_peers": 3126,
+      "unordered_pairs": 3667,
+      "shared_fields": 15,
+      "shared_per_field": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        3,
+        3,
+        0,
+        2,
+        0
+      ],
+      "null_mean": 19.96196196196196,
+      "null_sd": 4.240343805132552,
+      "null_95pct": [
+        12.0,
+        28.0
+      ],
+      "p_upper": 0.907
+    },
+    "holdout": {
+      "passengers": 1742,
+      "bookings": 1267,
+      "with_peers": 762,
+      "unordered_pairs": 834,
+      "shared_fields": 2,
+      "shared_per_field": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "null_mean": 3.3073073073073074,
+      "null_sd": 1.635238412583509,
+      "null_95pct": [
+        0.0,
+        7.0
+      ],
+      "p_upper": 0.864
+    }
+  },
+  "held_native": {
+    "baseline": {
+      "rows": 1742,
+      "correct": 1418,
+      "accuracy": 0.8140068886337543,
+      "fixed": 0,
+      "lost": 0,
+      "net": 0,
+      "log_loss": 0.3829727714870555,
+      "brier": 0.12452625221269166
+    },
+    "real": {
+      "rows": 1742,
+      "correct": 1423,
+      "accuracy": 0.8168771526980482,
+      "fixed": 27,
+      "lost": 22,
+      "net": 5,
+      "log_loss": 0.38286886364436007,
+      "brier": 0.12472813477185457
+    },
+    "sham": {
+      "rows": 1742,
+      "correct": 1429,
+      "accuracy": 0.8203214695752009,
+      "fixed": 25,
+      "lost": 14,
+      "net": 11,
+      "log_loss": 0.38198811455822146,
+      "brier": 0.12380861622034353
+    }
+  },
+  "held_transfers": {
+    "all": {
+      "center": {
+        "rows": 1713,
+        "correct": 1458,
+        "accuracy": 0.851138353765324,
+        "fixed": 0,
+        "lost": 0,
+        "net": 0,
+        "log_loss": 0.3448206816471058,
+        "brier": 0.10857138344083567
+      },
+      "real": {
+        "rows": 1713,
+        "correct": 1458,
+        "accuracy": 0.851138353765324,
+        "fixed": 1,
+        "lost": 1,
+        "net": 0,
+        "log_loss": 0.3447361063137767,
+        "brier": 0.10861101284958909
+      },
+      "sham": {
+        "rows": 1713,
+        "correct": 1459,
+        "accuracy": 0.8517221249270286,
+        "fixed": 2,
+        "lost": 1,
+        "net": 1,
+        "log_loss": 0.3444949265444064,
+        "brier": 0.1084251645393364
+      }
+    },
+    "with_peers": {
+      "center": {
+        "rows": 747,
+        "correct": 643,
+        "accuracy": 0.8607764390896921,
+        "fixed": 0,
+        "lost": 0,
+        "net": 0,
+        "log_loss": 0.32173406502741053,
+        "brier": 0.10234273655066115
+      },
+      "real": {
+        "rows": 747,
+        "correct": 643,
+        "accuracy": 0.8607764390896921,
+        "fixed": 1,
+        "lost": 1,
+        "net": 0,
+        "log_loss": 0.3215401191827079,
+        "brier": 0.1024336136285655
+      },
+      "sham": {
+        "rows": 747,
+        "correct": 644,
+        "accuracy": 0.8621151271753681,
+        "fixed": 2,
+        "lost": 1,
+        "net": 1,
+        "log_loss": 0.3209870523220235,
+        "brier": 0.10200743135886964
+      }
+    },
+    "prior_xtab_consensus_disagreement_descriptive": {
+      "center": {
+        "rows": 84,
+        "correct": 62,
+        "accuracy": 0.7380952380952381,
+        "fixed": 0,
+        "lost": 0,
+        "net": 0,
+        "log_loss": 0.5401653678525528,
+        "brier": 0.1897419740440384
+      },
+      "real": {
+        "rows": 84,
+        "correct": 63,
+        "accuracy": 0.75,
+        "fixed": 1,
+        "lost": 0,
+        "net": 1,
+        "log_loss": 0.5362646318898351,
+        "brier": 0.18827027645313357
+      },
+      "sham": {
+        "rows": 84,
+        "correct": 63,
+        "accuracy": 0.75,
+        "fixed": 1,
+        "lost": 0,
+        "net": 1,
+        "log_loss": 0.5381065747984808,
+        "brier": 0.18874886521939535
+      }
+    }
+  },
+  "qualified": false,
+  "native_fit_interpretation": "Raw own record and parsed cabin/booking size/position; Name enters as its missing flag only."
+}

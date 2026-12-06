@@ -1,13 +1,15 @@
 """Train a convex probability committee on new foundation models' held-booking outputs."""
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import expit, logit
 
-from run import ROOT, DESIGN
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from experiments.lightpfn_d02.run import DESIGN
 from kaggle_workflow import sha256
 from scored_context_incumbent import ART, load_cluster
 
