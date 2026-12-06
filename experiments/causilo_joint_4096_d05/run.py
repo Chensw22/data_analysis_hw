@@ -76,7 +76,7 @@ def classify(plan, dest, capacity):
 
 
 def layout(tag, ids, y, x):
-    from experiments.causilo_cluster_context_d02.run import distances
+    from experiments.causilo_cluster_context_d02.geometry import distances
 
     t, q = get_rows(tag)
     g = ids.astype("U4")

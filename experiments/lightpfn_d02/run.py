@@ -8,7 +8,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / "artifacts/dec02_three_action_repair_policy"
@@ -55,6 +54,8 @@ def load_manifest():
 
 
 def run(model_name):
+    import torch
+
     classifier = model_factory(model_name)
     outdir = ROOT / "artifacts" / f"{model_name}_d02"
     outdir.mkdir(exist_ok=True)

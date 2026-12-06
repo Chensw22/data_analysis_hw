@@ -8,9 +8,6 @@ import time
 import numpy as np
 import pandas as pd
 from scipy.special import expit, logit
-from sklearn.cluster import KMeans
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 import torch
 from threadpoolctl import threadpool_limits
 
@@ -19,34 +16,17 @@ sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'experiments/lightpfn_d02'))
 from causilo_manifest_context import features
 from scored_causilo_incumbent import load
+from experiments.causilo_cluster_context_d02.geometry import CATEGORICAL, SPENDING, SEED, K, distances
 
 RELEASE=ROOT/'artifacts/causilo_d02'
 sys.path.insert(0,str(RELEASE/'packages'))
 from causilo import CausiloClassifier
 
-SEED=441
 LIMIT=2048
-K=6
 FOLDS=(4,0,1,2,3)
 BANK=ROOT/'artifacts/dec02_three_action_repair_policy'
 OUT=ROOT/'artifacts/causilo_cluster_context_d02'
 REPORT=ROOT/'reports/causilo_cluster_context_d02/results.json'
-CATEGORICAL=['HomePlanet','Destination','Deck','Side','CryoSleep','VIP']
-SPENDING=['RoomService','Spa','VRDeck','FoodCourt','ShoppingMall','TotalPaid']
-
-
-def distances(x,train,query):
-    num=x.drop(columns=CATEGORICAL).copy()
-    num[SPENDING]=np.log1p(num[SPENDING])
-    impute=SimpleImputer(strategy='median').fit(num.iloc[train])
-    num_missing=num.isna().to_numpy(dtype=float)
-    filled=impute.transform(num)
-    scaler=StandardScaler().fit(filled[train])
-    cat=x[CATEGORICAL].astype('string').fillna('?').to_numpy(str)
-    enc=OneHotEncoder(sparse_output=False,handle_unknown='ignore').fit(cat[train])
-    fields=np.c_[scaler.transform(filled),num_missing,enc.transform(cat)]
-    km=KMeans(n_clusters=K,n_init=10,random_state=SEED,algorithm='lloyd').fit(fields[train])
-    return km.transform(fields[train]),km.predict(fields[query])
 
 
 def metrics(y,base,updated,mask):

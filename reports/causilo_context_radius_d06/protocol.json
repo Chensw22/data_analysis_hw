@@ -1,0 +1,5 @@
+{
+  "question": "Do passengers outside the 2048-neighbor local context benefit specifically from widening it to 4096?",
+  "weight": "With the original training-only clustering and feature scaling, rank a query's distance to its assigned center among all training distances to that center. Weight is zero inside the closest 2048, increases linearly by rank to one at 4096, and stays one outside 4096. Transfer one quarter of the weighted long-versus-nearest short log odds to the four-tied probability mean. A within-region permutation preserves the set of weights and the paired native forecasts while breaking the geometry link. Report the native comparison and coverage by range.",
+  "selection": "Full fit for a positive mean transfer above the shuffled weighting, nonnegative later net, and native accuracy or log-loss improvement. Do not tune either rank endpoint or the interpolation."
+}

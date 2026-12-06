@@ -24,26 +24,11 @@ REPORT = ROOT / "reports/causilo_capacity_interval_d06"
 def forecasts(tag, ids, y):
     t, q = get_rows(tag)
     assert not np.intersect1d(ids[t].astype("U4"), ids[q].astype("U4")).size
+    old, outputs = joint.read(tag, ids, y, t, q)
+    short = old[0]
+    long, sampled = outputs[0]
     with np.load(joint.OUT / f"{tag}.npz") as z:
-        for key, value in (("q", q), ("t", t), ("ids", ids[q]), ("labels", y[t]),
-                           ("weight", joint.WEIGHT), ("protocol", sha256(joint.REPORT / "protocol.json"))):
-            np.testing.assert_array_equal(z[key], value)
-        short, route, pools, two, hashes = (z[k] for k in ("base", "route", "pools", "p", "arm_hashes"))
-    assert np.isin(pools, t).all() and set(np.unique(route)) <= set(range(len(pools)))
-    inputs = []
-    for region in np.unique(route):
-        rows = route == region
-        origin = joint.ART / "causilo_four_member_context_d02" / f"{tag}_cluster{region}.npz"
-        with np.load(origin) as original:
-            np.testing.assert_array_equal(original["query"], q[rows])
-            np.testing.assert_array_equal(original["p"], short[rows])
-            assert np.isin(original["train"], pools[region]).all()
-        for arm, capacity in enumerate((4096, 2048)):
-            archived, digest = joint.arm(tag, region, pools[region], q[rows], ids, y, capacity)
-            np.testing.assert_array_equal(archived, two[arm, rows])
-            inputs.append(digest)
-    np.testing.assert_array_equal(inputs, hashes)
-    long, sampled = two
+        route = z["route"]
     projected = np.clip(long, np.minimum(short, sampled), np.maximum(short, sampled))
     delta = odds(long) - odds(projected)
     between = (short - long) * (sampled - long) <= 0
