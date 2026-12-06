@@ -1,0 +1,57 @@
+{
+  "paper": "https://proceedings.mlr.press/v202/zhu23k/zhu23k.pdf#page=21",
+  "archive_url": "https://raw.githubusercontent.com/BingzhaoZhu/XTab/dec064be0b3639b24be9ff895ae3612e243c5142/automlbenchmark-submission.zip",
+  "archive_sha256": "7ac64d4084c319a2e6668d5de8ae82977561b75a0f3a93aed39545de3cca6b6f",
+  "file_prefix": "automlbenchmark-submission/resources/benchmarks/",
+  "release_readme": "https://github.com/BingzhaoZhu/XTab/blob/dec064be0b3639b24be9ff895ae3612e243c5142/README.md",
+  "manifests": {
+    "ag_pretrain": {
+      "rows": 52,
+      "unique_names": 52,
+      "matching_names": [],
+      "sha256": "1ad5c5c660e7e51eec6a4bf0e168e038a71753621959d521defc8bd7b81007fa"
+    },
+    "ag_finetune": {
+      "rows": 52,
+      "unique_names": 52,
+      "matching_names": [],
+      "sha256": "6a4ba17f67a1143db42a65fe49175d8deb5275fd4c38cae983cca0a43c3d893d"
+    },
+    "ag": {
+      "rows": 104,
+      "unique_names": 104,
+      "matching_names": [],
+      "sha256": "33d2855daf6cee4e58dc9001cbdb29d389d136baef6fd62dfc5364e3d63da39a"
+    },
+    "ag_failed": {
+      "rows": 41,
+      "unique_names": 41,
+      "matching_names": [],
+      "sha256": "5909ab97e5245792fe2fd079727e8cdaa9fdf2101c09fcb87348d7b9964076db"
+    },
+    "ag_pretrain_18": {
+      "rows": 18,
+      "unique_names": 18,
+      "matching_names": [],
+      "sha256": "9582895a173b93ed175781380fde95829265627c1a272ca0ce31ff281fa4ee4b"
+    },
+    "ag_pretrain_36": {
+      "rows": 36,
+      "unique_names": 36,
+      "matching_names": [],
+      "sha256": "e539032bb36f165bb163d5adca71ec50df54f41b7665806b900ebf88d4fe5029"
+    }
+  },
+  "classification": "No match in the published task lists (not an express release-checkpoint exclusion).",
+  "result": "The README's ag_pretrain config names 52 unique OpenML tasks. The 52-task complementary config and full 104-task manifest also contain neither 'spaceship' nor 'titanic' (case-insensitive). The paper's Table 13 presents both directions of the same 52/52 partition. No ordinary Titanic entry was found either. The similarly named space_ga occurs only on the complementary side and is a regression task.",
+  "checkpoint_keys": {
+    "iter_0": [
+      "state_dict"
+    ],
+    "iter_2k": [
+      "state_dict"
+    ]
+  },
+  "limits": "The distributed iteration checkpoints have no independently verifiable per-record training ledger. The published paper and author configuration support a list-level finding.",
+  "local_author_training_list": "reports/xtab_full_training_d06/author_ag_pretrain.yaml"
+}

@@ -1,0 +1,108 @@
+{
+  "fold": 4,
+  "rows": 1033,
+  "train": 7659,
+  "fallback_missing_home": 26,
+  "parents": [
+    "59376537",
+    "59379002",
+    "59382556",
+    "59382812"
+  ],
+  "probabilities_sha256": "f9f4eea9a1d671d65df225eafb7ee3f6afdcbede2c20c314ef6bc004420b5392",
+  "original_spending_cache_sha256": "cf3ed1955d5893f796976002f0f169f0cf788fb167ea9fee3d6c6b5db1f2165b",
+  "ordinary_vs_spending": {
+    "rows": 1033,
+    "correct_before": 837,
+    "correct_after": 836,
+    "fixed": 17,
+    "harmed": 18,
+    "net": -1,
+    "before_log_loss": 0.36152308522362375,
+    "after_log_loss": 0.3519676028333764
+  },
+  "native": {
+    "real": {
+      "rows": 1033,
+      "correct_before": 836,
+      "correct_after": 838,
+      "fixed": 12,
+      "harmed": 10,
+      "net": 2,
+      "before_log_loss": 0.3519676028333764,
+      "after_log_loss": 0.3577721089568076
+    },
+    "shuffled": {
+      "rows": 1033,
+      "correct_before": 836,
+      "correct_after": 834,
+      "fixed": 54,
+      "harmed": 56,
+      "net": -2,
+      "before_log_loss": 0.3519676028333764,
+      "after_log_loss": 0.3707403310113784
+    }
+  },
+  "transfer": {
+    "real": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 849,
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.3887093232802086
+    },
+    "shuffled": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 845,
+      "fixed": 0,
+      "harmed": 4,
+      "net": -4,
+      "before_log_loss": 0.38647040901799684,
+      "after_log_loss": 0.38831419615956325
+    }
+  },
+  "design": {
+    "shuffle": {
+      "bookings": 5211,
+      "changed_bookings": 2649,
+      "changed_train_rows": 3638
+    },
+    "cells": {
+      "0_Earth": {
+        "train": 1539,
+        "query": 192,
+        "weight": 0.750365675280351
+      },
+      "0_Europa": {
+        "train": 956,
+        "query": 65,
+        "weight": 0.6512261580381471
+      },
+      "0_Mars": {
+        "train": 736,
+        "query": 77,
+        "weight": 0.5897435897435898
+      },
+      "1_Earth": {
+        "train": 2398,
+        "query": 472,
+        "weight": 0.8240549828178694
+      },
+      "1_Europa": {
+        "train": 1029,
+        "query": 81,
+        "weight": 0.6677482154445166
+      },
+      "1_Mars": {
+        "train": 826,
+        "query": 120,
+        "weight": 0.617339312406577
+      }
+    }
+  },
+  "resource_record": "causilo_fold4_resources.json"
+}

@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import sys
+import json
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,17 +23,30 @@ METHODS = ("conditional",)
 
 
 def learn(features, eta, delta, target):
+    features = np.asarray(features, dtype=np.float64)
+    eta = np.asarray(eta, dtype=np.float64)
+    delta = np.asarray(delta, dtype=np.float64)
+    original = np.logaddexp(0, eta)
+
     def value(theta):
         gate = expit(features @ theta)
-        mu = eta + gate * delta
-        loss = np.sum(np.logaddexp(0, mu) - target * mu) + 4 * theta @ theta
+        change = gate * delta
+        mu = eta + change
+        loss = np.sum(np.logaddexp(0, mu) - original - target * change) + 4 * theta @ theta
         grad = features.T @ ((expit(mu) - target) * delta * gate * (1 - gate)) + 8 * theta
         return loss, grad
 
+    def hessian(theta):
+        gate = expit(features @ theta)
+        probability = expit(eta + gate * delta)
+        slope = delta * gate * (1 - gate)
+        curvature = probability * (1 - probability) * slope**2 + (probability - target) * slope * (1 - 2 * gate)
+        return features.T @ (curvature[:, None] * features) + 8 * np.eye(len(theta))
+
     opt = minimize(
-        value, np.zeros(features.shape[1]), method="L-BFGS-B", jac=True, options={"ftol": 1e-13, "gtol": 1e-7}
+        value, np.zeros(features.shape[1]), method="trust-exact", jac=True, hess=hessian, options={"gtol": 1e-7}
     )
-    assert opt.success, opt.message
+    assert np.linalg.norm(value(opt.x)[1], ord=np.inf) < 2e-5, opt.message
     return opt.x
 
 
@@ -98,16 +112,20 @@ def worker(tags):
             sil = z["original"]
             support = z["features"][:, :, 0].mean(1)
             spread = z["heads"].std(1)
-        model = estimator(1, False)
+        archived = json.loads((ROOT / "reports/tabicl_cluster_context_d02/results.json").read_text())
+        device = archived["sources"]["device"]
+        model = estimator(1, False).set_params(device=device)
         model.fit(x.iloc[s], y[s])
-        icl = np.concatenate(
-            [model.predict_proba(x.iloc[v])[:, 1] for v in np.array_split(rows, (len(rows) + 511) // 512)]
+        calibration = np.concatenate(
+            [model.predict_proba(x.iloc[v])[:, 1] for v in np.array_split(c, (len(c) + 511) // 512)]
         )
+        held = model.predict_proba(x.iloc[q])[:, 1]
+        icl = np.r_[calibration, held]
         del model
         if not tag.startswith("alt"):
             _, _, _, path = attention.author.design(tag, ids, y)
             with np.load(path) as z:
-                np.testing.assert_allclose(icl[end], z["p"], atol=3e-5, rtol=0)
+                np.testing.assert_allclose(held, z["p"], atol=3e-5, rtol=0)
         causal = causilo(x, y, s, rows)
         tree = fit(tree_input, y, s).predict_proba(tree_input.iloc[rows])[:, 1]
         eta = odds(np.stack([icl, causal, tree])).mean(0)

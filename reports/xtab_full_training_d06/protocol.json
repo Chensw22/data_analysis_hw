@@ -1,0 +1,9 @@
+{
+  "frozen": "2026-12-06 after the first XTab 2048-support study and before any all-training fitting or scoring",
+  "fit": "Use the complete unreserved fit rows in the archived reserved-raw-80971 cycle for each of the five folds. For competition test replay use all 8693 labeled training passengers. Both author zero- and 2000-step checkpoints use the identical existing run.fit_predict, 3 epochs, batch 32, lr 3e-4, AdamW wd 1e-4, seed 60412. Expand numeric/category fitting to use all fit rows as well. Report 3*ceil(support/32) updates; this design combines greater coverage and more optimizer updates.",
+  "primary": "Use replay(center, p_2k_2048, p_2k_all, .25, 1e-7), i.e. add one quarter of full minus 2048 log-odds to the four-way 0.83586 mean log-odds. Matched control uses author zero-step probabilities in both terms.",
+  "secondary": "Compare native improvements across training sizes and pretrained versus zero within each size, plus 80/20 direct blends of four-way parent with both all-row or 2048-row variants. Score every predeclared arm regardless of direction.",
+  "scope": "Primary excludes original 256 exploratory persons by ID. Also score all 8532, individual folds, 1033-person final fold and pilot row overlap.",
+  "replay": "Prepare a formal local replay of any fixed transferred increment or direct-all-data 20% arm improving classification accuracy for both primary and all-known samples with nonnegative last fold. Report pretraining-specific evidence against its zero-step control separately; use zero rather than pretrained weights if author data clearly include the competition. No submission.",
+  "reproduce": [".venv-tabpfn/bin/python -B experiments/xtab_full_training_d06/fit.py", ".venv/bin/python -B experiments/xtab_full_training_d06/evaluate.py"]
+}
