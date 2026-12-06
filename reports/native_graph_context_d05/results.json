@@ -336,5 +336,480 @@
     }
   },
   "repeat": true,
-  "eligible": false
+  "eligible": true,
+  "repartitioned": {
+    "folds": {
+      "0": {
+        "rows": 1739,
+        "correct_before": 1429,
+        "correct_after": 1431,
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "before_log_loss": 0.3663700396683114,
+        "after_log_loss": 0.36640911872392423
+      },
+      "1": {
+        "rows": 1738,
+        "correct_before": 1378,
+        "correct_after": 1380,
+        "fixed": 3,
+        "harmed": 1,
+        "net": 2,
+        "before_log_loss": 0.3949186216608577,
+        "after_log_loss": 0.39498762466185283
+      },
+      "2": {
+        "rows": 1738,
+        "correct_before": 1409,
+        "correct_after": 1410,
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "before_log_loss": 0.3803797534754596,
+        "after_log_loss": 0.3802346093595534
+      },
+      "3": {
+        "rows": 1738,
+        "correct_before": 1443,
+        "correct_after": 1443,
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "before_log_loss": 0.36484944003289577,
+        "after_log_loss": 0.364943807012904
+      },
+      "4": {
+        "rows": 1740,
+        "correct_before": 1407,
+        "correct_after": 1409,
+        "fixed": 3,
+        "harmed": 1,
+        "net": 2,
+        "before_log_loss": 0.3770788609899506,
+        "after_log_loss": 0.3771666640902821
+      }
+    },
+    "overall": {
+      "both_native": {
+        "real": {
+          "native": {
+            "rows": 8693,
+            "correct_before": 7050,
+            "correct_after": 7054,
+            "fixed": 24,
+            "harmed": 20,
+            "net": 4,
+            "before_log_loss": 0.38431492340751494,
+            "after_log_loss": 0.3843022115521646
+          },
+          "transfer": {
+            "rows": 8693,
+            "correct_before": 7066,
+            "correct_after": 7073,
+            "fixed": 10,
+            "harmed": 3,
+            "net": 7,
+            "before_log_loss": 0.37671823534680776,
+            "after_log_loss": 0.3767472716318447
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 8693,
+            "correct_before": 7050,
+            "correct_after": 7053,
+            "fixed": 9,
+            "harmed": 6,
+            "net": 3,
+            "before_log_loss": 0.38431492340751494,
+            "after_log_loss": 0.3843542475209044
+          },
+          "transfer": {
+            "rows": 8693,
+            "correct_before": 7066,
+            "correct_after": 7065,
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1,
+            "before_log_loss": 0.37671823534680776,
+            "after_log_loss": 0.37672618971294103
+          }
+        }
+      },
+      "causilo": {
+        "real": {
+          "native": {
+            "rows": 8693,
+            "correct_before": 7032,
+            "correct_after": 7036,
+            "fixed": 28,
+            "harmed": 24,
+            "net": 4,
+            "before_log_loss": 0.3801459896700147,
+            "after_log_loss": 0.38004937338640415
+          },
+          "transfer": {
+            "rows": 8693,
+            "correct_before": 7066,
+            "correct_after": 7069,
+            "fixed": 6,
+            "harmed": 3,
+            "net": 3,
+            "before_log_loss": 0.37671823534680776,
+            "after_log_loss": 0.37677996377749123
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 8693,
+            "correct_before": 7032,
+            "correct_after": 7029,
+            "fixed": 6,
+            "harmed": 9,
+            "net": -3,
+            "before_log_loss": 0.3801459896700147,
+            "after_log_loss": 0.38025422538022624
+          },
+          "transfer": {
+            "rows": 8693,
+            "correct_before": 7066,
+            "correct_after": 7065,
+            "fixed": 2,
+            "harmed": 3,
+            "net": -1,
+            "before_log_loss": 0.37671823534680776,
+            "after_log_loss": 0.3767403381154503
+          }
+        }
+      },
+      "tabicl": {
+        "real": {
+          "native": {
+            "rows": 8693,
+            "correct_before": 7045,
+            "correct_after": 7035,
+            "fixed": 29,
+            "harmed": 39,
+            "net": -10,
+            "before_log_loss": 0.3917907790897135,
+            "after_log_loss": 0.3918864856984088
+          },
+          "transfer": {
+            "rows": 8693,
+            "correct_before": 7066,
+            "correct_after": 7076,
+            "fixed": 16,
+            "harmed": 6,
+            "net": 10,
+            "before_log_loss": 0.37671823534680776,
+            "after_log_loss": 0.37672372105124197
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 8693,
+            "correct_before": 7045,
+            "correct_after": 7047,
+            "fixed": 13,
+            "harmed": 11,
+            "net": 2,
+            "before_log_loss": 0.3917907790897135,
+            "after_log_loss": 0.3917118634000529
+          },
+          "transfer": {
+            "rows": 8693,
+            "correct_before": 7066,
+            "correct_after": 7065,
+            "fixed": 4,
+            "harmed": 5,
+            "net": -1,
+            "before_log_loss": 0.37671823534680776,
+            "after_log_loss": 0.37671377825490027
+          }
+        }
+      }
+    },
+    "later": {
+      "both_native": {
+        "real": {
+          "native": {
+            "rows": 1033,
+            "correct_before": 823,
+            "correct_after": 824,
+            "fixed": 6,
+            "harmed": 5,
+            "net": 1,
+            "before_log_loss": 0.41762088834720995,
+            "after_log_loss": 0.41727821566287215
+          },
+          "transfer": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 829,
+            "fixed": 1,
+            "harmed": 0,
+            "net": 1,
+            "before_log_loss": 0.4088282276014839,
+            "after_log_loss": 0.40878552487098907
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 1033,
+            "correct_before": 823,
+            "correct_after": 823,
+            "fixed": 1,
+            "harmed": 1,
+            "net": 0,
+            "before_log_loss": 0.41762088834720995,
+            "after_log_loss": 0.4173522226398499
+          },
+          "transfer": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 828,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.4088282276014839,
+            "after_log_loss": 0.40875055883663247
+          }
+        }
+      },
+      "causilo": {
+        "real": {
+          "native": {
+            "rows": 1033,
+            "correct_before": 821,
+            "correct_after": 817,
+            "fixed": 2,
+            "harmed": 6,
+            "net": -4,
+            "before_log_loss": 0.4139196359830109,
+            "after_log_loss": 0.4135415374599211
+          },
+          "transfer": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 828,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.4088282276014839,
+            "after_log_loss": 0.40881344719491985
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 1033,
+            "correct_before": 821,
+            "correct_after": 820,
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1,
+            "before_log_loss": 0.4139196359830109,
+            "after_log_loss": 0.41374086371792024
+          },
+          "transfer": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 828,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.4088282276014839,
+            "after_log_loss": 0.40876231503202554
+          }
+        }
+      },
+      "tabicl": {
+        "real": {
+          "native": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 821,
+            "fixed": 2,
+            "harmed": 9,
+            "net": -7,
+            "before_log_loss": 0.4247016642474112,
+            "after_log_loss": 0.42442902270598754
+          },
+          "transfer": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 830,
+            "fixed": 2,
+            "harmed": 0,
+            "net": 2,
+            "before_log_loss": 0.4088282276014839,
+            "after_log_loss": 0.4087692211197392
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 827,
+            "fixed": 0,
+            "harmed": 1,
+            "net": -1,
+            "before_log_loss": 0.4247016642474112,
+            "after_log_loss": 0.4243046586757052
+          },
+          "transfer": {
+            "rows": 1033,
+            "correct_before": 828,
+            "correct_after": 828,
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "before_log_loss": 0.4088282276014839,
+            "after_log_loss": 0.4087407181835611
+          }
+        }
+      }
+    },
+    "previously_evaluated": {
+      "both_native": {
+        "real": {
+          "native": {
+            "rows": 8532,
+            "correct_before": 6969,
+            "correct_after": 6974,
+            "fixed": 23,
+            "harmed": 18,
+            "net": 5,
+            "before_log_loss": 0.37843189584052583,
+            "after_log_loss": 0.3783736467346198
+          },
+          "transfer": {
+            "rows": 8532,
+            "correct_before": 6989,
+            "correct_after": 6995,
+            "fixed": 9,
+            "harmed": 3,
+            "net": 6,
+            "before_log_loss": 0.3709258280654634,
+            "after_log_loss": 0.37094374831340815
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 8532,
+            "correct_before": 6969,
+            "correct_after": 6972,
+            "fixed": 9,
+            "harmed": 6,
+            "net": 3,
+            "before_log_loss": 0.37843189584052583,
+            "after_log_loss": 0.3784678190750546
+          },
+          "transfer": {
+            "rows": 8532,
+            "correct_before": 6989,
+            "correct_after": 6988,
+            "fixed": 3,
+            "harmed": 4,
+            "net": -1,
+            "before_log_loss": 0.3709258280654634,
+            "after_log_loss": 0.37093334717349563
+          }
+        }
+      },
+      "causilo": {
+        "real": {
+          "native": {
+            "rows": 8532,
+            "correct_before": 6953,
+            "correct_after": 6957,
+            "fixed": 25,
+            "harmed": 21,
+            "net": 4,
+            "before_log_loss": 0.3741510616169291,
+            "after_log_loss": 0.3740026006370581
+          },
+          "transfer": {
+            "rows": 8532,
+            "correct_before": 6989,
+            "correct_after": 6992,
+            "fixed": 6,
+            "harmed": 3,
+            "net": 3,
+            "before_log_loss": 0.3709258280654634,
+            "after_log_loss": 0.3709746722331978
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 8532,
+            "correct_before": 6953,
+            "correct_after": 6950,
+            "fixed": 5,
+            "harmed": 8,
+            "net": -3,
+            "before_log_loss": 0.3741510616169291,
+            "after_log_loss": 0.3742564084369698
+          },
+          "transfer": {
+            "rows": 8532,
+            "correct_before": 6989,
+            "correct_after": 6988,
+            "fixed": 2,
+            "harmed": 3,
+            "net": -1,
+            "before_log_loss": 0.3709258280654634,
+            "after_log_loss": 0.3709482331984978
+          }
+        }
+      },
+      "tabicl": {
+        "real": {
+          "native": {
+            "rows": 8532,
+            "correct_before": 6964,
+            "correct_after": 6953,
+            "fixed": 27,
+            "harmed": 38,
+            "net": -11,
+            "before_log_loss": 0.38605920965196405,
+            "after_log_loss": 0.3861143742526249
+          },
+          "transfer": {
+            "rows": 8532,
+            "correct_before": 6989,
+            "correct_after": 6997,
+            "fixed": 14,
+            "harmed": 6,
+            "net": 8,
+            "before_log_loss": 0.3709258280654634,
+            "after_log_loss": 0.3709219404668935
+          }
+        },
+        "sham": {
+          "native": {
+            "rows": 8532,
+            "correct_before": 6964,
+            "correct_after": 6966,
+            "fixed": 13,
+            "harmed": 11,
+            "net": 2,
+            "before_log_loss": 0.38605920965196405,
+            "after_log_loss": 0.385976755889366
+          },
+          "transfer": {
+            "rows": 8532,
+            "correct_before": 6989,
+            "correct_after": 6988,
+            "fixed": 4,
+            "harmed": 5,
+            "net": -1,
+            "before_log_loss": 0.3709258280654634,
+            "after_log_loss": 0.3709201961399351
+          }
+        }
+      }
+    }
+  },
+  "changed": 0
 }
