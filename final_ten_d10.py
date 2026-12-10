@@ -125,8 +125,8 @@ def ancestry(s, factor):
 def replay(z):
     name = str(z["recipe"])
     p, native = z["parent"], z["native"]
-    if name == "ancestry150":
-        return ancestry(z, 1.5)
+    if name in ("ancestry150", "ancestry050"):
+        return ancestry(z, 1.5 if name == "ancestry150" else .5)
     if name == "long_half":
         return (p + native[:, 5]) / 2
     if name == "long_native":
@@ -140,6 +140,8 @@ def replay(z):
         return z["components"].mean(0)
     if name == "blend":
         return (1 - float(z["weight"])) * p + float(z["weight"]) * z["other"]
+    if name == "threshold":
+        return expit(odds(p) - logit(float(z["threshold"])))
     raise ValueError(name)
 
 
@@ -217,9 +219,28 @@ def build():
     (REPORT / "candidates.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
+def extend():
+    """Freeze lower-ancestry and decision-threshold alternatives before scoring either."""
+    with np.load(ART / "source.npz") as archive:
+        s = dict(archive)
+    with np.load(ART / "candidates.npz") as archive:
+        candidates = dict(archive)
+    report = json.loads((REPORT / "candidates.json").read_text())
+    candidates["ancestry050"] = ancestry(s, .5)
+    report["ancestry050"] = export(s, "ancestry050", "ancestry050", candidates["ancestry050"])
+    for name, threshold in [("threshold525", .525), ("threshold575", .575)]:
+        scores = expit(odds(s["parent"]) - logit(threshold))
+        candidates[name] = scores
+        report[name] = export(s, name, "threshold", scores, threshold=threshold)
+    np.savez_compressed(ART / "candidates.npz", **candidates)
+    (REPORT / "candidates.json").write_text(json.dumps(report, indent=2) + "\n")
+    for name in ["ancestry050", "threshold525", "threshold575"]:
+        print(name, report[name]["metrics"]["overall"], "changes", report[name]["changed"], flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["build"])
+    parser.add_argument("action", choices=["build", "extend"])
     args = parser.parse_args()
     with threadpool_limits(1):
-        build()
+        build() if args.action == "build" else extend()
