@@ -101,11 +101,19 @@ def snapshot():
               if c.url==f'https://www.kaggle.com/competitions/{COMPETITION}')
     history=scored_history(api)
     leaders=read_kaggle(api.competition_leaderboard_view,COMPETITION,page_size=15)
+    batch=sorted([json.loads(p.read_text()) for p in (REPORT/'attempts').glob('*.json')],
+                 key=lambda record:record['batch_number'])
+    verified={}
+    for record in batch:
+        if record['state']=='complete':
+            reference=record['evaluation']['Submission Ref']
+            assert history[reference]==float(record['evaluation']['Public Score'])
+            verified[reference]=history[reference]
     result=dict(observed_at=datetime.now(timezone.utc).isoformat(),competition=COMPETITION,
                 rank=card.user_rank,teams=card.team_count,best=max(history.values()),total_scored=len(history),
                 limits=json.loads(str(read_kaggle(api.competition_get_submission_limits,COMPETITION))),
                 leaders=[dict(rank=i+1,team=r.team_name,score=float(r.score)) for i,r in enumerate(leaders)],
-                batch_attempts=[json.loads(p.read_text()) for p in sorted((REPORT/'attempts').glob('*.json'))])
+                batch_attempts=batch,official_batch_scores=verified)
     (REPORT/'after.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps(result,indent=2,ensure_ascii=False),flush=True)
 
