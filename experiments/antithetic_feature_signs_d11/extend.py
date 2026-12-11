@@ -104,6 +104,38 @@ def export(full_symmetry):
     (REPORT/f'{name}.json').write_text(json.dumps(report|dict(proposal=proposal),indent=2)+'\n')
 
 
+def rebase_to_scored_sign_pair():
+    """Retain submission 8's new best while applying the already fixed focal-tree change."""
+    from online_iteration_d11 import freeze,replay
+    from experiments.causilo_full_control_d03.run import comparison
+    from scored_context_incumbent import verified_packet
+    focal_out=ROOT/'artifacts/native_trees_d11/focal'
+    focal_report=ROOT/'reports/native_trees_d11'
+    source,_=verified_packet('proposal_d11_antithetic_feature_signs','prediction_packet.npz',
+                             '59682644','0.83680')
+    with np.load(source) as z:
+        new_best=replay(z);ids=z['ids']
+    original=ROOT/'artifacts/proposal_d11_focal_partner/prediction_packet.npz'
+    with np.load(original) as z:
+        packet={k:z[k] for k in z.files}
+        np.testing.assert_array_equal(packet['ids'],ids)
+    packet['parent']=new_best
+    with np.load(ROOT/'artifacts/antithetic_feature_signs_d11/fold4.npz') as sign, np.load(focal_out/'fold4.npz') as focal:
+        np.testing.assert_array_equal(sign['q'],focal['q'])
+        held={k:focal[k] for k in ['ids','old','new','weight','recipe']};held['parent']=sign['p']
+        import pandas as pd
+        y=pd.read_csv(ROOT/'data/official/train.csv').Transported.to_numpy(int)[focal['q']]
+        diagnostic=comparison(y,held['parent'],replay(held))
+    evidence=dict(method='Keep the official 0.83680 sign-pair model, add the already fixed half logit difference of the native gamma2 focal tree versus the same-feature Logloss tree.',
+                  decision='Complete sign/class symmetry reproduced the exact submission-8 CSV, so it does not use the last slot. Test the independent completed focal objective on the new scored base; no weight, gamma or threshold selection.',
+                  original_focal_study='reports/native_trees_d11/focal_results.json',
+                  original_focal_packet_sha256=sha256(original),new_reference='59682644',
+                  new_reference_packet_sha256=sha256(source),held_fold4=diagnostic,exploratory=True)
+    proposal=freeze('sign_pair_plus_focal',packet,evidence)
+    (focal_report/'focal_rebased.json').write_text(json.dumps(evidence|dict(proposal=proposal),indent=2)+'\n')
+
+
 if __name__=='__main__':
-    if sys.argv[1]=='worker':worker(int(sys.argv[2]),int(sys.argv[3]))
+    if sys.argv[1]=='rebase_focal':rebase_to_scored_sign_pair()
+    elif sys.argv[1]=='worker':worker(int(sys.argv[2]),int(sys.argv[3]))
     else:export(sys.argv[1]=='symmetry')
