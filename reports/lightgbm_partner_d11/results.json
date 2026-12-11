@@ -1,0 +1,181 @@
+{
+  "protocol": {
+    "reference": "59446939",
+    "hypothesis": "Fit a native leaf-wise LightGBM on the same production partner fields, changing the supervised fitting structure rather than reweighting archived base forecasts.",
+    "novelty": "No exact input/recipe cached in experiments. Existing lagaboost_partner_d07 jointly fitted GPBoost random effects with 160 rounds, learning rate .055 and another seed; cross_booking_count_boost_d06 used only 15 fields and another objective/training partition.",
+    "settings": {
+      "n_estimators": 500,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "max_depth": 6,
+      "min_child_samples": 30,
+      "reg_lambda": 5,
+      "random_state": 441,
+      "n_jobs": 1,
+      "objective": "binary",
+      "verbosity": -1,
+      "deterministic": true,
+      "force_col_wise": true
+    },
+    "lightgbm_version": "4.7.0",
+    "fields": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "Age",
+      "VIP",
+      "RoomService",
+      "FoodCourt",
+      "ShoppingMall",
+      "Spa",
+      "VRDeck",
+      "Deck",
+      "CabinNumber",
+      "Side",
+      "BookingSize",
+      "TotalPaid",
+      "other_size",
+      "other_age",
+      "other_child",
+      "other_sleep",
+      "other_payer",
+      "other_room",
+      "other_food",
+      "other_shop",
+      "other_spa",
+      "other_vr"
+    ],
+    "categorical": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "VIP",
+      "Deck",
+      "Side"
+    ],
+    "category_vocabulary": {
+      "HomePlanet": [
+        "Earth",
+        "Europa",
+        "Mars"
+      ],
+      "CryoSleep": [
+        "False",
+        "True"
+      ],
+      "Destination": [
+        "55 Cancri e",
+        "PSO J318.5-22",
+        "TRAPPIST-1e"
+      ],
+      "VIP": [
+        "False",
+        "True"
+      ],
+      "Deck": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "T"
+      ],
+      "Side": [
+        "P",
+        "S"
+      ]
+    },
+    "missing": "Restore categorical ? sentinels to native missing values; preserve numeric NaN. Shared category vocabulary uses the visible unlabeled manifest and no outcome labels.",
+    "missing_counts": {
+      "HomePlanet": 288,
+      "CryoSleep": 310,
+      "Destination": 274,
+      "Age": 270,
+      "VIP": 296,
+      "RoomService": 263,
+      "FoodCourt": 289,
+      "ShoppingMall": 306,
+      "Spa": 284,
+      "VRDeck": 268,
+      "Deck": 299,
+      "CabinNumber": 299,
+      "Side": 299,
+      "BookingSize": 0,
+      "TotalPaid": 1363,
+      "other_size": 988,
+      "other_age": 1142,
+      "other_child": 1142,
+      "other_sleep": 1160,
+      "other_payer": 1316,
+      "other_room": 1158,
+      "other_food": 1168,
+      "other_shop": 1166,
+      "other_spa": 1160,
+      "other_vr": 1159
+    },
+    "release": "Full fit first, only existing fold4 diagnostic. Fixed half log-odds change versus the production same-feature CatBoost model, added to original best. No parameter or weight search.",
+    "source_sha256": "30d945844dd747763a3b0951af01a7f62245f166fd20f3ae7252a7ec946c4098",
+    "feature_source_sha256": "eb39cffee2bf88c9c63d5259085a2aa6945c3acc49d021f902c121d99b3a1e2b",
+    "production_packet_sha256": "c7170e63ef33e8cf81f2530851628dcb7e1b2feb42ca0a1893920a1636ef8e1f",
+    "pair_links_sha256": "038b4b5faae3f65c12f00ea95e80a1cbe3b766850b076dfd6caebff6ee1d4f33",
+    "runtime": {
+      "libomp_path": ".venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+      "libomp_sha256": "7fe04d06d824817d39e4c99ec44e837fd6b5f0f75f2cc3e77a384c298f3f1709",
+      "dyld_library_path": "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/.venv/lib/python3.12/site-packages/sklearn/.dylibs",
+      "note": "Process-local library lookup; no package installation or machine configuration changes."
+    }
+  },
+  "parts": {
+    "full": {
+      "rows": 4277,
+      "train_rows": 8693,
+      "trees": 500,
+      "native_probability_range": [
+        0.0035020180020798835,
+        0.9991913289195297
+      ],
+      "model_sha256": "d68c22713f768ff3940f122b5e85b886b7ca0e0c61e3dfe98019fc9286199d1a",
+      "prediction_sha256": "eb1142a5bc277cf43afc13741a78438c8a70b0b5574400b7602f880d07cb03f0",
+      "reload_max_error": 0.0,
+      "native_changes_vs_best": 373,
+      "transfer_changes_vs_best": 20
+    },
+    "fold4": {
+      "rows": 1033,
+      "train_rows": 7659,
+      "trees": 500,
+      "native_probability_range": [
+        0.0032887869013492896,
+        0.9983421822312029
+      ],
+      "model_sha256": "c1afccd4596c5f16903f1061816fb520595918f450cbde2d1a1f853c2c72e44a",
+      "prediction_sha256": "10b3efbb4a88647d5679327149d4a5cd17ebf1d9b848aca2eb690cf776c6d4ea",
+      "reload_max_error": 0.0,
+      "native_vs_same_feature_catboost": {
+        "rows": 1033,
+        "correct_before": 822,
+        "correct_after": 828,
+        "fixed": 32,
+        "harmed": 26,
+        "net": 6,
+        "before_log_loss": 0.4187768229698546,
+        "after_log_loss": 0.41432733384496406
+      },
+      "transferred_vs_best": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 847,
+        "fixed": 1,
+        "harmed": 3,
+        "net": -2,
+        "before_log_loss": 0.3860410472167135,
+        "after_log_loss": 0.3874310582206779
+      }
+    }
+  },
+  "seconds": 4.444417249993421,
+  "peak_rss_mib": 229.984375,
+  "proposal": "proposal_d11_lightgbm_partner"
+}

@@ -1,0 +1,23 @@
+{
+  "method": "Native histogram XGBoost on the fixed original15 plus inferred-partner10 fields.",
+  "rationale": "Depth-wise gradient boosting and categorical partition splits provide a different fit of the production input than symmetric CatBoost trees.",
+  "settings": {
+    "n_estimators": 600,
+    "max_depth": 5,
+    "min_child_weight": 10,
+    "learning_rate": 0.04,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5,
+    "random_state": 441,
+    "n_jobs": 1,
+    "objective": "binary:logistic",
+    "tree_method": "hist",
+    "enable_categorical": true
+  },
+  "transfer_weight": 0.5,
+  "comparison": "Half logit difference versus the production same-feature CatBoost, added to best; no parameter search.",
+  "validation": "Full fit and one existing fold4 diagnostic; all full predictions reloaded from UBJSON model.",
+  "library_path": "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/.venv/lib/python3.12/site-packages/sklearn/.dylibs",
+  "source_sha256": "849bf3793810cd0e070ca8a190c2f224c3107a102f40d1daedce478679c456fe"
+}

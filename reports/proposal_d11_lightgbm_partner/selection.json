@@ -1,0 +1,56 @@
+{
+  "version": "d11_lightgbm_partner",
+  "authorization": "reports/online_iteration_d11/authorization.json",
+  "recipe": "increment",
+  "weight": 0.5,
+  "method": "Native LightGBM with the same 25 partner fields and native missing/category handling; fixed half logit increment versus same-feature CatBoost.",
+  "study": "reports/lightgbm_partner_d11/results.json",
+  "protocol_sha256": "b32eee2e6ae33147d6012d4898dd21fe616d89e37a7e589f307d095c48f659d6",
+  "full": {
+    "rows": 4277,
+    "train_rows": 8693,
+    "trees": 500,
+    "native_probability_range": [
+      0.0035020180020798835,
+      0.9991913289195297
+    ],
+    "model_sha256": "d68c22713f768ff3940f122b5e85b886b7ca0e0c61e3dfe98019fc9286199d1a",
+    "prediction_sha256": "eb1142a5bc277cf43afc13741a78438c8a70b0b5574400b7602f880d07cb03f0",
+    "reload_max_error": 0.0,
+    "native_changes_vs_best": 373,
+    "transfer_changes_vs_best": 20
+  },
+  "held_fold4": {
+    "rows": 1033,
+    "train_rows": 7659,
+    "trees": 500,
+    "native_probability_range": [
+      0.0032887869013492896,
+      0.9983421822312029
+    ],
+    "model_sha256": "c1afccd4596c5f16903f1061816fb520595918f450cbde2d1a1f853c2c72e44a",
+    "prediction_sha256": "10b3efbb4a88647d5679327149d4a5cd17ebf1d9b848aca2eb690cf776c6d4ea",
+    "reload_max_error": 0.0,
+    "native_vs_same_feature_catboost": {
+      "rows": 1033,
+      "correct_before": 822,
+      "correct_after": 828,
+      "fixed": 32,
+      "harmed": 26,
+      "net": 6,
+      "before_log_loss": 0.4187768229698546,
+      "after_log_loss": 0.41432733384496406
+    },
+    "transferred_vs_best": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 847,
+      "fixed": 1,
+      "harmed": 3,
+      "net": -2,
+      "before_log_loss": 0.3860410472167135,
+      "after_log_loss": 0.3874310582206779
+    }
+  },
+  "exploratory": true
+}
