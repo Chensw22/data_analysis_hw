@@ -1,0 +1,191 @@
+{
+  "protocol": {
+    "reference": "59446939",
+    "hypothesis": "Use positive Gauss-Newton curvature to advance bounded Brier optimization under the fixed training budget. Earlier Gradient recipe remains an intact underoptimized result, not evidence against the objective family.",
+    "settings": {
+      "iterations": 450,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 5,
+      "loss_function": "custom sigmoid Brier with Gauss-Newton curvature",
+      "random_seed": 441,
+      "thread_count": 1,
+      "allow_writing_files": false,
+      "verbose": false,
+      "eval_metric": "Logloss",
+      "leaf_estimation_method": "Newton",
+      "leaf_estimation_iterations": 1,
+      "boost_from_average": false
+    },
+    "objective": "p=sigmoid(a); L=(p-y)^2; exact negative gradient=-2*(p-y)*p*(1-p); negative approximate curvature=-2*[p*(1-p)]^2.",
+    "solver": "Newton leaf estimation, one iteration; uses positive Gauss-Newton approximation, not the exact Hessian of this nonconvex loss.",
+    "fields": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "Age",
+      "VIP",
+      "RoomService",
+      "FoodCourt",
+      "ShoppingMall",
+      "Spa",
+      "VRDeck",
+      "Deck",
+      "CabinNumber",
+      "Side",
+      "BookingSize",
+      "TotalPaid",
+      "other_size",
+      "other_age",
+      "other_child",
+      "other_sleep",
+      "other_payer",
+      "other_room",
+      "other_food",
+      "other_shop",
+      "other_spa",
+      "other_vr"
+    ],
+    "categorical": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "VIP",
+      "Deck",
+      "Side"
+    ],
+    "derivative_check": {
+      "scores": [
+        -6.0,
+        -3.0,
+        -1.0,
+        0.0,
+        1.0,
+        3.0,
+        6.0
+      ],
+      "targets": [
+        0,
+        1
+      ],
+      "epsilon": 0.0001,
+      "max_gradient_and_gauss_newton_errors": [
+        [
+          2.6457580570848904e-10,
+          2.0819435064822756e-10
+        ],
+        [
+          2.6402069419617646e-10,
+          2.0819435064822756e-10
+        ]
+      ],
+      "curvature": "2*(dp/da)^2; a positive Gauss-Newton approximation, deliberately not the true Hessian."
+    },
+    "release": "Full fit first, one pre-existing fold4 diagnostic, fixed half log-odds difference against the production same-feature Logloss model. No parameter search.",
+    "source_sha256": "a96e558ec548897b55b2262c3d62f2c12ce694c5f3435936572b9b1421c86228",
+    "feature_source_sha256": "eb39cffee2bf88c9c63d5259085a2aa6945c3acc49d021f902c121d99b3a1e2b",
+    "production_packet_sha256": "c7170e63ef33e8cf81f2530851628dcb7e1b2feb42ca0a1893920a1636ef8e1f",
+    "gradient_study_sha256": "d2aed95d6766f2ef82fa4c914ee74c361e3fbfc9177b961f6d1fb2c5fb7b8254"
+  },
+  "parts": {
+    "full": {
+      "rows": 4277,
+      "train_rows": 8693,
+      "native_probability_range": [
+        0.023924346280144136,
+        0.9800752045985863
+      ],
+      "probability_out_of_bounds": 0,
+      "model_sha256": "c54e8bb8df31b19eef7f820a9af1b45ff182b1a9ec428bf80236638b6f4c7f87",
+      "prediction_sha256": "12eede4fc95567b9321196166cab9266851651b9a5ea0c84165f874a6b0d97d7",
+      "reload_max_error": 0.0,
+      "training": {
+        "gauss_newton": {
+          "probability_range": [
+            0.022935949600679104,
+            0.9826732578897744
+          ],
+          "brier": 0.11893781528699852,
+          "correct": 7213
+        },
+        "gradient": {
+          "probability_range": [
+            0.16147662206746452,
+            0.8452372822144015
+          ],
+          "brier": 0.14937910188900538,
+          "correct": 6988
+        }
+      },
+      "native_changes_vs_best": 398,
+      "transfer_changes_vs_best": 13
+    },
+    "fold4": {
+      "rows": 1033,
+      "train_rows": 7659,
+      "native_probability_range": [
+        0.023464006127101387,
+        0.9744559192780264
+      ],
+      "probability_out_of_bounds": 0,
+      "model_sha256": "77768f320ea7c9d9e55ee0485eb59b9c6b3cb3f8909405a79f1cb17f86f68299",
+      "prediction_sha256": "2500696f1af77b131df99e6d9313e0d1c5be56cf3b03ceaf61aa3e41670600fd",
+      "reload_max_error": 0.0,
+      "training": {
+        "gauss_newton": {
+          "probability_range": [
+            0.02406922931989196,
+            0.9816473966909343
+          ],
+          "brier": 0.1176825962328485,
+          "correct": 6379
+        },
+        "gradient": {
+          "probability_range": [
+            0.15775576332031158,
+            0.8530881958272024
+          ],
+          "brier": 0.1475030908026946,
+          "correct": 6152
+        }
+      },
+      "native_vs_same_feature_logloss": {
+        "rows": 1033,
+        "correct_before": 822,
+        "correct_after": 819,
+        "fixed": 19,
+        "harmed": 22,
+        "net": -3,
+        "before_log_loss": 0.4187768229698546,
+        "after_log_loss": 0.4384264384543705
+      },
+      "transferred_vs_best": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 849,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.3860410472167135,
+        "after_log_loss": 0.3844311004139358
+      },
+      "native_brier": {
+        "logloss_model": 0.13640269371828126,
+        "brier_model": 0.14136952303604908
+      },
+      "native_vs_gradient": {
+        "rows": 1033,
+        "correct_before": 801,
+        "correct_after": 819,
+        "fixed": 44,
+        "harmed": 26,
+        "net": 18,
+        "before_log_loss": 0.5058915098883392,
+        "after_log_loss": 0.4384264384543705
+      }
+    }
+  },
+  "seconds": 17.728127749986015,
+  "peak_rss_mib": 286.53125,
+  "proposal": "proposal_d11_brier_newton"
+}

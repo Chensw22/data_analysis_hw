@@ -1,0 +1,144 @@
+{
+  "protocol": {
+    "reference": "59446939",
+    "hypothesis": "Train the original 25-field transport predictor directly with squared probability error. The sigmoid link keeps every native prediction in [0,1], without clipping unconstrained regression outputs. No claim of noisy-label identification.",
+    "settings": {
+      "iterations": 450,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 5,
+      "loss_function": "custom sigmoid Brier",
+      "random_seed": 441,
+      "thread_count": 1,
+      "allow_writing_files": false,
+      "verbose": false,
+      "eval_metric": "Logloss",
+      "leaf_estimation_method": "Gradient",
+      "leaf_estimation_iterations": 1,
+      "boost_from_average": false
+    },
+    "objective": "p=sigmoid(a); L=(p-y)^2; dL/da=2*(p-y)*p*(1-p); d2L/da2=2*p*(1-p)*(p*(1-p)+(p-y)*(1-2*p)). CatBoost receives the negative derivatives.",
+    "solver": "Gradient leaf estimation, one iteration. Curvature can be negative, so Newton leaf estimation is not used.",
+    "fields": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "Age",
+      "VIP",
+      "RoomService",
+      "FoodCourt",
+      "ShoppingMall",
+      "Spa",
+      "VRDeck",
+      "Deck",
+      "CabinNumber",
+      "Side",
+      "BookingSize",
+      "TotalPaid",
+      "other_size",
+      "other_age",
+      "other_child",
+      "other_sleep",
+      "other_payer",
+      "other_room",
+      "other_food",
+      "other_shop",
+      "other_spa",
+      "other_vr"
+    ],
+    "categorical": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "VIP",
+      "Deck",
+      "Side"
+    ],
+    "derivative_check": {
+      "scores": [
+        -6.0,
+        -3.0,
+        -1.0,
+        0.0,
+        1.0,
+        3.0,
+        6.0
+      ],
+      "targets": [
+        0,
+        1
+      ],
+      "epsilon": 0.0001,
+      "max_first_second_errors": [
+        [
+          2.6457580570848904e-10,
+          5.262055507992969e-08
+        ],
+        [
+          2.6402069419617646e-10,
+          3.0416094407015315e-08
+        ]
+      ],
+      "weighted_derivatives_verified": true
+    },
+    "release": "Full fit first, one pre-existing fold4 diagnostic, fixed half log-odds difference against the production same-feature Logloss model. No weight or threshold search.",
+    "source_sha256": "0a53da57a842277766ef32bfb7b8676b7f22031330976257d74c148adeca4ae6",
+    "feature_source_sha256": "eb39cffee2bf88c9c63d5259085a2aa6945c3acc49d021f902c121d99b3a1e2b",
+    "production_packet_sha256": "c7170e63ef33e8cf81f2530851628dcb7e1b2feb42ca0a1893920a1636ef8e1f"
+  },
+  "parts": {
+    "full": {
+      "rows": 4277,
+      "train_rows": 8693,
+      "native_probability_range": [
+        0.1597185212605393,
+        0.8443424555380549
+      ],
+      "probability_out_of_bounds": 0,
+      "model_sha256": "ffca94356bc78feeada905404d08dc7bbde7ba0f72c3bbe961a6f542f78bbf4b",
+      "prediction_sha256": "a444d4ffeb938433c578dd13e3e87bd582a4cf63505079b00dc1fc37ab5daf41",
+      "reload_max_error": 0.0,
+      "native_changes_vs_best": 508,
+      "transfer_changes_vs_best": 32
+    },
+    "fold4": {
+      "rows": 1033,
+      "train_rows": 7659,
+      "native_probability_range": [
+        0.1568888872690605,
+        0.8349407838144027
+      ],
+      "probability_out_of_bounds": 0,
+      "model_sha256": "ab2024ecdd2fb522e0422f44c93824178448b2bb72ba56b5f8a2af555569af7c",
+      "prediction_sha256": "1f46ee992c10f61bf2476219899deaedc31ce5b58a66e534fe381ec671453171",
+      "reload_max_error": 0.0,
+      "native_vs_same_feature_logloss": {
+        "rows": 1033,
+        "correct_before": 822,
+        "correct_after": 801,
+        "fixed": 36,
+        "harmed": 57,
+        "net": -21,
+        "before_log_loss": 0.4187768229698546,
+        "after_log_loss": 0.5058915098883392
+      },
+      "transferred_vs_best": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 845,
+        "fixed": 1,
+        "harmed": 5,
+        "net": -4,
+        "before_log_loss": 0.3860410472167135,
+        "after_log_loss": 0.38231579227704376
+      },
+      "native_brier": {
+        "logloss_model": 0.13640269371828126,
+        "brier_model": 0.16388693236579938
+      }
+    }
+  },
+  "seconds": 20.606051374983508,
+  "peak_rss_mib": 281.6875,
+  "proposal": "proposal_d11_brier_partner_loss"
+}

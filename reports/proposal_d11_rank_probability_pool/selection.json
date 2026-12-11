@@ -1,0 +1,59 @@
+{
+  "version": "d11_rank_probability_pool",
+  "authorization": "reports/online_iteration_d11/authorization.json",
+  "recipe": "four_members",
+  "weight": 0.5,
+  "method": "Equal arithmetic mean of sigmoid of the eight native rank-Gaussian member log-odds. No fitted weights, temperatures or trimming. Compare against native mean-logit pooling; apply the fixed half native-versus-old-Causilo-eight log-odds change to every production terminal and retain the four-probability mean plus partner increment.",
+  "motivation": "A single native view with extreme log odds can dominate logit averaging; probability averaging bounds each view contribution.",
+  "study": "reports/native_context_d11/probability_pool.json",
+  "pilot": {
+    "native_vs_rank_logits": {
+      "rows": 1033,
+      "correct_before": 839,
+      "correct_after": 839,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.36327989015980344,
+      "after_log_loss": 0.3635763971067624
+    },
+    "native_vs_old_eight": {
+      "rows": 1033,
+      "correct_before": 842,
+      "correct_after": 839,
+      "fixed": 4,
+      "harmed": 7,
+      "net": -3,
+      "before_log_loss": 0.3590149393013746,
+      "after_log_loss": 0.3635763971067624
+    },
+    "production_vs_best": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 847,
+      "fixed": 0,
+      "harmed": 2,
+      "net": -2,
+      "before_log_loss": 0.3860410472167135,
+      "after_log_loss": 0.38751209304035805
+    },
+    "production_vs_rank_logits": {
+      "rows": 1033,
+      "correct_before": 847,
+      "correct_after": 847,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.38773638297521307,
+      "after_log_loss": 0.38751209304035805
+    }
+  },
+  "full": {
+    "rows": 4277,
+    "native_changed_vs_rank_logits": 0,
+    "production_changed_vs_best": 5,
+    "production_changed_vs_rank_logits": 0
+  },
+  "source_sha256": "2904ff9f0e30a661b955f666bdafb797c3d4b3d71a0d27747c07e1ecb556b69c",
+  "exploratory": true
+}

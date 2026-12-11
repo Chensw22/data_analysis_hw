@@ -1,0 +1,71 @@
+{
+  "method": "Equal arithmetic mean of sigmoid of the eight native rank-Gaussian member log-odds. No fitted weights, temperatures or trimming. Compare against native mean-logit pooling; apply the fixed half native-versus-old-Causilo-eight log-odds change to every production terminal and retain the four-probability mean plus partner increment.",
+  "motivation": "A single native view with extreme log odds can dominate logit averaging; probability averaging bounds each view contribution.",
+  "pilot": {
+    "native_vs_rank_logits": {
+      "rows": 1033,
+      "correct_before": 839,
+      "correct_after": 839,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.36327989015980344,
+      "after_log_loss": 0.3635763971067624
+    },
+    "native_vs_old_eight": {
+      "rows": 1033,
+      "correct_before": 842,
+      "correct_after": 839,
+      "fixed": 4,
+      "harmed": 7,
+      "net": -3,
+      "before_log_loss": 0.3590149393013746,
+      "after_log_loss": 0.3635763971067624
+    },
+    "production_vs_best": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 847,
+      "fixed": 0,
+      "harmed": 2,
+      "net": -2,
+      "before_log_loss": 0.3860410472167135,
+      "after_log_loss": 0.38751209304035805
+    },
+    "production_vs_rank_logits": {
+      "rows": 1033,
+      "correct_before": 847,
+      "correct_after": 847,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.38773638297521307,
+      "after_log_loss": 0.38751209304035805
+    }
+  },
+  "full": {
+    "rows": 4277,
+    "native_changed_vs_rank_logits": 0,
+    "production_changed_vs_best": 5,
+    "production_changed_vs_rank_logits": 0
+  },
+  "source_sha256": {
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/fold4_0.npz": "846d33d2fb036077ee37b64fd4a5d92d93076bb4318e0970e6f725a58fc86729",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/fold4_1.npz": "a2aa4025fc34951f5cc6d2dde102d1b8c0c2aaa9265546ecab1208a5600d2d01",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/fold4_2.npz": "5d71c0cf911a606a5f0836dc800f88f09439405ec25afb368c78a6904e69aac2",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/fold4_3.npz": "731ebe638256f8644aa0be245bbb5be70177699c65deff5a7fa1939d5bd38bff",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/fold4_4.npz": "d96ca65f8ae8d67a67e36e6a5ab1ae4dc68a96546b7abf6163aaa45dab43c6bf",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/fold4_5.npz": "ef080279e6cd84f5953848a7ef1c7f34e36c7f3864d7e293d0fa73eff042be19",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/full_0.npz": "54e979098e90b07d9337c06332bdf9a1e36fe3e29b8a48b08c020f744672f952",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/full_1.npz": "ad66b26d68bef1ad7f44906fb770c566e46fc5b177a2bcf64503a512435794de",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/full_2.npz": "7cf8d0fc1d93a36a4e631c4ee083475a096334f1f0007faf6f88c276f820de78",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/full_3.npz": "15877e12c09b9f47b6e2b4161ebae9dc279d402889402b5a516264e274c30d6c",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/full_4.npz": "d6db352255d6bb81d453b57553fc0dccd7b174b389f364eb224e6f0b171fd376",
+    "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/artifacts/native_context_d11/full_5.npz": "adb24a9c156904fd77f81d7f25be912bc9bee0e97426a02b8196c88b203351ff"
+  },
+  "original_export_replay_max_difference": 0.0,
+  "exploratory": true,
+  "duplicate_submission": "proposal_d11_rank_gaussian_context",
+  "submission_eligible": false,
+  "reason": "All 4277 binary predictions and CSV SHA256 match the fixed all-rank logit-pool proposal. Do not spend another submission on this export."
+}

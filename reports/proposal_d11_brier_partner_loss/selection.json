@@ -1,0 +1,60 @@
+{
+  "version": "d11_brier_partner_loss",
+  "authorization": "reports/online_iteration_d11/authorization.json",
+  "recipe": "increment",
+  "weight": 0.5,
+  "method": "Native bounded sigmoid-Brier CatBoost on the fixed 25 partner fields; fixed half logit increment versus the same-feature Logloss model.",
+  "study": "reports/brier_partner_loss_d11/results.json",
+  "protocol_sha256": "41b3ca417b90f1f5a37174583628f1d64dbeb85b292bf99d0d6ead0c9c24d731",
+  "full": {
+    "rows": 4277,
+    "train_rows": 8693,
+    "native_probability_range": [
+      0.1597185212605393,
+      0.8443424555380549
+    ],
+    "probability_out_of_bounds": 0,
+    "model_sha256": "ffca94356bc78feeada905404d08dc7bbde7ba0f72c3bbe961a6f542f78bbf4b",
+    "prediction_sha256": "a444d4ffeb938433c578dd13e3e87bd582a4cf63505079b00dc1fc37ab5daf41",
+    "reload_max_error": 0.0,
+    "native_changes_vs_best": 508,
+    "transfer_changes_vs_best": 32
+  },
+  "held_fold4": {
+    "rows": 1033,
+    "train_rows": 7659,
+    "native_probability_range": [
+      0.1568888872690605,
+      0.8349407838144027
+    ],
+    "probability_out_of_bounds": 0,
+    "model_sha256": "ab2024ecdd2fb522e0422f44c93824178448b2bb72ba56b5f8a2af555569af7c",
+    "prediction_sha256": "1f46ee992c10f61bf2476219899deaedc31ce5b58a66e534fe381ec671453171",
+    "reload_max_error": 0.0,
+    "native_vs_same_feature_logloss": {
+      "rows": 1033,
+      "correct_before": 822,
+      "correct_after": 801,
+      "fixed": 36,
+      "harmed": 57,
+      "net": -21,
+      "before_log_loss": 0.4187768229698546,
+      "after_log_loss": 0.5058915098883392
+    },
+    "transferred_vs_best": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 845,
+      "fixed": 1,
+      "harmed": 5,
+      "net": -4,
+      "before_log_loss": 0.3860410472167135,
+      "after_log_loss": 0.38231579227704376
+    },
+    "native_brier": {
+      "logloss_model": 0.13640269371828126,
+      "brier_model": 0.16388693236579938
+    }
+  },
+  "exploratory": true
+}
