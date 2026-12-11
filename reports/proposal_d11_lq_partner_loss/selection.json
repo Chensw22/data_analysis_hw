@@ -1,0 +1,71 @@
+{
+  "version": "d11_lq_partner_loss",
+  "authorization": "reports/online_iteration_d11/authorization.json",
+  "recipe": "increment",
+  "weight": 0.5,
+  "method": "Native q=1.5 Lq CatBoost binary regression on the fixed 25 partner fields; fixed half logit increment versus same-feature Logloss.",
+  "study": "reports/lq_partner_loss_d11/results.json",
+  "protocol_sha256": "f30a50eeaea6de6dc60cc634b674a6e9a238b79d7f61044d8eea4e55a09286f7",
+  "full": {
+    "rows": 4277,
+    "train_rows": 8693,
+    "below_zero": 377,
+    "above_one": 450,
+    "clipped_rows": 827,
+    "regression_range": [
+      -0.23323359414055803,
+      1.3620977126934068
+    ],
+    "model_sha256": "7be9825424eb1cfb66500c95f9bd3907d6da7aa21cf353665634329523947bb4",
+    "prediction_sha256": "d93d1ebd3898c6f2fca7e9c665bcdcf1c625b9825b288db65f0622fef3dae1a0",
+    "reload_max_error": 0.0,
+    "native_changes_vs_best": 415,
+    "transfer_changes_vs_best": 18
+  },
+  "held_fold4": {
+    "rows": 1033,
+    "train_rows": 7659,
+    "below_zero": 68,
+    "above_one": 71,
+    "clipped_rows": 139,
+    "regression_range": [
+      -0.10833933911779779,
+      1.1309583717806946
+    ],
+    "model_sha256": "940a2e547c87b263c47888d4127b1981fa5e812be6a620e1fb9df7a4419a2b98",
+    "prediction_sha256": "bce7baf5c4d8161f73a41b86f95a18a438caa0bdf320c5eec9e77aa5328a79f7",
+    "reload_max_error": 0.0,
+    "native_vs_same_feature_logloss": {
+      "rows": 1033,
+      "correct_before": 822,
+      "correct_after": 824,
+      "fixed": 29,
+      "harmed": 27,
+      "net": 2,
+      "before_log_loss": 0.4187768229698546,
+      "after_log_loss": 0.4600557062819099
+    },
+    "transferred_vs_best": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.3860410472167135,
+      "after_log_loss": 0.3874353422078257
+    },
+    "complete_records_transfer": {
+      "rows": 790,
+      "correct_before": 651,
+      "correct_after": 650,
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "before_log_loss": 0.3760655186197685,
+      "after_log_loss": 0.3782409534122315
+    }
+  },
+  "clip": 1e-07,
+  "exploratory": true
+}

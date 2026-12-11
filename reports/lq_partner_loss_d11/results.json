@@ -1,0 +1,127 @@
+{
+  "protocol": {
+    "reference": "59446939",
+    "hypothesis": "Fit the complete original 25-feature transport task under Lq with q=1.5, changing native training behavior on complete records. This does not assume any labels are erroneous.",
+    "novelty": "Existing label smoothing used CrossEntropy and focal gamma2 was applied to Mitra; repository search found no native transport CatBoost Lq fit. This is a new fit from raw outcomes, not a learned combination of archived probabilities.",
+    "settings": {
+      "iterations": 450,
+      "depth": 6,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 5,
+      "loss_function": "Lq:q=1.5",
+      "random_seed": 441,
+      "thread_count": 1,
+      "allow_writing_files": false,
+      "verbose": false,
+      "eval_metric": "RMSE",
+      "leaf_estimation_method": "Gradient",
+      "leaf_estimation_iterations": 1
+    },
+    "fields": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "Age",
+      "VIP",
+      "RoomService",
+      "FoodCourt",
+      "ShoppingMall",
+      "Spa",
+      "VRDeck",
+      "Deck",
+      "CabinNumber",
+      "Side",
+      "BookingSize",
+      "TotalPaid",
+      "other_size",
+      "other_age",
+      "other_child",
+      "other_sleep",
+      "other_payer",
+      "other_room",
+      "other_food",
+      "other_shop",
+      "other_spa",
+      "other_vr"
+    ],
+    "categorical": [
+      "HomePlanet",
+      "CryoSleep",
+      "Destination",
+      "VIP",
+      "Deck",
+      "Side"
+    ],
+    "inverse_link": "p=sqrt(s)/(sqrt(s)+sqrt(1-s)); s=clip(regression_output,1e-7,1-1e-7). This is the population optimum inverse link for binary targets and q=1.5.",
+    "comparison": "Lq uses its native Gradient leaf solver; the established same-feature Logloss control used its native Newton solver. Thus the implemented objective/solver pair changes, not merely a probability link.",
+    "release": "Full fit first, then one existing fold4 diagnostic. Fixed 0.5 log-odds change against the production same-feature Logloss tree, added to the original best. Do not select weight/threshold from this diagnostic.",
+    "source_sha256": "eb39cffee2bf88c9c63d5259085a2aa6945c3acc49d021f902c121d99b3a1e2b",
+    "production_packet_sha256": "c7170e63ef33e8cf81f2530851628dcb7e1b2feb42ca0a1893920a1636ef8e1f",
+    "pair_links_sha256": "038b4b5faae3f65c12f00ea95e80a1cbe3b766850b076dfd6caebff6ee1d4f33"
+  },
+  "parts": {
+    "full": {
+      "rows": 4277,
+      "train_rows": 8693,
+      "below_zero": 377,
+      "above_one": 450,
+      "clipped_rows": 827,
+      "regression_range": [
+        -0.23323359414055803,
+        1.3620977126934068
+      ],
+      "model_sha256": "7be9825424eb1cfb66500c95f9bd3907d6da7aa21cf353665634329523947bb4",
+      "prediction_sha256": "d93d1ebd3898c6f2fca7e9c665bcdcf1c625b9825b288db65f0622fef3dae1a0",
+      "reload_max_error": 0.0,
+      "native_changes_vs_best": 415,
+      "transfer_changes_vs_best": 18
+    },
+    "fold4": {
+      "rows": 1033,
+      "train_rows": 7659,
+      "below_zero": 68,
+      "above_one": 71,
+      "clipped_rows": 139,
+      "regression_range": [
+        -0.10833933911779779,
+        1.1309583717806946
+      ],
+      "model_sha256": "940a2e547c87b263c47888d4127b1981fa5e812be6a620e1fb9df7a4419a2b98",
+      "prediction_sha256": "bce7baf5c4d8161f73a41b86f95a18a438caa0bdf320c5eec9e77aa5328a79f7",
+      "reload_max_error": 0.0,
+      "native_vs_same_feature_logloss": {
+        "rows": 1033,
+        "correct_before": 822,
+        "correct_after": 824,
+        "fixed": 29,
+        "harmed": 27,
+        "net": 2,
+        "before_log_loss": 0.4187768229698546,
+        "after_log_loss": 0.4600557062819099
+      },
+      "transferred_vs_best": {
+        "rows": 1033,
+        "correct_before": 849,
+        "correct_after": 848,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3860410472167135,
+        "after_log_loss": 0.3874353422078257
+      },
+      "complete_records_transfer": {
+        "rows": 790,
+        "correct_before": 651,
+        "correct_after": 650,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.3760655186197685,
+        "after_log_loss": 0.3782409534122315
+      }
+    }
+  },
+  "seconds": 13.235226292017614,
+  "peak_rss_mib": 282.265625,
+  "proposal": "proposal_d11_lq_partner_loss"
+}
