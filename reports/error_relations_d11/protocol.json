@@ -1,0 +1,19 @@
+{
+  "reference": "59446939",
+  "hypothesis": "Joint completion of true missing measurements, combining pre-existing name/booking origin graph and unique cabin constraints with positive-spend awake, child/sleeper zero spending, and Earth/minor non-VIP implications. No observed measurement is overwritten. Target labels enter only CatBoost training folds.",
+  "novelty": "Combined completion package, including formerly omitted child/awake/VIP constraints, evaluated against current best with full-strength transfer. Individual planet/cabin and donor imputation directions were already studied; this is not a new discovery of those relations.",
+  "control": "Independently permute recovered values only among rows originally missing that same field, preserving each imputed marginal and original missingness flags.",
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "Logloss",
+    "random_seed": 441,
+    "thread_count": 1,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "primary": "Full-strength raw-trained versus repaired-trained log-odds change added to the best. Fixed half strength and query-only contrasts are diagnostics; no outcome-specific filtering.",
+  "source_sha256": "642c3c884f18b9af4c6bf26481afd9fda182ae2c4b6755ef661426ab6be3b435"
+}
