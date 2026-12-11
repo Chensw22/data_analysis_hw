@@ -1,0 +1,20 @@
+{
+  "method": "Use the six existing manifest regions, but fit all available training rows for each expert, with normalized weight 0.25+0.75*exp(-0.5*(distance/median_distance)^2). Route queries to their nearest region. Fixed half logit difference versus the same-feature global CatBoost.",
+  "rationale": "Hard regional support discards training data; a positive global weight floor preserves it while allowing different regional feature interactions.",
+  "prior_work": "Earlier regional CatBoost used hard 2048-row contexts and the raw15 table. This uses smooth all-row weights with the production25 partner table, fixed without a bandwidth search.",
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "Logloss",
+    "random_seed": 441,
+    "thread_count": 1,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "weight_floor": 0.25,
+  "bandwidth": "training median distance to each center",
+  "transfer_weight": 0.5,
+  "source_sha256": "9ce989aff311abc648f5c596d60c849057defa8ea841725b5312ab3c32b9e99f"
+}
