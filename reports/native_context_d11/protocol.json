@@ -1,0 +1,20 @@
+{
+  "method": "Causilo 1.5 eight fixed sign/class transformations on original six regional contexts, all using native rank-Gaussian feature view instead of four standard/two robust/two rank",
+  "baseline": "artifacts/causilo_eight_context_members_d03",
+  "pilot": [
+    "fold4",
+    "fold0"
+  ],
+  "members": 8,
+  "seed": 441,
+  "support_rows": 2048,
+  "threads": 2,
+  "transfer_weight": 0.5,
+  "same_signs_classes_columns": true,
+  "advance": "Complete fold4; continue to fold0 if native or current-best accuracy improves. Complete remaining folds/full only with usable combined evidence. No alternate transforms in this experiment.",
+  "initial_import_issue": "The first process aborted before fitting due to duplicate OpenMP libraries when loading the full evaluation chain alongside Torch. Worker imports were separated from evaluator imports; no KMP_DUPLICATE_LIB_OK override is used.",
+  "scope": "Historical held booking folds are reused adaptive validation. The forecast of each queried booking is fitted with disjoint training bookings. Test has no labels.",
+  "transfer": "Apply half the native log-odds change to all four terminal model log-odds; retain arithmetic probability mean and unchanged final partner log-odds increment.",
+  "per_member_outputs": "Native class-aligned log-odds captured before ensemble averaging, without another forward pass.",
+  "resource_probe": "Baseline48 and rank48 each ~33s; production regions ~32s and 6\u20137.2GiB RSS. Sequential CPU2 processes."
+}
