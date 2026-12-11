@@ -1,0 +1,134 @@
+{
+  "reference": "59446939",
+  "hypothesis": "Learn numerical linear relationships within each tree leaf instead of constant values, under the same 25 input fields and fixed boosting budget.",
+  "novelty": "run_027 tested old v34 contrast features plus a spatial expert, 700 trees and inner selection of linear_lambda 1/10/100. No cached current 25-field fixed-500-tree linear_lambda=5 fit was found.",
+  "settings": {
+    "n_estimators": 500,
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "max_depth": 6,
+    "min_child_samples": 30,
+    "reg_lambda": 5,
+    "random_state": 441,
+    "n_jobs": 1,
+    "objective": "binary",
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "linear_tree": true,
+    "linear_lambda": 5
+  },
+  "lightgbm_version": "4.7.0",
+  "fields": [
+    "HomePlanet",
+    "CryoSleep",
+    "Destination",
+    "Age",
+    "VIP",
+    "RoomService",
+    "FoodCourt",
+    "ShoppingMall",
+    "Spa",
+    "VRDeck",
+    "Deck",
+    "CabinNumber",
+    "Side",
+    "BookingSize",
+    "TotalPaid",
+    "other_size",
+    "other_age",
+    "other_child",
+    "other_sleep",
+    "other_payer",
+    "other_room",
+    "other_food",
+    "other_shop",
+    "other_spa",
+    "other_vr"
+  ],
+  "categorical": [
+    "HomePlanet",
+    "CryoSleep",
+    "Destination",
+    "VIP",
+    "Deck",
+    "Side"
+  ],
+  "category_vocabulary": {
+    "HomePlanet": [
+      "Earth",
+      "Europa",
+      "Mars"
+    ],
+    "CryoSleep": [
+      "False",
+      "True"
+    ],
+    "Destination": [
+      "55 Cancri e",
+      "PSO J318.5-22",
+      "TRAPPIST-1e"
+    ],
+    "VIP": [
+      "False",
+      "True"
+    ],
+    "Deck": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "T"
+    ],
+    "Side": [
+      "P",
+      "S"
+    ]
+  },
+  "missing_counts": {
+    "HomePlanet": 288,
+    "CryoSleep": 310,
+    "Destination": 274,
+    "Age": 270,
+    "VIP": 296,
+    "RoomService": 263,
+    "FoodCourt": 289,
+    "ShoppingMall": 306,
+    "Spa": 284,
+    "VRDeck": 268,
+    "Deck": 299,
+    "CabinNumber": 299,
+    "Side": 299,
+    "BookingSize": 0,
+    "TotalPaid": 1363,
+    "other_size": 988,
+    "other_age": 1142,
+    "other_child": 1142,
+    "other_sleep": 1160,
+    "other_payer": 1316,
+    "other_room": 1158,
+    "other_food": 1168,
+    "other_shop": 1166,
+    "other_spa": 1160,
+    "other_vr": 1159
+  },
+  "preprocessing": "Exactly the existing constant-leaf control: native NaN preserved, shared categorical vocabulary, no imputation, scaling or extra columns.",
+  "native_support": {
+    "source": "https://raw.githubusercontent.com/microsoft/LightGBM/master/include/LightGBM/config.h",
+    "finding": "Official linear_tree documentation supports missing values encoded as NaN. Categorical fields select splits; only numerical split-path features enter leaf linear models. Rescaling is recommended, not required; this matched input comparison keeps raw production units."
+  },
+  "release": "Full fit first, only existing fold4 diagnostic. Fixed 0.5*(logit(linear)-logit(cached constant)) added to original best. No parameter or weight search; the constant model is verified by fresh predictions but not retrained.",
+  "source_sha256": "f06513abdbadc5f424f93eda601d973cca551762ff33cfe44985f163b7ed1e9a",
+  "feature_source_sha256": "30d945844dd747763a3b0951af01a7f62245f166fd20f3ae7252a7ec946c4098",
+  "control_results_sha256": "d9a4e0f27db708ca49383e8af891824c424064bee6d27d17aab616c648ae8e5d",
+  "control_protocol_sha256": "b32eee2e6ae33147d6012d4898dd21fe616d89e37a7e589f307d095c48f659d6",
+  "runtime": {
+    "libomp_path": ".venv/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+    "libomp_sha256": "7fe04d06d824817d39e4c99ec44e837fd6b5f0f75f2cc3e77a384c298f3f1709",
+    "dyld_library_path": "/Users/chenshuaiwen/Desktop/ml1/spaceship_titanic/.venv/lib/python3.12/site-packages/sklearn/.dylibs",
+    "note": "Process-local library lookup; no package installation or machine configuration changes."
+  }
+}

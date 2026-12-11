@@ -1,0 +1,82 @@
+{
+  "version": "d11_linear_leaf_partner",
+  "authorization": "reports/online_iteration_d11/authorization.json",
+  "recipe": "increment",
+  "weight": 0.5,
+  "method": "Native linear-leaf LightGBM on the same 25 partner fields and missing/category handling; fixed half logit increment versus the matched cached constant-leaf model.",
+  "study": "reports/linear_leaf_partner_d11/results.json",
+  "protocol_sha256": "b336bffccf59b65dc3d681fcbc49f06af53ebe59f754b2341258f8432e5a9a75",
+  "full": {
+    "rows": 4277,
+    "train_rows": 8693,
+    "trees": 500,
+    "native_probability_range": [
+      3.138441691056658e-08,
+      0.9996855374910673
+    ],
+    "linear_leaves": {
+      "leaves": 7495,
+      "leaves_with_linear_features": 7164,
+      "coefficients": 22521,
+      "nonzero_coefficients": 22521,
+      "coefficient_range": [
+        -0.018484085381067196,
+        0.03273241916091019
+      ]
+    },
+    "model_sha256": "eb6645bbab079611ec5e93fa2af42d9afa531505fae2a6ab4bf33237d064e747",
+    "prediction_sha256": "ce14c049fbcf22c3d54e47297727c15391f444b55fdd298f24f6e56794363ac2",
+    "control_model_sha256": "d68c22713f768ff3940f122b5e85b886b7ca0e0c61e3dfe98019fc9286199d1a",
+    "control_prediction_sha256": "eb1142a5bc277cf43afc13741a78438c8a70b0b5574400b7602f880d07cb03f0",
+    "control_reload_max_error": 0.0,
+    "reload_max_error": 0.0,
+    "native_changes_vs_best": 406,
+    "transfer_changes_vs_best": 17
+  },
+  "held_fold4": {
+    "rows": 1033,
+    "train_rows": 7659,
+    "trees": 500,
+    "native_probability_range": [
+      4.845020085066742e-05,
+      0.9987984936541533
+    ],
+    "linear_leaves": {
+      "leaves": 7490,
+      "leaves_with_linear_features": 7168,
+      "coefficients": 22646,
+      "nonzero_coefficients": 22646,
+      "coefficient_range": [
+        -0.020041522803137753,
+        0.019900958518453825
+      ]
+    },
+    "model_sha256": "2acf454064a21058e45cbfc1f99f78bc1a0b72b504ca4023306e8c79528f18e1",
+    "prediction_sha256": "8912e75946f8ed8a0c0b1202009ac3b9fefdf78392137ca1d054f13604f295b1",
+    "control_model_sha256": "c1afccd4596c5f16903f1061816fb520595918f450cbde2d1a1f853c2c72e44a",
+    "control_prediction_sha256": "10b3efbb4a88647d5679327149d4a5cd17ebf1d9b848aca2eb690cf776c6d4ea",
+    "control_reload_max_error": 0.0,
+    "reload_max_error": 0.0,
+    "native_vs_same_feature_constant": {
+      "rows": 1033,
+      "correct_before": 828,
+      "correct_after": 812,
+      "fixed": 16,
+      "harmed": 32,
+      "net": -16,
+      "before_log_loss": 0.41432733384496406,
+      "after_log_loss": 0.41601950550009653
+    },
+    "transferred_vs_best": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 845,
+      "fixed": 0,
+      "harmed": 4,
+      "net": -4,
+      "before_log_loss": 0.3860410472167135,
+      "after_log_loss": 0.3889493976468265
+    }
+  },
+  "exploratory": true
+}

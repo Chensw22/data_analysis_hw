@@ -1,0 +1,47 @@
+{
+  "version": "d11_antithetic_feature_signs",
+  "authorization": "reports/online_iteration_d11/authorization.json",
+  "recipe": "four_members",
+  "weight": 0.5,
+  "method": "For every original Causilo mixed-view member, negate all feature signs and keep the class encoding, input view, columns and 2048-row regional support fixed. Average original and negated ensemble logits equally. Apply half the paired-minus-original log-odds to each production terminal, retain the four-probability average and partner increment.",
+  "study": "reports/antithetic_feature_signs_d11/results.json",
+  "pilot": {
+    "native_reversed": {
+      "rows": 1033,
+      "correct_before": 842,
+      "correct_after": 838,
+      "fixed": 2,
+      "harmed": 6,
+      "net": -4,
+      "before_log_loss": 0.3590149393013746,
+      "after_log_loss": 0.3599084794183693
+    },
+    "native_paired": {
+      "rows": 1033,
+      "correct_before": 842,
+      "correct_after": 839,
+      "fixed": 0,
+      "harmed": 3,
+      "net": -3,
+      "before_log_loss": 0.3590149393013746,
+      "after_log_loss": 0.3593625572456297
+    },
+    "production": {
+      "rows": 1033,
+      "correct_before": 849,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "before_log_loss": 0.3860410472167135,
+      "after_log_loss": 0.38634953495346563
+    }
+  },
+  "full": {
+    "rows": 4277,
+    "changed_best": 2,
+    "native_pair_changed_old": 18
+  },
+  "source_sha256": "d9f4d2ae0fd1c1cabc47d12403224bb0262e929e7f49f6ea41678468a19c3d26",
+  "exploratory": true
+}

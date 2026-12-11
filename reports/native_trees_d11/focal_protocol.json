@@ -1,0 +1,37 @@
+{
+  "method": "CatBoost with native binary focal loss, gamma=2 and equal class weights.",
+  "rationale": "Reduce easy-observation gradients so difficult original and partner-feature interactions receive more training influence.",
+  "prior_work": "Mitra focal training was tested earlier; this is a new native CatBoost fit on production25 fields, not a reweighting of frozen output models.",
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "custom focal gamma2",
+    "random_seed": 441,
+    "thread_count": 1,
+    "allow_writing_files": false,
+    "verbose": false,
+    "eval_metric": "Logloss",
+    "leaf_estimation_method": "Newton",
+    "leaf_estimation_iterations": 1,
+    "boost_from_average": false
+  },
+  "curvature_floor": 1e-06,
+  "curvature": "Analytic focal Hessian floored at 1e-6 for Newton leaf updates; negative curvature is deliberately replaced.",
+  "probability_link": "eta=g_negative/(g_negative-g_positive), solving zero population gradient under the focal loss; not the raw sigmoid score.",
+  "derivative_check": [
+    {
+      "target": 0.0,
+      "gradient_max_error": 4.807028108899658e-10,
+      "curvature_max_error": 1.0561514163828778e-05
+    },
+    {
+      "target": 1.0,
+      "gradient_max_error": 4.807028108899658e-10,
+      "curvature_max_error": 9.66268731382447e-08
+    }
+  ],
+  "transfer_weight": 0.5,
+  "source_sha256": "e609f21c6474b97424ca8d51db5b2b12c257535470ac861d95e17e8907b1e909"
+}
