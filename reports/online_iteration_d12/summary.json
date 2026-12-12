@@ -1,11 +1,11 @@
 {
   "date": "2026-12-12",
-  "state": "running",
-  "completed_submissions": 9,
+  "state": "complete",
+  "completed_submissions": 10,
   "maximum_submissions": 10,
   "baseline_ref": "59682644",
-  "best": 0.8368,
-  "rank": 13,
+  "best": 0.83703,
+  "rank": 12,
   "fifth_score": 0.84054,
   "absolute_top5_achieved": false,
   "submitted": [
@@ -62,26 +62,58 @@
       "proposal": "proposal_d12_causilo_partner_regional",
       "ref": "59754790",
       "score": 0.8361
+    },
+    {
+      "number": 10,
+      "proposal": "proposal_d12_second_category_order_reversed",
+      "ref": "59755884",
+      "score": 0.83703
     }
   ],
-  "next_directions": [
-    "fixed second category order with negative-only views"
-  ],
+  "next_directions": [],
   "running": null,
-  "decision": "Nine completed candidates did not improve0.83680. Full category encoding checks found the averaged/pair/original-sign variants duplicate previous submissions. Use the negative-only direction, matching the direction control59683004, with the fixed new encoding.",
-  "best_this_batch": 0.83656,
-  "remaining_authorized_submissions": 1,
-  "last_progress_at_utc": "2026-12-12T13:21:22.638873+00:00",
-  "live_execution_note": "Serial session97347 exited0; all category full/fold4 and both exports complete. No active training or automatic upload.",
-  "next_action": "Commit/push verified category-order negative-view candidate, then submit once as batch10.",
+  "decision": "The tenth candidate improved the best from0.83680 to0.83703 and rank13 to12. Preserve59755884. All ten authorized submissions are COMPLETE; absolute top five remains unmet.",
+  "best_this_batch": 0.83703,
+  "remaining_authorized_submissions": 0,
+  "last_progress_at_utc": "2026-12-12T13:31:04.646976+00:00",
+  "live_execution_note": "All training and exports finished. Ten official COMPLETE receipts verified. No active training or queued upload.",
+  "next_action": "Batch finished with zero remaining submissions; no eleventh upload.",
   "rank_screenshot": {
     "path": "rank_20261212.png",
     "url": "https://www.kaggle.com/competitions/spaceship-titanic/leaderboard",
-    "captured_at_utc": "2026-12-12T13:14:18.566992+00:00",
+    "captured_at_utc": "2026-12-12T13:32:02.245646+00:00",
     "account": "chen532",
-    "rank": 13,
-    "score": 0.8368,
-    "entries": 221,
+    "rank": 12,
+    "score": 0.83703,
+    "entries": 222,
     "note": "Direct Chrome screenshot of official public leaderboard; account name selected with browser text selection."
+  },
+  "baseline_score": 0.8368,
+  "best_ref": "59755884",
+  "teams": 2375,
+  "gap_to_fifth": 0.00351,
+  "initial_rank": 13,
+  "initial_teams": 2373,
+  "official_snapshot": "reports/online_iteration_d12/after.json",
+  "replay_entry": "scored_category_incumbent.py",
+  "findings": [
+    "Changing the complete25-field tree training reduced online scores. Matched15-field controls isolated the partner increment and recovered part of the score, but none exceeded the baseline.",
+    "The native25-field Causilo fixed11 and harmed7 fold4 predictions by itself. Replacing the tree effect or regional component did not improve the final online combination.",
+    "Bill-block signs and ordinary-denominator sign pairing did not improve0.83680.",
+    "The two-order mean, new-order sign pair and original-sign new-order model duplicated scored files. The distinct negative-only direction, with a previously scored0.83680 direction control, reached0.83703.",
+    "Final production fold4 predictions remained unchanged on1033 passengers. The new online high is one scored result, with no additional validation folds."
+  ],
+  "skipped_duplicate_exports": [
+    "proposal_d12_causilo_partner_additional",
+    "proposal_d12_second_category_order",
+    "new-order sign pair",
+    "new-order original-sign arm"
+  ],
+  "new_best_replay": {
+    "full_test_rows": 4277,
+    "held_rows": 1033,
+    "unavailable_training_rows": 7660,
+    "held_correct": 848,
+    "official_classifications_exact": true
   }
 }

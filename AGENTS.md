@@ -1,8 +1,10 @@
 # 项目约定
 
-- 2026-12-12 新批最多 10 次，当前已完成 9 次且全部 COMPLETE，最高仍 0.83680、第 13 名。第 8 次 `59754652` / 0.83633，第 9 次 `59754790` / 0.83610，剩 1 次。串行 session97347 正在运行 category_order.py 的 full/fold4；原生搭档字段已经全部完成，不能重复启动或上传。最后一个候选为固定第二种 HomePlanet/Destination 编码，完成后核验、commit/push，再走 online_iteration_d12.py 提交第 10 次。最新官方网页截图 rank_20261212.png，账号 chen532 第 13 名；旧 rank_current.png 保留。见 reports/online_iteration_d12/summary.json。
+- 2026-12-12 21:31（北京时间）本批十次全部 COMPLETE，官方今日 10/10、余 0、累计 222 次。第十次 `59755884` 将最高分从 0.83680 提高至 **0.83703**，当前第 **12 / 2,375**，第五名 0.84054，绝对前五未达。方案为固定第二种 HomePlanet/Destination 编码的反向原生视图，保留区域系数 0.5、四成员概率平均和树搭档效应。两种编码平均、第二编码符号配对及原符号分支均重复，已跳过。全部训练／导出结束，没有运行或排队任务；本批不追加第十一次。见 reports/online_iteration_d12/summary.json、after.json。
 
-- 新最高分的读取入口为 `scored_sign_incumbent.load()`：正式测试 4,277 人与回执 `59682644` 完全一致；匹配历史仅 fold4 的 1,033 人，另外 7,660 个训练位置为 NaN。旧 `scored_partner_incumbent.load()` 刻意保留 `59446939` / 0.83633，不得当作当前最佳。12 月 11 日 11:48 官方仍第 13 / 2,382、当日余 0；今日十次授权已完成，前五目标仍未完成。六个旧 d06/d07 目录的复核见 `reports/online_iteration_d11/summary.json` 的 post_batch_audit，不改动它们原有未跟踪文件。
+- 当前最佳重放入口 **scored_category_incumbent.load()**，回执 `59755884` / 0.83703；4,277 个测试判定完整匹配，匹配的留出只有旧 fold4 的 1,033 人，其余 7,660 个训练位置为 NaN。旧 scored_sign_incumbent.load() 保留 59682644 / 0.83680，旧 scored_partner_incumbent.load() 保留 59446939 / 0.83633；均不再是当前最佳。最新截图 rank_20261212.png 已更新为 chen532 第 12 名、0.83703，旧 rank_current.png 未改动。
+
+- 12 月 11 日最佳版本的读取入口为 `scored_sign_incumbent.load()`：正式测试 4,277 人与回执 `59682644` 完全一致；匹配历史仅 fold4 的 1,033 人，另外 7,660 个训练位置为 NaN。旧 `scored_partner_incumbent.load()` 刻意保留 `59446939` / 0.83633，不得当作当前最佳。12 月 11 日 11:48 官方仍第 13 / 2,382、当日余 0；今日十次授权已完成，前五目标仍未完成。六个旧 d06/d07 目录的复核见 `reports/online_iteration_d11/summary.json` 的 post_batch_audit，不改动它们原有未跟踪文件。
 
 - 2026-12-11 11:42（北京时间）本批十次全部 COMPLETE，官方累计 212 次、今日余 0。最高 **0.83680**（`59682644`、`59683004`），较原 0.83633 提升 0.047 个百分点；第 **13 / 2,382**，第五名 0.84054，绝对前五未达。完整符号×类别四组合与第八次 CSV 完全相同，未重复上传；第十次是新最佳加固定 Focal 树改动，`59683414` 得 0.83656。保留符号正反配对为当前最佳，索引、README、十笔官方核验已更新。代码和预测、回执均保存；无运行/排队任务。今天这批额度耗尽，不自动追加第十一次。见 `reports/online_iteration_d11/summary.json`、`after.json`；未评分线性叶及原 Focal 包保留。
 
