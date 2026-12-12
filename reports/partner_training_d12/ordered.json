@@ -1,0 +1,63 @@
+{
+  "variant": "ordered",
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "Logloss",
+    "random_seed": 441,
+    "thread_count": 2,
+    "allow_writing_files": false,
+    "verbose": false,
+    "boosting_type": "Ordered"
+  },
+  "reference": "59682644",
+  "method": "Fit the production25 partner table with a fixed native boosting alternative, then apply half its logit difference versus the same-feature production Logloss tree to the scored sign-pair parent.",
+  "distinction": "Early Ordered/Depthwise experiments used different raw feature tables and older references. This retrains from outcomes with the current frozen partner links; it is not a reweighting of archived forecasts.",
+  "source_sha256": "6531883135c1b1692fa1f4b71cb70d57359f89368aede2b7a41fca3df36897be",
+  "parts": {
+    "full": {
+      "train_rows": 8693,
+      "rows": 4277,
+      "models": {
+        "artifacts/partner_training_d12/ordered/full_441.cbm": "e918216065967b7ab7c2c6e726576990aa002efb1818adfffa74cfb6b92e4a3f"
+      },
+      "source_sha256": "c7170e63ef33e8cf81f2530851628dcb7e1b2feb42ca0a1893920a1636ef8e1f",
+      "reload_difference": 0,
+      "changed_best": 11
+    },
+    "fold4": {
+      "train_rows": 7659,
+      "rows": 1033,
+      "models": {
+        "artifacts/partner_training_d12/ordered/fold4_441.cbm": "ec6ecc1197b46de21a095d4772f91b8890f84de1cde1b30864e7d9b296dc785b"
+      },
+      "source_sha256": "ddc0955d279140c9ce296dba49fd818afae640374fb96ff1508114609859f694",
+      "reload_difference": 0,
+      "changed_best": 0,
+      "native": {
+        "rows": 1033,
+        "correct_before": 822,
+        "correct_after": 819,
+        "fixed": 20,
+        "harmed": 23,
+        "net": -3,
+        "before_log_loss": 0.4187768229698546,
+        "after_log_loss": 0.42106867636450523
+      },
+      "production": {
+        "rows": 1033,
+        "correct_before": 848,
+        "correct_after": 848,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.38634953495346563,
+        "after_log_loss": 0.38768779962170524
+      }
+    }
+  },
+  "seconds": 46.252510541002266,
+  "proposal": "proposal_d12_ordered_partner_training"
+}

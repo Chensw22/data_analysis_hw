@@ -1,0 +1,51 @@
+{
+  "version": "d12_ordered_partner_training",
+  "authorization": "reports/online_iteration_d12/authorization.json",
+  "recipe": "increment",
+  "weight": 0.5,
+  "method": "Fit the production25 partner table with a fixed native boosting alternative, then apply half its logit difference versus the same-feature production Logloss tree to the scored sign-pair parent.",
+  "study": "reports/partner_training_d12/ordered.json",
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "Logloss",
+    "random_seed": 441,
+    "thread_count": 2,
+    "allow_writing_files": false,
+    "verbose": false,
+    "boosting_type": "Ordered"
+  },
+  "held_fold4": {
+    "train_rows": 7659,
+    "rows": 1033,
+    "models": {
+      "artifacts/partner_training_d12/ordered/fold4_441.cbm": "ec6ecc1197b46de21a095d4772f91b8890f84de1cde1b30864e7d9b296dc785b"
+    },
+    "source_sha256": "ddc0955d279140c9ce296dba49fd818afae640374fb96ff1508114609859f694",
+    "reload_difference": 0,
+    "changed_best": 0,
+    "native": {
+      "rows": 1033,
+      "correct_before": 822,
+      "correct_after": 819,
+      "fixed": 20,
+      "harmed": 23,
+      "net": -3,
+      "before_log_loss": 0.4187768229698546,
+      "after_log_loss": 0.42106867636450523
+    },
+    "production": {
+      "rows": 1033,
+      "correct_before": 848,
+      "correct_after": 848,
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "before_log_loss": 0.38634953495346563,
+      "after_log_loss": 0.38768779962170524
+    }
+  },
+  "exploratory": true
+}
