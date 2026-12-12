@@ -1,0 +1,54 @@
+{
+  "version": "d12_posterior_partner_training",
+  "authorization": "reports/online_iteration_d12/authorization.json",
+  "recipe": "increment",
+  "weight": 0.5,
+  "method": "Fit the production25 partner table with a fixed native boosting alternative, then apply half its logit difference versus the same-feature production Logloss tree to the scored sign-pair parent.",
+  "study": "reports/partner_training_d12/posterior.json",
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "Logloss",
+    "random_seed": 441,
+    "thread_count": 2,
+    "allow_writing_files": false,
+    "verbose": false,
+    "posterior_sampling": true
+  },
+  "held_fold4": {
+    "train_rows": 7659,
+    "rows": 1033,
+    "models": {
+      "artifacts/partner_training_d12/posterior/fold4_441.cbm": "50c832f0801ce5c26ef06c19fbaa9f6f460bdb3e2d96b66713b7d35c4195d4d5",
+      "artifacts/partner_training_d12/posterior/fold4_442.cbm": "a5d6fa263d3b65954005438b8251aced0eca80312db2c2f4b6334a65e4545006",
+      "artifacts/partner_training_d12/posterior/fold4_443.cbm": "136c67298947cb200f71cfa8415a568170f1e22e2e63013f9d2b25b318b324d7",
+      "artifacts/partner_training_d12/posterior/fold4_444.cbm": "77efd263a2bbe39e9ff910ed15548f95ca81f3363da5d2f1b25540960ba1d7c1"
+    },
+    "source_sha256": "ddc0955d279140c9ce296dba49fd818afae640374fb96ff1508114609859f694",
+    "reload_difference": 0,
+    "changed_best": 1,
+    "native": {
+      "rows": 1033,
+      "correct_before": 822,
+      "correct_after": 822,
+      "fixed": 14,
+      "harmed": 14,
+      "net": 0,
+      "before_log_loss": 0.4187768229698546,
+      "after_log_loss": 0.41974968975488713
+    },
+    "production": {
+      "rows": 1033,
+      "correct_before": 848,
+      "correct_after": 849,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.38634953495346563,
+      "after_log_loss": 0.3873829748440204
+    }
+  },
+  "exploratory": true
+}
