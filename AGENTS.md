@@ -1,6 +1,6 @@
 # 项目约定
 
-- 2026-12-12 用户恢复前五目标后续跑，新批最多 10 次；官方 19:51 余10、最佳0.83680、第13/2373。已完成5次（59751545/0.83516、59751633/0.83352、59751683/0.83539、59751811/0.83446、59751895/0.83610），最高未更新，剩5次。新入口 online_iteration_d12.py；D11入口增加可选batch且默认保留原行为。正在跑消费字段块符号四组合，下一步普通分母配对与Causilo直接25字段；两项独立复核在进行。数据与源码见 reports/online_iteration_d12/，不要重传已有回执。
+- 2026-12-12 新批最多 10 次，当前已完成 9 次且全部 COMPLETE，最高仍 0.83680、第 13 名。第 8 次 `59754652` / 0.83633，第 9 次 `59754790` / 0.83610，剩 1 次。串行 session97347 正在运行 category_order.py 的 full/fold4；原生搭档字段已经全部完成，不能重复启动或上传。最后一个候选为固定第二种 HomePlanet/Destination 编码，完成后核验、commit/push，再走 online_iteration_d12.py 提交第 10 次。最新官方网页截图 rank_20261212.png，账号 chen532 第 13 名；旧 rank_current.png 保留。见 reports/online_iteration_d12/summary.json。
 
 - 新最高分的读取入口为 `scored_sign_incumbent.load()`：正式测试 4,277 人与回执 `59682644` 完全一致；匹配历史仅 fold4 的 1,033 人，另外 7,660 个训练位置为 NaN。旧 `scored_partner_incumbent.load()` 刻意保留 `59446939` / 0.83633，不得当作当前最佳。12 月 11 日 11:48 官方仍第 13 / 2,382、当日余 0；今日十次授权已完成，前五目标仍未完成。六个旧 d06/d07 目录的复核见 `reports/online_iteration_d11/summary.json` 的 post_batch_audit，不改动它们原有未跟踪文件。
 
