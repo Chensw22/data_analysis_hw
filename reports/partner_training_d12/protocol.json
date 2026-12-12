@@ -9,5 +9,19 @@
   "rationale": "New loss functions and alternate tree libraries failed to improve on December11. These hypotheses instead target fitting bias, the common split constraint and fit variance on the successful partner inputs.",
   "formula": "logit(new scored sign-pair parent) + 0.5*(logit(new native tree)-logit(scored same-feature tree))",
   "validation": "Full8693-row training first, then the existing fold4 development diagnostic; complete4277 model save/load comparison and CSV deduplication before any online release.",
-  "run_order": ["ordered", "depthwise", "posterior"]
+  "run_order": [
+    "ordered",
+    "depthwise",
+    "posterior"
+  ],
+  "paired_followup": {
+    "trigger": "Ordered full native change scored0.83516 and Depthwise0.83352, below0.83680. Fit the missing same-algorithm raw15 controls to isolate the partner contribution.",
+    "sequence": [
+      "ordered",
+      "depthwise",
+      "posterior"
+    ],
+    "formula": "logit(sign_pair)+0.25*((logit(new25)-logit(new15))-(logit(old25)-logit(old15)))",
+    "coefficient": "Retain production0.25 partner coefficient; no weight or threshold fitting."
+  }
 }
