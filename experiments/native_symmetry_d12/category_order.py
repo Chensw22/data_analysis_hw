@@ -23,15 +23,17 @@ REPORT=ROOT/'reports/native_symmetry_d12'
 FIELDS=('HomePlanet','Destination')
 
 
-def worker(tag,c,negative):
+def worker(tag,c,negative,shift=1):
     import torch
     from causilo import CausiloClassifier
     from causilo.v1_5.data.encoding import FeatureEncoder
     from causilo.v1_5.data.columns import CanonicalColumns
     from causilo.v1_5.data.ensemble import make_ensemble_plan
     torch.set_num_threads(2);torch.set_num_interop_threads(1)
-    OUT.mkdir(parents=True,exist_ok=True)
-    path=OUT/f'{tag}_{c}_{negative}.npz'
+    assert shift in (1,2)
+    folder=OUT if shift==1 else OUT.parent/'category_cycle'
+    folder.mkdir(parents=True,exist_ok=True)
+    path=folder/f'{tag}_{c}_{negative}.npz'
     if path.exists():print('cached',path.name,flush=True);return
     x,y,g,ids=load_manifest();s,q,qids,_,source=sources(tag,c)
     np.testing.assert_array_equal(ids[q],qids)
@@ -53,7 +55,7 @@ def worker(tag,c,negative):
     def recode(values):
         result=values.copy()
         for j in locations:
-            finite=np.isfinite(result[:,j]);result[finite,j]=(result[finite,j]+1)%3
+            finite=np.isfinite(result[:,j]);result[finite,j]=(result[finite,j]+shift)%3
         np.testing.assert_array_equal(np.isnan(result),np.isnan(values))
         return result
     def fit(table,**kwargs):
@@ -83,8 +85,8 @@ def worker(tag,c,negative):
     np.savez_compressed(path,q=q,ids=ids[q],support=s,labels=y[s],p=p,
                         columns=columns.order,signs=state.ensemble.feature_signs,
                         source_sha256=source,weight_sha256=sha256(WEIGHT),seconds=perf_counter()-start,
-                        recoded_fields=np.array(FIELDS),shift=1,repeat_max=float(abs(back-p[chosen]).max()))
-    print('category_order',tag,c,negative,len(q),round(perf_counter()-start,1),flush=True)
+                        recoded_fields=np.array(FIELDS),shift=shift,repeat_max=float(abs(back-p[chosen]).max()))
+    print('category_order',shift,tag,c,negative,len(q),round(perf_counter()-start,1),flush=True)
 
 
 def export():
@@ -147,11 +149,57 @@ def export_reversed():
     print(json.dumps({k:v for k,v in result.items() if k!='sources'},indent=2),flush=True)
 
 
+def export_cycle(tag):
+    """Save two local comparisons; this does not reserve or submit another entry."""
+    import pandas as pd
+    from kaggle_workflow import validate_submission
+    folder=OUT.parent/'category_cycle'
+    _,y,_,_=load_manifest()
+    with np.load(OUT/f'{tag}_reversed_export.npz') as z:
+        base={k:z[k] for k in ('ids','parent','old','members','recipe','weight')}
+        q=z['q'];current=z['p'];second=z['new']
+    with np.load(ROOT/f'artifacts/antithetic_feature_signs_d11/{tag}.npz') as z:
+        np.testing.assert_array_equal(q,z['q']);first=z['reverse']
+    third=np.full(len(q),np.nan);hashes={}
+    for c in range(6):
+        path=folder/f'{tag}_{c}_1.npz'
+        with np.load(path) as z:
+            pos=np.searchsorted(q,z['q']);np.testing.assert_array_equal(q[pos],z['q'])
+            np.testing.assert_array_equal(base['ids'][pos],z['ids'])
+            assert np.isnan(third[pos]).all();third[pos]=z['p']
+        hashes[str(path.relative_to(ROOT))]=sha256(path)
+    assert np.isfinite(third).all()
+    candidates={'third_order':third,
+                'three_order_mean':expit((odds(first)+odds(second)+odds(third))/3)}
+    result=dict(reference='59755884',sources=hashes,candidates={})
+    for name,new in candidates.items():
+        dest=folder/name;dest.mkdir(exist_ok=True)
+        packet=dict(**base,new=new);p=replay(packet)
+        path=dest/f'{tag}.npz';np.savez_compressed(path,q=q,p=p,**packet)
+        with np.load(path) as z:np.testing.assert_array_equal(replay(z),p)
+        record=dict(changed_best=int(np.sum((p>=.5)!=(current>=.5))),saved_replay_max_difference=0,
+                    packet_sha256=sha256(path))
+        if tag=='full':
+            csv=dest/'submission.csv'
+            pd.DataFrame(dict(PassengerId=base['ids'],Transported=p>=.5)).to_csv(csv,index=False)
+            record['manifest']=validate_submission(csv,ROOT/'data/official/test.csv')
+            record['duplicate_receipts']=[str(r.relative_to(ROOT)) for r in (ROOT/'reports').glob('*/online_attempts/*.json')
+                                          if json.loads(r.read_text()).get('file_sha256')==record['manifest']['sha256']]
+        else:
+            record['production']=compare(y[q],current,p)
+            record['native']=compare(y[q],second,new)
+        result['candidates'][name]=record
+    report=REPORT/'post_batch_category_cycle.json';study=json.loads(report.read_text());study[tag]=result
+    report.write_text(json.dumps(study,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in result.items() if k!='sources'},indent=2),flush=True)
+
+
 if __name__=='__main__':
-    if sys.argv[1]=='export':
+    if sys.argv[1]=='cycle_export':export_cycle(sys.argv[2])
+    elif sys.argv[1]=='export':
         export()
         export_reversed()
     else:
         import torch
         with threadpool_limits(2),patch('causilo.v1_5.execution.direct._ENSEMBLE_BATCH_SIZE',2):
-            worker(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))
+            worker(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]) if len(sys.argv)>4 else 1)

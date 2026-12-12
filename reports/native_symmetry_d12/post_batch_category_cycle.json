@@ -1,0 +1,59 @@
+{
+  "created_at_utc": "2026-12-12T13:37:45.770963+00:00",
+  "state": "prepared",
+  "reference": "59755884",
+  "public_score": 0.83703,
+  "scope": "Local-only follow-up under the continuing top-five goal. December12 ten-upload batch remains closed. No submission is reserved or scheduled.",
+  "hypothesis": "The scored improvement used the second of three cyclic ordinal orders with negative feature signs. Test the remaining third order and the equal logit average of all three negative-view orders.",
+  "fixed": {
+    "fields": [
+      "HomePlanet",
+      "Destination"
+    ],
+    "shift": 2,
+    "negative": 1,
+    "estimators": 8,
+    "seed": 441,
+    "regional_coefficient": 0.5,
+    "supports": "same six2048-row regional supports",
+    "preprocessing": "same mixed views, canonical columns, label encodings and original feature-sign masks, all negated"
+  },
+  "scope_limit": "Three synchronized cyclic orders of two fields under the negative feature direction; not all independent category permutations.",
+  "candidates": [
+    "third_order",
+    "three_order_mean"
+  ],
+  "sequence": "Full six regions first, export both local candidates and compare hashes with all receipts. If both duplicate, stop. Otherwise run only the existing fold4 negative-view regions and export diagnostics. No new cross-validation folds.",
+  "error_audit": {
+    "held_rows": 1033,
+    "production_errors": 185,
+    "all_current_terminals_wrong": 185,
+    "native_correct": 840,
+    "native_fixes_production": 27,
+    "native_harms_production": 35,
+    "largest_groups": [
+      {
+        "planet": "Earth",
+        "cryo": false,
+        "spending": "positive",
+        "rows": 463,
+        "errors": 69
+      },
+      {
+        "planet": "Earth",
+        "cryo": true,
+        "spending": "zero",
+        "rows": 172,
+        "errors": 54
+      },
+      {
+        "planet": "Mars",
+        "cryo": false,
+        "spending": "positive",
+        "rows": 117,
+        "errors": 31
+      }
+    ]
+  },
+  "resources": "One serial CPU inference process, two threads, ensemble batch two; existing weights and runtime. Cache each completed region. No automatic upload."
+}

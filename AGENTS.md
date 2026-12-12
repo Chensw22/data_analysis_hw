@@ -1,5 +1,7 @@
 # 项目约定
 
+- 12 月 12 日十次结束后的本地准备：继续目标时重放新最佳，旧 fold4 的 185 个错例均为四个当前组合成员共同判错。已固定 category_order.py 的 shift=2、negative=1，只补第三种三分类循环编码及三个反向编码的等权平均。先 full 六区域并查重，有独立文件才跑旧 fold4；不增加 CV，不提交或排队第十一次。协议 reports/native_symmetry_d12/post_batch_category_cycle.json；D12 正式十次汇总保持完成。
+
 - 2026-12-12 21:31（北京时间）本批十次全部 COMPLETE，官方今日 10/10、余 0、累计 222 次。第十次 `59755884` 将最高分从 0.83680 提高至 **0.83703**，当前第 **12 / 2,375**，第五名 0.84054，绝对前五未达。方案为固定第二种 HomePlanet/Destination 编码的反向原生视图，保留区域系数 0.5、四成员概率平均和树搭档效应。两种编码平均、第二编码符号配对及原符号分支均重复，已跳过。全部训练／导出结束，没有运行或排队任务；本批不追加第十一次。见 reports/online_iteration_d12/summary.json、after.json。
 
 - 当前最佳重放入口 **scored_category_incumbent.load()**，回执 `59755884` / 0.83703；4,277 个测试判定完整匹配，匹配的留出只有旧 fold4 的 1,033 人，其余 7,660 个训练位置为 NaN。旧 scored_sign_incumbent.load() 保留 59682644 / 0.83680，旧 scored_partner_incumbent.load() 保留 59446939 / 0.83633；均不再是当前最佳。最新截图 rank_20261212.png 已更新为 chen532 第 12 名、0.83703，旧 rank_current.png 未改动。
