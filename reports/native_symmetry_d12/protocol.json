@@ -49,5 +49,18 @@
     ],
     "sequence": "Full first, then existing fold4; one native model at a time; no new five-fold run",
     "selection": "Online-first exploration; global model variants only. Keep sign/categorical/location block candidates secondary to new information."
+  },
+  "category_order_followup": {
+    "reviewer": "strategy_d12",
+    "reason": "Global reflection only reverses ordinal order; the middle of three nominal categories is unchanged. CategoricalEncoder uses unlabeled OrdinalEncoder, so this is an encoding hypothesis.",
+    "fields": [
+      "HomePlanet",
+      "Destination"
+    ],
+    "change": "(code+1)%3 on finite encoded values in both FeatureEncoder.fit and transform, NaN unchanged",
+    "canonical": "Freeze original support CanonicalColumns to retain original feature order/masks",
+    "new_arms": "Original and globally negative eight-member views, averaged equally with the existing scored original pair",
+    "scope": "Two category orders, not all permutations; one frozen shift, no label-based order selection",
+    "pilot": "All11 nonempty support schemas contain all three categories and no tied columns; only full and existingfold4 inference."
   }
 }
