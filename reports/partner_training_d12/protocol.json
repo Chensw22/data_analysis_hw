@@ -1,0 +1,13 @@
+{
+  "reference": "59682644 / 0.83680",
+  "fields": "Production25: original15 and ten frozen cross-booking partner features.",
+  "variants": {
+    "ordered": "Replace Plain with Ordered boosting, leaving 450 trees/depth6/rate0.04/l2=5 unchanged.",
+    "depthwise": "Replace symmetric splitting with native Depthwise splitting, depth6/min_data_in_leaf30; other settings unchanged.",
+    "posterior": "Native posterior_sampling=True, four fixed seeds441..444, equal probability average; no seed search."
+  },
+  "rationale": "New loss functions and alternate tree libraries failed to improve on December11. These hypotheses instead target fitting bias, the common split constraint and fit variance on the successful partner inputs.",
+  "formula": "logit(new scored sign-pair parent) + 0.5*(logit(new native tree)-logit(scored same-feature tree))",
+  "validation": "Full8693-row training first, then the existing fold4 development diagnostic; complete4277 model save/load comparison and CSV deduplication before any online release.",
+  "run_order": ["ordered", "depthwise", "posterior"]
+}
