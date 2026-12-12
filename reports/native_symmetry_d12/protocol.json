@@ -38,5 +38,16 @@
       "fold4"
     ],
     "formula": "Subtract half paired-minus-original ordinary logit change from each sign-corrected terminal, then average probabilities and retain the partner effect."
+  },
+  "partner_native_followup": {
+    "evidence": "causilo_partner_support_d06/worker.py asserts15 fields and changes support selection only; CatBoost and TabICL partner-field studies exist.",
+    "inputs": "original15 raw fields preserving missingness plus ten frozen partner summaries",
+    "control": "Same six supports, member441 masks mapped by raw field name, class codes and mixed views; paired original/negative predictions.",
+    "fixed_exports": [
+      "Add quarter native25-minus-native15 logit effect to59682644",
+      "Replace the existing quarter tree25-minus-tree15 effect by the quarter Causilo effect"
+    ],
+    "sequence": "Full first, then existing fold4; one native model at a time; no new five-fold run",
+    "selection": "Online-first exploration; global model variants only. Keep sign/categorical/location block candidates secondary to new information."
   }
 }
