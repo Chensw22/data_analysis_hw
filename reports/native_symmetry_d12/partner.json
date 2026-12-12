@@ -1,0 +1,117 @@
+{
+  "reference": "59682644",
+  "method": "Causilo receives the ten frozen cross-booking partner fields. Retain original15 feature signs by name, supports, label codes and preprocessing; use eight original and eight globally reversed views.",
+  "novelty": "Previously partner fields changed Causilo support retrieval only; they were used as native inputs in CatBoost and TabICL. This supplies them to the scored Causilo itself.",
+  "sources": {
+    "artifacts/native_symmetry_d12/partner/full_0_0.npz": "812ba2d4f94fcf35aa96fc686dd282259b44b525703c68546809e1ca27c3f15b",
+    "artifacts/native_symmetry_d12/partner/full_1_0.npz": "5c2b393084877d52bdfedff22ad2421b4fefa51275e8e9b9b22d7d8ad55d7c3b",
+    "artifacts/native_symmetry_d12/partner/full_2_0.npz": "bf052994f0f128e8e0c89186b276badddee1b3596cf833df703e30c76a8740f5",
+    "artifacts/native_symmetry_d12/partner/full_3_0.npz": "2daee570f52e0f7f71602719db4d3bf40ff9af575b52a5c09bcfdb48481ce412",
+    "artifacts/native_symmetry_d12/partner/full_4_0.npz": "ad94385d695e0a2ab055819b28d874a87975d7d1d18f687bacd7ab3a281ef9be",
+    "artifacts/native_symmetry_d12/partner/full_5_0.npz": "b6cc8f12f3d5b4ba031d2cd77be716a02cb9228c03d51cea2d1a9bfce571afd1",
+    "artifacts/native_symmetry_d12/partner/full_0_1.npz": "b75e8de60ebcef4f8acbb8c62882e21f31c4c51210c949e5358c15e7498f579e",
+    "artifacts/native_symmetry_d12/partner/full_1_1.npz": "5da43603444b2216254f471edb702b29484b8754c487b69a68cfbb6cb739cb19",
+    "artifacts/native_symmetry_d12/partner/full_2_1.npz": "d31f0c627c92db4191670c4a3fce4f8904348d124755bf53925af2730039fc90",
+    "artifacts/native_symmetry_d12/partner/full_3_1.npz": "8a5e05cc51b70f1d7faa5b05985f7f4cc3673e144379ba417a9f3795d59efe69",
+    "artifacts/native_symmetry_d12/partner/full_4_1.npz": "41b7c4b94845749fc7a68ddf64aa2cb6bee44aeb9f32cbfb69f4d9d51c4faad9",
+    "artifacts/native_symmetry_d12/partner/full_5_1.npz": "ea46eadcb4d5eac2e45b38e0bc0d614a304d8675ed0cda0f945679224138d01f",
+    "artifacts/native_symmetry_d12/partner/fold4_0_0.npz": "e442e57bab6cee8b6aab34217858161568856778b4d82ed22c8d1890e97e8cdf",
+    "artifacts/native_symmetry_d12/partner/fold4_1_0.npz": "3e81b218608282d7c39b126d0d4cb4a034891ea5808d4ed1af2d32f5248ea5bd",
+    "artifacts/native_symmetry_d12/partner/fold4_2_0.npz": "6fa70675670f19aac0b78fdc46a80210a4f9545c29cc0a5a7c817f85c52220a3",
+    "artifacts/native_symmetry_d12/partner/fold4_3_0.npz": "9ee0084d9bdda19569c50743905e2d8086fb33dd33fbfdce9281be10cb6e5d20",
+    "artifacts/native_symmetry_d12/partner/fold4_4_0.npz": "1b7f3a24e1e83a34e0068b0af9e6ddab0d588c801e6216e6b9cba0ab7ce7a9be",
+    "artifacts/native_symmetry_d12/partner/fold4_5_0.npz": "099b26b2c37f2f50bd135f32fe97ad876995b1d637d869b55e96c13eefaa3032",
+    "artifacts/native_symmetry_d12/partner/fold4_0_1.npz": "a42513d1560ddf49f5f75a1f96309dc4c8f47c21b225a2d7796b65f19602b93d",
+    "artifacts/native_symmetry_d12/partner/fold4_1_1.npz": "47c7b30bfbd2efb3c1c0ac869678676248b6ea93fb0c7c815f29b44c8e3873d8",
+    "artifacts/native_symmetry_d12/partner/fold4_2_1.npz": "a9b9762db682b78821dd46d6ad0ac034646253e68675d61e6514c65309ba5dc6",
+    "artifacts/native_symmetry_d12/partner/fold4_3_1.npz": "9ee0084d9bdda19569c50743905e2d8086fb33dd33fbfdce9281be10cb6e5d20",
+    "artifacts/native_symmetry_d12/partner/fold4_4_1.npz": "481676a31be2dc03cd1f3b1d013e2388198def8a5098e7f614bdaadfc66d64b3",
+    "artifacts/native_symmetry_d12/partner/fold4_5_1.npz": "f2a4198c651a76addee739af04d8fefb221799a8ad808d474553b43606556778"
+  },
+  "parts": {
+    "full_additional": {
+      "changed_best": 0
+    },
+    "full_replacement": {
+      "changed_best": 4
+    },
+    "full_regional": {
+      "changed_best": 3
+    },
+    "fold4_additional": {
+      "changed_best": 1,
+      "production": {
+        "rows": 1033,
+        "correct_before": 848,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.38634953495346563,
+        "after_log_loss": 0.386602262424302
+      },
+      "native": {
+        "rows": 1033,
+        "correct_before": 839,
+        "correct_after": 843,
+        "fixed": 11,
+        "harmed": 7,
+        "net": 4,
+        "before_log_loss": 0.3593625572456297,
+        "after_log_loss": 0.3601986407791717
+      }
+    },
+    "fold4_replacement": {
+      "changed_best": 1,
+      "production": {
+        "rows": 1033,
+        "correct_before": 848,
+        "correct_after": 849,
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "before_log_loss": 0.38634953495346563,
+        "after_log_loss": 0.3869832959607642
+      },
+      "native": {
+        "rows": 1033,
+        "correct_before": 839,
+        "correct_after": 843,
+        "fixed": 11,
+        "harmed": 7,
+        "net": 4,
+        "before_log_loss": 0.3593625572456297,
+        "after_log_loss": 0.3601986407791717
+      }
+    },
+    "fold4_regional": {
+      "changed_best": 1,
+      "production": {
+        "rows": 1033,
+        "correct_before": 848,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.38634953495346563,
+        "after_log_loss": 0.38693098673073323
+      },
+      "native": {
+        "rows": 1033,
+        "correct_before": 839,
+        "correct_after": 843,
+        "fixed": 11,
+        "harmed": 7,
+        "net": 4,
+        "before_log_loss": 0.3593625572456297,
+        "after_log_loss": 0.3601986407791717
+      }
+    }
+  },
+  "exploratory": true,
+  "proposals": {
+    "additional": "proposal_d12_causilo_partner_additional",
+    "replacement": "proposal_d12_causilo_partner_replacement",
+    "regional": "proposal_d12_causilo_partner_regional"
+  }
+}
