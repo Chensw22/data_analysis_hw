@@ -1,6 +1,6 @@
 {
   "created_at_utc": "2026-12-12T13:37:45.770963+00:00",
-  "state": "prepared",
+  "state": "complete",
   "reference": "59755884",
   "public_score": 0.83703,
   "scope": "Local-only follow-up under the continuing top-five goal. December12 ten-upload batch remains closed. No submission is reserved or scheduled.",
@@ -55,5 +55,66 @@
       }
     ]
   },
-  "resources": "One serial CPU inference process, two threads, ensemble batch two; existing weights and runtime. Cache each completed region. No automatic upload."
+  "resources": "One serial CPU inference process, two threads, ensemble batch two; existing weights and runtime. Cache each completed region. No automatic upload.",
+  "started_at_utc": "2026-12-12T13:38:30.534976+00:00",
+  "full": {
+    "reference": "59755884",
+    "sources": {
+      "artifacts/native_symmetry_d12/category_cycle/full_0_1.npz": "95ba35016810a1929025d4b4eae4b611cf5e955b09f4d2094a690f105a82acff",
+      "artifacts/native_symmetry_d12/category_cycle/full_1_1.npz": "d6fbf1da80d3304c9daf065edf3568f32b7a0bf20e2691ceacfdda346a73e2d2",
+      "artifacts/native_symmetry_d12/category_cycle/full_2_1.npz": "23da99ea51ad9d9fe69922a1d4baeb3769ef2c4dd9a72b557a8c5a5d2f747647",
+      "artifacts/native_symmetry_d12/category_cycle/full_3_1.npz": "a6bbcaabb77067c096c7dbca5136abdd56c52842909ede853a0dafee5233c5d9",
+      "artifacts/native_symmetry_d12/category_cycle/full_4_1.npz": "bfd0cda1a0d3af90ecd7e4317548d19c1818fa47603fe36584906d343bbe55d9",
+      "artifacts/native_symmetry_d12/category_cycle/full_5_1.npz": "f0347859ac31886c570e7120a10560c83aac29d70160d969d995b00f9b347be6"
+    },
+    "candidates": {
+      "third_order": {
+        "changed_best": 0,
+        "saved_replay_max_difference": 0,
+        "packet_sha256": "262c3859d1b61e3b34557436bf48581b46b55b844353ce62567cfff07efea900",
+        "manifest": {
+          "rows": 4277,
+          "sha256": "6efba6891571404712006cdb20acde3fab056e55a74929e4a39c9c212d72fe1f",
+          "valid": true
+        },
+        "duplicate_receipts": [
+          "reports/proposal_d12_second_category_order_reversed/online_attempts/20261212T133024582976Z.json"
+        ]
+      },
+      "three_order_mean": {
+        "changed_best": 0,
+        "saved_replay_max_difference": 0,
+        "packet_sha256": "b0e9294c171584bae662fa23928da3ad9577c7100fb7bbac2362565aca726e16",
+        "manifest": {
+          "rows": 4277,
+          "sha256": "6efba6891571404712006cdb20acde3fab056e55a74929e4a39c9c212d72fe1f",
+          "valid": true
+        },
+        "duplicate_receipts": [
+          "reports/proposal_d12_second_category_order_reversed/online_attempts/20261212T133024582976Z.json"
+        ]
+      }
+    }
+  },
+  "completed_at_utc": "2026-12-12T13:45:47.873429+00:00",
+  "unique_candidates": [],
+  "online_submissions": 0,
+  "final_audit": {
+    "third_order": {
+      "independent_formula_max_difference": 0.0,
+      "production_max_probability_change": 0.040439187568915624,
+      "native_changed": 9,
+      "native_max_probability_change": 0.0735694169998169,
+      "official_csv_byte_equal": true
+    },
+    "three_order_mean": {
+      "independent_formula_max_difference": 0.0,
+      "production_max_probability_change": 0.021915482826306676,
+      "native_changed": 6,
+      "native_max_probability_change": 0.043141129594663596,
+      "official_csv_byte_equal": true
+    }
+  },
+  "decision": "Both local exports exactly duplicate current best59755884. No fold4 inference, no new candidate reservation, no upload. Archive the third-order and equal-three-order variants; cyclic negative-view encoding changes are exhausted for this fixed recipe.",
+  "next_requirement": "Further progress on the official rank requires a distinct model candidate and a new authorized submission allowance; the completed December12 batch is not extended."
 }

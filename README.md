@@ -23,6 +23,8 @@ HomePlanet、Destination 的三分类编码中，正反符号只能倒转顺序�
 
 当前最佳可用 `.venv/bin/python scored_category_incumbent.py` 重放，完整 4,277 个测试判定与正式提交一致。新模型在已有 1,033 人 fold4 上保持原判，其余 7,660 个训练位置为 NaN；这次只完成全量预测和该折诊断。[当前最佳索引](reports/current_best_submission.json) · [独立公式核验](reports/native_symmetry_d12/review.json)。代码、预测包与十笔回执均已保存；没有运行中的训练或排队上传，本批不追加第十一次。
 
+十次结束后又完成一次本地补查：补齐第三种类别循环编码，并比较三个反向编码的等权平均。两版原生预测分别改变 9、6 个测试判定，最终组合的 4,277 个判定均与新最佳完全相同，已去重归档，未增加提交。[补查结果](reports/native_symmetry_d12/post_batch_category_cycle.json)
+
 ## 12 月 11 日新增十次
 
 截至北京时间 **2026-12-11 11:42**，今日授权的 **10 次提交已全部评分**，最高分由 **0.83633 提高到 0.83680**，提升 **0.047 个百分点**。当前 **第 13 / 2,382 名**，第五名为 **0.84054**，差 **0.374 个百分点**，绝对前五目标尚未达到。第八、九次均获新最高分；最后一次为 0.83656。保留第八次 `59682644` 作为当前最佳。[逐笔官方核验](reports/online_iteration_d11/after.json) · [本批汇总](reports/online_iteration_d11/summary.json) · [当前最佳索引](reports/current_best_submission.json)

@@ -141,9 +141,12 @@ def export_reversed():
             result['sources'][str(path.relative_to(ROOT))]=sha256(path)
         assert np.isfinite(negative).all()
         data['new']=negative;p=replay(data)
-        np.savez_compressed(OUT/f'{tag}_reversed_export.npz',q=q,p=p,**data)
+        path=OUT/f'{tag}_reversed_export.npz'
+        np.savez_compressed(path,q=q,p=p,**data)
         if tag=='full':full=data;result['changed_best']=int(np.sum((p>=.5)!=(current>=.5)))
-        else:result['held_fold4']=compare(y[q],current,p)
+        else:
+            result['held_fold4']=compare(y[q],current,p)
+            result['held_replay_packet']=dict(path=str(path.relative_to(ROOT)),sha256=sha256(path))
     result['proposal']=freeze('second_category_order_reversed',full,result)
     (REPORT/'category_order_reversed.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='sources'},indent=2),flush=True)
