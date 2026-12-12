@@ -29,7 +29,7 @@ def prepare():
     OUT.mkdir(parents=True,exist_ok=True)
     x,y,g,ids=build_features()
     np.savez_compressed(OUT/'fields.npz',ids=ids,groups=g,labels=y,
-                        names=np.array(x.columns[15:]),values=x.iloc[:,15:].to_numpy(float))
+                        names=np.array(x.columns[15:],dtype=str),values=x.iloc[:,15:].to_numpy(float))
     print('Prepared ten frozen partner measurements for12970 passengers',flush=True)
 
 
@@ -96,7 +96,7 @@ def worker(tag,c,negative):
     back=model.predict_proba(x.iloc[q[chosen]])[:,1]
     np.testing.assert_allclose(back,p[chosen],atol=5e-6,rtol=0)
     np.savez_compressed(path,q=q,ids=ids[q],support=s,labels=y[s],p=p,
-                        feature_names=np.array(x.columns),encoded_names=names,signs=state.ensemble.feature_signs,
+                        feature_names=np.array(x.columns,dtype=str),encoded_names=names,signs=state.ensemble.feature_signs,
                         source_sha256=source,fields_sha256=sha256(fields),weight_sha256=sha256(WEIGHT),seconds=perf_counter()-start,
                         repeat_max=float(abs(back-p[chosen]).max()))
     print('partner',tag,c,negative,len(q),round(perf_counter()-start,1),flush=True)
