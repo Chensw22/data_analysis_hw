@@ -14,7 +14,6 @@ import pandas as pd
 from scipy.special import expit
 from threadpoolctl import threadpool_limits
 from experiments.lightpfn_d02.run import load_manifest
-from experiments.lq_partner_loss_d11.run import build_features
 from experiments.antithetic_feature_signs_d11.run import sources,WEIGHT
 from experiments.antithetic_feature_signs_d11.export import compare
 from online_iteration_d12 import odds,replay,freeze
@@ -22,6 +21,16 @@ from kaggle_workflow import sha256
 
 OUT=ROOT/'artifacts/native_symmetry_d12/partner'
 REPORT=ROOT/'reports/native_symmetry_d12'
+
+
+def prepare():
+    """Materialize label-free partner measurements without loading CatBoost beside Torch."""
+    from experiments.lq_partner_loss_d11.run import build_features
+    OUT.mkdir(parents=True,exist_ok=True)
+    x,y,g,ids=build_features()
+    np.savez_compressed(OUT/'fields.npz',ids=ids,groups=g,labels=y,
+                        names=np.array(x.columns[15:]),values=x.iloc[:,15:].to_numpy(float))
+    print('Prepared ten frozen partner measurements for12970 passengers',flush=True)
 
 
 def layout(x,s):
@@ -45,9 +54,11 @@ def worker(tag,c,negative):
     path=OUT/f'{tag}_{c}_{negative}.npz'
     if path.exists():print('cached',path.name,flush=True);return
     raw,y,g,ids=load_manifest()
-    extended,truth,groups,order=build_features()
-    for a,b in [(y,truth),(g,groups),(ids,order)]:np.testing.assert_array_equal(a,b)
-    x=pd.concat([raw,extended.iloc[:,15:]],axis=1)
+    fields=OUT/'fields.npz'
+    with np.load(fields) as z:
+        for a,b in [(y,z['labels']),(g,z['groups']),(ids,z['ids'])]:np.testing.assert_array_equal(a,b)
+        extra=pd.DataFrame(z['values'],columns=z['names'])
+    x=pd.concat([raw,extra],axis=1)
     assert x.shape[1]==25
     s,q,qids,_,source=sources(tag,c)
     np.testing.assert_array_equal(ids[q],qids)
@@ -86,7 +97,7 @@ def worker(tag,c,negative):
     np.testing.assert_allclose(back,p[chosen],atol=5e-6,rtol=0)
     np.savez_compressed(path,q=q,ids=ids[q],support=s,labels=y[s],p=p,
                         feature_names=np.array(x.columns),encoded_names=names,signs=state.ensemble.feature_signs,
-                        source_sha256=source,weight_sha256=sha256(WEIGHT),seconds=perf_counter()-start,
+                        source_sha256=source,fields_sha256=sha256(fields),weight_sha256=sha256(WEIGHT),seconds=perf_counter()-start,
                         repeat_max=float(abs(back-p[chosen]).max()))
     print('partner',tag,c,negative,len(q),round(perf_counter()-start,1),flush=True)
 
@@ -138,7 +149,8 @@ def export():
 
 
 if __name__=='__main__':
-    if sys.argv[1]=='export':export()
+    if sys.argv[1]=='prepare':prepare()
+    elif sys.argv[1]=='export':export()
     else:
         import torch
         with threadpool_limits(2),patch('causilo.v1_5.execution.direct._ENSEMBLE_BATCH_SIZE',1):
