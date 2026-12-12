@@ -1,0 +1,34 @@
+{
+  "reference": "59682644",
+  "variant": "ordered",
+  "parts": {
+    "full": {
+      "models": {
+        "artifacts/partner_training_d12/ordered/full_raw15_441.cbm": "8b340ea6fd09fbbe71464c2a3df14b49eb4c52a63e351b9bacbf8420c0d5393d"
+      },
+      "changed_best": 4,
+      "reload_difference": 0
+    },
+    "fold4": {
+      "models": {
+        "artifacts/partner_training_d12/ordered/fold4_raw15_441.cbm": "7faa1d3b895c406099d9c47acf7e2713a78715809f056ff008d7ca61063ebc03"
+      },
+      "changed_best": 1,
+      "reload_difference": 0,
+      "production": {
+        "rows": 1033,
+        "correct_before": 848,
+        "correct_after": 847,
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "before_log_loss": 0.38634953495346563,
+        "after_log_loss": 0.38767437058376725
+      }
+    }
+  },
+  "method": "Replace the scored quarter-strength partner logit effect with the corresponding effect under a new boosting algorithm. Fit matching raw15 controls; retain the original prediction backbone exactly.",
+  "formula": "logit(parent)+0.25*((logit(new25)-logit(new15))-(logit(old25)-logit(old15)))",
+  "source_sha256": "0434dae7893bf0d689483ea7fe780135c6503856c983bdf223918ea8e5073fb3",
+  "proposal": "proposal_d12_ordered_partner_effect"
+}

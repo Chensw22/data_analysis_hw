@@ -1,0 +1,27 @@
+{
+  "version": "d12_depthwise_partner_effect",
+  "authorization": "reports/online_iteration_d12/authorization.json",
+  "recipe": "increment",
+  "weight": 0.25,
+  "method": "Replace the scored quarter-strength partner logit effect with the corresponding effect under a new boosting algorithm. Fit matching raw15 controls; retain the original prediction backbone exactly.",
+  "formula": "logit(parent)+0.25*((logit(new25)-logit(new15))-(logit(old25)-logit(old15)))",
+  "study": "reports/partner_training_d12/depthwise_effect.json",
+  "held_fold4": {
+    "models": {
+      "artifacts/partner_training_d12/depthwise/fold4_raw15_441.cbm": "a492e4b59b7bb42077de69994b52d3550b07b7f1df61a5772450399f97b99765"
+    },
+    "changed_best": 1,
+    "reload_difference": 0,
+    "production": {
+      "rows": 1033,
+      "correct_before": 848,
+      "correct_after": 849,
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "before_log_loss": 0.38634953495346563,
+      "after_log_loss": 0.3863821897666189
+    }
+  },
+  "exploratory": true
+}

@@ -29,5 +29,14 @@
   "resources": "CPU two threads, native batch two, one heavy inference process at a time. Cached predictions resume completed regions; no automatic repeated upload.",
   "deduplication": "Do not upload any CSV already scored. Model-level symmetry variants only; never infer individual test labels from score differences.",
   "runtime": ".venv-mitra/bin/python (existing PyTorch environment)",
-  "startup_note": "First launch through .venv lacked torch and stopped before fitting or producing any predictions; rerun uses the established native-model environment."
+  "startup_note": "First launch through .venv lacked torch and stopped before fitting or producing any predictions; rerun uses the established native-model environment.",
+  "ordinary_pair_followup": {
+    "reason": "Scored sign pairing changes only the regional numerator. Pair the sampled ordinary denominator too, keeping its original four independently sampled contexts.",
+    "reference": "59682644",
+    "sequence": [
+      "full",
+      "fold4"
+    ],
+    "formula": "Subtract half paired-minus-original ordinary logit change from each sign-corrected terminal, then average probabilities and retain the partner effect."
+  }
 }
