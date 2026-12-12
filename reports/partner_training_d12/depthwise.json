@@ -1,0 +1,64 @@
+{
+  "variant": "depthwise",
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 5,
+    "loss_function": "Logloss",
+    "random_seed": 441,
+    "thread_count": 2,
+    "allow_writing_files": false,
+    "verbose": false,
+    "grow_policy": "Depthwise",
+    "min_data_in_leaf": 30
+  },
+  "reference": "59682644",
+  "method": "Fit the production25 partner table with a fixed native boosting alternative, then apply half its logit difference versus the same-feature production Logloss tree to the scored sign-pair parent.",
+  "distinction": "Early Ordered/Depthwise experiments used different raw feature tables and older references. This retrains from outcomes with the current frozen partner links; it is not a reweighting of archived forecasts.",
+  "source_sha256": "6531883135c1b1692fa1f4b71cb70d57359f89368aede2b7a41fca3df36897be",
+  "parts": {
+    "full": {
+      "train_rows": 8693,
+      "rows": 4277,
+      "models": {
+        "artifacts/partner_training_d12/depthwise/full_441.cbm": "c2446a5a2ce99e92db2765559888a38ac9ad4cc8b085d72250e0d56ae3b88ed5"
+      },
+      "source_sha256": "c7170e63ef33e8cf81f2530851628dcb7e1b2feb42ca0a1893920a1636ef8e1f",
+      "reload_difference": 0,
+      "changed_best": 20
+    },
+    "fold4": {
+      "train_rows": 7659,
+      "rows": 1033,
+      "models": {
+        "artifacts/partner_training_d12/depthwise/fold4_441.cbm": "290260a805aff729c904c207789539d0c550175c887d1e945875f86f616ed308"
+      },
+      "source_sha256": "ddc0955d279140c9ce296dba49fd818afae640374fb96ff1508114609859f694",
+      "reload_difference": 0,
+      "changed_best": 3,
+      "native": {
+        "rows": 1033,
+        "correct_before": 822,
+        "correct_after": 820,
+        "fixed": 25,
+        "harmed": 27,
+        "net": -2,
+        "before_log_loss": 0.4187768229698546,
+        "after_log_loss": 0.4193636743068035
+      },
+      "production": {
+        "rows": 1033,
+        "correct_before": 848,
+        "correct_after": 847,
+        "fixed": 1,
+        "harmed": 2,
+        "net": -1,
+        "before_log_loss": 0.38634953495346563,
+        "after_log_loss": 0.3905445087465523
+      }
+    }
+  },
+  "seconds": 16.677626165997935,
+  "proposal": "proposal_d12_depthwise_partner_training"
+}
