@@ -80,9 +80,13 @@ def submit(name, batch='d11'):
         maximum = json.loads((report/'authorization.json').read_text())['maximum_new_submissions']
         if len(used) >= maximum or (attempts/f'{name}.json').exists():
             raise ValueError('Batch budget exhausted or attempt already reserved; reconcile before retry.')
+        digest = sha256(ROOT/'artifacts'/name/'submission.csv')
+        for receipt in (ROOT/'reports').glob('*/online_attempts/*.json'):
+            if json.loads(receipt.read_text()).get('file_sha256') == digest:
+                raise ValueError('Already submitted CSV: '+str(receipt))
         record = dict(proposal=name, started_at=datetime.now(timezone.utc).isoformat(),
                       state='reserved', batch_number=len(used)+1,
-                      sha256=sha256(ROOT/'artifacts'/name/'submission.csv'))
+                      sha256=digest)
         path = attempts/f'{name}.json'
         path.write_text(json.dumps(record,indent=2)+'\n')
         notice = 'on run argv\n display notification (item 1 of argv) with title "Spaceship Titanic"\nend run'

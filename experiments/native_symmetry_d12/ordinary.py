@@ -26,6 +26,7 @@ def worker(tag):
     import torch
     from causilo import CausiloClassifier
     from causilo.v1_5.data.ensemble import make_ensemble_plan
+    from causilo.v1_5.data.context_sampling import sample_context_rows
     torch.set_num_threads(2);torch.set_num_interop_threads(1)
     OUT.mkdir(parents=True,exist_ok=True)
     path=OUT/f'{tag}.npz'
@@ -42,11 +43,18 @@ def worker(tag):
                             random_state=441,max_context=2048,use_kv_cache=True)
     start=perf_counter()
     with patch('causilo.v1_5.data.ensemble.make_ensemble_plan',factory):model.fit(x.iloc[t],y[t])
+    draws=np.stack([t[sample_context_rows(len(t),2048,seed=441,member_index=j,labels=y[t])]
+                    for j in range(4)])
+    assert len(model._engine.state.members)==len(plans)==4
+    for j,state in enumerate(model._engine.state.members):
+        np.testing.assert_array_equal(state.dataset.targets,y[draws[j]])
+        np.testing.assert_array_equal(state.dataset.ensemble.feature_signs,
+                                      -plans[j].feature_signs[j:j+1,state.dataset.columns.groups])
     p=np.concatenate([model.predict_proba(x.iloc[q[k:k+64]])[:,1] for k in range(0,len(q),64)])
     chosen=np.linspace(0,len(q)-1,9,dtype=int)[::-1]
     back=model.predict_proba(x.iloc[q[chosen]])[:,1]
     np.testing.assert_allclose(back,p[chosen],atol=5e-6,rtol=0)
-    np.savez_compressed(path,q=q,t=t,ids=ids[q],old=old,reverse=p,
+    np.savez_compressed(path,q=q,t=t,supports=draws,ids=ids[q],old=old,reverse=p,
                         paired=expit((odds(old)+odds(p))/2),source_sha256=sha256(source),
                         plan_signs=np.stack([p.feature_signs for p in plans]),
                         weight_sha256=sha256(WEIGHT),seconds=perf_counter()-start,
