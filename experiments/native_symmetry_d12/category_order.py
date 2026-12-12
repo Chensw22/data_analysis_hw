@@ -117,8 +117,40 @@ def export():
     print(json.dumps({k:v for k,v in result.items() if k!='sources'},indent=2),flush=True)
 
 
+def export_reversed():
+    """Use the scored negative-only direction with the fixed second category order."""
+    _,y,_,_=load_manifest()
+    result=dict(reference='59682644',
+                method='Replace the regional component with the eight globally negative views under the fixed second HomePlanet/Destination order. Keep its existing0.5 coefficient, four-terminal probability average and tree partner effect.',
+                direction_control='59683004 previously scored0.83680 using the negative-only direction with the original category order.',
+                selection='The two-order average, the new-order sign pair and the new-order original-sign arm all duplicate scored CSVs. The negative-only arm is distinct; use it as the final model-level encoding comparison, without changing coefficients.',
+                exploratory=True,sources={})
+    for tag in ('full','fold4'):
+        with np.load(ROOT/f'artifacts/antithetic_feature_signs_d11/{tag}.npz') as z:
+            data={k:z[k] for k in ('ids','parent','old','members','recipe','weight')}
+            q=z['q'];current=z['p']
+        negative=np.full(len(q),np.nan)
+        for c in range(6):
+            path=OUT/f'{tag}_{c}_1.npz'
+            with np.load(path) as z:
+                pos=np.searchsorted(q,z['q']);np.testing.assert_array_equal(q[pos],z['q'])
+                np.testing.assert_array_equal(data['ids'][pos],z['ids'])
+                assert np.isnan(negative[pos]).all();negative[pos]=z['p']
+            result['sources'][str(path.relative_to(ROOT))]=sha256(path)
+        assert np.isfinite(negative).all()
+        data['new']=negative;p=replay(data)
+        np.savez_compressed(OUT/f'{tag}_reversed_export.npz',q=q,p=p,**data)
+        if tag=='full':full=data;result['changed_best']=int(np.sum((p>=.5)!=(current>=.5)))
+        else:result['held_fold4']=compare(y[q],current,p)
+    result['proposal']=freeze('second_category_order_reversed',full,result)
+    (REPORT/'category_order_reversed.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in result.items() if k!='sources'},indent=2),flush=True)
+
+
 if __name__=='__main__':
-    if sys.argv[1]=='export':export()
+    if sys.argv[1]=='export':
+        export()
+        export_reversed()
     else:
         import torch
         with threadpool_limits(2),patch('causilo.v1_5.execution.direct._ENSEMBLE_BATCH_SIZE',2):
