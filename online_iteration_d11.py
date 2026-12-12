@@ -33,9 +33,10 @@ def replay(packet):
     raise ValueError(packet['recipe'])
 
 
-def freeze(name, packet, evidence):
+def freeze(name, packet, evidence, batch='d11'):
     assert re.fullmatch(r'[a-z0-9_]+', name)
-    version = 'd11_'+name
+    assert re.fullmatch(r'd[0-9]+', batch)
+    version = batch+'_'+name
     proposal = 'proposal_'+version
     dest, report = ROOT/'artifacts'/proposal, ROOT/'reports'/proposal
     dest.mkdir(exist_ok=True)
@@ -57,7 +58,7 @@ def freeze(name, packet, evidence):
     manifest = dict(**validate_submission(csv, ROOT/'data/official/test.csv'), version=version,
                     model_sha256=sha256(path), training_rows=8693, reload_difference=0,
                     changed=int(np.sum((scores>=.5)!=(packet['parent']>=.5))))
-    selection = dict(version=version, authorization='reports/online_iteration_d11/authorization.json',
+    selection = dict(version=version, authorization=f'reports/online_iteration_{batch}/authorization.json',
                      recipe=str(packet['recipe']), weight=float(packet['weight']), **evidence)
     for folder in (dest, report):
         for stem, data in [('manifest',manifest), ('selection',selection)]:
@@ -66,15 +67,17 @@ def freeze(name, packet, evidence):
     return proposal
 
 
-def submit(name):
+def submit(name, batch='d11'):
     from submit_committed_export import submit as upload
-    assert re.fullmatch(r'proposal_d11_[a-z0-9_]+', name)
-    attempts = REPORT/'attempts'
+    assert re.fullmatch(r'd[0-9]+', batch)
+    assert re.fullmatch(r'proposal_'+batch+r'_[a-z0-9_]+', name)
+    report = ROOT/'reports'/f'online_iteration_{batch}'
+    attempts = report/'attempts'
     attempts.mkdir(exist_ok=True)
-    with (ROOT/'artifacts/d11_batch.lock').open('a') as lock:
+    with (ROOT/'artifacts'/f'{batch}_batch.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         used = list(attempts.glob('*.json'))
-        maximum = json.loads((REPORT/'authorization.json').read_text())['maximum_new_submissions']
+        maximum = json.loads((report/'authorization.json').read_text())['maximum_new_submissions']
         if len(used) >= maximum or (attempts/f'{name}.json').exists():
             raise ValueError('Batch budget exhausted or attempt already reserved; reconcile before retry.')
         record = dict(proposal=name, started_at=datetime.now(timezone.utc).isoformat(),
@@ -93,7 +96,9 @@ def submit(name):
         print(json.dumps(record,indent=2),flush=True)
 
 
-def snapshot():
+def snapshot(batch='d11'):
+    assert re.fullmatch(r'd[0-9]+', batch)
+    report = ROOT/'reports'/f'online_iteration_{batch}'
     from kaggle.api.kaggle_api_extended import KaggleApi
     from rank_first_status import read_kaggle, scored_history, COMPETITION
     api=KaggleApi();api.authenticate()
@@ -101,10 +106,10 @@ def snapshot():
               if c.url==f'https://www.kaggle.com/competitions/{COMPETITION}')
     history=scored_history(api)
     leaders=read_kaggle(api.competition_leaderboard_view,COMPETITION,page_size=15)
-    batch=sorted([json.loads(p.read_text()) for p in (REPORT/'attempts').glob('*.json')],
+    records=sorted([json.loads(p.read_text()) for p in (report/'attempts').glob('*.json')],
                  key=lambda record:record['batch_number'])
     verified={}
-    for record in batch:
+    for record in records:
         if record['state']=='complete':
             reference=record['evaluation']['Submission Ref']
             assert history[reference]==float(record['evaluation']['Public Score'])
@@ -113,8 +118,8 @@ def snapshot():
                 rank=card.user_rank,teams=card.team_count,best=max(history.values()),total_scored=len(history),
                 limits=json.loads(str(read_kaggle(api.competition_get_submission_limits,COMPETITION))),
                 leaders=[dict(rank=i+1,team=r.team_name,score=float(r.score)) for i,r in enumerate(leaders)],
-                batch_attempts=batch,official_batch_scores=verified)
-    (REPORT/'after.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+                batch_attempts=records,official_batch_scores=verified)
+    (report/'after.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps(result,indent=2,ensure_ascii=False),flush=True)
 
 
