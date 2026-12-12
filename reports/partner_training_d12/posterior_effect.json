@@ -1,0 +1,40 @@
+{
+  "reference": "59682644",
+  "variant": "posterior",
+  "parts": {
+    "full": {
+      "models": {
+        "artifacts/partner_training_d12/posterior/full_raw15_441.cbm": "786acbbe996d71d1fd9bb2e1e10b71de84310174561cdd1ec484744eb0a7b578",
+        "artifacts/partner_training_d12/posterior/full_raw15_442.cbm": "b2388bd6187daf7e865924e9fd9bfc077eb148064ff841b46d47a0a94245de2a",
+        "artifacts/partner_training_d12/posterior/full_raw15_443.cbm": "dd42c1e9aced1af45e6a0cfde8e2eb6342c9e0fc84c2dd2f21e7d2fe3fb10b5b",
+        "artifacts/partner_training_d12/posterior/full_raw15_444.cbm": "135208bb33b852a0b63f9c4e91e5e3f360939c7be29234cecef1068f4ecc9174"
+      },
+      "changed_best": 5,
+      "reload_difference": 0
+    },
+    "fold4": {
+      "models": {
+        "artifacts/partner_training_d12/posterior/fold4_raw15_441.cbm": "31dd8d29ed1dcb19d933a7a84ac1c2e34b8e676a3b996f7bf5f3f93052a402a6",
+        "artifacts/partner_training_d12/posterior/fold4_raw15_442.cbm": "70bf17c033359460e9ff63a6f7999ca543c5b06591ad6927c3b80668f782918a",
+        "artifacts/partner_training_d12/posterior/fold4_raw15_443.cbm": "d1400c2fa1584bed505c32290cd2810231cc3e8580e392a54ac3868e2e6d801d",
+        "artifacts/partner_training_d12/posterior/fold4_raw15_444.cbm": "fab18f60c9c67dfe4234dcbc23d5060b01ac0ba93777079b899a7c5111391ce9"
+      },
+      "changed_best": 0,
+      "reload_difference": 0,
+      "production": {
+        "rows": 1033,
+        "correct_before": 848,
+        "correct_after": 848,
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "before_log_loss": 0.38634953495346563,
+        "after_log_loss": 0.3867933064589585
+      }
+    }
+  },
+  "method": "Replace the scored quarter-strength partner logit effect with the corresponding effect under a new boosting algorithm. Fit matching raw15 controls; retain the original prediction backbone exactly.",
+  "formula": "logit(parent)+0.25*((logit(new25)-logit(new15))-(logit(old25)-logit(old15)))",
+  "source_sha256": "0434dae7893bf0d689483ea7fe780135c6503856c983bdf223918ea8e5073fb3",
+  "proposal": "proposal_d12_posterior_partner_effect"
+}
