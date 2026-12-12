@@ -112,6 +112,7 @@ def export():
     for tag in ('full','fold4'):
         with np.load(ROOT/f'artifacts/antithetic_feature_signs_d11/{tag}.npz') as z:
             q=z['q'];ids=z['ids'];parent=z['p'];old=z['new']
+            corrected_members=expit(odds(z['members'])+.5*(odds(z['new'])-odds(z['old'])))
         arms=[]
         for negative in (0,1):
             a=np.full(len(q),np.nan)
@@ -132,10 +133,18 @@ def export():
                 np.testing.assert_array_equal(z['ids'],ids);np.testing.assert_array_equal(b['ids'],ids)
                 tree_effect=odds(z['real'])-odds(b['p'][b['arms'].tolist().index('raw')])
         native_effect=odds(new)-odds(old)
-        for mode,effect in [('additional',native_effect),('replacement',native_effect-tree_effect)]:
-            packet=dict(ids=ids,parent=parent,old=np.full(len(q),.5),new=expit(effect),weight=.25,recipe='increment')
+        variants={mode:dict(ids=ids,parent=parent,old=np.full(len(q),.5),new=expit(effect),weight=.25,recipe='increment')
+                  for mode,effect in [('additional',native_effect),('replacement',native_effect-tree_effect)]}
+        variants['regional']=dict(ids=ids,parent=parent,old=old,new=new,members=corrected_members,weight=.5,recipe='four_members')
+        for mode,packet in variants.items():
             p=replay(packet)
-            np.testing.assert_allclose(p,expit(odds(parent)+.25*effect),atol=2e-14,rtol=0)
+            if mode=='regional':
+                direct=expit(odds(expit(odds(corrected_members)+.5*native_effect).mean(0))
+                             +odds(parent)-odds(corrected_members.mean(0)))
+            else:
+                effect=native_effect if mode=='additional' else native_effect-tree_effect
+                direct=expit(odds(parent)+.25*effect)
+            np.testing.assert_allclose(p,direct,atol=2e-14,rtol=0)
             np.savez_compressed(OUT/f'{tag}_{mode}.npz',q=q,native15=old,native25=new,tree_effect=tree_effect,p=p,**packet)
             info=dict(changed_best=int(np.sum((p>=.5)!=(parent>=.5))))
             if tag=='full':fulls[mode]=packet
@@ -143,6 +152,7 @@ def export():
             result['parts'][f'{tag}_{mode}']=info
     result['proposals']={mode:freeze(f'causilo_partner_{mode}',packet,
                       dict(method=result['method'],mode=mode,study='reports/native_symmetry_d12/partner.json',
+                           regional_formula='If mode=regional: replace the scored15-field native region component in all four terminals by the paired25-field component at its existing0.5 coefficient; preserve the tree partner effect.',
                            held_fold4=result['parts'][f'fold4_{mode}'],exploratory=True)) for mode,packet in fulls.items()}
     (REPORT/'partner.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='sources'},indent=2),flush=True)
