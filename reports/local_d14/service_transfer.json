@@ -1,0 +1,2057 @@
+{
+  "method": "Start with compact_wide. Apply the three nearby_services residual terms to Earth parties, leaving paid passengers already reclassified by compact_wide versus the incumbent unchanged. No F solo density term.",
+  "test": {
+    "changed": 147,
+    "from_wide": 35,
+    "outside": 23,
+    "by_cell": [
+      7,
+      0,
+      0,
+      0,
+      28,
+      0
+    ],
+    "strata": [
+      21,
+      7,
+      7,
+      0
+    ],
+    "unprotected": 4,
+    "distance": {
+      "balanced": 139,
+      "compact": 125
+    },
+    "sensitivity": {
+      "labeled_only": 23,
+      "training_only": 23,
+      "penalty16": 3,
+      "ranked_teacher": 4
+    },
+    "nearest_prior": 144,
+    "proposal": "proposal_d14_wide_services",
+    "sha256": "0feffe6e27f295ac8abc11737e1adefba322dcf58ff46a7fecbb98a13a6ad43e"
+  },
+  "limits": "All 18 comparisons reuse labels. Three historical references pair four different partitions with a shift held out on the reference split. Fold and rerouted omit 161 rows and may have calibration leakage. Six comparisons align the entire pipeline within training orders. The paid restriction followed subgroup inspection. Intervals condition on predictions and omit selection uncertainty.",
+  "mix": "F and G Earth parties only. Strata G unchanged, G revised, F unchanged, F revised relative to the anchor before adding services. Multiply net change per flip by test flip counts in each stratum. This is a sensitivity check only. Some cells are small.",
+  "controls": "Net and log likelihood gain over wide. Training only removes all query orders from the neighbor index. Labeled only removes test orders. Ranked teacher re-estimates only the nearby services coefficients and radii with a second tree feature set. Unprotected allows reversals on paid passengers. Outside covers rows unchanged by compact, balanced and wide versus anchor.",
+  "validation": {
+    "fold_mixed": {
+      "base": {
+        "fixed": 194,
+        "harmed": 121,
+        "net": 73,
+        "log_gain": 187.604,
+        "by_fold": [
+          30,
+          5,
+          17,
+          14,
+          7
+        ],
+        "interval": [
+          38.0,
+          109.0
+        ],
+        "block_interval": [
+          37.0,
+          110.0
+        ]
+      },
+      "compact": {
+        "fixed": 141,
+        "harmed": 108,
+        "net": 33,
+        "log_gain": 102.2,
+        "by_fold": [
+          23,
+          4,
+          -3,
+          7,
+          2
+        ],
+        "interval": [
+          3.0,
+          64.0
+        ],
+        "block_interval": [
+          2.0,
+          62.0
+        ]
+      },
+      "wide": {
+        "fixed": 46,
+        "harmed": 31,
+        "net": 15,
+        "log_gain": 7.373,
+        "by_fold": [
+          10,
+          4,
+          5,
+          -3,
+          -1
+        ],
+        "interval": [
+          -1.0,
+          32.0
+        ],
+        "block_interval": [
+          0.0,
+          30.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          44,
+          21,
+          12,
+          0
+        ],
+        "net": [
+          8,
+          5,
+          2,
+          0
+        ],
+        "missing": 0,
+        "weighted": 6.652
+      },
+      "controls": {
+        "labeled_only": [
+          15,
+          5.92
+        ],
+        "training_only": [
+          1,
+          -2.244
+        ],
+        "penalty16": [
+          18,
+          7.261
+        ],
+        "ranked_teacher": [
+          14,
+          7.487
+        ],
+        "unprotected": [
+          15,
+          6.68
+        ],
+        "half": [
+          6,
+          5.952
+        ]
+      },
+      "outside": {
+        "fixed": 23,
+        "harmed": 19,
+        "net": 4,
+        "log_gain": 5.317
+      }
+    },
+    "fold_aligned": {
+      "base": {
+        "fixed": 186,
+        "harmed": 119,
+        "net": 67,
+        "log_gain": 183.397,
+        "by_fold": [
+          24,
+          3,
+          18,
+          15,
+          7
+        ],
+        "interval": [
+          33.0,
+          102.0
+        ],
+        "block_interval": [
+          33.0,
+          102.0
+        ]
+      },
+      "compact": {
+        "fixed": 134,
+        "harmed": 107,
+        "net": 27,
+        "log_gain": 97.994,
+        "by_fold": [
+          17,
+          2,
+          -2,
+          8,
+          2
+        ],
+        "interval": [
+          -3.0,
+          57.024999999999636
+        ],
+        "block_interval": [
+          -3.0,
+          57.0
+        ]
+      },
+      "wide": {
+        "fixed": 45,
+        "harmed": 29,
+        "net": 16,
+        "log_gain": 7.686,
+        "by_fold": [
+          11,
+          3,
+          3,
+          0,
+          -1
+        ],
+        "interval": [
+          0.0,
+          32.0
+        ],
+        "block_interval": [
+          2.0,
+          31.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          38,
+          23,
+          13,
+          0
+        ],
+        "net": [
+          10,
+          5,
+          1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 7.587
+      },
+      "controls": {
+        "labeled_only": [
+          21,
+          6.795
+        ],
+        "training_only": [
+          8,
+          -1.508
+        ],
+        "penalty16": [
+          16,
+          7.545
+        ],
+        "ranked_teacher": [
+          13,
+          7.8
+        ],
+        "unprotected": [
+          15,
+          7.041
+        ],
+        "half": [
+          8,
+          6.11
+        ]
+      },
+      "outside": {
+        "fixed": 21,
+        "harmed": 16,
+        "net": 5,
+        "log_gain": 5.729
+      }
+    },
+    "fold_third": {
+      "base": {
+        "fixed": 185,
+        "harmed": 129,
+        "net": 56,
+        "log_gain": 189.255,
+        "by_fold": [
+          20,
+          -3,
+          20,
+          11,
+          8
+        ],
+        "interval": [
+          21.0,
+          92.0
+        ],
+        "block_interval": [
+          21.0,
+          91.0
+        ]
+      },
+      "compact": {
+        "fixed": 132,
+        "harmed": 116,
+        "net": 16,
+        "log_gain": 103.851,
+        "by_fold": [
+          13,
+          -4,
+          0,
+          4,
+          3
+        ],
+        "interval": [
+          -14.024999999999977,
+          46.0
+        ],
+        "block_interval": [
+          -13.0,
+          45.0
+        ]
+      },
+      "wide": {
+        "fixed": 42,
+        "harmed": 30,
+        "net": 12,
+        "log_gain": 6.943,
+        "by_fold": [
+          7,
+          0,
+          6,
+          -1,
+          0
+        ],
+        "interval": [
+          -4.0,
+          28.0
+        ],
+        "block_interval": [
+          -3.0,
+          27.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          38,
+          22,
+          12,
+          0
+        ],
+        "net": [
+          4,
+          6,
+          2,
+          0
+        ],
+        "missing": 0,
+        "weighted": 5.286
+      },
+      "controls": {
+        "labeled_only": [
+          9,
+          5.577
+        ],
+        "training_only": [
+          -1,
+          -2.93
+        ],
+        "penalty16": [
+          10,
+          6.911
+        ],
+        "ranked_teacher": [
+          12,
+          7.118
+        ],
+        "unprotected": [
+          11,
+          6.466
+        ],
+        "half": [
+          7,
+          5.744
+        ]
+      },
+      "outside": {
+        "fixed": 18,
+        "harmed": 17,
+        "net": 1,
+        "log_gain": 4.669
+      }
+    },
+    "fold_block": {
+      "base": {
+        "fixed": 184,
+        "harmed": 126,
+        "net": 58,
+        "log_gain": 189.652,
+        "by_fold": [
+          20,
+          2,
+          18,
+          12,
+          6
+        ],
+        "interval": [
+          23.0,
+          94.0
+        ],
+        "block_interval": [
+          22.0,
+          95.0
+        ]
+      },
+      "compact": {
+        "fixed": 132,
+        "harmed": 114,
+        "net": 18,
+        "log_gain": 104.248,
+        "by_fold": [
+          13,
+          1,
+          -2,
+          5,
+          1
+        ],
+        "interval": [
+          -13.0,
+          49.0
+        ],
+        "block_interval": [
+          -14.0,
+          51.0
+        ]
+      },
+      "wide": {
+        "fixed": 41,
+        "harmed": 29,
+        "net": 12,
+        "log_gain": 6.91,
+        "by_fold": [
+          7,
+          5,
+          3,
+          -3,
+          0
+        ],
+        "interval": [
+          -5.0,
+          29.0
+        ],
+        "block_interval": [
+          -2.0,
+          26.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          37,
+          20,
+          13,
+          0
+        ],
+        "net": [
+          7,
+          4,
+          1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 5.911
+      },
+      "controls": {
+        "labeled_only": [
+          16,
+          5.659
+        ],
+        "training_only": [
+          1,
+          -2.654
+        ],
+        "penalty16": [
+          10,
+          6.909
+        ],
+        "ranked_teacher": [
+          11,
+          7.142
+        ],
+        "unprotected": [
+          11,
+          6.539
+        ],
+        "half": [
+          4,
+          5.774
+        ]
+      },
+      "outside": {
+        "fixed": 18,
+        "harmed": 18,
+        "net": 0,
+        "log_gain": 4.866
+      }
+    },
+    "rerouted_mixed": {
+      "base": {
+        "fixed": 194,
+        "harmed": 122,
+        "net": 72,
+        "log_gain": 215.575,
+        "by_fold": [
+          31,
+          5,
+          22,
+          10,
+          4
+        ],
+        "interval": [
+          36.0,
+          108.0
+        ],
+        "block_interval": [
+          38.0,
+          106.0
+        ]
+      },
+      "compact": {
+        "fixed": 139,
+        "harmed": 102,
+        "net": 37,
+        "log_gain": 116.507,
+        "by_fold": [
+          24,
+          4,
+          0,
+          8,
+          1
+        ],
+        "interval": [
+          7.0,
+          68.0
+        ],
+        "block_interval": [
+          9.0,
+          65.0
+        ]
+      },
+      "wide": {
+        "fixed": 44,
+        "harmed": 27,
+        "net": 17,
+        "log_gain": 7.287,
+        "by_fold": [
+          11,
+          4,
+          4,
+          -1,
+          -1
+        ],
+        "interval": [
+          1.0,
+          33.0
+        ],
+        "block_interval": [
+          3.0,
+          31.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          41,
+          17,
+          13,
+          0
+        ],
+        "net": [
+          7,
+          7,
+          3,
+          0
+        ],
+        "missing": 0,
+        "weighted": 8.083
+      },
+      "controls": {
+        "labeled_only": [
+          14,
+          5.969
+        ],
+        "training_only": [
+          4,
+          -2.194
+        ],
+        "penalty16": [
+          13,
+          7.176
+        ],
+        "ranked_teacher": [
+          15,
+          7.409
+        ],
+        "unprotected": [
+          16,
+          6.722
+        ],
+        "half": [
+          5,
+          5.884
+        ]
+      },
+      "outside": {
+        "fixed": 24,
+        "harmed": 17,
+        "net": 7,
+        "log_gain": 5.112
+      }
+    },
+    "rerouted_aligned": {
+      "base": {
+        "fixed": 190,
+        "harmed": 122,
+        "net": 68,
+        "log_gain": 211.851,
+        "by_fold": [
+          27,
+          5,
+          18,
+          11,
+          7
+        ],
+        "interval": [
+          33.0,
+          103.0
+        ],
+        "block_interval": [
+          36.0,
+          100.0
+        ]
+      },
+      "compact": {
+        "fixed": 136,
+        "harmed": 103,
+        "net": 33,
+        "log_gain": 112.783,
+        "by_fold": [
+          20,
+          4,
+          -4,
+          9,
+          4
+        ],
+        "interval": [
+          3.0,
+          63.0
+        ],
+        "block_interval": [
+          5.0,
+          61.0
+        ]
+      },
+      "wide": {
+        "fixed": 42,
+        "harmed": 27,
+        "net": 15,
+        "log_gain": 7.63,
+        "by_fold": [
+          13,
+          3,
+          1,
+          -1,
+          -1
+        ],
+        "interval": [
+          -1.0,
+          31.0
+        ],
+        "block_interval": [
+          1.0,
+          29.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          36,
+          20,
+          13,
+          0
+        ],
+        "net": [
+          8,
+          6,
+          1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 7.305
+      },
+      "controls": {
+        "labeled_only": [
+          20,
+          6.87
+        ],
+        "training_only": [
+          8,
+          -1.452
+        ],
+        "penalty16": [
+          13,
+          7.486
+        ],
+        "ranked_teacher": [
+          14,
+          7.751
+        ],
+        "unprotected": [
+          13,
+          7.12
+        ],
+        "half": [
+          8,
+          6.057
+        ]
+      },
+      "outside": {
+        "fixed": 21,
+        "harmed": 15,
+        "net": 6,
+        "log_gain": 5.67
+      }
+    },
+    "rerouted_third": {
+      "base": {
+        "fixed": 186,
+        "harmed": 123,
+        "net": 63,
+        "log_gain": 216.715,
+        "by_fold": [
+          23,
+          0,
+          22,
+          10,
+          8
+        ],
+        "interval": [
+          29.0,
+          98.0
+        ],
+        "block_interval": [
+          31.0,
+          96.0
+        ]
+      },
+      "compact": {
+        "fixed": 132,
+        "harmed": 104,
+        "net": 28,
+        "log_gain": 117.647,
+        "by_fold": [
+          16,
+          -1,
+          0,
+          8,
+          5
+        ],
+        "interval": [
+          -2.0,
+          58.0
+        ],
+        "block_interval": [
+          0.0,
+          57.0
+        ]
+      },
+      "wide": {
+        "fixed": 42,
+        "harmed": 31,
+        "net": 11,
+        "log_gain": 6.844,
+        "by_fold": [
+          9,
+          0,
+          4,
+          -2,
+          0
+        ],
+        "interval": [
+          -5.0,
+          28.0
+        ],
+        "block_interval": [
+          -4.0,
+          27.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          38,
+          21,
+          14,
+          0
+        ],
+        "net": [
+          0,
+          9,
+          2,
+          0
+        ],
+        "missing": 0,
+        "weighted": 4.0
+      },
+      "controls": {
+        "labeled_only": [
+          8,
+          5.502
+        ],
+        "training_only": [
+          0,
+          -2.938
+        ],
+        "penalty16": [
+          8,
+          6.814
+        ],
+        "ranked_teacher": [
+          12,
+          7.029
+        ],
+        "unprotected": [
+          10,
+          6.528
+        ],
+        "half": [
+          8,
+          5.669
+        ]
+      },
+      "outside": {
+        "fixed": 18,
+        "harmed": 18,
+        "net": 0,
+        "log_gain": 4.388
+      }
+    },
+    "rerouted_block": {
+      "base": {
+        "fixed": 188,
+        "harmed": 128,
+        "net": 60,
+        "log_gain": 217.434,
+        "by_fold": [
+          19,
+          4,
+          23,
+          9,
+          5
+        ],
+        "interval": [
+          25.0,
+          96.0
+        ],
+        "block_interval": [
+          24.0,
+          97.0
+        ]
+      },
+      "compact": {
+        "fixed": 135,
+        "harmed": 110,
+        "net": 25,
+        "log_gain": 118.366,
+        "by_fold": [
+          12,
+          3,
+          1,
+          7,
+          2
+        ],
+        "interval": [
+          -6.0,
+          56.0
+        ],
+        "block_interval": [
+          -7.0,
+          57.0
+        ]
+      },
+      "wide": {
+        "fixed": 38,
+        "harmed": 30,
+        "net": 8,
+        "log_gain": 6.832,
+        "by_fold": [
+          7,
+          5,
+          2,
+          -6,
+          0
+        ],
+        "interval": [
+          -8.0,
+          25.0
+        ],
+        "block_interval": [
+          -6.0,
+          22.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          38,
+          17,
+          13,
+          0
+        ],
+        "net": [
+          2,
+          5,
+          1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 3.703
+      },
+      "controls": {
+        "labeled_only": [
+          15,
+          5.726
+        ],
+        "training_only": [
+          -2,
+          -2.626
+        ],
+        "penalty16": [
+          6,
+          6.833
+        ],
+        "ranked_teacher": [
+          9,
+          7.075
+        ],
+        "unprotected": [
+          7,
+          6.597
+        ],
+        "half": [
+          5,
+          5.712
+        ]
+      },
+      "outside": {
+        "fixed": 17,
+        "harmed": 20,
+        "net": -3,
+        "log_gain": 4.782
+      }
+    },
+    "alt_mixed": {
+      "base": {
+        "fixed": 369,
+        "harmed": 192,
+        "net": 177,
+        "log_gain": 202.927,
+        "by_fold": [
+          37,
+          42,
+          42,
+          21,
+          35
+        ],
+        "interval": [
+          129.0,
+          225.0
+        ],
+        "block_interval": [
+          136.0,
+          219.0
+        ]
+      },
+      "compact": {
+        "fixed": 193,
+        "harmed": 109,
+        "net": 84,
+        "log_gain": 77.467,
+        "by_fold": [
+          21,
+          21,
+          23,
+          -1,
+          20
+        ],
+        "interval": [
+          50.0,
+          120.0
+        ],
+        "block_interval": [
+          52.0,
+          117.0
+        ]
+      },
+      "wide": {
+        "fixed": 53,
+        "harmed": 41,
+        "net": 12,
+        "log_gain": 7.792,
+        "by_fold": [
+          5,
+          12,
+          2,
+          -6,
+          -1
+        ],
+        "interval": [
+          -7.0,
+          31.0
+        ],
+        "block_interval": [
+          -5.0,
+          29.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          38,
+          32,
+          24,
+          0
+        ],
+        "net": [
+          4,
+          6,
+          2,
+          0
+        ],
+        "missing": 0,
+        "weighted": 4.106
+      },
+      "controls": {
+        "labeled_only": [
+          10,
+          4.796
+        ],
+        "training_only": [
+          17,
+          3.352
+        ],
+        "penalty16": [
+          15,
+          7.85
+        ],
+        "ranked_teacher": [
+          14,
+          7.621
+        ],
+        "unprotected": [
+          10,
+          8.434
+        ],
+        "half": [
+          8,
+          6.14
+        ]
+      },
+      "outside": {
+        "fixed": 30,
+        "harmed": 23,
+        "net": 7,
+        "log_gain": 5.61
+      }
+    },
+    "alt_aligned": {
+      "base": {
+        "fixed": 368,
+        "harmed": 197,
+        "net": 171,
+        "log_gain": 198.219,
+        "by_fold": [
+          34,
+          41,
+          40,
+          20,
+          36
+        ],
+        "interval": [
+          124.0,
+          218.0
+        ],
+        "block_interval": [
+          131.0,
+          212.0
+        ]
+      },
+      "compact": {
+        "fixed": 191,
+        "harmed": 113,
+        "net": 78,
+        "log_gain": 72.759,
+        "by_fold": [
+          18,
+          20,
+          21,
+          -2,
+          21
+        ],
+        "interval": [
+          43.0,
+          113.0
+        ],
+        "block_interval": [
+          47.0,
+          111.0
+        ]
+      },
+      "wide": {
+        "fixed": 53,
+        "harmed": 41,
+        "net": 12,
+        "log_gain": 8.173,
+        "by_fold": [
+          3,
+          12,
+          -1,
+          -1,
+          -1
+        ],
+        "interval": [
+          -7.0,
+          31.0
+        ],
+        "block_interval": [
+          -5.0,
+          29.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          39,
+          31,
+          24,
+          0
+        ],
+        "net": [
+          5,
+          5,
+          2,
+          0
+        ],
+        "missing": 0,
+        "weighted": 4.405
+      },
+      "controls": {
+        "labeled_only": [
+          10,
+          5.199
+        ],
+        "training_only": [
+          12,
+          3.531
+        ],
+        "penalty16": [
+          15,
+          8.192
+        ],
+        "ranked_teacher": [
+          15,
+          7.993
+        ],
+        "unprotected": [
+          11,
+          8.858
+        ],
+        "half": [
+          11,
+          6.331
+        ]
+      },
+      "outside": {
+        "fixed": 30,
+        "harmed": 23,
+        "net": 7,
+        "log_gain": 5.893
+      }
+    },
+    "alt_third": {
+      "base": {
+        "fixed": 370,
+        "harmed": 211,
+        "net": 159,
+        "log_gain": 192.429,
+        "by_fold": [
+          30,
+          39,
+          38,
+          21,
+          31
+        ],
+        "interval": [
+          112.0,
+          207.0
+        ],
+        "block_interval": [
+          117.0,
+          202.0
+        ]
+      },
+      "compact": {
+        "fixed": 200,
+        "harmed": 134,
+        "net": 66,
+        "log_gain": 66.969,
+        "by_fold": [
+          14,
+          18,
+          19,
+          -1,
+          16
+        ],
+        "interval": [
+          30.0,
+          102.0
+        ],
+        "block_interval": [
+          33.0,
+          99.0
+        ]
+      },
+      "wide": {
+        "fixed": 54,
+        "harmed": 40,
+        "net": 14,
+        "log_gain": 7.343,
+        "by_fold": [
+          10,
+          8,
+          -1,
+          -4,
+          1
+        ],
+        "interval": [
+          -4.0,
+          32.0
+        ],
+        "block_interval": [
+          -2.0,
+          30.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          39,
+          31,
+          24,
+          0
+        ],
+        "net": [
+          3,
+          11,
+          0,
+          0
+        ],
+        "missing": 0,
+        "weighted": 4.099
+      },
+      "controls": {
+        "labeled_only": [
+          18,
+          4.509
+        ],
+        "training_only": [
+          20,
+          3.041
+        ],
+        "penalty16": [
+          16,
+          7.476
+        ],
+        "ranked_teacher": [
+          17,
+          7.239
+        ],
+        "unprotected": [
+          13,
+          8.27
+        ],
+        "half": [
+          12,
+          5.925
+        ]
+      },
+      "outside": {
+        "fixed": 28,
+        "harmed": 23,
+        "net": 5,
+        "log_gain": 4.965
+      }
+    },
+    "alt_block": {
+      "base": {
+        "fixed": 374,
+        "harmed": 203,
+        "net": 171,
+        "log_gain": 199.789,
+        "by_fold": [
+          38,
+          35,
+          32,
+          26,
+          40
+        ],
+        "interval": [
+          124.0,
+          218.0
+        ],
+        "block_interval": [
+          129.0,
+          214.0
+        ]
+      },
+      "compact": {
+        "fixed": 202,
+        "harmed": 124,
+        "net": 78,
+        "log_gain": 74.329,
+        "by_fold": [
+          22,
+          14,
+          13,
+          4,
+          25
+        ],
+        "interval": [
+          43.0,
+          114.0
+        ],
+        "block_interval": [
+          42.0,
+          115.0
+        ]
+      },
+      "wide": {
+        "fixed": 48,
+        "harmed": 37,
+        "net": 11,
+        "log_gain": 7.175,
+        "by_fold": [
+          9,
+          4,
+          1,
+          -8,
+          5
+        ],
+        "interval": [
+          -6.0,
+          28.0
+        ],
+        "block_interval": [
+          -2.0,
+          25.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          36,
+          26,
+          23,
+          0
+        ],
+        "net": [
+          4,
+          6,
+          1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 4.253
+      },
+      "controls": {
+        "labeled_only": [
+          9,
+          4.62
+        ],
+        "training_only": [
+          9,
+          3.123
+        ],
+        "penalty16": [
+          11,
+          7.331
+        ],
+        "ranked_teacher": [
+          13,
+          7.083
+        ],
+        "unprotected": [
+          9,
+          8.219
+        ],
+        "half": [
+          6,
+          5.858
+        ]
+      },
+      "outside": {
+        "fixed": 26,
+        "harmed": 21,
+        "net": 5,
+        "log_gain": 5.103
+      }
+    },
+    "fresh_global_pair": {
+      "base": {
+        "fixed": 292,
+        "harmed": 156,
+        "net": 136,
+        "log_gain": 102.73,
+        "by_fold": [
+          33,
+          21,
+          33,
+          49
+        ],
+        "interval": [
+          93.0,
+          179.0
+        ],
+        "block_interval": [
+          99.0,
+          173.0
+        ]
+      },
+      "compact": {
+        "fixed": 154,
+        "harmed": 84,
+        "net": 70,
+        "log_gain": 36.402,
+        "by_fold": [
+          14,
+          4,
+          20,
+          32
+        ],
+        "interval": [
+          38.0,
+          103.0
+        ],
+        "block_interval": [
+          41.0,
+          99.0
+        ]
+      },
+      "wide": {
+        "fixed": 53,
+        "harmed": 39,
+        "net": 14,
+        "log_gain": 8.131,
+        "by_fold": [
+          3,
+          -4,
+          7,
+          8
+        ],
+        "interval": [
+          -6.0,
+          34.0
+        ],
+        "block_interval": [
+          -4.0,
+          32.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          45,
+          27,
+          20,
+          0
+        ],
+        "net": [
+          1,
+          11,
+          2,
+          0
+        ],
+        "missing": 0,
+        "weighted": 4.019
+      },
+      "controls": {
+        "labeled_only": [
+          13,
+          6.838
+        ],
+        "training_only": [
+          15,
+          6.855
+        ],
+        "penalty16": [
+          15,
+          8.171
+        ],
+        "ranked_teacher": [
+          15,
+          7.412
+        ],
+        "unprotected": [
+          12,
+          8.52
+        ],
+        "half": [
+          13,
+          6.467
+        ]
+      },
+      "outside": {
+        "fixed": 28,
+        "harmed": 27,
+        "net": 1,
+        "log_gain": 6.109
+      }
+    },
+    "fresh_blend": {
+      "base": {
+        "fixed": 282,
+        "harmed": 161,
+        "net": 121,
+        "log_gain": 81.71,
+        "by_fold": [
+          28,
+          21,
+          33,
+          39
+        ],
+        "interval": [
+          79.0,
+          164.0
+        ],
+        "block_interval": [
+          82.0,
+          160.0
+        ]
+      },
+      "compact": {
+        "fixed": 145,
+        "harmed": 88,
+        "net": 57,
+        "log_gain": 31.046,
+        "by_fold": [
+          10,
+          7,
+          16,
+          24
+        ],
+        "interval": [
+          25.0,
+          89.0
+        ],
+        "block_interval": [
+          28.0,
+          86.0
+        ]
+      },
+      "wide": {
+        "fixed": 51,
+        "harmed": 40,
+        "net": 11,
+        "log_gain": 8.432,
+        "by_fold": [
+          2,
+          -4,
+          8,
+          5
+        ],
+        "interval": [
+          -9.0,
+          31.0
+        ],
+        "block_interval": [
+          -6.0,
+          30.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          46,
+          26,
+          19,
+          0
+        ],
+        "net": [
+          2,
+          8,
+          1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 3.435
+      },
+      "controls": {
+        "labeled_only": [
+          17,
+          7.091
+        ],
+        "training_only": [
+          13,
+          6.21
+        ],
+        "penalty16": [
+          15,
+          8.463
+        ],
+        "ranked_teacher": [
+          17,
+          7.826
+        ],
+        "unprotected": [
+          10,
+          9.05
+        ],
+        "half": [
+          14,
+          6.663
+        ]
+      },
+      "outside": {
+        "fixed": 30,
+        "harmed": 26,
+        "net": 4,
+        "log_gain": 6.612
+      }
+    },
+    "fresh_payer_age": {
+      "base": {
+        "fixed": 196,
+        "harmed": 130,
+        "net": 66,
+        "log_gain": 41.962,
+        "by_fold": [
+          18,
+          7,
+          16,
+          25
+        ],
+        "interval": [
+          30.0,
+          101.0
+        ],
+        "block_interval": [
+          31.0,
+          100.0
+        ]
+      },
+      "compact": {
+        "fixed": 101,
+        "harmed": 67,
+        "net": 34,
+        "log_gain": 8.892,
+        "by_fold": [
+          7,
+          -3,
+          7,
+          23
+        ],
+        "interval": [
+          6.0,
+          62.0
+        ],
+        "block_interval": [
+          8.0,
+          60.0
+        ]
+      },
+      "wide": {
+        "fixed": 53,
+        "harmed": 43,
+        "net": 10,
+        "log_gain": 8.27,
+        "by_fold": [
+          0,
+          -5,
+          9,
+          6
+        ],
+        "interval": [
+          -10.0,
+          30.0
+        ],
+        "block_interval": [
+          -8.0,
+          28.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          45,
+          26,
+          25,
+          0
+        ],
+        "net": [
+          5,
+          2,
+          3,
+          0
+        ],
+        "missing": 0,
+        "weighted": 3.712
+      },
+      "controls": {
+        "labeled_only": [
+          13,
+          7.079
+        ],
+        "training_only": [
+          7,
+          6.343
+        ],
+        "penalty16": [
+          10,
+          8.323
+        ],
+        "ranked_teacher": [
+          14,
+          7.506
+        ],
+        "unprotected": [
+          10,
+          9.447
+        ],
+        "half": [
+          10,
+          6.605
+        ]
+      },
+      "outside": {
+        "fixed": 31,
+        "harmed": 23,
+        "net": 8,
+        "log_gain": 7.219
+      }
+    },
+    "block_global_pair": {
+      "base": {
+        "fixed": 279,
+        "harmed": 171,
+        "net": 108,
+        "log_gain": 97.541,
+        "by_fold": [
+          13,
+          37,
+          17,
+          41
+        ],
+        "interval": [
+          66.0,
+          151.0
+        ],
+        "block_interval": [
+          67.0,
+          148.0
+        ]
+      },
+      "compact": {
+        "fixed": 141,
+        "harmed": 95,
+        "net": 46,
+        "log_gain": 28.199,
+        "by_fold": [
+          5,
+          21,
+          2,
+          18
+        ],
+        "interval": [
+          14.0,
+          78.0
+        ],
+        "block_interval": [
+          15.0,
+          78.0
+        ]
+      },
+      "wide": {
+        "fixed": 47,
+        "harmed": 34,
+        "net": 13,
+        "log_gain": 9.08,
+        "by_fold": [
+          6,
+          5,
+          4,
+          -2
+        ],
+        "interval": [
+          -5.0,
+          32.0
+        ],
+        "block_interval": [
+          -2.0,
+          28.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          42,
+          20,
+          19,
+          0
+        ],
+        "net": [
+          6,
+          8,
+          -1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 5.432
+      },
+      "controls": {
+        "labeled_only": [
+          19,
+          8.11
+        ],
+        "training_only": [
+          -1,
+          0.733
+        ],
+        "penalty16": [
+          15,
+          9.076
+        ],
+        "ranked_teacher": [
+          13,
+          8.751
+        ],
+        "unprotected": [
+          14,
+          9.478
+        ],
+        "half": [
+          8,
+          6.875
+        ]
+      },
+      "outside": {
+        "fixed": 28,
+        "harmed": 24,
+        "net": 4,
+        "log_gain": 6.889
+      }
+    },
+    "block_blend": {
+      "base": {
+        "fixed": 255,
+        "harmed": 174,
+        "net": 81,
+        "log_gain": 77.741,
+        "by_fold": [
+          17,
+          27,
+          8,
+          29
+        ],
+        "interval": [
+          40.0,
+          121.0
+        ],
+        "block_interval": [
+          41.0,
+          122.0
+        ]
+      },
+      "compact": {
+        "fixed": 134,
+        "harmed": 90,
+        "net": 44,
+        "log_gain": 24.134,
+        "by_fold": [
+          7,
+          22,
+          4,
+          11
+        ],
+        "interval": [
+          13.0,
+          76.0
+        ],
+        "block_interval": [
+          14.0,
+          76.0
+        ]
+      },
+      "wide": {
+        "fixed": 49,
+        "harmed": 34,
+        "net": 15,
+        "log_gain": 8.005,
+        "by_fold": [
+          5,
+          6,
+          5,
+          -1
+        ],
+        "interval": [
+          -3.0,
+          33.0
+        ],
+        "block_interval": [
+          0.0,
+          30.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          42,
+          22,
+          19,
+          0
+        ],
+        "net": [
+          8,
+          8,
+          -1,
+          0
+        ],
+        "missing": 0,
+        "weighted": 6.177
+      },
+      "controls": {
+        "labeled_only": [
+          14,
+          6.033
+        ],
+        "training_only": [
+          -3,
+          0.597
+        ],
+        "penalty16": [
+          17,
+          8.189
+        ],
+        "ranked_teacher": [
+          13,
+          7.499
+        ],
+        "unprotected": [
+          18,
+          9.69
+        ],
+        "half": [
+          4,
+          6.426
+        ]
+      },
+      "outside": {
+        "fixed": 32,
+        "harmed": 26,
+        "net": 6,
+        "log_gain": 6.058
+      }
+    },
+    "block_payer_age": {
+      "base": {
+        "fixed": 194,
+        "harmed": 135,
+        "net": 59,
+        "log_gain": 52.224,
+        "by_fold": [
+          17,
+          15,
+          13,
+          14
+        ],
+        "interval": [
+          22.0,
+          95.0
+        ],
+        "block_interval": [
+          24.0,
+          94.0
+        ]
+      },
+      "compact": {
+        "fixed": 82,
+        "harmed": 58,
+        "net": 24,
+        "log_gain": 8.891,
+        "by_fold": [
+          1,
+          10,
+          3,
+          10
+        ],
+        "interval": [
+          -1.0,
+          49.0
+        ],
+        "block_interval": [
+          -2.0,
+          49.0
+        ]
+      },
+      "wide": {
+        "fixed": 51,
+        "harmed": 32,
+        "net": 19,
+        "log_gain": 8.845,
+        "by_fold": [
+          5,
+          6,
+          9,
+          -1
+        ],
+        "interval": [
+          2.0,
+          37.0
+        ],
+        "block_interval": [
+          5.0,
+          35.0
+        ]
+      },
+      "mix": {
+        "rows": [
+          48,
+          15,
+          20,
+          0
+        ],
+        "net": [
+          10,
+          5,
+          4,
+          0
+        ],
+        "missing": 0,
+        "weighted": 8.108
+      },
+      "controls": {
+        "labeled_only": [
+          15,
+          7.851
+        ],
+        "training_only": [
+          -1,
+          1.429
+        ],
+        "penalty16": [
+          16,
+          8.895
+        ],
+        "ranked_teacher": [
+          16,
+          8.306
+        ],
+        "unprotected": [
+          21,
+          9.956
+        ],
+        "half": [
+          5,
+          6.824
+        ]
+      },
+      "outside": {
+        "fixed": 34,
+        "harmed": 21,
+        "net": 13,
+        "log_gain": 7.251
+      }
+    }
+  }
+}
