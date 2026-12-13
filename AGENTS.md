@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 23:33（北京时间），本地基线更新为 `experiments.local_d14.bill_ratios.load()` 再叠加 `artifacts/complete_d14/bill_ratios.npz` 六列，更新 hard 后为 701，六列共同错 973。混合、四折、第一三折、连续 64 号段、第二三折、连续 128 号段判对 7,442、7,443、7,406、7,396、7,369、7,363 人。统一四折 85.62%，距离 98% 差 1,077 人。跨订单账单金额比例在只用训练折查邻居时六列净增 8 至 16 人。开发筛选后直接加到历史公榜参照净减 5 人，仅作本地。复现和限制见 README 与 `reports/local_d14/bill_ratios.json`。12 月 14 日计划及十次总上限不变。
+
 - 2026-12-13 23:06（北京时间），`dcafbdf` 固定的连续 128 个订单号分段三折已完成。全员 trappist 判对 7,348 / 8,693（84.53%）。主要付费年龄参照下，候选 trappist 对 earth_support 净增 5（地球 +4，火星 +1），对 compact 净增 14。补充比较 compact_vote 对 compact 净减 4，分折 −6、−2、+4。保留 12 月 14 日 09:05 首试 trappist，确认持平或退步才试 compact。首批至多两次，累计 232 至 242 上限不变。结果见 `reports/local_d14/block128.json`。新划分已有评分，后续仅作开发验证。
 - 本地 `child_gap` 在混合、统一四折、第一三折、连续 64 号段、第二三折、连续 128 号段分别判对 7,426、7,428、7,391、7,383、7,353、7,348 人。最高 85.45%，达 98% 还差 1,092 人。新分块修对 8、误改 8。原五列全错 1,026，六列全错 988，多轮持续全错子集 718。仅保留本地。后续从 `experiments.local_d14.child_gap.load()` 再叠加 `artifacts/complete_d14/child_gap.npz` 的 chosen、aligned、third、block、repeat、macro，更新持续全错掩码。第六列的训练折、各阶段预测和内部残差来源在 `artifacts/complete_d14/block128/comparison.npz`。复现见 README 与 `reports/local_d14/child_gap.json`。
 
