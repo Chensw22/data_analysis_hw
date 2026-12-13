@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 18:33（北京时间），`experiments.local_d14.selective` 在 59789584 上局部使用 itinerary，两个备用包 `proposal_d14_itinerary_paid_up`、`proposal_d14_itinerary_joint` 分别改判 25、73 人，未加入早间队列。历史可比 8,532 人对统一四折预测净增 9、16，扣掉前 20 份候选覆盖的改判后两者均净减 3。详见 `reports/local_d14/selective.json`，不应据此扩大早间额度。
+
 - 2026-12-13 18:31（北京时间），淘汰两种面向地球无正消费独行者的 CatBoost 直接替换方案。原八折相对混合分折净增 13、12 人，另一次八折只剩 +1、−2。统一四折也未能同时改善准确率和对数似然。见 `experiments.local_d14.solo_trees`、`reports/local_d14/solo_trees.json`，没有生成训练检查点或提交文件。
 
 - 2026-12-13 17:45（北京时间），混合分折开发记录 7,285 / 8,693（83.80%），统一四折 7,264（83.56%），分别差 1,235、1,256 人达到 98%。`experiments.local_d14.itinerary` 在 `peer_sleep` 基础上按同单前往其他已知目的地的地球无正消费人数修正，见 `reports/local_d14/itinerary.json`、`artifacts/complete_d14/itinerary.csv`。对六名无正消费乘客的订单敏感，历史两套参照净 +2、−4，未改自动提交计划。新方案仍属开发筛选，后续应优先检验能同时提高两套全员分数和历史参照的改动。

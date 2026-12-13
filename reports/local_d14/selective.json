@@ -1,0 +1,990 @@
+{
+  "description": "Transfer the larger probability on decks E/G with positive spending. Optionally replace probabilities for Earth party passengers without positive spending using the full itinerary model. Groups are disjoint. Downward and full replacement are controls.",
+  "limitations": "Exploratory rule after screening multiple populations on reused labels. Legacy replays omit 161 and may depend indirectly on labels through calibration. Recalibrated changes that calibration input only. Alternate uses another reference. Global controls cover the same four outer booking folds as aligned. Bootstrap resamples orders with fitted predictions fixed. The old reserve was used before. Comparisons overlap.",
+  "anchor": "59789584",
+  "scheduled": false,
+  "methods": {
+    "legacy_mixed": {
+      "all": {
+        "fixed": 216,
+        "harmed": 225,
+        "net": -9,
+        "log_gain": 185.653,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 192,
+          "orders_down": 207,
+          "net_without_best": -12,
+          "interval": [
+            -50.0,
+            32.0
+          ]
+        },
+        "by_aligned_fold": [
+          -14,
+          -13,
+          5,
+          13
+        ],
+        "outside_previous": {
+          "fixed": 122,
+          "harmed": 159,
+          "net": -37,
+          "log_gain": 162.287
+        },
+        "old_reserve": {
+          "fixed": 25,
+          "harmed": 30,
+          "net": -5,
+          "log_gain": 25.869
+        }
+      },
+      "paid_up": {
+        "fixed": 28,
+        "harmed": 18,
+        "net": 10,
+        "log_gain": 24.424,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 28,
+          "orders_down": 18,
+          "net_without_best": 9,
+          "interval": [
+            -3.0,
+            23.0
+          ]
+        },
+        "by_aligned_fold": [
+          0,
+          2,
+          -1,
+          9
+        ],
+        "outside_previous": {
+          "fixed": 7,
+          "harmed": 10,
+          "net": -3,
+          "log_gain": 15.598
+        },
+        "old_reserve": {
+          "fixed": 2,
+          "harmed": 3,
+          "net": -1,
+          "log_gain": 1.234
+        }
+      },
+      "paid_down": {
+        "fixed": 16,
+        "harmed": 20,
+        "net": -4,
+        "log_gain": 2.717,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 16,
+          "orders_down": 20,
+          "net_without_best": -5,
+          "interval": [
+            -16.0,
+            8.0
+          ]
+        },
+        "by_aligned_fold": [
+          -1,
+          -4,
+          2,
+          -1
+        ],
+        "outside_previous": {
+          "fixed": 11,
+          "harmed": 12,
+          "net": -1,
+          "log_gain": 4.782
+        },
+        "old_reserve": {
+          "fixed": 3,
+          "harmed": 3,
+          "net": 0,
+          "log_gain": 2.366
+        }
+      },
+      "party": {
+        "fixed": 58,
+        "harmed": 41,
+        "net": 17,
+        "log_gain": 29.486,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 41,
+          "orders_down": 30,
+          "net_without_best": 14,
+          "interval": [
+            -3.0,
+            37.0
+          ]
+        },
+        "by_aligned_fold": [
+          0,
+          5,
+          10,
+          2
+        ],
+        "outside_previous": {
+          "fixed": 20,
+          "harmed": 14,
+          "net": 6,
+          "log_gain": 19.464
+        },
+        "old_reserve": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "log_gain": 0.132
+        }
+      },
+      "joint": {
+        "fixed": 86,
+        "harmed": 59,
+        "net": 27,
+        "log_gain": 53.91,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 67,
+          "orders_down": 47,
+          "net_without_best": 24,
+          "interval": [
+            4.0,
+            51.0
+          ]
+        },
+        "by_aligned_fold": [
+          0,
+          7,
+          9,
+          11
+        ],
+        "outside_previous": {
+          "fixed": 27,
+          "harmed": 24,
+          "net": 3,
+          "log_gain": 35.063
+        },
+        "old_reserve": {
+          "fixed": 2,
+          "harmed": 3,
+          "net": -1,
+          "log_gain": 1.366
+        }
+      }
+    },
+    "legacy_aligned": {
+      "all": {
+        "fixed": 212,
+        "harmed": 243,
+        "net": -31,
+        "log_gain": 176.524,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 193,
+          "orders_down": 226,
+          "net_without_best": -33,
+          "interval": [
+            -73.0,
+            11.0
+          ]
+        },
+        "by_aligned_fold": [
+          -16,
+          -20,
+          -9,
+          14
+        ],
+        "outside_previous": {
+          "fixed": 130,
+          "harmed": 183,
+          "net": -53,
+          "log_gain": 154.295
+        },
+        "old_reserve": {
+          "fixed": 23,
+          "harmed": 33,
+          "net": -10,
+          "log_gain": 24.169
+        }
+      },
+      "paid_up": {
+        "fixed": 28,
+        "harmed": 19,
+        "net": 9,
+        "log_gain": 22.988,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 28,
+          "orders_down": 19,
+          "net_without_best": 8,
+          "interval": [
+            -4.0,
+            23.0
+          ]
+        },
+        "by_aligned_fold": [
+          4,
+          1,
+          -1,
+          5
+        ],
+        "outside_previous": {
+          "fixed": 8,
+          "harmed": 11,
+          "net": -3,
+          "log_gain": 14.69
+        },
+        "old_reserve": {
+          "fixed": 2,
+          "harmed": 4,
+          "net": -2,
+          "log_gain": 0.372
+        }
+      },
+      "paid_down": {
+        "fixed": 19,
+        "harmed": 24,
+        "net": -5,
+        "log_gain": 0.521,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 19,
+          "orders_down": 24,
+          "net_without_best": -6,
+          "interval": [
+            -18.0,
+            8.0
+          ]
+        },
+        "by_aligned_fold": [
+          -2,
+          -3,
+          2,
+          -2
+        ],
+        "outside_previous": {
+          "fixed": 14,
+          "harmed": 16,
+          "net": -2,
+          "log_gain": 2.98
+        },
+        "old_reserve": {
+          "fixed": 3,
+          "harmed": 4,
+          "net": -1,
+          "log_gain": 1.7
+        }
+      },
+      "party": {
+        "fixed": 51,
+        "harmed": 44,
+        "net": 7,
+        "log_gain": 26.456,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 39,
+          "orders_down": 35,
+          "net_without_best": 5,
+          "interval": [
+            -11.0,
+            26.0
+          ]
+        },
+        "by_aligned_fold": [
+          0,
+          2,
+          2,
+          3
+        ],
+        "outside_previous": {
+          "fixed": 19,
+          "harmed": 19,
+          "net": 0,
+          "log_gain": 17.066
+        },
+        "old_reserve": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "log_gain": 0.181
+        }
+      },
+      "joint": {
+        "fixed": 79,
+        "harmed": 63,
+        "net": 16,
+        "log_gain": 49.444,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 66,
+          "orders_down": 53,
+          "net_without_best": 14,
+          "interval": [
+            -7.0,
+            39.0
+          ]
+        },
+        "by_aligned_fold": [
+          4,
+          3,
+          1,
+          8
+        ],
+        "outside_previous": {
+          "fixed": 27,
+          "harmed": 30,
+          "net": -3,
+          "log_gain": 31.756
+        },
+        "old_reserve": {
+          "fixed": 2,
+          "harmed": 4,
+          "net": -2,
+          "log_gain": 0.552
+        }
+      }
+    },
+    "recalibrated": {
+      "all": {
+        "fixed": 214,
+        "harmed": 236,
+        "net": -22,
+        "log_gain": 209.629,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 196,
+          "orders_down": 219,
+          "net_without_best": -24,
+          "interval": [
+            -64.0,
+            20.0
+          ]
+        },
+        "by_aligned_fold": [
+          -13,
+          -16,
+          -11,
+          18
+        ]
+      },
+      "paid_up": {
+        "fixed": 28,
+        "harmed": 18,
+        "net": 10,
+        "log_gain": 22.543,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 28,
+          "orders_down": 18,
+          "net_without_best": 9,
+          "interval": [
+            -3.0,
+            23.0
+          ]
+        },
+        "by_aligned_fold": [
+          4,
+          1,
+          0,
+          5
+        ]
+      },
+      "paid_down": {
+        "fixed": 19,
+        "harmed": 24,
+        "net": -5,
+        "log_gain": 1.652,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 19,
+          "orders_down": 24,
+          "net_without_best": -6,
+          "interval": [
+            -18.0,
+            8.0
+          ]
+        },
+        "by_aligned_fold": [
+          -2,
+          -3,
+          2,
+          -2
+        ]
+      },
+      "party": {
+        "fixed": 48,
+        "harmed": 45,
+        "net": 3,
+        "log_gain": 41.924,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 37,
+          "orders_down": 36,
+          "net_without_best": 1,
+          "interval": [
+            -16.0,
+            22.0
+          ]
+        },
+        "by_aligned_fold": [
+          0,
+          0,
+          -2,
+          5
+        ]
+      },
+      "joint": {
+        "fixed": 76,
+        "harmed": 63,
+        "net": 13,
+        "log_gain": 64.468,
+        "rows": 8532,
+        "order_bootstrap": {
+          "orders_up": 64,
+          "orders_down": 53,
+          "net_without_best": 11,
+          "interval": [
+            -10.0,
+            36.0
+          ]
+        },
+        "by_aligned_fold": [
+          4,
+          1,
+          -2,
+          10
+        ]
+      }
+    },
+    "alternate": {
+      "all": {
+        "fixed": 359,
+        "harmed": 247,
+        "net": 112,
+        "log_gain": 206.976,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 323,
+          "orders_down": 222,
+          "net_without_best": 110,
+          "interval": [
+            63.0,
+            160.0
+          ]
+        },
+        "by_aligned_fold": [
+          20,
+          23,
+          25,
+          44
+        ],
+        "outside_previous": {
+          "fixed": 177,
+          "harmed": 147,
+          "net": 30,
+          "log_gain": 166.459
+        }
+      },
+      "paid_up": {
+        "fixed": 56,
+        "harmed": 17,
+        "net": 39,
+        "log_gain": 43.821,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 55,
+          "orders_down": 17,
+          "net_without_best": 37,
+          "interval": [
+            22.0,
+            56.0
+          ]
+        },
+        "by_aligned_fold": [
+          15,
+          6,
+          11,
+          7
+        ],
+        "outside_previous": {
+          "fixed": 10,
+          "harmed": 6,
+          "net": 4,
+          "log_gain": 21.561
+        }
+      },
+      "paid_down": {
+        "fixed": 12,
+        "harmed": 16,
+        "net": -4,
+        "log_gain": 23.361,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 12,
+          "orders_down": 16,
+          "net_without_best": -5,
+          "interval": [
+            -14.0,
+            6.0
+          ]
+        },
+        "by_aligned_fold": [
+          1,
+          0,
+          -1,
+          -4
+        ],
+        "outside_previous": {
+          "fixed": 7,
+          "harmed": 11,
+          "net": -4,
+          "log_gain": 22.621
+        }
+      },
+      "party": {
+        "fixed": 77,
+        "harmed": 53,
+        "net": 24,
+        "log_gain": 5.791,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 55,
+          "orders_down": 32,
+          "net_without_best": 22,
+          "interval": [
+            2.0,
+            46.0
+          ]
+        },
+        "by_aligned_fold": [
+          2,
+          2,
+          8,
+          12
+        ],
+        "outside_previous": {
+          "fixed": 26,
+          "harmed": 22,
+          "net": 4,
+          "log_gain": 3.517
+        }
+      },
+      "joint": {
+        "fixed": 133,
+        "harmed": 70,
+        "net": 63,
+        "log_gain": 49.613,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 109,
+          "orders_down": 49,
+          "net_without_best": 61,
+          "interval": [
+            35.0,
+            91.0
+          ]
+        },
+        "by_aligned_fold": [
+          17,
+          8,
+          19,
+          19
+        ],
+        "outside_previous": {
+          "fixed": 36,
+          "harmed": 28,
+          "net": 8,
+          "log_gain": 25.078
+        }
+      }
+    },
+    "global_pair": {
+      "all": {
+        "fixed": 188,
+        "harmed": 134,
+        "net": 54,
+        "log_gain": 57.742,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 175,
+          "orders_down": 125,
+          "net_without_best": 52,
+          "interval": [
+            19.0,
+            91.0
+          ]
+        },
+        "by_aligned_fold": [
+          10,
+          0,
+          15,
+          29
+        ]
+      },
+      "paid_up": {
+        "fixed": 29,
+        "harmed": 6,
+        "net": 23,
+        "log_gain": 18.011,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 29,
+          "orders_down": 6,
+          "net_without_best": 22,
+          "interval": [
+            12.0,
+            35.0
+          ]
+        },
+        "by_aligned_fold": [
+          7,
+          7,
+          5,
+          4
+        ]
+      },
+      "paid_down": {
+        "fixed": 9,
+        "harmed": 12,
+        "net": -3,
+        "log_gain": 6.618,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 9,
+          "orders_down": 12,
+          "net_without_best": -4,
+          "interval": [
+            -12.0,
+            6.0
+          ]
+        },
+        "by_aligned_fold": [
+          -1,
+          -1,
+          0,
+          -1
+        ]
+      },
+      "party": {
+        "fixed": 40,
+        "harmed": 32,
+        "net": 8,
+        "log_gain": 7.067,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 31,
+          "orders_down": 24,
+          "net_without_best": 6,
+          "interval": [
+            -9.0,
+            25.024999999999636
+          ]
+        },
+        "by_aligned_fold": [
+          0,
+          -3,
+          4,
+          7
+        ]
+      },
+      "joint": {
+        "fixed": 69,
+        "harmed": 38,
+        "net": 31,
+        "log_gain": 25.077,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 59,
+          "orders_down": 30,
+          "net_without_best": 29,
+          "interval": [
+            10.0,
+            52.0
+          ]
+        },
+        "by_aligned_fold": [
+          7,
+          4,
+          9,
+          11
+        ]
+      }
+    },
+    "global_regional": {
+      "all": {
+        "fixed": 128,
+        "harmed": 81,
+        "net": 47,
+        "log_gain": 41.27,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 117,
+          "orders_down": 72,
+          "net_without_best": 45,
+          "interval": [
+            18.0,
+            75.0
+          ]
+        },
+        "by_aligned_fold": [
+          8,
+          5,
+          11,
+          23
+        ]
+      },
+      "paid_up": {
+        "fixed": 25,
+        "harmed": 5,
+        "net": 20,
+        "log_gain": 9.311,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 25,
+          "orders_down": 5,
+          "net_without_best": 19,
+          "interval": [
+            10.0,
+            31.0
+          ]
+        },
+        "by_aligned_fold": [
+          9,
+          6,
+          5,
+          0
+        ]
+      },
+      "paid_down": {
+        "fixed": 7,
+        "harmed": 11,
+        "net": -4,
+        "log_gain": 5.282,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 7,
+          "orders_down": 11,
+          "net_without_best": -5,
+          "interval": [
+            -12.0,
+            4.0
+          ]
+        },
+        "by_aligned_fold": [
+          0,
+          -5,
+          1,
+          0
+        ]
+      },
+      "party": {
+        "fixed": 32,
+        "harmed": 26,
+        "net": 6,
+        "log_gain": 4.126,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 26,
+          "orders_down": 19,
+          "net_without_best": 4,
+          "interval": [
+            -10.0,
+            21.0
+          ]
+        },
+        "by_aligned_fold": [
+          1,
+          -3,
+          1,
+          7
+        ]
+      },
+      "joint": {
+        "fixed": 57,
+        "harmed": 31,
+        "net": 26,
+        "log_gain": 13.437,
+        "rows": 8693,
+        "order_bootstrap": {
+          "orders_up": 50,
+          "orders_down": 24,
+          "net_without_best": 24,
+          "interval": [
+            7.0,
+            45.0
+          ]
+        },
+        "by_aligned_fold": [
+          10,
+          3,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "missing": {
+    "paid": {
+      "train": 1524,
+      "missing": 5,
+      "test": 740,
+      "legacy_mixed_target_correct": 4,
+      "legacy_aligned_target_correct": 4
+    },
+    "party": {
+      "train": 858,
+      "missing": 70,
+      "test": 418,
+      "legacy_mixed_target_correct": 44,
+      "legacy_aligned_target_correct": 43
+    }
+  },
+  "test": {
+    "all": {
+      "changes": 259,
+      "new": 173,
+      "only_raises": false,
+      "nearest_historical": 157,
+      "distances": {
+        "01_bills": 256,
+        "02_complement": 258,
+        "03_stack": 261,
+        "04_pooled": 257,
+        "05_zone": 255,
+        "06_bills_zone": 252,
+        "07_regional": 257,
+        "08_bills_regional": 254,
+        "09_paid": 247,
+        "10_paid_regional": 245,
+        "11_up": 258,
+        "12_bills_up": 255,
+        "13_zone_up": 254,
+        "14_bills_zone_up": 251,
+        "15_earth": 258,
+        "16_cabin_party": 262,
+        "17_bills_cabin_party": 259,
+        "18_up_cabin_party": 261,
+        "19_bills_up_cabin_party": 258,
+        "20_roster_earth": 229
+      }
+    },
+    "paid_up": {
+      "changes": 25,
+      "new": 12,
+      "only_raises": true,
+      "nearest_historical": 25,
+      "distances": {
+        "01_bills": 28,
+        "02_complement": 32,
+        "03_stack": 47,
+        "04_pooled": 29,
+        "05_zone": 37,
+        "06_bills_zone": 40,
+        "07_regional": 67,
+        "08_bills_regional": 70,
+        "09_paid": 39,
+        "10_paid_regional": 81,
+        "11_up": 24,
+        "12_bills_up": 27,
+        "13_zone_up": 36,
+        "14_bills_zone_up": 39,
+        "15_earth": 24,
+        "16_cabin_party": 72,
+        "17_bills_cabin_party": 75,
+        "18_up_cabin_party": 71,
+        "19_bills_up_cabin_party": 74,
+        "20_roster_earth": 43
+      },
+      "proposal": "proposal_d14_itinerary_paid_up"
+    },
+    "paid_down": {
+      "changes": 25,
+      "new": 17,
+      "only_raises": false,
+      "nearest_historical": 24,
+      "distances": {
+        "01_bills": 32,
+        "02_complement": 36,
+        "03_stack": 49,
+        "04_pooled": 31,
+        "05_zone": 37,
+        "06_bills_zone": 44,
+        "07_regional": 67,
+        "08_bills_regional": 74,
+        "09_paid": 49,
+        "10_paid_regional": 91,
+        "11_up": 34,
+        "12_bills_up": 39,
+        "13_zone_up": 46,
+        "14_bills_zone_up": 51,
+        "15_earth": 34,
+        "16_cabin_party": 72,
+        "17_bills_cabin_party": 79,
+        "18_up_cabin_party": 81,
+        "19_bills_up_cabin_party": 86,
+        "20_roster_earth": 39
+      }
+    },
+    "party": {
+      "changes": 48,
+      "new": 16,
+      "only_raises": false,
+      "nearest_historical": 48,
+      "distances": {
+        "01_bills": 55,
+        "02_complement": 57,
+        "03_stack": 64,
+        "04_pooled": 54,
+        "05_zone": 44,
+        "06_bills_zone": 51,
+        "07_regional": 46,
+        "08_bills_regional": 53,
+        "09_paid": 72,
+        "10_paid_regional": 70,
+        "11_up": 57,
+        "12_bills_up": 62,
+        "13_zone_up": 53,
+        "14_bills_zone_up": 58,
+        "15_earth": 57,
+        "16_cabin_party": 51,
+        "17_bills_cabin_party": 58,
+        "18_up_cabin_party": 60,
+        "19_bills_up_cabin_party": 65,
+        "20_roster_earth": 78
+      }
+    },
+    "joint": {
+      "changes": 73,
+      "new": 28,
+      "only_raises": false,
+      "nearest_historical": 73,
+      "distances": {
+        "01_bills": 76,
+        "02_complement": 78,
+        "03_stack": 87,
+        "04_pooled": 77,
+        "05_zone": 69,
+        "06_bills_zone": 72,
+        "07_regional": 71,
+        "08_bills_regional": 74,
+        "09_paid": 87,
+        "10_paid_regional": 85,
+        "11_up": 72,
+        "12_bills_up": 75,
+        "13_zone_up": 68,
+        "14_bills_zone_up": 71,
+        "15_earth": 72,
+        "16_cabin_party": 76,
+        "17_bills_cabin_party": 79,
+        "18_up_cabin_party": 75,
+        "19_bills_up_cabin_party": 78,
+        "20_roster_earth": 91
+      },
+      "proposal": "proposal_d14_itinerary_joint"
+    }
+  }
+}

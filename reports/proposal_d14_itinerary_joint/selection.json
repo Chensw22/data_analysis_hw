@@ -1,0 +1,60 @@
+{
+  "version": "d14_itinerary_joint",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "scheduled": false,
+  "method": "Raise positive-spend E/G passengers to the higher of the parent and itinerary probability. Replace Earth party members without positive spend by the itinerary probabilities.",
+  "validation": {
+    "legacy_mixed": {
+      "rows": 8532,
+      "fixed": 86,
+      "harmed": 59,
+      "net": 27,
+      "log_gain": 53.91
+    },
+    "legacy_aligned": {
+      "rows": 8532,
+      "fixed": 79,
+      "harmed": 63,
+      "net": 16,
+      "log_gain": 49.444
+    },
+    "recalibrated": {
+      "rows": 8532,
+      "fixed": 76,
+      "harmed": 63,
+      "net": 13,
+      "log_gain": 64.468
+    },
+    "alternate": {
+      "rows": 8693,
+      "fixed": 133,
+      "harmed": 70,
+      "net": 63,
+      "log_gain": 49.613
+    },
+    "global_pair": {
+      "rows": 8693,
+      "fixed": 69,
+      "harmed": 38,
+      "net": 31,
+      "log_gain": 25.077
+    },
+    "global_regional": {
+      "rows": 8693,
+      "fixed": 57,
+      "harmed": 31,
+      "net": 26,
+      "log_gain": 13.437
+    }
+  },
+  "sources": {
+    "artifacts/complete_d14/itinerary.npz": "ffe47e113e366a912a608fc29ad4ea9e7e666e93f414d28770e427d414a50388",
+    "artifacts/proposal_d13_neighborhood/submission.csv": "b0c71d1c346afa2238bcd33dcd2e2ea24b2048065ea35680d352855c6e1dfead",
+    "artifacts/local_d14/reference.npz": "4d99406a811df67bc562fb20ec8908b6afd539980201c806a35c89440e6a7232"
+  },
+  "details": "reports/local_d14/selective.json"
+}

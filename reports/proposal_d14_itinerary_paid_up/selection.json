@@ -1,0 +1,60 @@
+{
+  "version": "d14_itinerary_paid_up",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "scheduled": false,
+  "method": "Raise positive-spend E/G passengers to the higher of the parent and itinerary probability.",
+  "validation": {
+    "legacy_mixed": {
+      "rows": 8532,
+      "fixed": 28,
+      "harmed": 18,
+      "net": 10,
+      "log_gain": 24.424
+    },
+    "legacy_aligned": {
+      "rows": 8532,
+      "fixed": 28,
+      "harmed": 19,
+      "net": 9,
+      "log_gain": 22.988
+    },
+    "recalibrated": {
+      "rows": 8532,
+      "fixed": 28,
+      "harmed": 18,
+      "net": 10,
+      "log_gain": 22.543
+    },
+    "alternate": {
+      "rows": 8693,
+      "fixed": 56,
+      "harmed": 17,
+      "net": 39,
+      "log_gain": 43.821
+    },
+    "global_pair": {
+      "rows": 8693,
+      "fixed": 29,
+      "harmed": 6,
+      "net": 23,
+      "log_gain": 18.011
+    },
+    "global_regional": {
+      "rows": 8693,
+      "fixed": 25,
+      "harmed": 5,
+      "net": 20,
+      "log_gain": 9.311
+    }
+  },
+  "sources": {
+    "artifacts/complete_d14/itinerary.npz": "ffe47e113e366a912a608fc29ad4ea9e7e666e93f414d28770e427d414a50388",
+    "artifacts/proposal_d13_neighborhood/submission.csv": "b0c71d1c346afa2238bcd33dcd2e2ea24b2048065ea35680d352855c6e1dfead",
+    "artifacts/local_d14/reference.npz": "4d99406a811df67bc562fb20ec8908b6afd539980201c806a35c89440e6a7232"
+  },
+  "details": "reports/local_d14/selective.json"
+}
