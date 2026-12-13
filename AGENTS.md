@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 19:46（北京时间），复核 `inner_trees.npz` 中留出订单和三个报告的实际行数。历史重放及其校准对照各 8,532 人，另一五折 alt 和四折均覆盖全部 8,693 人。已更正说明，所有预测、计数和候选文件保持不变。
+
 - 2026-12-13 19:43（北京时间），`experiments.local_d14.mars_neighborhood` 将火星付费乘客的跨层账单对比加入本地方案。新基准 `artifacts/complete_d14/mars_neighborhood.npz`，混合分折 7,369（84.77%），四折 7,367（84.75%），三折 7,331（84.33%）。此前 809 个共同错例中还剩 808 人。首批两份候选的输入仍冻结在 neighborhoods 版，不另占用提交次数。见 `reports/local_d14/mars_neighborhood.json`。
 
 - 2026-12-13 19:39（北京时间），本轮从官方累计 232 至 242 次，跨天不增加。共用上传入口 `submit_committed_export.py` 读取 `reports/online_iteration_d14/authorization.json` 核对累计次数。12 月 14 日 09:05 先试 `proposal_d14_balanced`，仅在确认持平或退步时用 `proposal_d14_compact`。首批至多两次，后续重评。两者相对 59789584 改判 88、38 人，历史重放净增 36、40 人，另六套参照 balanced 均更优。七套均为开发数据。见 `reports/local_d14/priority.json`。之前的早间分支计划已被本条取代。

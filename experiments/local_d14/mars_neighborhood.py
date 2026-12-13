@@ -87,7 +87,7 @@ def run():
     )
     report = dict(
         method="Complete Mars receipts with a recorded deck. Use the 10,20,...,100 closest raw totals across different bookings, retaining all ties at the boundary. Average positive log((other deck count+4)/(same deck count+4)). Fit one logit shift with penalty 16 on the outer training bookings' inner residuals.",
-        limits="Reused labels. Neighbor counts, smoothing, other planets and service weighting were explored. Full unlabeled roster used in the main estimate. Permutations do not account for rule selection. Historical models exclude 161 passengers.",
+        limits="Reused labels. Neighbor counts, smoothing, other planets and service weighting were explored. Full unlabeled roster used in the main estimate. Permutations do not account for rule selection. Historical replay excludes 161 passengers. Alternate covers all 8,693.",
         parent_sha256=sha256(PARENT),
         score_fields=["net", "log_gain"],
         counts=dict(

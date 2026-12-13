@@ -145,7 +145,7 @@ def run():
     report = dict(
         method="Among orders with exactly two Earth payers, require both bills complete and unequal. Use opposite log-odds shifts, +beta for the larger total. Fit beta on inner CatBoost residuals of the outer training bookings with penalty 16.",
         source_sha256=sha256(PARENT),
-        limits="Exploratory screen after comparing amounts, other spending summaries, ages, positions and subgroup definitions. All partitions reuse outcomes. The controls condition on the chosen rule. The two legacy columns use older parents and omit 161 passengers. Local only.",
+        limits="Exploratory screen after comparing amounts, other spending summaries, ages, positions and subgroup definitions. All partitions reuse outcomes. The controls condition on the chosen rule. Legacy covers 8,532 passengers. The alternate parent covers all 8,693. Local only.",
         pairs=dict(
             train=len(hi),
             test=int((a >= n).sum()),

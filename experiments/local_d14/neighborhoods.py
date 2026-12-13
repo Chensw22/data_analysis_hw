@@ -161,7 +161,7 @@ def run():
     out, radii = fit(x, g, cell, n, blocks, fields, z)
     report = dict(
         method="On unbilled solo Earth G passengers, sum the centered solo indicator over G passengers of the same side at nonzero distances up to r. Standardize among target passengers and clip to [-2,2]. Select r from 1..32 by the largest squared inner gradient over penalized curvature in each outer training set. For complete Earth F/G payers, within two units of total on other orders, use positive log((other deck count+4)/(same deck count+4)) times (0.5+personal service share). Both fits use penalty 16.",
-        limits="Uses the full unlabeled roster. Training-index-only and labeled-index-only checks retain normalization over all solo targets. Exploratory search included 288 spatial definitions plus different amount indices, widths, weights and smoothing. Permutations control the radius selection within the selected spatial definition only. The same outcomes were reused. Legacy and alternate omit 161 passengers. The 850 prior common errors are diagnostic only.",
+        limits="Uses the full unlabeled roster. Training-index-only and labeled-index-only checks retain normalization over all solo targets. Exploratory search included 288 spatial definitions plus different amount indices, widths, weights and smoothing. Permutations control the radius selection within the selected spatial definition only. The same outcomes were reused. Legacy omits 161 passengers. Alternate covers all 8,693. The 850 prior common errors are diagnostic only.",
         source_sha256=sha256(PARENT),
         selected_radii=radii,
         score_fields=["net", "log_gain"],
