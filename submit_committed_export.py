@@ -14,32 +14,18 @@ import pandas as pd
 from requests.exceptions import ChunkedEncodingError, ConnectionError, Timeout
 
 import kaggle_workflow as workflow
-from rank_first_status import read_kaggle, scored_history
+from rank_first_status import scored_history
 
 ROOT = Path(__file__).resolve().parent
-
-
-def submission_limits():
-    api = KaggleApi()
-    api.authenticate()
-    return json.loads(str(read_kaggle(api.competition_get_submission_limits, workflow.COMPETITION)))
-
-
-def campaign_remaining(limits):
-    # This campaign spans daily resets. The official total includes attempts
-    # by other launchers or clients, even if no local score was recorded.
-    policy = json.loads((ROOT / "reports/online_iteration_d14/authorization.json").read_text())
-    used = limits["numTotal"] - policy["baseline_total"]
-    if used < 0 or policy["competition"] != workflow.COMPETITION:
-        raise ValueError("Unexpected competition or total for the active submission campaign.")
-    return max(0, policy["maximum_new_submissions"] - used)
 
 
 def wait_for_allowance(hours):
     deadline = time.monotonic() + 3600 * hours
     while True:
         try:
-            limits = submission_limits()
+            limits = workflow.submission_limits()
+            if workflow.campaign_remaining(limits) == 0:
+                raise ValueError("The ten-attempt campaign is exhausted.")
             if limits["numAllowedNow"] > 0:
                 return
             if limits.get("limitedByTotal"):
@@ -78,12 +64,9 @@ def submit(name, model_filename, notice=None):
                 raise ValueError("Duplicate competition export: " + str(record))
         if stage.exists():
             raise FileExistsError(f"Previous release exists; reconcile its attempt before reuse: {stage}")
-        limits = submission_limits()
+        limits = workflow.submission_limits()
         print(limits,flush=True)
-        if campaign_remaining(limits) == 0:
-            raise ValueError("The ten-attempt campaign is exhausted.")
-        if limits["numAllowedNow"] <= 0:
-            raise ValueError("Official submission allowance exhausted.")
+        workflow.check_allowance(limits)
         api = KaggleApi()
         api.authenticate()
         previous_best = max(scored_history(api).values(), default=0.)
@@ -122,7 +105,7 @@ def submit(name, model_filename, notice=None):
             raise RuntimeError(f"Preserved release in {stage}; reconcile via official status.")
         shutil.rmtree(stage)
         score = float(record["evaluation"]["Public Score"])
-        remaining = submission_limits()["numAllowedNow"]
+        remaining = workflow.submission_limits()["numAllowedNow"]
         message = result_notice(previous_best, score, remaining)
         if message:
             script = 'on run argv\n display notification (item 1 of argv) with title "Spaceship Titanic"\nend run'

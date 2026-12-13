@@ -132,6 +132,32 @@ def status(run, ref=None):
     record_path.write_text(json.dumps(record, indent=2)+'\n')
 
 
+def submission_limits():
+    from kaggle.api.kaggle_api_extended import KaggleApi
+    from rank_first_status import read_kaggle
+
+    api = KaggleApi()
+    api.authenticate()
+    return json.loads(str(read_kaggle(api.competition_get_submission_limits, COMPETITION)))
+
+
+def campaign_remaining(limits):
+    # This campaign spans daily resets. The official total includes attempts
+    # by other launchers or clients, even if no local score was recorded.
+    policy = json.loads((ROOT / "reports/online_iteration_d14/authorization.json").read_text())
+    used = limits["numTotal"] - policy["baseline_total"]
+    if used < 0 or policy["competition"] != COMPETITION:
+        raise ValueError("Unexpected competition or total for the active submission campaign.")
+    return max(0, policy["maximum_new_submissions"] - used)
+
+
+def check_allowance(limits):
+    if campaign_remaining(limits) == 0:
+        raise ValueError("The ten-attempt campaign is exhausted.")
+    if limits["numAllowedNow"] <= 0:
+        raise ValueError("Official submission allowance exhausted.")
+
+
 def submit(run, wait):
     path = ROOT/'artifacts'/run/'submission.csv'
     check = validate_submission(path, ROOT/'data/raw/test.csv')
@@ -144,6 +170,7 @@ def submit(run, wait):
         raise ValueError('Commit completed changes before submitting so the result maps to a clean commit.')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     selection = json.loads((ROOT/'artifacts'/run/'selection.json').read_text())
+    check_allowance(submission_limits())
     now = datetime.now(timezone.utc)
     attempt = now.strftime('%Y%m%dT%H%M%S%fZ')
     destination = ROOT/'reports'/run/'online_attempts'
@@ -154,7 +181,8 @@ def submit(run, wait):
                   started_at_utc=now.isoformat(), state='attempt_started')
     record_path.write_text(json.dumps(record, indent=2)+'\n')
     message = f"{run} {selection['version']} git:{commit[:12]} sha:{check['sha256'][:12]}"
-    logs = ROOT/'submission_logs'; logs.mkdir(exist_ok=True)
+    logs = ROOT/'submission_logs'
+    logs.mkdir(exist_ok=True)
     print(f'Submitting {message}; this command will NOT retry the upload.', flush=True)
     # Stream to a local ignored log so a killed process still leaves evidence of its ref.
     log_path = logs/(attempt+'.log')

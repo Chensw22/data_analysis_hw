@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 19:47（北京时间），十次累计上限的共用检查已移到 `kaggle_workflow.py`，`submit_committed_export.py` 与 12 月 14 日调度也调用同一逻辑。旧脚本走实际上传入口时同样检查 `numTotal` 和 `numAllowedNow`，累计达到 242 后即使跨天也不再上传。离线边界测试见 `test_kaggle_workflow.py`。
+
 - 2026-12-13 19:46（北京时间），复核 `inner_trees.npz` 中留出订单和三个报告的实际行数。历史重放及其校准对照各 8,532 人，另一五折 alt 和四折均覆盖全部 8,693 人。已更正说明，所有预测、计数和候选文件保持不变。
 
 - 2026-12-13 19:43（北京时间），`experiments.local_d14.mars_neighborhood` 将火星付费乘客的跨层账单对比加入本地方案。新基准 `artifacts/complete_d14/mars_neighborhood.npz`，混合分折 7,369（84.77%），四折 7,367（84.75%），三折 7,331（84.33%）。此前 809 个共同错例中还剩 808 人。首批两份候选的输入仍冻结在 neighborhoods 版，不另占用提交次数。见 `reports/local_d14/mars_neighborhood.json`。
