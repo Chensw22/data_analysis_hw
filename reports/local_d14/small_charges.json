@@ -1,0 +1,538 @@
+{
+  "method": "For complete mixed Earth bills, move RoomService, Spa and VRDeck to the larger of FoodCourt and ShoppingMall. Re-score with the same unmodified CatBoost model, and add the difference in logits. Small caps personal spending at 5% of total, wide at 15%. Constant adds 0.2 instead.",
+  "selection": "Exploratory. After observing residuals and testing alternatives on seed 1401, compare the same two cuts and half and full strength. Include four extra seeds and a constant shift. Both full partitions reuse the same labels. The historical replay covers 8532 passengers and has a legacy calibration dependency.",
+  "train": 8693,
+  "small": 312,
+  "test_small": 175,
+  "wide": 504,
+  "seeds": [
+    1401,
+    614,
+    8614,
+    14614,
+    20614
+  ],
+  "results": {
+    "fresh": {
+      "wide": {
+        "fixed": 36,
+        "harmed": 35,
+        "net": 1,
+        "log_gain": -6.122,
+        "correct": 7264,
+        "accuracy": 0.8356148625330726,
+        "shortfall": 1256,
+        "test_delta": 39,
+        "orders": {
+          "orders_up": 36,
+          "orders_down": 35,
+          "net_without_best": 0,
+          "interval": [
+            -15.0,
+            18.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          -4,
+          5,
+          5,
+          -5
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 4,
+          "alt_paid": -3,
+          "mean_paid": 0,
+          "fresh_base": 1
+        }
+      },
+      "small_half": {
+        "fixed": 9,
+        "harmed": 5,
+        "net": 4,
+        "log_gain": 1.204,
+        "correct": 7267,
+        "accuracy": 0.835959967790176,
+        "shortfall": 1253,
+        "test_delta": 6,
+        "orders": {
+          "orders_up": 9,
+          "orders_down": 5,
+          "net_without_best": 3,
+          "interval": [
+            -3.0,
+            11.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          0,
+          -2,
+          4,
+          2
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 6,
+          "alt_paid": 7,
+          "mean_paid": 6,
+          "fresh_base": 3
+        }
+      },
+      "small": {
+        "fixed": 13,
+        "harmed": 11,
+        "net": 2,
+        "log_gain": 1.645,
+        "correct": 7265,
+        "accuracy": 0.8357298976187737,
+        "shortfall": 1255,
+        "test_delta": 10,
+        "orders": {
+          "orders_up": 13,
+          "orders_down": 11,
+          "net_without_best": 1,
+          "interval": [
+            -8.0,
+            12.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          -2,
+          -2,
+          4,
+          2
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 4,
+          "alt_paid": 7,
+          "mean_paid": 2,
+          "fresh_base": 4
+        }
+      },
+      "constant": {
+        "fixed": 22,
+        "harmed": 17,
+        "net": 5,
+        "log_gain": 1.483,
+        "correct": 7268,
+        "accuracy": 0.8360750028758771,
+        "shortfall": 1252,
+        "test_delta": 18,
+        "orders": {
+          "orders_up": 22,
+          "orders_down": 17,
+          "net_without_best": 4,
+          "interval": [
+            -7.0,
+            17.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          0,
+          -2,
+          5,
+          2
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 5,
+          "alt_paid": 15,
+          "mean_paid": 0,
+          "fresh_base": 7
+        }
+      }
+    },
+    "alt": {
+      "wide": {
+        "fixed": 33,
+        "harmed": 43,
+        "net": -10,
+        "log_gain": -4.759,
+        "correct": 7253,
+        "accuracy": 0.8343494765903601,
+        "shortfall": 1267,
+        "test_delta": 39,
+        "orders": {
+          "orders_up": 33,
+          "orders_down": 43,
+          "net_without_best": -11,
+          "interval": [
+            -27.0,
+            7.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          -4,
+          -2,
+          1,
+          -5
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 0,
+          "alt_paid": -6,
+          "mean_paid": -12,
+          "fresh_base": 2
+        }
+      },
+      "small_half": {
+        "fixed": 7,
+        "harmed": 5,
+        "net": 2,
+        "log_gain": 1.394,
+        "correct": 7265,
+        "accuracy": 0.8357298976187737,
+        "shortfall": 1255,
+        "test_delta": 6,
+        "orders": {
+          "orders_up": 7,
+          "orders_down": 5,
+          "net_without_best": 1,
+          "interval": [
+            -5.0,
+            9.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          -1,
+          -1,
+          3,
+          1
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 1,
+          "alt_paid": 2,
+          "mean_paid": 0,
+          "fresh_base": 6
+        }
+      },
+      "small": {
+        "fixed": 12,
+        "harmed": 13,
+        "net": -1,
+        "log_gain": 2.132,
+        "correct": 7262,
+        "accuracy": 0.8353847923616703,
+        "shortfall": 1258,
+        "test_delta": 10,
+        "orders": {
+          "orders_up": 12,
+          "orders_down": 13,
+          "net_without_best": -2,
+          "interval": [
+            -11.0,
+            9.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          -2,
+          -6,
+          4,
+          3
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 5,
+          "alt_paid": 6,
+          "mean_paid": -4,
+          "fresh_base": 8
+        }
+      },
+      "constant": {
+        "fixed": 22,
+        "harmed": 17,
+        "net": 5,
+        "log_gain": 1.483,
+        "correct": 7268,
+        "accuracy": 0.8360750028758771,
+        "shortfall": 1252,
+        "test_delta": 18,
+        "orders": {
+          "orders_up": 22,
+          "orders_down": 17,
+          "net_without_best": 4,
+          "interval": [
+            -7.0,
+            17.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          0,
+          -2,
+          5,
+          2
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 5,
+          "alt_paid": 15,
+          "mean_paid": 0,
+          "fresh_base": 7
+        }
+      }
+    },
+    "mean": {
+      "wide": {
+        "fixed": 36,
+        "harmed": 40,
+        "net": -4,
+        "log_gain": -5.246,
+        "correct": 7259,
+        "accuracy": 0.8350396871045669,
+        "shortfall": 1261,
+        "test_delta": 39,
+        "orders": {
+          "orders_up": 36,
+          "orders_down": 40,
+          "net_without_best": -5,
+          "interval": [
+            -21.0,
+            12.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          -6,
+          3,
+          5,
+          -6
+        ],
+        "other_anchors_net": {
+          "fresh_paid": -2,
+          "alt_paid": -6,
+          "mean_paid": -10,
+          "fresh_base": 3
+        }
+      },
+      "small_half": {
+        "fixed": 9,
+        "harmed": 4,
+        "net": 5,
+        "log_gain": 1.318,
+        "correct": 7268,
+        "accuracy": 0.8360750028758771,
+        "shortfall": 1252,
+        "test_delta": 6,
+        "orders": {
+          "orders_up": 9,
+          "orders_down": 4,
+          "net_without_best": 4,
+          "interval": [
+            -2.0,
+            12.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          0,
+          -1,
+          4,
+          2
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 1,
+          "alt_paid": 6,
+          "mean_paid": 3,
+          "fresh_base": 4
+        },
+        "export": {
+          "file": "artifacts/complete_d14/charges_small_half.csv",
+          "sha256": "88b3b3ba45054e549b763030b217b0770f6309255a78362a2a80c5a61e2edc11",
+          "changes_from_official": 231
+        }
+      },
+      "small": {
+        "fixed": 13,
+        "harmed": 12,
+        "net": 1,
+        "log_gain": 1.962,
+        "correct": 7264,
+        "accuracy": 0.8356148625330726,
+        "shortfall": 1256,
+        "test_delta": 10,
+        "orders": {
+          "orders_up": 13,
+          "orders_down": 12,
+          "net_without_best": 0,
+          "interval": [
+            -9.0,
+            11.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          -2,
+          -3,
+          4,
+          2
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 2,
+          "alt_paid": 8,
+          "mean_paid": -2,
+          "fresh_base": 6
+        },
+        "export": {
+          "file": "artifacts/complete_d14/charges_small.csv",
+          "sha256": "e81c1fa0a18e5bd321615439e42dd19acc7c30bee44bea19eaf901407b41dc58",
+          "changes_from_official": 235
+        }
+      },
+      "constant": {
+        "fixed": 22,
+        "harmed": 17,
+        "net": 5,
+        "log_gain": 1.483,
+        "correct": 7268,
+        "accuracy": 0.8360750028758771,
+        "shortfall": 1252,
+        "test_delta": 18,
+        "orders": {
+          "orders_up": 22,
+          "orders_down": 17,
+          "net_without_best": 4,
+          "interval": [
+            -7.0,
+            17.0
+          ]
+        },
+        "net_by_fresh_fold": [
+          0,
+          -2,
+          5,
+          2
+        ],
+        "other_anchors_net": {
+          "fresh_paid": 5,
+          "alt_paid": 15,
+          "mean_paid": 0,
+          "fresh_base": 7
+        },
+        "export": {
+          "file": "artifacts/complete_d14/charges_constant.csv",
+          "sha256": "51219973f41e7dc6139a79d73dde0120d8c8d04002caa87c3609bfb4b8203890",
+          "changes_from_official": 239
+        }
+      }
+    }
+  },
+  "legacy": {
+    "wide": {
+      "fixed": 8,
+      "harmed": 11,
+      "net": -3,
+      "log_gain": -4.399,
+      "test_delta": 11
+    },
+    "small_half": {
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "log_gain": 0.833,
+      "test_delta": 0
+    },
+    "small": {
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "log_gain": 0.857,
+      "test_delta": 0
+    },
+    "constant": {
+      "fixed": 1,
+      "harmed": 8,
+      "net": -7,
+      "log_gain": 0.878,
+      "test_delta": 1
+    }
+  },
+  "separate_seeds": {
+    "fresh": [
+      {
+        "fixed": 14,
+        "harmed": 9,
+        "net": 5,
+        "log_gain": 0.506
+      },
+      {
+        "fixed": 14,
+        "harmed": 14,
+        "net": 0,
+        "log_gain": 1.348
+      },
+      {
+        "fixed": 14,
+        "harmed": 8,
+        "net": 6,
+        "log_gain": 1.948
+      },
+      {
+        "fixed": 17,
+        "harmed": 9,
+        "net": 8,
+        "log_gain": 1.594
+      },
+      {
+        "fixed": 12,
+        "harmed": 9,
+        "net": 3,
+        "log_gain": 1.897
+      }
+    ],
+    "alt": [
+      {
+        "fixed": 15,
+        "harmed": 12,
+        "net": 3,
+        "log_gain": 2.11
+      },
+      {
+        "fixed": 13,
+        "harmed": 13,
+        "net": 0,
+        "log_gain": 1.856
+      },
+      {
+        "fixed": 12,
+        "harmed": 12,
+        "net": 0,
+        "log_gain": 3.371
+      },
+      {
+        "fixed": 13,
+        "harmed": 10,
+        "net": 3,
+        "log_gain": 1.736
+      },
+      {
+        "fixed": 12,
+        "harmed": 12,
+        "net": 0,
+        "log_gain": 0.716
+      }
+    ],
+    "mean": [
+      {
+        "fixed": 14,
+        "harmed": 11,
+        "net": 3,
+        "log_gain": 1.483
+      },
+      {
+        "fixed": 13,
+        "harmed": 11,
+        "net": 2,
+        "log_gain": 1.754
+      },
+      {
+        "fixed": 11,
+        "harmed": 12,
+        "net": -1,
+        "log_gain": 2.829
+      },
+      {
+        "fixed": 14,
+        "harmed": 10,
+        "net": 4,
+        "log_gain": 1.809
+      },
+      {
+        "fixed": 11,
+        "harmed": 13,
+        "net": -2,
+        "log_gain": 1.464
+      }
+    ]
+  }
+}
