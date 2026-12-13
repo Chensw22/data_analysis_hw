@@ -108,8 +108,12 @@
 | 按分组样本量决定是否分别估计地球 G 层和火星 E 层无消费乘客的风险 | −9 | −17 | — | 按订单大小降低样本权重后也未改善 |
 | 在 05 上加入同舱、同姓乘客信息和付费衰减 | +5 | +8 | — | 相比 05 分别少判对 4 人和 5 人 |
 | 地球 G 层按消费构成估计舱位风险的空间位移 | 0 | −1 | — | 将 G 层休眠者曲线迁移到 F 层分别净减 1 和 4 人。两层的效果均低于错开半条舱道的对照 |
+| F 层客房服务、水疗和虚拟现实的独立消费曲线 | −12 | +3 | +5 | 测试改判 28 人，主验证五折全部退步 |
+| F 层消费曲线相对于内层三折 CatBoost 的残差 | −5 | +4 | +11 | 四折加强参照净增 5 人，主验证修对 3 人、误改 8 人 |
 | [Titanic3 历史票价](https://hbiostat.org/data/repo/ctitanic3)与消费额匹配 | −3 | −2 | — | 加入消费构成的交互项后分别净减 7 和 5 人 |
 | F、G 两层右舷按舱号共用高传送率区间 | −17 | +3 | — | 分别与相对位置、订单号、各层单独拟合比较，三种对照方向都支持时仍为 −1 和 +2 |
+
+**F 层分歧**　有正消费的乘客中，基准概率落在 0.4 至 0.6 的比例在主验证为 3.4%，测试集为 3.9%，其他三套参照为 12.6% 至 14.0%。加强参照的 41 个残差改判中，37 人在主验证得到同向修正，只有 2 人也改判。保留判定与置信度排序，将每折的置信度分布对齐内层树模型的加性拟合后，主验证修对 25 人、误改 35 人。十种修正的主验证均退步，全部淘汰。可运行 `experiments.fmixed_d14.run` 复核。
 
 对主验证残差做频谱检查。在九组乘客中分别按舱号、订单号、全体和组内登记顺序找周期，峰值最大为 10.81。按整单随机翻转残差符号，每次重复同样搜索，1,023 次中有 975 次的最大峰值不低于实测。未采用周期修正。
 
@@ -143,6 +147,9 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 .venv/bin/python -m experiments.local_d14.overlap
 .venv/bin/python -m experiments.earth_d14.worker
 .venv/bin/python -m experiments.earth_d14.confirm
+.venv/bin/python -m experiments.cabin_party_d14.worker
+.venv/bin/python -m experiments.cabin_party_d14.evaluate --export
+.venv/bin/python -m experiments.fmixed_d14.run
 .venv/bin/python -m experiments.bills_d14.allocation
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run
