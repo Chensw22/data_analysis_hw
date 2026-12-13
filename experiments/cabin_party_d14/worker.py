@@ -95,11 +95,29 @@ def indices(tag, g, active, n):
     return t, q
 
 
+def forecast(X, target, Q, seed):
+    from causilo import CausiloClassifier
+
+    model = CausiloClassifier(
+        checkpoint_path=SOURCE / "model.safetensors",
+        device="cpu",
+        random_state=seed,
+        n_estimators=1,
+        max_context=2048,
+        use_kv_cache=True,
+    )
+    assert len(X) <= 2048
+    model.fit(X, target)
+    np.testing.assert_array_equal(model.classes_, np.arange(len(np.unique(target))))
+    p = np.concatenate([model.predict_proba(Q.iloc[i : i + 64]) for i in range(0, len(Q), 64)]).astype(float)
+    np.testing.assert_allclose(p.sum(1), 1.0, atol=2e-6)
+    return p
+
+
 def predict(tag, seed):
     import torch
 
     sys.path.insert(0, str(SOURCE / "packages"))
-    from causilo import CausiloClassifier
 
     torch.set_num_threads(3)
     start = time.monotonic()
@@ -108,32 +126,14 @@ def predict(tag, seed):
     summary, single = design(x, g, active)
     t, q = indices(tag, g, active, len(y))
 
-    def forecast(X, target, Q):
-        model = CausiloClassifier(
-            checkpoint_path=SOURCE / "model.safetensors",
-            device="cpu",
-            random_state=seed,
-            n_estimators=1,
-            max_context=2048,
-            use_kv_cache=True,
-        )
-        assert len(X) <= 2048
-        model.fit(X, target)
-        np.testing.assert_array_equal(model.classes_, np.arange(len(np.unique(target))))
-        p = np.concatenate([model.predict_proba(Q.iloc[i : i + 64]) for i in range(0, len(Q), 64)]).astype(
-            float
-        )
-        np.testing.assert_allclose(p.sum(1), 1.0, atol=2e-6)
-        return p
-
     # No target is looked up outside t. Fit one row per booking, then
     # compare with an ordinary one-row-per-person fit using the same summary.
     tid, idx, size = np.unique(g[t], return_inverse=True, return_counts=True)
     qid, inverse = np.unique(g[q], return_inverse=True)
     positives = np.bincount(idx, weights=y[t])
     states = np.where(positives == 0, 0, np.where(positives == size, 2, 1))
-    joint = forecast(summary.loc[tid], states, summary.loc[qid])[inverse]
-    person = forecast(single.iloc[t], y[t], single.iloc[q])[:, 1]
+    joint = forecast(summary.loc[tid], states, summary.loc[qid], seed)[inverse]
+    person = forecast(single.iloc[t], y[t], single.iloc[q], seed)[:, 1]
     elapsed = time.monotonic() - start
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
     path = OUT / f"{tag}_{seed}.npz"

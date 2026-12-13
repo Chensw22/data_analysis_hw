@@ -25,13 +25,15 @@
       "when": "first_improved"
     }
   ],
-  "rule": "At most three scheduled submissions. First try bills. If that strictly improves the best, try bills plus zone. Otherwise try zone. Third, add the paid E/G upward correction to the best model so far, keeping the earlier model on a tie. Stop on first place, no allowance, changed best from another source, uncertain receipt or duplicate. Remaining slots require separate model-level decisions.",
+  "rule": "At most four scheduled submissions. First try 01. If it strictly improves, try 06 next, otherwise 05. Third, add the E/G positive adjustment to the current best. If the second trial failed to improve, apply 16 to the best after three trials. Retain the earlier best on ties. Stop at first place, quota exhaustion or unresolved receipts.",
   "additional_evidence": [
     "reports/local_d14/zone.json",
     "reports/local_d14/replication.json",
     "reports/local_d14/paid.json",
     "reports/local_d14/sequence.json",
-    "reports/local_d14/transfer.json"
+    "reports/local_d14/transfer.json",
+    "reports/local_d14/cabin_party.json",
+    "reports/local_d14/resample.json"
   ],
   "baseline_proposal": "proposal_d13_neighborhood",
   "third_after": {
@@ -50,6 +52,24 @@
     "proposal_d14_bills_zone": {
       "proposal": "proposal_d14_bills_zone_up",
       "sha256": "5f822e4f0f81167d020dbae7710d1139b75bab35bdb6e6794536de1aa647f2ba"
+    }
+  },
+  "fourth_after": {
+    "proposal_d13_neighborhood": {
+      "proposal": "proposal_d14_cabin_party",
+      "sha256": "7f325f08dca8045a3354ee9b75b3cc9f0f106776045c89e807c92942016a67fa"
+    },
+    "proposal_d14_bills": {
+      "proposal": "proposal_d14_bills_cabin_party",
+      "sha256": "42014160839816a1c659a03826995f507e05f028634187606a2432c30076eea5"
+    },
+    "proposal_d14_up": {
+      "proposal": "proposal_d14_up_cabin_party",
+      "sha256": "ebd0157150aede0230254a153a284e1d807561bb1962a2ffa451f07d3d85ff65"
+    },
+    "proposal_d14_bills_up": {
+      "proposal": "proposal_d14_bills_up_cabin_party",
+      "sha256": "6743b313c629fee0bc5b3c13836ab7566f237e1d8dd25743dbd1699e51f4410b"
     }
   }
 }

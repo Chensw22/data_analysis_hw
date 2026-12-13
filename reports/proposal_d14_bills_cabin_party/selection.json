@@ -1,0 +1,44 @@
+{
+  "version": "d14_bills_cabin_party",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "predecessor": "proposal_d14_bills",
+  "increment": 47,
+  "sources": {
+    "artifacts/proposal_d14_bills/prediction_packet.npz": "2fb07a7d20091950d5dea03f5e2829d5de479a505e9d8b95d4adc9963f51f21c",
+    "artifacts/proposal_d14_cabin_party/prediction_packet.npz": "fe4260b331ffd44e3cc3aa8e10b576c3432c1a43f20f26294c56f4ea0015839a"
+  },
+  "validation": {
+    "fold": {
+      "fixed": 61,
+      "harmed": 46,
+      "net": 15,
+      "step": 10,
+      "by_fold": [
+        12,
+        -5,
+        1,
+        6,
+        1
+      ]
+    },
+    "alt": {
+      "fixed": 84,
+      "harmed": 54,
+      "net": 30,
+      "step": 15,
+      "by_fold": [
+        5,
+        -6,
+        8,
+        12,
+        11
+      ]
+    }
+  },
+  "details": "reports/local_d14/resample.json",
+  "method": "Keep the predecessor on paying passengers and apply 16 on its disjoint unpaid scope."
+}
