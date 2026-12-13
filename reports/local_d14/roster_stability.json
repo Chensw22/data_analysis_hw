@@ -1,0 +1,2711 @@
+{
+  "reference": "59789584",
+  "candidate": "20_roster_earth",
+  "design": "Inside each training fold, split unique booking IDs using the same fixed label-free shuffle as for deployment and remove each quarter in turn. Two contexts per split. Full uses the existing test fits. All partitions used in prior development.",
+  "caveat": "Original fold reference has a historical cross-partition calibration path. Rerouted only replaces the calibration offset. Strong and causal use the complete four-fold replay without historical inputs.",
+  "support": "Pairs of fixed and harmed cases for candidate 20, from zero to four matching decisions in reduced refits. Count after the half step.",
+  "variants": "Three and four restrict 20 to the minimum count of matching decisions. Mean averages full and deletion logits. Shrink reduces the gap by one deletion standard error. Jackknife uses 4 times full minus 3 times the reduced mean. Direct replaces the base.",
+  "after": "Incremental to 01, 11 or 12. Remaining transfers half the residual specialist logit gap. Overlay uses 20 only for additional decisions. Four_remaining requires agreement in all four reduced fits on the new base.",
+  "panels": {
+    "strong": {
+      "support": [
+        [
+          1,
+          0
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          33,
+          16
+        ]
+      ],
+      "variants": {
+        "20": {
+          "fixed": 79,
+          "harmed": 55,
+          "net": 24,
+          "log_gain": 59.198,
+          "fold_net": [
+            1,
+            10,
+            -2,
+            15
+          ],
+          "orders": {
+            "orders_up": 76,
+            "orders_down": 54,
+            "net_without_best": 22,
+            "interval": [
+              1.0,
+              47.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "log_gain": 0.0
+          }
+        },
+        "three": {
+          "fixed": 55,
+          "harmed": 38,
+          "net": 17,
+          "log_gain": 58.213,
+          "fold_net": [
+            2,
+            7,
+            0,
+            8
+          ],
+          "orders": {
+            "orders_up": 54,
+            "orders_down": 38,
+            "net_without_best": 15,
+            "interval": [
+              -2.0,
+              36.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 17,
+            "harmed": 24,
+            "net": -7,
+            "log_gain": -0.984
+          }
+        },
+        "four": {
+          "fixed": 33,
+          "harmed": 16,
+          "net": 17,
+          "log_gain": 56.357,
+          "fold_net": [
+            4,
+            6,
+            1,
+            6
+          ],
+          "orders": {
+            "orders_up": 33,
+            "orders_down": 16,
+            "net_without_best": 16,
+            "interval": [
+              3.0,
+              31.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 39,
+            "harmed": 46,
+            "net": -7,
+            "log_gain": -2.84
+          }
+        },
+        "mean": {
+          "fixed": 68,
+          "harmed": 52,
+          "net": 16,
+          "log_gain": 49.487,
+          "fold_net": [
+            1,
+            7,
+            -2,
+            10
+          ],
+          "orders": {
+            "orders_up": 66,
+            "orders_down": 51,
+            "net_without_best": 14,
+            "interval": [
+              -5.0,
+              38.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 9,
+            "harmed": 17,
+            "net": -8,
+            "log_gain": -9.711
+          }
+        },
+        "shrink": {
+          "fixed": 30,
+          "harmed": 13,
+          "net": 17,
+          "log_gain": 39.399,
+          "fold_net": [
+            4,
+            7,
+            0,
+            6
+          ],
+          "orders": {
+            "orders_up": 30,
+            "orders_down": 13,
+            "net_without_best": 16,
+            "interval": [
+              5.0,
+              30.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 42,
+            "harmed": 49,
+            "net": -7,
+            "log_gain": -19.799
+          }
+        },
+        "jackknife": {
+          "fixed": 112,
+          "harmed": 102,
+          "net": 10,
+          "log_gain": 60.389,
+          "fold_net": [
+            1,
+            5,
+            -3,
+            7
+          ],
+          "orders": {
+            "orders_up": 107,
+            "orders_down": 98,
+            "net_without_best": 8,
+            "interval": [
+              -19.0,
+              39.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 45,
+            "harmed": 59,
+            "net": -14,
+            "log_gain": 1.192
+          }
+        },
+        "direct": {
+          "fixed": 123,
+          "harmed": 123,
+          "net": 0,
+          "log_gain": 47.922,
+          "fold_net": [
+            -7,
+            6,
+            -9,
+            10
+          ],
+          "orders": {
+            "orders_up": 118,
+            "orders_down": 119,
+            "net_without_best": -2,
+            "interval": [
+              -31.0,
+              31.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 44,
+            "harmed": 68,
+            "net": -24,
+            "log_gain": -11.276
+          }
+        }
+      },
+      "after": {
+        "01": {
+          "remaining": {
+            "fixed": 83,
+            "harmed": 56,
+            "net": 27,
+            "log_gain": 58.179,
+            "fold_net": [
+              -2,
+              7,
+              4,
+              18
+            ],
+            "orders": {
+              "orders_up": 80,
+              "orders_down": 55,
+              "net_without_best": 25,
+              "interval": [
+                4.0,
+                51.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 69,
+            "harmed": 48,
+            "net": 21,
+            "log_gain": 12.216,
+            "fold_net": [
+              -1,
+              8,
+              -1,
+              15
+            ],
+            "orders": {
+              "orders_up": 66,
+              "orders_down": 47,
+              "net_without_best": 19,
+              "interval": [
+                0.0,
+                43.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 33,
+            "harmed": 19,
+            "net": 14,
+            "log_gain": 53.569,
+            "fold_net": [
+              2,
+              4,
+              3,
+              5
+            ],
+            "orders": {
+              "orders_up": 33,
+              "orders_down": 19,
+              "net_without_best": 13,
+              "interval": [
+                0.0,
+                28.0
+              ]
+            }
+          }
+        },
+        "11": {
+          "remaining": {
+            "fixed": 77,
+            "harmed": 55,
+            "net": 22,
+            "log_gain": 53.635,
+            "fold_net": [
+              -1,
+              11,
+              -3,
+              15
+            ],
+            "orders": {
+              "orders_up": 74,
+              "orders_down": 54,
+              "net_without_best": 20,
+              "interval": [
+                0.0,
+                45.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 74,
+            "harmed": 54,
+            "net": 20,
+            "log_gain": 9.903,
+            "fold_net": [
+              0,
+              10,
+              -2,
+              12
+            ],
+            "orders": {
+              "orders_up": 71,
+              "orders_down": 53,
+              "net_without_best": 18,
+              "interval": [
+                -2.0,
+                43.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 34,
+            "harmed": 14,
+            "net": 20,
+            "log_gain": 52.17,
+            "fold_net": [
+              4,
+              9,
+              1,
+              6
+            ],
+            "orders": {
+              "orders_up": 34,
+              "orders_down": 14,
+              "net_without_best": 19,
+              "interval": [
+                7.0,
+                34.0
+              ]
+            }
+          }
+        },
+        "12": {
+          "remaining": {
+            "fixed": 77,
+            "harmed": 55,
+            "net": 22,
+            "log_gain": 52.656,
+            "fold_net": [
+              -4,
+              7,
+              3,
+              16
+            ],
+            "orders": {
+              "orders_up": 74,
+              "orders_down": 54,
+              "net_without_best": 20,
+              "interval": [
+                0.0,
+                45.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 64,
+            "harmed": 48,
+            "net": 16,
+            "log_gain": 9.117,
+            "fold_net": [
+              -2,
+              8,
+              -1,
+              11
+            ],
+            "orders": {
+              "orders_up": 61,
+              "orders_down": 47,
+              "net_without_best": 14,
+              "interval": [
+                -5.0,
+                38.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 32,
+            "harmed": 15,
+            "net": 17,
+            "log_gain": 50.67,
+            "fold_net": [
+              4,
+              7,
+              3,
+              3
+            ],
+            "orders": {
+              "orders_up": 32,
+              "orders_down": 15,
+              "net_without_best": 16,
+              "interval": [
+                4.0,
+                31.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "causal": {
+      "support": [
+        [
+          2,
+          1
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          24,
+          22
+        ],
+        [
+          34,
+          17
+        ]
+      ],
+      "variants": {
+        "20": {
+          "fixed": 90,
+          "harmed": 58,
+          "net": 32,
+          "log_gain": 63.971,
+          "fold_net": [
+            9,
+            6,
+            3,
+            14
+          ],
+          "orders": {
+            "orders_up": 87,
+            "orders_down": 57,
+            "net_without_best": 30,
+            "interval": [
+              8.0,
+              56.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "log_gain": 0.0
+          }
+        },
+        "three": {
+          "fixed": 58,
+          "harmed": 39,
+          "net": 19,
+          "log_gain": 63.133,
+          "fold_net": [
+            4,
+            5,
+            4,
+            6
+          ],
+          "orders": {
+            "orders_up": 57,
+            "orders_down": 39,
+            "net_without_best": 17,
+            "interval": [
+              0.0,
+              39.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 19,
+            "harmed": 32,
+            "net": -13,
+            "log_gain": -0.837
+          }
+        },
+        "four": {
+          "fixed": 34,
+          "harmed": 17,
+          "net": 17,
+          "log_gain": 60.045,
+          "fold_net": [
+            5,
+            4,
+            1,
+            7
+          ],
+          "orders": {
+            "orders_up": 33,
+            "orders_down": 17,
+            "net_without_best": 15,
+            "interval": [
+              3.0,
+              31.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 41,
+            "harmed": 56,
+            "net": -15,
+            "log_gain": -3.926
+          }
+        },
+        "mean": {
+          "fixed": 80,
+          "harmed": 52,
+          "net": 28,
+          "log_gain": 53.849,
+          "fold_net": [
+            6,
+            6,
+            4,
+            12
+          ],
+          "orders": {
+            "orders_up": 77,
+            "orders_down": 51,
+            "net_without_best": 26,
+            "interval": [
+              5.0,
+              51.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 11,
+            "harmed": 15,
+            "net": -4,
+            "log_gain": -10.122
+          }
+        },
+        "shrink": {
+          "fixed": 36,
+          "harmed": 13,
+          "net": 23,
+          "log_gain": 42.859,
+          "fold_net": [
+            6,
+            8,
+            1,
+            8
+          ],
+          "orders": {
+            "orders_up": 35,
+            "orders_down": 13,
+            "net_without_best": 21,
+            "interval": [
+              10.0,
+              37.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 45,
+            "harmed": 54,
+            "net": -9,
+            "log_gain": -21.112
+          }
+        },
+        "jackknife": {
+          "fixed": 119,
+          "harmed": 99,
+          "net": 20,
+          "log_gain": 65.952,
+          "fold_net": [
+            3,
+            5,
+            2,
+            10
+          ],
+          "orders": {
+            "orders_up": 115,
+            "orders_down": 97,
+            "net_without_best": 18,
+            "interval": [
+              -10.0,
+              49.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 52,
+            "harmed": 64,
+            "net": -12,
+            "log_gain": 1.981
+          }
+        },
+        "direct": {
+          "fixed": 132,
+          "harmed": 125,
+          "net": 7,
+          "log_gain": 51.539,
+          "fold_net": [
+            -4,
+            6,
+            -4,
+            9
+          ],
+          "orders": {
+            "orders_up": 128,
+            "orders_down": 123,
+            "net_without_best": 5,
+            "interval": [
+              -24.0,
+              38.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 42,
+            "harmed": 67,
+            "net": -25,
+            "log_gain": -12.432
+          }
+        }
+      },
+      "after": {
+        "01": {
+          "remaining": {
+            "fixed": 87,
+            "harmed": 59,
+            "net": 28,
+            "log_gain": 64.618,
+            "fold_net": [
+              5,
+              7,
+              2,
+              14
+            ],
+            "orders": {
+              "orders_up": 85,
+              "orders_down": 58,
+              "net_without_best": 26,
+              "interval": [
+                4.0,
+                52.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 78,
+            "harmed": 52,
+            "net": 26,
+            "log_gain": 15.682,
+            "fold_net": [
+              6,
+              6,
+              2,
+              12
+            ],
+            "orders": {
+              "orders_up": 76,
+              "orders_down": 51,
+              "net_without_best": 24,
+              "interval": [
+                4.0,
+                49.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 39,
+            "harmed": 13,
+            "net": 26,
+            "log_gain": 61.498,
+            "fold_net": [
+              7,
+              7,
+              4,
+              8
+            ],
+            "orders": {
+              "orders_up": 38,
+              "orders_down": 13,
+              "net_without_best": 24,
+              "interval": [
+                12.0,
+                40.0
+              ]
+            }
+          }
+        },
+        "11": {
+          "remaining": {
+            "fixed": 88,
+            "harmed": 58,
+            "net": 30,
+            "log_gain": 53.949,
+            "fold_net": [
+              7,
+              6,
+              4,
+              13
+            ],
+            "orders": {
+              "orders_up": 85,
+              "orders_down": 57,
+              "net_without_best": 28,
+              "interval": [
+                6.0,
+                54.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 85,
+            "harmed": 57,
+            "net": 28,
+            "log_gain": 12.562,
+            "fold_net": [
+              8,
+              6,
+              3,
+              11
+            ],
+            "orders": {
+              "orders_up": 82,
+              "orders_down": 56,
+              "net_without_best": 26,
+              "interval": [
+                5.0,
+                52.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 33,
+            "harmed": 17,
+            "net": 16,
+            "log_gain": 51.079,
+            "fold_net": [
+              6,
+              4,
+              1,
+              5
+            ],
+            "orders": {
+              "orders_up": 32,
+              "orders_down": 17,
+              "net_without_best": 14,
+              "interval": [
+                2.0,
+                30.0
+              ]
+            }
+          }
+        },
+        "12": {
+          "remaining": {
+            "fixed": 83,
+            "harmed": 62,
+            "net": 21,
+            "log_gain": 53.952,
+            "fold_net": [
+              3,
+              4,
+              3,
+              11
+            ],
+            "orders": {
+              "orders_up": 81,
+              "orders_down": 61,
+              "net_without_best": 19,
+              "interval": [
+                -3.0,
+                45.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 73,
+            "harmed": 53,
+            "net": 20,
+            "log_gain": 12.202,
+            "fold_net": [
+              5,
+              5,
+              2,
+              8
+            ],
+            "orders": {
+              "orders_up": 71,
+              "orders_down": 52,
+              "net_without_best": 18,
+              "interval": [
+                -1.0,
+                42.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 37,
+            "harmed": 15,
+            "net": 22,
+            "log_gain": 52.418,
+            "fold_net": [
+              8,
+              6,
+              4,
+              4
+            ],
+            "orders": {
+              "orders_up": 36,
+              "orders_down": 15,
+              "net_without_best": 20,
+              "interval": [
+                8.0,
+                36.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "fresh": {
+      "support": [
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          32,
+          23
+        ],
+        [
+          85,
+          15
+        ]
+      ],
+      "variants": {
+        "20": {
+          "fixed": 152,
+          "harmed": 51,
+          "net": 101,
+          "log_gain": 195.201,
+          "fold_net": [
+            27,
+            24,
+            25,
+            25
+          ],
+          "orders": {
+            "orders_up": 148,
+            "orders_down": 49,
+            "net_without_best": 99,
+            "interval": [
+              73.0,
+              129.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "log_gain": 0.0
+          }
+        },
+        "three": {
+          "fixed": 117,
+          "harmed": 38,
+          "net": 79,
+          "log_gain": 176.689,
+          "fold_net": [
+            25,
+            19,
+            16,
+            19
+          ],
+          "orders": {
+            "orders_up": 113,
+            "orders_down": 36,
+            "net_without_best": 77,
+            "interval": [
+              55.0,
+              103.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 13,
+            "harmed": 35,
+            "net": -22,
+            "log_gain": -18.512
+          }
+        },
+        "four": {
+          "fixed": 85,
+          "harmed": 15,
+          "net": 70,
+          "log_gain": 159.394,
+          "fold_net": [
+            25,
+            18,
+            12,
+            15
+          ],
+          "orders": {
+            "orders_up": 83,
+            "orders_down": 14,
+            "net_without_best": 68,
+            "interval": [
+              51.0,
+              90.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 36,
+            "harmed": 67,
+            "net": -31,
+            "log_gain": -35.806
+          }
+        },
+        "mean": {
+          "fixed": 144,
+          "harmed": 49,
+          "net": 95,
+          "log_gain": 179.372,
+          "fold_net": [
+            28,
+            22,
+            20,
+            25
+          ],
+          "orders": {
+            "orders_up": 140,
+            "orders_down": 47,
+            "net_without_best": 93,
+            "interval": [
+              68.0,
+              122.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 12,
+            "harmed": 18,
+            "net": -6,
+            "log_gain": -15.828
+          }
+        },
+        "shrink": {
+          "fixed": 89,
+          "harmed": 13,
+          "net": 76,
+          "log_gain": 146.109,
+          "fold_net": [
+            26,
+            18,
+            14,
+            18
+          ],
+          "orders": {
+            "orders_up": 88,
+            "orders_down": 12,
+            "net_without_best": 75,
+            "interval": [
+              57.0,
+              96.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 38,
+            "harmed": 63,
+            "net": -25,
+            "log_gain": -49.091
+          }
+        },
+        "jackknife": {
+          "fixed": 190,
+          "harmed": 85,
+          "net": 105,
+          "log_gain": 211.613,
+          "fold_net": [
+            32,
+            28,
+            20,
+            25
+          ],
+          "orders": {
+            "orders_up": 186,
+            "orders_down": 82,
+            "net_without_best": 103,
+            "interval": [
+              73.0,
+              138.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 51,
+            "harmed": 47,
+            "net": 4,
+            "log_gain": 16.413
+          }
+        },
+        "direct": {
+          "fixed": 215,
+          "harmed": 123,
+          "net": 92,
+          "log_gain": 228.91,
+          "fold_net": [
+            26,
+            28,
+            10,
+            28
+          ],
+          "orders": {
+            "orders_up": 209,
+            "orders_down": 118,
+            "net_without_best": 90,
+            "interval": [
+              57.0,
+              128.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 63,
+            "harmed": 72,
+            "net": -9,
+            "log_gain": 33.709
+          }
+        }
+      },
+      "after": {
+        "01": {
+          "remaining": {
+            "fixed": 155,
+            "harmed": 49,
+            "net": 106,
+            "log_gain": 191.43,
+            "fold_net": [
+              26,
+              23,
+              25,
+              32
+            ],
+            "orders": {
+              "orders_up": 151,
+              "orders_down": 47,
+              "net_without_best": 104,
+              "interval": [
+                78.0,
+                134.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 142,
+            "harmed": 43,
+            "net": 99,
+            "log_gain": 92.5,
+            "fold_net": [
+              24,
+              22,
+              25,
+              28
+            ],
+            "orders": {
+              "orders_up": 138,
+              "orders_down": 41,
+              "net_without_best": 97,
+              "interval": [
+                72.0,
+                126.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 85,
+            "harmed": 18,
+            "net": 67,
+            "log_gain": 155.114,
+            "fold_net": [
+              18,
+              19,
+              13,
+              17
+            ],
+            "orders": {
+              "orders_up": 83,
+              "orders_down": 17,
+              "net_without_best": 65,
+              "interval": [
+                48.0,
+                87.0
+              ]
+            }
+          }
+        },
+        "11": {
+          "remaining": {
+            "fixed": 79,
+            "harmed": 52,
+            "net": 27,
+            "log_gain": 116.711,
+            "fold_net": [
+              4,
+              9,
+              10,
+              4
+            ],
+            "orders": {
+              "orders_up": 77,
+              "orders_down": 51,
+              "net_without_best": 25,
+              "interval": [
+                5.0,
+                50.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 79,
+            "harmed": 47,
+            "net": 32,
+            "log_gain": 27.453,
+            "fold_net": [
+              4,
+              12,
+              12,
+              4
+            ],
+            "orders": {
+              "orders_up": 77,
+              "orders_down": 46,
+              "net_without_best": 30,
+              "interval": [
+                10.0,
+                55.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 31,
+            "harmed": 16,
+            "net": 15,
+            "log_gain": 100.116,
+            "fold_net": [
+              9,
+              5,
+              2,
+              -1
+            ],
+            "orders": {
+              "orders_up": 31,
+              "orders_down": 16,
+              "net_without_best": 14,
+              "interval": [
+                2.0,
+                29.0
+              ]
+            }
+          }
+        },
+        "12": {
+          "remaining": {
+            "fixed": 80,
+            "harmed": 52,
+            "net": 28,
+            "log_gain": 113.957,
+            "fold_net": [
+              4,
+              6,
+              11,
+              7
+            ],
+            "orders": {
+              "orders_up": 78,
+              "orders_down": 51,
+              "net_without_best": 26,
+              "interval": [
+                6.0,
+                51.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 71,
+            "harmed": 41,
+            "net": 30,
+            "log_gain": 25.888,
+            "fold_net": [
+              3,
+              10,
+              12,
+              5
+            ],
+            "orders": {
+              "orders_up": 69,
+              "orders_down": 40,
+              "net_without_best": 28,
+              "interval": [
+                9.0,
+                51.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 29,
+            "harmed": 19,
+            "net": 10,
+            "log_gain": 97.726,
+            "fold_net": [
+              4,
+              4,
+              3,
+              -1
+            ],
+            "orders": {
+              "orders_up": 29,
+              "orders_down": 19,
+              "net_without_best": 9,
+              "interval": [
+                -4.0,
+                24.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "alt": {
+      "support": [
+        [
+          1,
+          0
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          24,
+          14
+        ],
+        [
+          53,
+          20
+        ]
+      ],
+      "variants": {
+        "20": {
+          "fixed": 96,
+          "harmed": 55,
+          "net": 41,
+          "log_gain": 107.593,
+          "fold_net": [
+            3,
+            5,
+            10,
+            9,
+            14
+          ],
+          "orders": {
+            "orders_up": 94,
+            "orders_down": 53,
+            "net_without_best": 40,
+            "interval": [
+              18.0,
+              65.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "log_gain": 0.0
+          }
+        },
+        "three": {
+          "fixed": 77,
+          "harmed": 34,
+          "net": 43,
+          "log_gain": 103.552,
+          "fold_net": [
+            2,
+            9,
+            10,
+            8,
+            14
+          ],
+          "orders": {
+            "orders_up": 76,
+            "orders_down": 33,
+            "net_without_best": 42,
+            "interval": [
+              23.0,
+              64.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 21,
+            "harmed": 19,
+            "net": 2,
+            "log_gain": -4.041
+          }
+        },
+        "four": {
+          "fixed": 53,
+          "harmed": 20,
+          "net": 33,
+          "log_gain": 95.874,
+          "fold_net": [
+            3,
+            3,
+            9,
+            7,
+            11
+          ],
+          "orders": {
+            "orders_up": 53,
+            "orders_down": 20,
+            "net_without_best": 32,
+            "interval": [
+              16.0,
+              50.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 35,
+            "harmed": 43,
+            "net": -8,
+            "log_gain": -11.719
+          }
+        },
+        "mean": {
+          "fixed": 91,
+          "harmed": 51,
+          "net": 40,
+          "log_gain": 98.039,
+          "fold_net": [
+            3,
+            8,
+            9,
+            8,
+            12
+          ],
+          "orders": {
+            "orders_up": 90,
+            "orders_down": 50,
+            "net_without_best": 39,
+            "interval": [
+              17.0,
+              64.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 12,
+            "harmed": 13,
+            "net": -1,
+            "log_gain": -9.554
+          }
+        },
+        "shrink": {
+          "fixed": 50,
+          "harmed": 18,
+          "net": 32,
+          "log_gain": 70.738,
+          "fold_net": [
+            6,
+            2,
+            5,
+            7,
+            12
+          ],
+          "orders": {
+            "orders_up": 50,
+            "orders_down": 18,
+            "net_without_best": 31,
+            "interval": [
+              16.0,
+              48.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 37,
+            "harmed": 46,
+            "net": -9,
+            "log_gain": -36.855
+          }
+        },
+        "jackknife": {
+          "fixed": 136,
+          "harmed": 80,
+          "net": 56,
+          "log_gain": 104.92,
+          "fold_net": [
+            12,
+            7,
+            11,
+            11,
+            15
+          ],
+          "orders": {
+            "orders_up": 134,
+            "orders_down": 78,
+            "net_without_best": 55,
+            "interval": [
+              28.0,
+              85.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 56,
+            "harmed": 41,
+            "net": 15,
+            "log_gain": -2.673
+          }
+        },
+        "direct": {
+          "fixed": 162,
+          "harmed": 110,
+          "net": 52,
+          "log_gain": 117.494,
+          "fold_net": [
+            4,
+            6,
+            8,
+            17,
+            17
+          ],
+          "orders": {
+            "orders_up": 159,
+            "orders_down": 107,
+            "net_without_best": 50,
+            "interval": [
+              20.0,
+              85.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 66,
+            "harmed": 55,
+            "net": 11,
+            "log_gain": 9.901
+          }
+        }
+      },
+      "after": {
+        "01": {
+          "remaining": {
+            "fixed": 85,
+            "harmed": 46,
+            "net": 39,
+            "log_gain": 103.789,
+            "fold_net": [
+              1,
+              8,
+              4,
+              9,
+              17
+            ],
+            "orders": {
+              "orders_up": 83,
+              "orders_down": 44,
+              "net_without_best": 38,
+              "interval": [
+                17.0,
+                62.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 84,
+            "harmed": 46,
+            "net": 38,
+            "log_gain": 30.265,
+            "fold_net": [
+              2,
+              6,
+              7,
+              8,
+              15
+            ],
+            "orders": {
+              "orders_up": 82,
+              "orders_down": 44,
+              "net_without_best": 37,
+              "interval": [
+                16.0,
+                60.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 47,
+            "harmed": 17,
+            "net": 30,
+            "log_gain": 92.146,
+            "fold_net": [
+              0,
+              4,
+              8,
+              7,
+              11
+            ],
+            "orders": {
+              "orders_up": 47,
+              "orders_down": 17,
+              "net_without_best": 29,
+              "interval": [
+                14.0,
+                46.0
+              ]
+            }
+          }
+        },
+        "11": {
+          "remaining": {
+            "fixed": 73,
+            "harmed": 54,
+            "net": 19,
+            "log_gain": 75.518,
+            "fold_net": [
+              1,
+              -1,
+              10,
+              4,
+              5
+            ],
+            "orders": {
+              "orders_up": 72,
+              "orders_down": 53,
+              "net_without_best": 18,
+              "interval": [
+                -3.0,
+                41.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 68,
+            "harmed": 52,
+            "net": 16,
+            "log_gain": 13.15,
+            "fold_net": [
+              1,
+              -1,
+              6,
+              2,
+              8
+            ],
+            "orders": {
+              "orders_up": 67,
+              "orders_down": 51,
+              "net_without_best": 15,
+              "interval": [
+                -5.0,
+                37.024999999999636
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 32,
+            "harmed": 21,
+            "net": 11,
+            "log_gain": 65.691,
+            "fold_net": [
+              0,
+              -1,
+              4,
+              2,
+              6
+            ],
+            "orders": {
+              "orders_up": 32,
+              "orders_down": 21,
+              "net_without_best": 10,
+              "interval": [
+                -3.0,
+                25.024999999999636
+              ]
+            }
+          }
+        },
+        "12": {
+          "remaining": {
+            "fixed": 62,
+            "harmed": 48,
+            "net": 14,
+            "log_gain": 72.611,
+            "fold_net": [
+              -1,
+              -1,
+              5,
+              3,
+              8
+            ],
+            "orders": {
+              "orders_up": 61,
+              "orders_down": 47,
+              "net_without_best": 13,
+              "interval": [
+                -7.0,
+                34.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 59,
+            "harmed": 44,
+            "net": 15,
+            "log_gain": 13.118,
+            "fold_net": [
+              0,
+              0,
+              4,
+              2,
+              9
+            ],
+            "orders": {
+              "orders_up": 58,
+              "orders_down": 43,
+              "net_without_best": 14,
+              "interval": [
+                -5.0,
+                35.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 29,
+            "harmed": 19,
+            "net": 10,
+            "log_gain": 63.502,
+            "fold_net": [
+              -2,
+              -1,
+              4,
+              2,
+              7
+            ],
+            "orders": {
+              "orders_up": 29,
+              "orders_down": 19,
+              "net_without_best": 9,
+              "interval": [
+                -4.0,
+                24.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "fold": {
+      "support": [
+        [
+          3,
+          0
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          11,
+          16
+        ]
+      ],
+      "variants": {
+        "20": {
+          "fixed": 43,
+          "harmed": 37,
+          "net": 6,
+          "log_gain": 80.355,
+          "fold_net": [
+            7,
+            3,
+            -2,
+            0,
+            -2
+          ],
+          "orders": {
+            "orders_up": 43,
+            "orders_down": 36,
+            "net_without_best": 5,
+            "interval": [
+              -12.0,
+              24.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "log_gain": 0.0
+          }
+        },
+        "three": {
+          "fixed": 24,
+          "harmed": 25,
+          "net": -1,
+          "log_gain": 73.93,
+          "fold_net": [
+            2,
+            2,
+            -3,
+            0,
+            -2
+          ],
+          "orders": {
+            "orders_up": 24,
+            "orders_down": 25,
+            "net_without_best": -2,
+            "interval": [
+              -15.0,
+              13.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 12,
+            "harmed": 19,
+            "net": -7,
+            "log_gain": -6.425
+          }
+        },
+        "four": {
+          "fixed": 11,
+          "harmed": 16,
+          "net": -5,
+          "log_gain": 71.942,
+          "fold_net": [
+            -1,
+            1,
+            -3,
+            -1,
+            -1
+          ],
+          "orders": {
+            "orders_up": 11,
+            "orders_down": 16,
+            "net_without_best": -6,
+            "interval": [
+              -15.0,
+              5.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 21,
+            "harmed": 32,
+            "net": -11,
+            "log_gain": -8.412
+          }
+        },
+        "mean": {
+          "fixed": 33,
+          "harmed": 37,
+          "net": -4,
+          "log_gain": 70.504,
+          "fold_net": [
+            6,
+            -1,
+            -5,
+            0,
+            -4
+          ],
+          "orders": {
+            "orders_up": 33,
+            "orders_down": 36,
+            "net_without_best": -5,
+            "interval": [
+              -21.0,
+              13.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 7,
+            "harmed": 17,
+            "net": -10,
+            "log_gain": -9.851
+          }
+        },
+        "shrink": {
+          "fixed": 14,
+          "harmed": 15,
+          "net": -1,
+          "log_gain": 53.006,
+          "fold_net": [
+            0,
+            3,
+            -1,
+            -1,
+            -2
+          ],
+          "orders": {
+            "orders_up": 14,
+            "orders_down": 15,
+            "net_without_best": -2,
+            "interval": [
+              -12.0,
+              9.024999999999636
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 22,
+            "harmed": 29,
+            "net": -7,
+            "log_gain": -27.349
+          }
+        },
+        "jackknife": {
+          "fixed": 68,
+          "harmed": 69,
+          "net": -1,
+          "log_gain": 79.027,
+          "fold_net": [
+            4,
+            0,
+            -2,
+            3,
+            -6
+          ],
+          "orders": {
+            "orders_up": 65,
+            "orders_down": 66,
+            "net_without_best": -3,
+            "interval": [
+              -24.0,
+              22.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 35,
+            "harmed": 42,
+            "net": -7,
+            "log_gain": -1.327
+          }
+        },
+        "direct": {
+          "fixed": 107,
+          "harmed": 149,
+          "net": -42,
+          "log_gain": 58.267,
+          "fold_net": [
+            5,
+            -12,
+            -11,
+            -9,
+            -15
+          ],
+          "orders": {
+            "orders_up": 102,
+            "orders_down": 143,
+            "net_without_best": -44,
+            "interval": [
+              -74.0,
+              -11.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 64,
+            "harmed": 112,
+            "net": -48,
+            "log_gain": -22.087
+          }
+        }
+      },
+      "after": {
+        "01": {
+          "remaining": {
+            "fixed": 39,
+            "harmed": 36,
+            "net": 3,
+            "log_gain": 80.657,
+            "fold_net": [
+              5,
+              4,
+              -3,
+              1,
+              -4
+            ],
+            "orders": {
+              "orders_up": 39,
+              "orders_down": 35,
+              "net_without_best": 2,
+              "interval": [
+                -14.0,
+                20.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 40,
+            "harmed": 36,
+            "net": 4,
+            "log_gain": 7.636,
+            "fold_net": [
+              5,
+              3,
+              -2,
+              0,
+              -2
+            ],
+            "orders": {
+              "orders_up": 40,
+              "orders_down": 35,
+              "net_without_best": 3,
+              "interval": [
+                -13.0,
+                21.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 9,
+            "harmed": 18,
+            "net": -9,
+            "log_gain": 71.571,
+            "fold_net": [
+              -2,
+              1,
+              -5,
+              -1,
+              -2
+            ],
+            "orders": {
+              "orders_up": 9,
+              "orders_down": 18,
+              "net_without_best": -10,
+              "interval": [
+                -19.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "11": {
+          "remaining": {
+            "fixed": 44,
+            "harmed": 46,
+            "net": -2,
+            "log_gain": 65.938,
+            "fold_net": [
+              7,
+              2,
+              -6,
+              -2,
+              -3
+            ],
+            "orders": {
+              "orders_up": 44,
+              "orders_down": 45,
+              "net_without_best": -3,
+              "interval": [
+                -21.0,
+                17.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 38,
+            "harmed": 36,
+            "net": 2,
+            "log_gain": 6.06,
+            "fold_net": [
+              6,
+              3,
+              -3,
+              -2,
+              -2
+            ],
+            "orders": {
+              "orders_up": 38,
+              "orders_down": 35,
+              "net_without_best": 1,
+              "interval": [
+                -15.0,
+                19.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 14,
+            "harmed": 18,
+            "net": -4,
+            "log_gain": 59.501,
+            "fold_net": [
+              1,
+              1,
+              -5,
+              -1,
+              0
+            ],
+            "orders": {
+              "orders_up": 14,
+              "orders_down": 18,
+              "net_without_best": -5,
+              "interval": [
+                -15.0,
+                7.0
+              ]
+            }
+          }
+        },
+        "12": {
+          "remaining": {
+            "fixed": 40,
+            "harmed": 42,
+            "net": -2,
+            "log_gain": 65.578,
+            "fold_net": [
+              6,
+              3,
+              -7,
+              -1,
+              -3
+            ],
+            "orders": {
+              "orders_up": 40,
+              "orders_down": 41,
+              "net_without_best": -3,
+              "interval": [
+                -20.0,
+                16.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 36,
+            "harmed": 35,
+            "net": 1,
+            "log_gain": 5.472,
+            "fold_net": [
+              5,
+              3,
+              -3,
+              -2,
+              -2
+            ],
+            "orders": {
+              "orders_up": 36,
+              "orders_down": 34,
+              "net_without_best": 0,
+              "interval": [
+                -16.0,
+                17.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 14,
+            "harmed": 21,
+            "net": -7,
+            "log_gain": 59.618,
+            "fold_net": [
+              1,
+              1,
+              -6,
+              -1,
+              -2
+            ],
+            "orders": {
+              "orders_up": 14,
+              "orders_down": 21,
+              "net_without_best": -8,
+              "interval": [
+                -19.0,
+                5.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rerouted": {
+      "support": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          14,
+          13
+        ]
+      ],
+      "variants": {
+        "20": {
+          "fixed": 42,
+          "harmed": 34,
+          "net": 8,
+          "log_gain": 85.465,
+          "fold_net": [
+            9,
+            3,
+            -1,
+            0,
+            -3
+          ],
+          "orders": {
+            "orders_up": 41,
+            "orders_down": 32,
+            "net_without_best": 7,
+            "interval": [
+              -9.0,
+              25.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 0,
+            "harmed": 0,
+            "net": 0,
+            "log_gain": 0.0
+          }
+        },
+        "three": {
+          "fixed": 29,
+          "harmed": 23,
+          "net": 6,
+          "log_gain": 80.199,
+          "fold_net": [
+            6,
+            3,
+            -2,
+            1,
+            -2
+          ],
+          "orders": {
+            "orders_up": 29,
+            "orders_down": 23,
+            "net_without_best": 5,
+            "interval": [
+              -8.0,
+              20.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 11,
+            "harmed": 13,
+            "net": -2,
+            "log_gain": -5.266
+          }
+        },
+        "four": {
+          "fixed": 14,
+          "harmed": 13,
+          "net": 1,
+          "log_gain": 77.024,
+          "fold_net": [
+            1,
+            0,
+            0,
+            2,
+            -2
+          ],
+          "orders": {
+            "orders_up": 14,
+            "orders_down": 13,
+            "net_without_best": 0,
+            "interval": [
+              -9.0,
+              11.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 21,
+            "harmed": 28,
+            "net": -7,
+            "log_gain": -8.441
+          }
+        },
+        "mean": {
+          "fixed": 34,
+          "harmed": 30,
+          "net": 4,
+          "log_gain": 75.716,
+          "fold_net": [
+            9,
+            2,
+            -4,
+            1,
+            -4
+          ],
+          "orders": {
+            "orders_up": 34,
+            "orders_down": 30,
+            "net_without_best": 3,
+            "interval": [
+              -12.0,
+              20.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 7,
+            "harmed": 11,
+            "net": -4,
+            "log_gain": -9.749
+          }
+        },
+        "shrink": {
+          "fixed": 16,
+          "harmed": 12,
+          "net": 4,
+          "log_gain": 56.511,
+          "fold_net": [
+            3,
+            3,
+            0,
+            0,
+            -2
+          ],
+          "orders": {
+            "orders_up": 16,
+            "orders_down": 12,
+            "net_without_best": 3,
+            "interval": [
+              -6.0,
+              14.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 22,
+            "harmed": 26,
+            "net": -4,
+            "log_gain": -28.954
+          }
+        },
+        "jackknife": {
+          "fixed": 73,
+          "harmed": 64,
+          "net": 9,
+          "log_gain": 84.046,
+          "fold_net": [
+            7,
+            2,
+            1,
+            5,
+            -6
+          ],
+          "orders": {
+            "orders_up": 71,
+            "orders_down": 62,
+            "net_without_best": 7,
+            "interval": [
+              -14.0,
+              33.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 41,
+            "harmed": 40,
+            "net": 1,
+            "log_gain": -1.419
+          }
+        },
+        "direct": {
+          "fixed": 110,
+          "harmed": 144,
+          "net": -34,
+          "log_gain": 64.493,
+          "fold_net": [
+            7,
+            -10,
+            -8,
+            -9,
+            -14
+          ],
+          "orders": {
+            "orders_up": 106,
+            "orders_down": 139,
+            "net_without_best": -36,
+            "interval": [
+              -66.0,
+              -2.0
+            ]
+          },
+          "relative_to_20": {
+            "fixed": 68,
+            "harmed": 110,
+            "net": -42,
+            "log_gain": -20.972
+          }
+        }
+      },
+      "after": {
+        "01": {
+          "remaining": {
+            "fixed": 40,
+            "harmed": 35,
+            "net": 5,
+            "log_gain": 85.393,
+            "fold_net": [
+              5,
+              3,
+              -3,
+              4,
+              -4
+            ],
+            "orders": {
+              "orders_up": 39,
+              "orders_down": 34,
+              "net_without_best": 4,
+              "interval": [
+                -12.0,
+                22.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 37,
+            "harmed": 33,
+            "net": 4,
+            "log_gain": 8.59,
+            "fold_net": [
+              5,
+              2,
+              -1,
+              1,
+              -3
+            ],
+            "orders": {
+              "orders_up": 36,
+              "orders_down": 31,
+              "net_without_best": 3,
+              "interval": [
+                -12.0,
+                21.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 13,
+            "harmed": 18,
+            "net": -5,
+            "log_gain": 75.326,
+            "fold_net": [
+              -2,
+              1,
+              -3,
+              2,
+              -3
+            ],
+            "orders": {
+              "orders_up": 13,
+              "orders_down": 18,
+              "net_without_best": -6,
+              "interval": [
+                -16.0,
+                6.0
+              ]
+            }
+          }
+        },
+        "11": {
+          "remaining": {
+            "fixed": 44,
+            "harmed": 43,
+            "net": 1,
+            "log_gain": 70.995,
+            "fold_net": [
+              7,
+              2,
+              -5,
+              0,
+              -3
+            ],
+            "orders": {
+              "orders_up": 43,
+              "orders_down": 41,
+              "net_without_best": 0,
+              "interval": [
+                -18.0,
+                19.0
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 37,
+            "harmed": 33,
+            "net": 4,
+            "log_gain": 7.336,
+            "fold_net": [
+              7,
+              3,
+              -2,
+              -1,
+              -3
+            ],
+            "orders": {
+              "orders_up": 36,
+              "orders_down": 31,
+              "net_without_best": 3,
+              "interval": [
+                -12.0,
+                21.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 17,
+            "harmed": 15,
+            "net": 2,
+            "log_gain": 64.645,
+            "fold_net": [
+              3,
+              0,
+              -2,
+              2,
+              -1
+            ],
+            "orders": {
+              "orders_up": 17,
+              "orders_down": 15,
+              "net_without_best": 1,
+              "interval": [
+                -9.0,
+                13.0
+              ]
+            }
+          }
+        },
+        "12": {
+          "remaining": {
+            "fixed": 42,
+            "harmed": 42,
+            "net": 0,
+            "log_gain": 70.374,
+            "fold_net": [
+              5,
+              2,
+              -7,
+              3,
+              -3
+            ],
+            "orders": {
+              "orders_up": 41,
+              "orders_down": 41,
+              "net_without_best": -1,
+              "interval": [
+                -18.0,
+                17.024999999999636
+              ]
+            }
+          },
+          "overlay": {
+            "fixed": 33,
+            "harmed": 32,
+            "net": 1,
+            "log_gain": 6.927,
+            "fold_net": [
+              4,
+              2,
+              -2,
+              0,
+              -3
+            ],
+            "orders": {
+              "orders_up": 32,
+              "orders_down": 30,
+              "net_without_best": 0,
+              "interval": [
+                -15.0,
+                17.0
+              ]
+            }
+          },
+          "four_remaining": {
+            "fixed": 17,
+            "harmed": 20,
+            "net": -3,
+            "log_gain": 63.909,
+            "fold_net": [
+              0,
+              1,
+              -4,
+              2,
+              -2
+            ],
+            "orders": {
+              "orders_up": 17,
+              "orders_down": 20,
+              "net_without_best": -4,
+              "interval": [
+                -15.0,
+                9.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "variants": {
+      "20": {
+        "changed": 30,
+        "new": 28,
+        "diff_20": 0
+      },
+      "three": {
+        "changed": 26,
+        "new": 24,
+        "diff_20": 4
+      },
+      "four": {
+        "changed": 17,
+        "new": 15,
+        "diff_20": 13
+      },
+      "mean": {
+        "changed": 31,
+        "new": 28,
+        "diff_20": 5
+      },
+      "shrink": {
+        "changed": 14,
+        "new": 12,
+        "diff_20": 16
+      },
+      "jackknife": {
+        "changed": 59,
+        "new": 57,
+        "diff_20": 39
+      },
+      "direct": {
+        "changed": 134,
+        "new": 128,
+        "diff_20": 104
+      }
+    },
+    "after": {
+      "01": {
+        "remaining": {
+          "changed": 33,
+          "undo": 2,
+          "changed_from_root": 36
+        },
+        "overlay": {
+          "changed": 28,
+          "undo": 0,
+          "changed_from_root": 35
+        },
+        "four_remaining": {
+          "changed": 16,
+          "undo": 1,
+          "changed_from_root": 21
+        }
+      },
+      "11": {
+        "remaining": {
+          "changed": 39,
+          "undo": 4,
+          "changed_from_root": 40
+        },
+        "overlay": {
+          "changed": 29,
+          "undo": 0,
+          "changed_from_root": 38
+        },
+        "four_remaining": {
+          "changed": 18,
+          "undo": 0,
+          "changed_from_root": 27
+        }
+      },
+      "12": {
+        "remaining": {
+          "changed": 41,
+          "undo": 5,
+          "changed_from_root": 45
+        },
+        "overlay": {
+          "changed": 28,
+          "undo": 0,
+          "changed_from_root": 42
+        },
+        "four_remaining": {
+          "changed": 19,
+          "undo": 1,
+          "changed_from_root": 31
+        }
+      }
+    }
+  },
+  "unscheduled_overlays": {
+    "proposal_d14_bills": {
+      "prior_sha256": "ac31671d07ac212ce0e78e3ba707120c9c46c1b159a80ee20d9646ee4b650b8b",
+      "added": 28,
+      "changes": 35,
+      "result_sha256": "4dfdca7a4cbbfee770b165a419a2c0f952d8e24675052481cdd39311226fb64f"
+    },
+    "proposal_d14_zone": {
+      "prior_sha256": "8383ad4fe9d406adf2e7ef481781def22a2dc26d8353b87d6a49b65c182770a7",
+      "added": 30,
+      "changes": 42,
+      "result_sha256": "c914a49adfd6be0ab7aac364a0939b01744ecd58b8d8b002d729e6eeb37e3c74"
+    },
+    "proposal_d14_bills_zone": {
+      "prior_sha256": "a9fae90fc28dfbd65ba4e37741036bccbdd52bfd7b4c861ee308b2ae4ec2cbe0",
+      "added": 28,
+      "changes": 47,
+      "result_sha256": "47100fb9c5a4f2519a26fefa98a806d0b3654f921943a76302d96ba05648ebcf"
+    },
+    "proposal_d14_up": {
+      "prior_sha256": "0eb60aac595921851ca423749dced8fb4e702e9d09e6ea3da877c46dc24c88bd",
+      "added": 29,
+      "changes": 38,
+      "result_sha256": "6e59c13d222a61166b901bb2257c2e703352cb553d292b2b606c4647062c817d"
+    },
+    "proposal_d14_bills_up": {
+      "prior_sha256": "a41c3fe708944ab54d046426defe36df1f644e29c1690baa920ad4126b99b921",
+      "added": 28,
+      "changes": 42,
+      "result_sha256": "f2c63babb2daea1cdeee57e230eae364da07511a05929492b9a74876b65d931a"
+    },
+    "proposal_d14_zone_up": {
+      "prior_sha256": "63cf6464245651695b7bc048a2917bb9bf7ed05aaa9283506b5fac0a6ead0795",
+      "added": 29,
+      "changes": 50,
+      "result_sha256": "91687d1295b3ae65b2a1bb7054a8c9f40ce34367edac44356c3e68a97a583399"
+    },
+    "proposal_d14_bills_zone_up": {
+      "prior_sha256": "5f822e4f0f81167d020dbae7710d1139b75bab35bdb6e6794536de1aa647f2ba",
+      "added": 28,
+      "changes": 54,
+      "result_sha256": "173aeb91b992614707d5d9920e36e71347d86083c627c1b009b39ce42459be52"
+    },
+    "proposal_d14_cabin_party": {
+      "prior_sha256": "7f325f08dca8045a3354ee9b75b3cc9f0f106776045c89e807c92942016a67fa",
+      "added": 30,
+      "changes": 77,
+      "result_sha256": "39974e66b1fd7d5f892528b783482cea1a5ec480a6b615b2d1c3e36bcf69bcfd"
+    },
+    "proposal_d14_bills_cabin_party": {
+      "prior_sha256": "42014160839816a1c659a03826995f507e05f028634187606a2432c30076eea5",
+      "added": 28,
+      "changes": 82,
+      "result_sha256": "b8b95b1052a001b9f7842223058cee98b78ae21e38d80bd198ce3091a6b36c3d"
+    },
+    "proposal_d14_up_cabin_party": {
+      "prior_sha256": "ebd0157150aede0230254a153a284e1d807561bb1962a2ffa451f07d3d85ff65",
+      "added": 29,
+      "changes": 85,
+      "result_sha256": "b02fd2c482c805a1d5f234822a00e86963326d98652bbb8d0a28c25ce0fe2b0f"
+    },
+    "proposal_d14_bills_up_cabin_party": {
+      "prior_sha256": "6743b313c629fee0bc5b3c13836ab7566f237e1d8dd25743dbd1699e51f4410b",
+      "added": 28,
+      "changes": 89,
+      "result_sha256": "3a2bd1ef490640f44d0b2f5167dace6612f1872a3975aec0cf622ed4001394f7"
+    }
+  },
+  "deletions": {
+    "folds": 14,
+    "fits": 112,
+    "sha256": {
+      "delete_fold0.npz": "5e484e97673be159b58c64491cc27b731ee04d285a3a9ca57a383ff971ee8b60",
+      "delete_fold1.npz": "cfa251513607289bc9d974f5de7244c906efb3763ccfcd77992b5acfc7a9f3d1",
+      "delete_fold2.npz": "7d16158b58ddef1233dad86cd4f4dcc648a64b24372e734a9c242b08a1bedc86",
+      "delete_fold3.npz": "fec594646026c14d5f1c42d6f191907932039a0d3dcb9b05c6d981e5187e5377",
+      "delete_fold4.npz": "d37c8c6134c4318ee4187b3534fcb112c4a6833f427e46bddf0b3b56405f17b2",
+      "delete_alt0.npz": "2350810a422132440a8e412c790c39052a539be9bba855e9333a8a7927b850ed",
+      "delete_alt1.npz": "8d62bf04381cf22c0b26ad814c65597c75357fc55867752f9de3ffbab30c31a9",
+      "delete_alt2.npz": "0e48b1a4ed2a30575319ffb26c841d5fcdddfc25ca4e29eadd1dcce27f4f1320",
+      "delete_alt3.npz": "ddc02a228dbb48b4360b17fe1def5e5ad1a60edcc9230ac8f6ebde69727f061d",
+      "delete_alt4.npz": "8aaf5e7f0c49846ea48b9388497f3d7cfc615ed31f331681af392130d361a903",
+      "delete_fresh0.npz": "dccb342bae010094109eafe685eee344315434765a4b7a70e586085fec5fabe8",
+      "delete_fresh1.npz": "06a7051cd4f4586f80c0d5de2dca8c27dac41dc17793c9d1b4823dbb10b9d991",
+      "delete_fresh2.npz": "f6bdd2b68bd6bc807ab2ef9f6676a2e2d7c09e9885734de217b3d69f645556e1",
+      "delete_fresh3.npz": "4e21b49b8c29b966d7ba433aa1176aea87d7dd9e8da25437d04db95922f924a5"
+    }
+  }
+}

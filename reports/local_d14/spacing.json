@@ -1,0 +1,584 @@
+{
+  "design": "Strict Earth G no observed positive charge. Shift by 0.08 times the sum over training orders 1-3 cabins away, same side, of the difference between the mean at distance 4-48 from that order and its own rate. Train rates by whole booking. Distances and sign selected after reviewing residuals. All labels used in development.",
+  "pairs": "Distance 2-3, same side. Booking mean residual correlation with both orders in one held fold versus different folds. Fold and rerouted retain historic inputs so only use these two for sensitivity.",
+  "controls": "255 seeded reassignments of training deviations within side and block of 24. Descriptive only. Counts at least as large as the observed value.",
+  "profiles": {
+    "strong": {
+      "fixed": 25,
+      "harmed": 12,
+      "net": 13,
+      "log_gain": 1.792,
+      "fold_net": [
+        4,
+        0,
+        2,
+        7
+      ],
+      "opposite": {
+        "fixed": 19,
+        "harmed": 11,
+        "net": 8,
+        "log_gain": -2.589,
+        "fold_net": [
+          0,
+          2,
+          2,
+          4
+        ]
+      },
+      "orders": {
+        "orders_up": 24,
+        "orders_down": 11,
+        "net_without_best": 12,
+        "interval": [
+          2.0,
+          25.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          276,
+          -0.0516
+        ],
+        "different": [
+          797,
+          -0.0818
+        ],
+        "pooled": [
+          1073,
+          -0.0733
+        ]
+      },
+      "controls_at_least": {
+        "gain": 3,
+        "net": 18
+      }
+    },
+    "causal": {
+      "fixed": 19,
+      "harmed": 21,
+      "net": -2,
+      "log_gain": 1.709,
+      "fold_net": [
+        4,
+        -1,
+        -5,
+        0
+      ],
+      "opposite": {
+        "fixed": 18,
+        "harmed": 20,
+        "net": -2,
+        "log_gain": -2.512,
+        "fold_net": [
+          0,
+          -4,
+          2,
+          0
+        ]
+      },
+      "orders": {
+        "orders_up": 16,
+        "orders_down": 18,
+        "net_without_best": -3,
+        "interval": [
+          -13.0,
+          9.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          276,
+          -0.0509
+        ],
+        "different": [
+          797,
+          -0.0763
+        ],
+        "pooled": [
+          1073,
+          -0.0689
+        ]
+      },
+      "controls_at_least": {
+        "gain": 3,
+        "net": 216
+      }
+    },
+    "fresh_specialists": {
+      "fixed": 17,
+      "harmed": 19,
+      "net": -2,
+      "log_gain": 1.843,
+      "fold_net": [
+        -1,
+        -5,
+        -1,
+        5
+      ],
+      "opposite": {
+        "fixed": 18,
+        "harmed": 14,
+        "net": 4,
+        "log_gain": -2.645,
+        "fold_net": [
+          3,
+          4,
+          1,
+          -4
+        ]
+      },
+      "orders": {
+        "orders_up": 17,
+        "orders_down": 19,
+        "net_without_best": -3,
+        "interval": [
+          -14.0,
+          10.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          276,
+          -0.0519
+        ],
+        "different": [
+          797,
+          -0.0816
+        ],
+        "pooled": [
+          1073,
+          -0.0731
+        ]
+      },
+      "controls_at_least": {
+        "gain": 3,
+        "net": 126
+      }
+    },
+    "fresh_regional": {
+      "fixed": 23,
+      "harmed": 21,
+      "net": 2,
+      "log_gain": 1.879,
+      "fold_net": [
+        5,
+        -1,
+        -5,
+        3
+      ],
+      "opposite": {
+        "fixed": 20,
+        "harmed": 16,
+        "net": 4,
+        "log_gain": -2.68,
+        "fold_net": [
+          -2,
+          -1,
+          6,
+          1
+        ]
+      },
+      "orders": {
+        "orders_up": 20,
+        "orders_down": 18,
+        "net_without_best": 1,
+        "interval": [
+          -10.0,
+          14.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          276,
+          -0.0458
+        ],
+        "different": [
+          797,
+          -0.0854
+        ],
+        "pooled": [
+          1073,
+          -0.0745
+        ]
+      },
+      "controls_at_least": {
+        "gain": 2,
+        "net": 194
+      }
+    },
+    "alt": {
+      "fixed": 16,
+      "harmed": 17,
+      "net": -1,
+      "log_gain": 1.922,
+      "fold_net": [
+        -4,
+        1,
+        1,
+        1,
+        0
+      ],
+      "opposite": {
+        "fixed": 18,
+        "harmed": 26,
+        "net": -8,
+        "log_gain": -2.748,
+        "fold_net": [
+          -3,
+          -4,
+          6,
+          -3,
+          -4
+        ]
+      },
+      "orders": {
+        "orders_up": 16,
+        "orders_down": 17,
+        "net_without_best": -2,
+        "interval": [
+          -12.0,
+          10.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          229,
+          -0.1524
+        ],
+        "different": [
+          844,
+          -0.0519
+        ],
+        "pooled": [
+          1073,
+          -0.0738
+        ]
+      },
+      "controls_at_least": {
+        "gain": 5,
+        "net": 73
+      }
+    },
+    "alt_specialists": {
+      "fixed": 14,
+      "harmed": 14,
+      "net": 0,
+      "log_gain": 2.193,
+      "fold_net": [
+        -1,
+        2,
+        -6,
+        4,
+        1
+      ],
+      "opposite": {
+        "fixed": 17,
+        "harmed": 28,
+        "net": -11,
+        "log_gain": -3.044,
+        "fold_net": [
+          1,
+          -3,
+          -4,
+          -2,
+          -3
+        ]
+      },
+      "orders": {
+        "orders_up": 13,
+        "orders_down": 14,
+        "net_without_best": -2,
+        "interval": [
+          -11.0,
+          11.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          229,
+          -0.1163
+        ],
+        "different": [
+          844,
+          -0.0576
+        ],
+        "pooled": [
+          1073,
+          -0.0703
+        ]
+      },
+      "controls_at_least": {
+        "gain": 4,
+        "net": 61
+      }
+    },
+    "alt_regional": {
+      "fixed": 27,
+      "harmed": 18,
+      "net": 9,
+      "log_gain": 2.187,
+      "fold_net": [
+        -1,
+        0,
+        4,
+        6,
+        0
+      ],
+      "opposite": {
+        "fixed": 17,
+        "harmed": 14,
+        "net": 3,
+        "log_gain": -3.033,
+        "fold_net": [
+          1,
+          2,
+          2,
+          -1,
+          -1
+        ]
+      },
+      "orders": {
+        "orders_up": 27,
+        "orders_down": 18,
+        "net_without_best": 8,
+        "interval": [
+          -4.0,
+          22.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          229,
+          -0.1256
+        ],
+        "different": [
+          844,
+          -0.0564
+        ],
+        "pooled": [
+          1073,
+          -0.0714
+        ]
+      },
+      "controls_at_least": {
+        "gain": 5,
+        "net": 88
+      }
+    },
+    "fold": {
+      "fixed": 1,
+      "harmed": 1,
+      "net": 0,
+      "log_gain": 1.043,
+      "fold_net": [
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "opposite": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": -1.616,
+        "fold_net": [
+          -1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "orders": {
+        "orders_up": 1,
+        "orders_down": 1,
+        "net_without_best": -1,
+        "interval": [
+          -3.0,
+          3.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          161,
+          -0.1378
+        ],
+        "different": [
+          703,
+          -0.0355
+        ],
+        "pooled": [
+          864,
+          -0.0535
+        ]
+      },
+      "controls_at_least": {
+        "gain": 15,
+        "net": 235
+      }
+    },
+    "rerouted": {
+      "fixed": 3,
+      "harmed": 0,
+      "net": 3,
+      "log_gain": 1.041,
+      "fold_net": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "opposite": {
+        "fixed": 2,
+        "harmed": 3,
+        "net": -1,
+        "log_gain": -1.578,
+        "fold_net": [
+          0,
+          -1,
+          1,
+          -2,
+          1
+        ]
+      },
+      "orders": {
+        "orders_up": 3,
+        "orders_down": 0,
+        "net_without_best": 2,
+        "interval": [
+          0.0,
+          7.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          161,
+          -0.1367
+        ],
+        "different": [
+          703,
+          -0.0384
+        ],
+        "pooled": [
+          864,
+          -0.0551
+        ]
+      },
+      "controls_at_least": {
+        "gain": 14,
+        "net": 12
+      }
+    },
+    "fold_specialists": {
+      "fixed": 11,
+      "harmed": 12,
+      "net": -1,
+      "log_gain": 1.427,
+      "fold_net": [
+        2,
+        -3,
+        0,
+        0,
+        0
+      ],
+      "opposite": {
+        "fixed": 3,
+        "harmed": 17,
+        "net": -14,
+        "log_gain": -2.102,
+        "fold_net": [
+          0,
+          -2,
+          -3,
+          -9,
+          0
+        ]
+      },
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 11,
+        "net_without_best": -2,
+        "interval": [
+          -10.0,
+          8.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          161,
+          -0.1281
+        ],
+        "different": [
+          703,
+          -0.064
+        ],
+        "pooled": [
+          864,
+          -0.0746
+        ]
+      },
+      "controls_at_least": {
+        "gain": 8,
+        "net": 25
+      }
+    },
+    "fold_regional": {
+      "fixed": 9,
+      "harmed": 17,
+      "net": -8,
+      "log_gain": 1.461,
+      "fold_net": [
+        -3,
+        -6,
+        0,
+        3,
+        -2
+      ],
+      "opposite": {
+        "fixed": 12,
+        "harmed": 14,
+        "net": -2,
+        "log_gain": -2.136,
+        "fold_net": [
+          -3,
+          -2,
+          2,
+          2,
+          -1
+        ]
+      },
+      "orders": {
+        "orders_up": 9,
+        "orders_down": 17,
+        "net_without_best": -9,
+        "interval": [
+          -18.0,
+          2.0
+        ]
+      },
+      "pairs": {
+        "joint": [
+          161,
+          -0.1325
+        ],
+        "different": [
+          703,
+          -0.0616
+        ],
+        "pooled": [
+          864,
+          -0.0736
+        ]
+      },
+      "controls_at_least": {
+        "gain": 9,
+        "net": 190
+      }
+    }
+  },
+  "evaluated": 1641,
+  "test_changes": 1
+}

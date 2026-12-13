@@ -25,7 +25,7 @@
       "when": "first_improved"
     }
   ],
-  "rule": "At most four scheduled submissions. First try 01. If it strictly improves, try 06 next, otherwise 05. Third, add the E/G positive adjustment to the current best. If the second trial failed to improve, apply 16 to the best after three trials. Retain the earlier best on ties. Stop at first place, quota exhaustion or unresolved receipts.",
+  "rule": "At most five scheduled submissions. First try 01. If it strictly improves, try 06 next, otherwise 05. Third, add the E/G positive adjustment to the current best. If the second trial failed to improve, apply 16 to the best after three trials. Only if all four have failed to improve, submit the standalone Earth specialist 20. Retain the earlier best on ties. Stop at first place, quota exhaustion or unresolved receipts.",
   "additional_evidence": [
     "reports/local_d14/zone.json",
     "reports/local_d14/replication.json",
@@ -33,7 +33,9 @@
     "reports/local_d14/sequence.json",
     "reports/local_d14/transfer.json",
     "reports/local_d14/cabin_party.json",
-    "reports/local_d14/resample.json"
+    "reports/local_d14/resample.json",
+    "reports/local_d14/roster_cells.json",
+    "reports/local_d14/roster_stability.json"
   ],
   "baseline_proposal": "proposal_d13_neighborhood",
   "third_after": {
@@ -71,5 +73,9 @@
       "proposal": "proposal_d14_bills_up_cabin_party",
       "sha256": "6743b313c629fee0bc5b3c13836ab7566f237e1d8dd25743dbd1699e51f4410b"
     }
+  },
+  "unchanged_after_four": {
+    "proposal": "proposal_d14_roster_earth",
+    "sha256": "8561b3ca531da5bb22c8c7b5315068dffa27dbfb9ab6c01ed3a56d68a6a4723b"
   }
 }

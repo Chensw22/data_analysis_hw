@@ -61,7 +61,7 @@ def scheduled(policy, now):
         return
     step = policy["steps"][0]
     best = policy["baseline_proposal"]
-    for index in range(4):
+    for index in range(5):
         if status["goal_first_met"] or status["submissions_available"] < 1:
             break
         verify(step)
@@ -70,7 +70,7 @@ def scheduled(policy, now):
         result = json.loads((REPORT / "attempts" / f"{name}.json").read_text())
         previous = status
         status = refresh()
-        if index == 3 or result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
+        if index == 4 or result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
             break
         score = float(result["evaluation"]["Public Score"])
         improved = score > previous["best_public_score"]
@@ -92,11 +92,15 @@ def scheduled(policy, now):
             (step,) = [s for s in policy["steps"][1:] if s["when"] == branch]
         elif index == 1:
             step = policy["third_after"][best]
-        else:
+        elif index == 2:
             # Only try 16 if the winning branch does not already use 05.
             step = policy["fourth_after"].get(best)
             if step is None:
                 break
+        elif best == policy["baseline_proposal"]:
+            step = policy["unchanged_after_four"]
+        else:
+            break
 
 
 if __name__ == "__main__":
@@ -106,6 +110,11 @@ if __name__ == "__main__":
     if cli.parse_args().scheduled:
         scheduled(config, datetime.now(ZoneInfo("Asia/Shanghai")))
     else:
-        for step in [*config["steps"], *config["third_after"].values(), *config["fourth_after"].values()]:
+        for step in [
+            *config["steps"],
+            *config["third_after"].values(),
+            *config["fourth_after"].values(),
+            config["unchanged_after_four"],
+        ]:
             verify(step)
             print("Verified", step["proposal"])
