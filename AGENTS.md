@@ -1,5 +1,8 @@
 # 项目约定
 
+- 2026-12-13 22:35（北京时间），12 月 14 日 09:05 首选改为 `proposal_d14_trappist`。相对 59789584 改判 195 人，相对 earth_support 新增 29 人，无回撤。沿用原时间、第二位 compact 和累计 232 到 242 的上限。第一份只有确认持平或退步后才试第二份。九组同折参照净增 4 至 16 人，十二组历史重放净增 3 至 11 人。29 人中 27 人来自地球左舷 G 层 18 至 26 岁独行组，该组在统一四折净减 1 人，不能认定稳定领先。见 `reports/local_d14/trappist.json` 和 `reports/online_iteration_d14/authorization.json`。本条取代 21:35 的首选顺序。
+- 地球独行年龄对比和火星 E 层休眠修正后，混合、统一四折、第一套三折、连续分块、第二套三折分别判对 7,422、7,420、7,388、7,382、7,348 人。五列全错 1,031 人，多轮持续全错子集 725 人。后续从 `experiments.local_d14.trappist.load()` 叠加 `artifacts/complete_d14/trappist.npz` 的 chosen、aligned、third、block、repeat，更新持续全错掩码。全量开发模型改判 345 人，仅用于本地。
+
 - 2026-12-13 21:39（北京时间），对 `0095206` 的 33 个新增或回撤判定做 64 次订单抽样。沿用先前预测，只重估三项地球修正。要求至少 48 次支持会撤回 6 人，九组同折比较均净减 2 至 6 人。保留原首选、备选和提交安排。见 `reports/local_d14/earth_transfer.json` 的 support 字段。
 
 - 2026-12-13 21:35（北京时间），12 月 14 日 09:05 首选改为 `proposal_d14_earth_support`，确认持平或下降后才用 `proposal_d14_compact`，取代 20:43 的首选。首批至多两次，累计 232 至 242 次上限不变。相对 59789584 改判 166 人，相对 wide_services 改判 33 人。九组同折参照净增 5 至 25 人，第二套三折付费年龄参照净增 9 人，按订单重采样区间跨零。见 `reports/local_d14/earth_transfer.json` 和 `reports/online_iteration_d14/authorization.json`。
