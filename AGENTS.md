@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 23:44（北京时间），开发基线更新为 `experiments.local_d14.ratio_extension.load()` 再叠加 `artifacts/complete_d14/ratio_extension.npz` 的 chosen、aligned、third、block、repeat、macro，更新 hard 后为 685，六列共同错 965。各判对 7,449、7,447、7,419、7,405、7,377、7,378 人。最高 85.69%，距离 98% 差 1,071 人。火星本地峰 0.09360 经过选型，地球餐饮项仅用各折训练邻居时在两列退步。暂不转入公榜。明早仍按 `3445910` 先试 mars_ratio（0.09390），条件备选 trappist，队列已通过本地校验。
+
 - 2026-12-13 23:41（北京时间），首批更新为 12 月 14 日 09:05 先试 `proposal_d14_mars_ratio`，仅确认持平或退步后再试 `proposal_d14_trappist`。compact 暂退队列。原调度任务不变，累计 232 至 242 上限不变，后续以 `reports/online_iteration_d14/authorization.json` 及实际回执为准。火星分段按 0.09390 做计数，正负项惩罚均为 8。相对 59789584 改判 5 人，历史回放修对 11 人、误改 2 人。`b404b96` 预先指定的新增六折对照净增 11、4 人。见 `reports/local_d14/mars_ratio.json`。
 
 - 2026-12-13 23:39（北京时间），在新六折对照前固定 `experiments.local_d14.mars_ratio`。仅取 bill_ratios 火星项，将 log1p 计数差正、负两段分别拟合，惩罚 8，直接叠加到 59789584。探索阶段六列净增 7、11、13、8、10、9 人，两套历史回放 +9、+11。附加比较固定种子 20270114，按整单分六折，重训 cat 与 budget 两种参照及折内三折残差。只导出本地文件，调度待复核后再定。

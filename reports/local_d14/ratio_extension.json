@@ -1,0 +1,525 @@
+{
+  "method": "Replace the old Mars term by the two sign-specific terms at log gap 0.0936, penalty 8. For retail-majority Earth bills with food >= mall use cross-booking counts within 0.5 among service-majority bills with at least two charges, penalty 16.",
+  "limits": "Local exploration only. Screened populations, shifts, origin-specific transformations and neighbor choices on reused labels. Historical control columns measure incremental changes alone on their original references.",
+  "full_recipe_vs_history": {
+    "legacy": [
+      2,
+      70.393
+    ],
+    "alternate": [
+      21,
+      84.964
+    ]
+  },
+  "source": "1f715bd7b42bbd5abeb418f0789e6d77630d5e5a911b2b3d813aecb5ddb1d0fa",
+  "food_train": 471,
+  "food_test": 259,
+  "before": 973,
+  "after": 965,
+  "recovered": 25,
+  "introduced": 17,
+  "persistent_before": 701,
+  "persistent_after": 685,
+  "validation": {
+    "mixed": {
+      "fixed": 30,
+      "harmed": 23,
+      "net": 7,
+      "log_gain": 7.08,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 30,
+        "orders_down": 23,
+        "net_without_best": 6,
+        "interval": [
+          -7.0,
+          21.0
+        ]
+      },
+      "common": {
+        "fixed": 10,
+        "harmed": 0,
+        "net": 10,
+        "log_gain": 13.146
+      },
+      "correct": 7449,
+      "accuracy": 0.8568963533877832,
+      "shortfall": 1071,
+      "test_delta": 39
+    },
+    "aligned": {
+      "fixed": 26,
+      "harmed": 22,
+      "net": 4,
+      "log_gain": 6.019,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 26,
+        "orders_down": 22,
+        "net_without_best": 3,
+        "interval": [
+          -10.0,
+          18.0
+        ]
+      },
+      "common": {
+        "fixed": 10,
+        "harmed": 0,
+        "net": 10,
+        "log_gain": 13.333
+      },
+      "correct": 7447,
+      "accuracy": 0.8566662832163809,
+      "shortfall": 1073,
+      "test_delta": 39,
+      "by_fold": [
+        -1,
+        5,
+        4,
+        -4
+      ]
+    },
+    "third": {
+      "fixed": 39,
+      "harmed": 26,
+      "net": 13,
+      "log_gain": 7.43,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 39,
+        "orders_down": 26,
+        "net_without_best": 12,
+        "interval": [
+          -3.0,
+          29.0
+        ]
+      },
+      "common": {
+        "fixed": 14,
+        "harmed": 0,
+        "net": 14,
+        "log_gain": 11.788
+      },
+      "correct": 7419,
+      "accuracy": 0.8534453008167491,
+      "shortfall": 1101,
+      "test_delta": 39,
+      "by_fold": [
+        1,
+        9,
+        3
+      ]
+    },
+    "block": {
+      "fixed": 32,
+      "harmed": 23,
+      "net": 9,
+      "log_gain": 6.45,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 32,
+        "orders_down": 23,
+        "net_without_best": 8,
+        "interval": [
+          -5.0,
+          24.0
+        ]
+      },
+      "common": {
+        "fixed": 12,
+        "harmed": 0,
+        "net": 12,
+        "log_gain": 12.357
+      },
+      "correct": 7405,
+      "accuracy": 0.8518348096169331,
+      "shortfall": 1115,
+      "test_delta": 39,
+      "by_fold": [
+        4,
+        2,
+        4,
+        -1
+      ]
+    },
+    "repeat": {
+      "fixed": 29,
+      "harmed": 21,
+      "net": 8,
+      "log_gain": 5.472,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 29,
+        "orders_down": 21,
+        "net_without_best": 7,
+        "interval": [
+          -6.0,
+          22.0
+        ]
+      },
+      "common": {
+        "fixed": 11,
+        "harmed": 0,
+        "net": 11,
+        "log_gain": 12.528
+      },
+      "correct": 7377,
+      "accuracy": 0.8486138272173013,
+      "shortfall": 1143,
+      "test_delta": 39,
+      "by_fold": [
+        5,
+        1,
+        2
+      ]
+    },
+    "macro": {
+      "fixed": 38,
+      "harmed": 23,
+      "net": 15,
+      "log_gain": 7.466,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 38,
+        "orders_down": 23,
+        "net_without_best": 14,
+        "interval": [
+          0.0,
+          30.0
+        ]
+      },
+      "common": {
+        "fixed": 11,
+        "harmed": 0,
+        "net": 11,
+        "log_gain": 11.798
+      },
+      "correct": 7378,
+      "accuracy": 0.8487288623030024,
+      "shortfall": 1142,
+      "test_delta": 39,
+      "by_fold": [
+        -1,
+        5,
+        11
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "controls": {
+    "mars_only": {
+      "mixed": [
+        4,
+        3.767
+      ],
+      "aligned": [
+        2,
+        2.318
+      ],
+      "third": [
+        11,
+        3.859
+      ],
+      "legacy": [
+        2,
+        32.389
+      ],
+      "alternate": [
+        9,
+        24.305
+      ],
+      "block": [
+        4,
+        3.608
+      ],
+      "repeat": [
+        6,
+        3.733
+      ],
+      "macro": [
+        4,
+        4.276
+      ]
+    },
+    "food_only": {
+      "mixed": [
+        3,
+        3.313
+      ],
+      "aligned": [
+        2,
+        3.7
+      ],
+      "third": [
+        2,
+        3.572
+      ],
+      "legacy": [
+        -3,
+        3.962
+      ],
+      "alternate": [
+        5,
+        4.883
+      ],
+      "block": [
+        5,
+        2.842
+      ],
+      "repeat": [
+        2,
+        1.739
+      ],
+      "macro": [
+        11,
+        3.189
+      ]
+    },
+    "food_train_only": {
+      "mixed": [
+        1,
+        0.702
+      ],
+      "aligned": [
+        1,
+        0.752
+      ],
+      "third": [
+        -2,
+        1.874
+      ],
+      "legacy": [
+        -1,
+        1.2
+      ],
+      "alternate": [
+        2,
+        1.752
+      ],
+      "block": [
+        1,
+        1.011
+      ],
+      "repeat": [
+        -3,
+        -0.291
+      ],
+      "macro": [
+        8,
+        2.325
+      ]
+    },
+    "shopping": {
+      "mixed": [
+        -6,
+        -0.935
+      ],
+      "aligned": [
+        -6,
+        -1.079
+      ],
+      "third": [
+        -6,
+        -2.409
+      ],
+      "legacy": [
+        0,
+        -4.039
+      ],
+      "alternate": [
+        -9,
+        -0.034
+      ],
+      "block": [
+        -3,
+        -3.793
+      ],
+      "repeat": [
+        -5,
+        -1.684
+      ],
+      "macro": [
+        1,
+        -1.801
+      ]
+    },
+    "food_0.49": {
+      "mixed": [
+        0,
+        1.477
+      ],
+      "aligned": [
+        -4,
+        1.661
+      ],
+      "third": [
+        4,
+        2.222
+      ],
+      "legacy": [
+        -2,
+        2.74
+      ],
+      "alternate": [
+        3,
+        3.713
+      ],
+      "block": [
+        3,
+        1.652
+      ],
+      "repeat": [
+        -2,
+        0.478
+      ],
+      "macro": [
+        9,
+        1.989
+      ]
+    },
+    "food_0.51": {
+      "mixed": [
+        3,
+        3.355
+      ],
+      "aligned": [
+        3,
+        3.764
+      ],
+      "third": [
+        2,
+        3.526
+      ],
+      "legacy": [
+        -2,
+        4.196
+      ],
+      "alternate": [
+        6,
+        5.042
+      ],
+      "block": [
+        3,
+        2.82
+      ],
+      "repeat": [
+        2,
+        1.731
+      ],
+      "macro": [
+        11,
+        3.32
+      ]
+    },
+    "food_1.0": {
+      "mixed": [
+        0,
+        1.522
+      ],
+      "aligned": [
+        0,
+        1.944
+      ],
+      "third": [
+        2,
+        1.445
+      ],
+      "legacy": [
+        -3,
+        1.566
+      ],
+      "alternate": [
+        10,
+        2.837
+      ],
+      "block": [
+        4,
+        1.446
+      ],
+      "repeat": [
+        2,
+        0.581
+      ],
+      "macro": [
+        8,
+        1.363
+      ]
+    },
+    "both_0.0939": {
+      "mixed": [
+        0,
+        3.038
+      ],
+      "aligned": [
+        2,
+        1.886
+      ],
+      "third": [
+        9,
+        4.347
+      ],
+      "legacy": [
+        -3,
+        30.337
+      ],
+      "alternate": [
+        12,
+        24.443
+      ],
+      "block": [
+        4,
+        2.315
+      ],
+      "repeat": [
+        2,
+        1.191
+      ],
+      "macro": [
+        9,
+        3.89
+      ]
+    },
+    "both_0.0942": {
+      "mixed": [
+        2,
+        3.757
+      ],
+      "aligned": [
+        1,
+        3.475
+      ],
+      "third": [
+        7,
+        5.231
+      ],
+      "legacy": [
+        -5,
+        18.604
+      ],
+      "alternate": [
+        7,
+        14.107
+      ],
+      "block": [
+        8,
+        2.176
+      ],
+      "repeat": [
+        3,
+        1.513
+      ],
+      "macro": [
+        9,
+        4.532
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/ratio_extension.csv",
+    "sha256": "e5dca19afe3be19b4e93e28929e32d09833a1eafa3709dfc45739e2421f473f2",
+    "changes_from_official": 359
+  }
+}
