@@ -44,21 +44,26 @@ def main():
     api.authenticate()
     card = next(c for c in read_kaggle(api.competitions_list, search=COMPETITION).competitions
                 if c.url == f"https://www.kaggle.com/competitions/{COMPETITION}")
-    scores = read_kaggle(api.competition_leaderboard_view, COMPETITION, page_size=3)
+    scores = read_kaggle(api.competition_leaderboard_view, COMPETITION, page_size=5)
     history = scored_history(api)
     assert history["59199611"] == .82651
-    best = max(history.values())
+    best_ref = max(history, key=history.get)
+    best = history[best_ref]
     limits = json.loads(str(read_kaggle(api.competition_get_submission_limits, COMPETITION)))
     snapshot = dict(observed_at=datetime.now(timezone.utc).isoformat(), competition=COMPETITION,
                     account_rank=card.user_rank, teams=card.team_count,
                     best_public_score=best, scored_submissions=len(history), primary_anchor_ref="59199611",
-                    leaders=[dict(team=row.team_name, score=float(row.score)) for row in scores][:3],
+                    best_ref=best_ref, goal_first_met=card.user_rank == 1,
+                    leaders=[dict(rank=i, team=row.team_name, score=float(row.score))
+                             for i, row in enumerate(scores, 1)][:5],
+                    limits=limits,
                     submissions_available=limits["numAllowedNow"])
-    assert len(snapshot["leaders"]) == 3
+    assert len(snapshot["leaders"]) == 5
     output = ROOT / "reports/rank_first/official.json"
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n")
     print(output.read_text())
+    return snapshot
 
 
 if __name__ == "__main__":

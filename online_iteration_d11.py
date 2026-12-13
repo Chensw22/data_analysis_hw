@@ -67,7 +67,7 @@ def freeze(name, packet, evidence, batch='d11'):
     return proposal
 
 
-def submit(name, batch='d11'):
+def submit(name, batch='d11', *, notify_before=True):
     from submit_committed_export import submit as upload
     assert re.fullmatch(r'd[0-9]+', batch)
     assert re.fullmatch(r'proposal_'+batch+r'_[a-z0-9_]+', name)
@@ -90,7 +90,8 @@ def submit(name, batch='d11'):
         path = attempts/f'{name}.json'
         path.write_text(json.dumps(record,indent=2)+'\n')
         notice = 'on run argv\n display notification (item 1 of argv) with title "Spaceship Titanic"\nend run'
-        subprocess.run(['osascript','-e',notice,f'按今日授权提交第 {len(used)+1}/10 份：{name}'],check=False)
+        if notify_before:
+            subprocess.run(['osascript','-e',notice,f'按今日授权提交第 {len(used)+1}/10 份：{name}'],check=False)
         upload(name, 'prediction_packet.npz')
         receipts = list((ROOT/'reports'/name/'online_attempts').glob('*.json'))
         assert len(receipts) == 1
