@@ -46,14 +46,24 @@ def food(x, data, radius=0.5, ref=None, mall=False):
     return query * (d + h - t - (v + w) / 2) / (1 + u + low)
 
 
-def training_only(x, data, blocks, n):
+def outer_peak(data, radius, ref=None):
+    g, value, service, _, earth = data
+    a, b, c = parent.EARTH
+    # Fourth nonzero peak outside the immediate neighborhood of equal bills.
+    d = 0.13730
+    u, low, left, right, same, v, w = parent.counts(g, value, earth, [a, -b, -c, c, 0, -d, d], radius, ref)
+    gap = np.log1p(v + w) - np.log1p(same + (left + right) / 2)
+    return service * gap / (1 + np.log1p(u + low))
+
+
+def training_only(size, feature, blocks, n):
     res = {}
     for tag, t, q, d, w in blocks:
-        mask = np.zeros(len(x), bool)
+        mask = np.zeros(size, bool)
         mask[t] = True
-        z = food(x, data, ref=mask)
+        z = feature(mask)
         b = z[t] @ d / (16 + z[t] ** 2 @ w)
-        res.setdefault(tag, np.full(len(x), np.nan))[q] = z[q] * b
+        res.setdefault(tag, np.full(size, np.nan))[q] = z[q] * b
     return align(res, n), res["full"][n:]
 
 
@@ -90,7 +100,7 @@ def run():
     controls = {
         "mars_only": score(y, refs, mars),
         "food_only": score(y, refs, earth),
-        "food_train_only": score(y, refs, training_only(x, data, blocks, n)),
+        "food_train_only": score(y, refs, training_only(len(x), lambda m: food(x, data, ref=m), blocks, n)),
         "shopping": score(y, refs, signals(food(x, data, mall=True), blocks, n, 16)),
     }
     for radius in (0.49, 0.51, 1.0):
@@ -117,6 +127,53 @@ def run():
     )
     save("ratio_extension", ids, y, g, refs, active, main, result, keys=PANELS)
     print(result["test"], result["after"], result["persistent_after"], controls["food_train_only"])
+    extra_peak(data, ids, y, g, hard & after, after, refs, blocks, full)
+
+
+def extra_peak(data, ids, y, g, hard, before, refs, blocks, full):
+    n = len(y)
+    source = CACHE / "ratio_extension.npz"
+    with np.load(source) as src:
+        for key in PANELS:
+            refs[key] = src["chosen" if key == "mixed" else key]
+
+    def feature(mask=None):
+        return (outer_peak(data, 0.5, mask) + outer_peak(data, 1.0, mask)) / 2
+
+    z = feature()
+    delta = signals(z, blocks, n, 16)
+    stats = evaluate(y, g, {k: refs[k] for k in PANELS}, hard, delta)
+    after = np.ones(n, bool)
+    for key in PANELS:
+        after &= (odds(refs[key][:n]) + delta[0][key] >= 0) != y
+        if key != "mixed":
+            tag = "fresh" if key == "aligned" else key
+            by_fold = [compare(y, refs[key], delta[0][key], q)["net"] for k, _, q, _, _ in blocks if k == tag]
+            assert sum(by_fold) == stats[key]["net"]
+            stats[key]["by_fold"] = by_fold
+        print(key, stats[key]["correct"], stats[key]["net"], stats[key]["log_gain"])
+    history = score(y, refs, combine(full, delta, np.add))
+    result = dict(
+        method="Earth personal-service-majority only. Compare symmetric log shifts of 0.13730 to the previous reference count. Average the resulting contrasts at radii 0.5 and 1. Penalty 16.",
+        limits="Local sensitivity, selected after screening additional peaks and radii on the same passengers. Training-only neighbor checks are mixed.",
+        source=sha256(source),
+        before=int(before.sum()),
+        after=int(after.sum()),
+        recovered=int((before & ~after).sum()),
+        introduced=int((after & ~before).sum()),
+        persistent_before=int(hard.sum()),
+        persistent_after=int((hard & after).sum()),
+        score_fields=["net", "log_gain"],
+        validation=stats,
+        full_recipe_vs_history={k: history[k] for k in ("legacy", "alternate")},
+        controls=dict(
+            added_term=score(y, refs, delta),
+            training_only=score(y, refs, training_only(len(g), feature, blocks, n)),
+            penalties={str(p): score(y, refs, signals(z, blocks, n, p)) for p in (8, 32)},
+        ),
+    )
+    save("outer_peak", ids, y, g, refs, z, delta, result, keys=PANELS)
+    print(result["test"], result["after"], result["persistent_after"])
 
 
 if __name__ == "__main__":

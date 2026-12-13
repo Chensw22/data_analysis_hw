@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 23:50（北京时间），`experiments.local_d14.ratio_extension` 一并生成本地补充结果 outer_peak。接续时在 ratio_extension 六列及持续错例掩码（685）上再叠加 `artifacts/complete_d14/outer_peak.npz`，持续错例为 683，六列共同错例 964。各判对 7,451、7,453、7,421、7,409、7,381、7,381 人。最高 85.74%，离 98% 差 1,067 人。部分增益依赖全体无标签账单的金额分布。只作开发，不改 `3445910` 的早上队列。
+
 - 2026-12-13 23:44（北京时间），开发基线更新为 `experiments.local_d14.ratio_extension.load()` 再叠加 `artifacts/complete_d14/ratio_extension.npz` 的 chosen、aligned、third、block、repeat、macro，更新 hard 后为 685，六列共同错 965。各判对 7,449、7,447、7,419、7,405、7,377、7,378 人。最高 85.69%，距离 98% 差 1,071 人。火星本地峰 0.09360 经过选型，地球餐饮项仅用各折训练邻居时在两列退步。暂不转入公榜。明早仍按 `3445910` 先试 mars_ratio（0.09390），条件备选 trappist，队列已通过本地校验。
 
 - 2026-12-13 23:41（北京时间），首批更新为 12 月 14 日 09:05 先试 `proposal_d14_mars_ratio`，仅确认持平或退步后再试 `proposal_d14_trappist`。compact 暂退队列。原调度任务不变，累计 232 至 242 上限不变，后续以 `reports/online_iteration_d14/authorization.json` 及实际回执为准。火星分段按 0.09390 做计数，正负项惩罚均为 8。相对 59789584 改判 5 人，历史回放修对 11 人、误改 2 人。`b404b96` 预先指定的新增六折对照净增 11、4 人。见 `reports/local_d14/mars_ratio.json`。
