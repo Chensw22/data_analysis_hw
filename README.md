@@ -61,6 +61,10 @@
 | 单独拟合区域风险和个体敏感度，覆盖全部乘客 | −42 | −35 | — | 十二种修正均未通过两套验证 |
 | 按分组样本量决定是否分别估计地球 G 层和火星 E 层无消费乘客的风险 | −9 | −17 | — | 按订单大小降低样本权重后也未改善 |
 | 在 05 上加入同舱、同姓乘客信息和付费衰减 | +5 | +8 | — | 相比 05 分别少判对 4 人和 5 人 |
+| 地球 G 层按消费构成估计舱位风险的空间位移 | 0 | −1 | — | 将 G 层休眠者曲线迁移到 F 层分别净减 1 和 4 人。两层的效果均低于错开半条舱道的对照 |
+| [Titanic3 历史票价](https://hbiostat.org/data/repo/ctitanic3)与消费额匹配 | −3 | −2 | — | 加入消费构成的交互项后分别净减 7 和 5 人 |
+
+票价实验只读取票价、舱等、船票、年龄、亲属人数和登船港。假设火星对应二等舱，将历史票价放大 100 倍，并为每项正消费补偿 0.5 的取整误差。在 1,314 名火星乘客的完整正消费账单中，273 笔离最近票价不超过 1.25。将账单分别增加和减少 16，匹配数降至 68 和 83。这个现象只能说明金额分布有重合，无法确定数据来源。
 
 </details>
 
@@ -87,6 +91,8 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run
 .venv/bin/python -m experiments.exposure_d14.run
+.venv/bin/python -m experiments.exposure_d14.offsets
+.venv/bin/python -m experiments.bills_d14.fare_source
 .venv/bin/python -m experiments.zone_d14.partial_pool
 .venv/bin/python -m experiments.zone_d14.household
 .venv/bin/python -B -m experiments.coverage_d14.v44
