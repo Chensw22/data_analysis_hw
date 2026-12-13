@@ -1,5 +1,8 @@
 # 项目约定
 
+- 2026-12-13 21:35（北京时间），12 月 14 日 09:05 首选改为 `proposal_d14_earth_support`，确认持平或下降后才用 `proposal_d14_compact`，取代 20:43 的首选。首批至多两次，累计 232 至 242 次上限不变。相对 59789584 改判 166 人，相对 wide_services 改判 33 人。九组同折参照净增 5 至 25 人，第二套三折付费年龄参照净增 9 人，按订单重采样区间跨零。见 `reports/local_d14/earth_transfer.json` 和 `reports/online_iteration_d14/authorization.json`。
+- 地球分区三项修正后，混合、统一四折、第一套三折、连续分块、第二套三折判对 7,412、7,411、7,373、7,371、7,330 人。五列全错 1,038 人，其中历史各轮持续全错的子集从 757 人降至 743 人。后续从 `experiments.local_d14.earth_residuals.load()` 叠加 `artifacts/complete_d14/earth_residuals.npz` 的 chosen、aligned、third、block、repeat，同时更新持续全错掩码。全量本地模型改判 331 人，未加入提交计划。见 `reports/local_d14/earth_residuals.json`。
+
 - 2026-12-13 21:20（北京时间），`experiments.local_d14.missing_share` 用不同训练订单的完整账单估算缺失项占比。混合、统一四折、第一套三折、连续分块、第二套三折分别判对 7,401、7,393、7,358、7,362、7,318 人。共同错例 758 降至 757。后续基准为该模块的 load() 叠加 `artifacts/complete_d14/missing_share.npz` 的 chosen、aligned、third、block、repeat。与木卫二回归合用的 `proposal_d14_missing_position` 相对 59789584 改判 6 人，历史净增 8、另一五折净增 11。仅保留独立备选，首批与十次总限不变。见 `reports/local_d14/missing_share.json`。
 
 - 2026-12-13 21:11（北京时间），木卫二分区完整账单的 Probit 回归仅用于客房、Spa 和 VR 占多数者。混合、统一四折、第一套三折、连续分块、第二套三折分别判对 7,397、7,389、7,356、7,359、7,313 人，历史重放净增 5，另一五折净增 3。原 760 名共同错例仍错 758 人。相对公榜最佳单独改判 1 人，与首批两候选均不重合，供后续组合。调度不变。见 `reports/local_d14/europa_position.json`。后续用 `experiments.local_d14.europa_position.load()` 和 `artifacts/complete_d14/europa_position.npz` 的 chosen、aligned、third、block、repeat。五套划分均已用于选型。
