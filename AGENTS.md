@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 19:39（北京时间），本轮从官方累计 232 至 242 次，跨天不增加。共用上传入口 `submit_committed_export.py` 读取 `reports/online_iteration_d14/authorization.json` 核对累计次数。12 月 14 日 09:05 先试 `proposal_d14_balanced`，仅在确认持平或退步时用 `proposal_d14_compact`。首批至多两次，后续重评。两者相对 59789584 改判 88、38 人，历史重放净增 36、40 人，另六套参照 balanced 均更优。七套均为开发数据。见 `reports/local_d14/priority.json`。之前的早间分支计划已被本条取代。
+
 - 2026-12-13 19:33（北京时间），新指示限定本轮可提交十次。以 19:29 官方记录累计 232 次为起点，本轮不因跨天追加次数。账号第 11 / 2,374，最佳 59789584 仍为 0.83797。优先选择跨模型收益一致、改判互补的方案。
 
 - 2026-12-13 19:33（北京时间），`experiments.local_d14.neighborhoods` 加入 G 层独行者邻舱人数与 F、G 层相近账单对比，新基准 `artifacts/complete_d14/neighborhoods.npz`。混合分折 7,361（84.68%），四折 7,360（84.67%），三折 7,328（84.30%）。前序 850 个共同错例中仍有 809 人三列全错。独行修正旧模型迁移不一致。见 `reports/local_d14/neighborhoods.json`。

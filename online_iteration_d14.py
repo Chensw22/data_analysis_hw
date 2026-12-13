@@ -13,6 +13,7 @@ import pandas as pd
 from kaggle_workflow import sha256, validate_submission
 from online_iteration_d11 import replay, submit
 from rank_first_status import main as refresh
+from submit_committed_export import campaign_remaining
 
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "reports/online_iteration_d14"
@@ -59,48 +60,42 @@ def scheduled(policy, now):
         or status["best_ref"] != policy["baseline_ref"]
     ):
         return
-    step = policy["steps"][0]
-    best = policy["baseline_proposal"]
-    for index in range(6):
-        if status["goal_first_met"] or status["submissions_available"] < 1:
-            break
+    for index, step in enumerate(policy["steps"]):
+        limits = status["limits"]
+        expected = policy["baseline_total"] + index
+        if (
+            status["goal_first_met"]
+            or status["submissions_available"] < 1
+            or status["scored_submissions"] != expected
+            or limits["numTotal"] != expected
+            or campaign_remaining(limits) < 1
+        ):
+            return
         verify(step)
         name = step["proposal"]
         submit(name, "d14", notify_before=False)
         result = json.loads((REPORT / "attempts" / f"{name}.json").read_text())
         previous = status
         status = refresh()
-        if result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
-            break
+        if (
+            result["state"] != "complete"
+            or result["evaluation"]["Status"] != "COMPLETE"
+            or result["sha256"] != step["sha256"]
+            or result["proposal"] != name
+        ):
+            return
         score = float(result["evaluation"]["Public Score"])
-        improved = score > previous["best_public_score"]
-        if status["scored_submissions"] != previous["scored_submissions"] + 1:
-            break
-        if status["best_public_score"] != max(previous["best_public_score"], score):
-            break
-        ref = result["evaluation"]["Submission Ref"]
-        if improved:
-            if status["best_ref"] != ref:
-                break
-            best = name
-        elif status["best_ref"] != previous["best_ref"]:
-            # A tie may be listed first in the official history. Keep the earlier model.
-            if score != previous["best_public_score"] or status["best_ref"] != ref:
-                break
-        if index == 0:
-            branch = "first_improved" if improved else "first_did_not_improve"
-            (step,) = [s for s in policy["steps"][1:] if s["when"] == branch]
-        elif index == 1:
-            step = policy["third_after"][best]
-        elif index == 2:
-            # Only try 16 if the winning branch does not already use 05.
-            step = policy["fourth_after"].get(best)
-            if step is None:
-                break
-        elif best == policy["baseline_proposal"] and index in (3, 4):
-            step = policy["unchanged_after_four" if index == 3 else "unchanged_after_five"]
-        else:
-            break
+        if not 0 <= score <= previous["best_public_score"]:
+            return
+        if status["best_public_score"] != previous["best_public_score"]:
+            return
+        if status["best_ref"] != previous["best_ref"]:
+            # Official history can list the new tied submission first.
+            if (
+                score != previous["best_public_score"]
+                or status["best_ref"] != result["evaluation"]["Submission Ref"]
+            ):
+                return
 
 
 if __name__ == "__main__":
@@ -110,12 +105,6 @@ if __name__ == "__main__":
     if cli.parse_args().scheduled:
         scheduled(config, datetime.now(ZoneInfo("Asia/Shanghai")))
     else:
-        for step in [
-            *config["steps"],
-            *config["third_after"].values(),
-            *config["fourth_after"].values(),
-            config["unchanged_after_four"],
-            config["unchanged_after_five"],
-        ]:
+        for step in config["steps"]:
             verify(step)
             print("Verified", step["proposal"])

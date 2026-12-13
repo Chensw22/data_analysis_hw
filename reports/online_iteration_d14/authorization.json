@@ -6,26 +6,21 @@
   "baseline_ref": "59789584",
   "baseline_score": 0.83797,
   "maximum_new_submissions": 10,
-  "authorization": "User delegated planning and timing of daily submissions for first place. Daily allowance is set by Kaggle. Notify only for a new best or when allowance is exhausted.",
   "scheduled_for": "2026-12-14T09:05:00+08:00",
-  "shortlist": "reports/local_d14/shortlist.json",
+  "baseline_total": 232,
+  "authorization": "The user capped the remaining campaign at ten competition uploads in total. The daily allowance does not replenish that budget. Notify only for a new high or an exhausted daily allowance.",
+  "rule": "First use balanced. Only on a confirmed tie or lower result, use compact. Stop on a new best, first place, a missing or inconsistent receipt, another submission or either limit. Reassess before spending the remaining opportunities.",
+  "shortlist": "reports/local_d14/priority.json",
   "steps": [
     {
-      "proposal": "proposal_d14_bills",
-      "sha256": "ac31671d07ac212ce0e78e3ba707120c9c46c1b159a80ee20d9646ee4b650b8b"
+      "proposal": "proposal_d14_balanced",
+      "sha256": "dd21a6f0623d6e151b976e2bb2dd1b4fca85fcad3da2fe5849e85e01a781072d"
     },
     {
-      "proposal": "proposal_d14_zone",
-      "sha256": "8383ad4fe9d406adf2e7ef481781def22a2dc26d8353b87d6a49b65c182770a7",
-      "when": "first_did_not_improve"
-    },
-    {
-      "proposal": "proposal_d14_bills_zone",
-      "sha256": "a9fae90fc28dfbd65ba4e37741036bccbdd52bfd7b4c861ee308b2ae4ec2cbe0",
-      "when": "first_improved"
+      "proposal": "proposal_d14_compact",
+      "sha256": "017bd75cd20a56f4542bf7492900106ba8fa1b5f38f0738fd64e2faabc2bbb89"
     }
   ],
-  "rule": "At most six scheduled submissions. First try 01. If it strictly improves, try 06 next, otherwise 05. Third, add the E/G positive adjustment to the current best. If the second trial failed to improve, apply 16 to the best after three trials. Only if all four have failed to improve, submit the standalone Earth specialist 20. Only if none of the first five improves, try the combined rare receipt, Earth pair and second-class fare adjustment on the original baseline. Retain the earlier best on ties. Stop at first place, quota exhaustion or unresolved receipts.",
   "additional_evidence": [
     "reports/local_d14/zone.json",
     "reports/local_d14/replication.json",
@@ -38,51 +33,7 @@
     "reports/local_d14/roster_stability.json",
     "reports/local_d14/roster_contrasts.json",
     "reports/local_d14/payer_pair.json",
-    "reports/local_d14/second_fares.json"
-  ],
-  "baseline_proposal": "proposal_d13_neighborhood",
-  "third_after": {
-    "proposal_d13_neighborhood": {
-      "proposal": "proposal_d14_up",
-      "sha256": "0eb60aac595921851ca423749dced8fb4e702e9d09e6ea3da877c46dc24c88bd"
-    },
-    "proposal_d14_bills": {
-      "proposal": "proposal_d14_bills_up",
-      "sha256": "a41c3fe708944ab54d046426defe36df1f644e29c1690baa920ad4126b99b921"
-    },
-    "proposal_d14_zone": {
-      "proposal": "proposal_d14_zone_up",
-      "sha256": "63cf6464245651695b7bc048a2917bb9bf7ed05aaa9283506b5fac0a6ead0795"
-    },
-    "proposal_d14_bills_zone": {
-      "proposal": "proposal_d14_bills_zone_up",
-      "sha256": "5f822e4f0f81167d020dbae7710d1139b75bab35bdb6e6794536de1aa647f2ba"
-    }
-  },
-  "fourth_after": {
-    "proposal_d13_neighborhood": {
-      "proposal": "proposal_d14_cabin_party",
-      "sha256": "7f325f08dca8045a3354ee9b75b3cc9f0f106776045c89e807c92942016a67fa"
-    },
-    "proposal_d14_bills": {
-      "proposal": "proposal_d14_bills_cabin_party",
-      "sha256": "42014160839816a1c659a03826995f507e05f028634187606a2432c30076eea5"
-    },
-    "proposal_d14_up": {
-      "proposal": "proposal_d14_up_cabin_party",
-      "sha256": "ebd0157150aede0230254a153a284e1d807561bb1962a2ffa451f07d3d85ff65"
-    },
-    "proposal_d14_bills_up": {
-      "proposal": "proposal_d14_bills_up_cabin_party",
-      "sha256": "6743b313c629fee0bc5b3c13836ab7566f237e1d8dd25743dbd1699e51f4410b"
-    }
-  },
-  "unchanged_after_four": {
-    "proposal": "proposal_d14_roster_earth",
-    "sha256": "8561b3ca531da5bb22c8c7b5315068dffa27dbfb9ab6c01ed3a56d68a6a4723b"
-  },
-  "unchanged_after_five": {
-    "proposal": "proposal_d14_receipt_mix",
-    "sha256": "40c4a774b4674935ee81d2e859ef99d9a668da8d436f36b8354c034681fe93fe"
-  }
+    "reports/local_d14/second_fares.json",
+    "reports/local_d14/neighborhoods.json"
+  ]
 }

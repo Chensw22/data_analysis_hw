@@ -1,0 +1,105 @@
+{
+  "version": "d14_compact",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "Use 01, three receipt corrections and cross-deck charges. Apply 75% of remaining positive E/G gap and the solo G neighborhood correction. Add 75% of 05 and 25% of 16.",
+  "sources": {
+    "artifacts/complete_d14/inner_trees.npz": "5659b2ffa934914aaaa28422e96c9f7356223c073c3614813b3949b02b0c9a96",
+    "artifacts/complete_d14/second_fares.npy": "f9e8e3265781a4af7c69526d2e358e34dd989b994a0d0e88dc8c20bfcf5cdf46",
+    "artifacts/local_d14/reference.npz": "4d99406a811df67bc562fb20ec8908b6afd539980201c806a35c89440e6a7232",
+    "artifacts/complete_d14/neighborhoods.npz": "b1a5089a320979b3c4581d884b7632281733eaf75f913f16cbeddc321e53ca0b"
+  },
+  "validation": {
+    "fold": {
+      "fixed": 74,
+      "harmed": 34,
+      "net": 40,
+      "log_gain": 85.404,
+      "fold_net": [
+        7,
+        1,
+        20,
+        7,
+        5
+      ]
+    },
+    "rerouted": {
+      "fixed": 73,
+      "harmed": 38,
+      "net": 35,
+      "log_gain": 99.068,
+      "fold_net": [
+        7,
+        1,
+        22,
+        2,
+        3
+      ]
+    },
+    "alt": {
+      "fixed": 217,
+      "harmed": 124,
+      "net": 93,
+      "log_gain": 125.46,
+      "fold_net": [
+        16,
+        21,
+        19,
+        22,
+        15
+      ]
+    },
+    "fresh": {
+      "fixed": 262,
+      "harmed": 116,
+      "net": 146,
+      "log_gain": 194.515,
+      "fold_net": [
+        43,
+        32,
+        31,
+        40
+      ]
+    },
+    "strong": {
+      "fixed": 173,
+      "harmed": 115,
+      "net": 58,
+      "log_gain": 71.614,
+      "fold_net": [
+        10,
+        11,
+        19,
+        18
+      ]
+    },
+    "causal": {
+      "fixed": 191,
+      "harmed": 120,
+      "net": 71,
+      "log_gain": 75.654,
+      "fold_net": [
+        18,
+        12,
+        16,
+        25
+      ]
+    },
+    "aligned": {
+      "fixed": 186,
+      "harmed": 154,
+      "net": 32,
+      "log_gain": 33.069,
+      "fold_net": [
+        11,
+        10,
+        9,
+        2
+      ]
+    }
+  },
+  "details": "reports/local_d14/priority.json"
+}

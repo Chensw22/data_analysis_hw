@@ -25,6 +25,16 @@ def submission_limits():
     return json.loads(str(read_kaggle(api.competition_get_submission_limits, workflow.COMPETITION)))
 
 
+def campaign_remaining(limits):
+    # This campaign spans daily resets. The official total includes attempts
+    # by other launchers or clients, even if no local score was recorded.
+    policy = json.loads((ROOT / "reports/online_iteration_d14/authorization.json").read_text())
+    used = limits["numTotal"] - policy["baseline_total"]
+    if used < 0 or policy["competition"] != workflow.COMPETITION:
+        raise ValueError("Unexpected competition or total for the active submission campaign.")
+    return max(0, policy["maximum_new_submissions"] - used)
+
+
 def wait_for_allowance(hours):
     deadline = time.monotonic() + 3600 * hours
     while True:
@@ -70,6 +80,8 @@ def submit(name, model_filename, notice=None):
             raise FileExistsError(f"Previous release exists; reconcile its attempt before reuse: {stage}")
         limits = submission_limits()
         print(limits,flush=True)
+        if campaign_remaining(limits) == 0:
+            raise ValueError("The ten-attempt campaign is exhausted.")
         if limits["numAllowedNow"] <= 0:
             raise ValueError("Official submission allowance exhausted.")
         api = KaggleApi()

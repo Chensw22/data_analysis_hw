@@ -74,7 +74,7 @@ def schedule(base, regional, bill, up, zone, person):
     }
 
 
-def controls(ids, g, y, x, refs, parts, region):
+def schedule_inputs(ids, g, y, x, refs, parts, prefixes):
     n = len(y)
     use = eligible(x)
     party16 = use & (np.bincount(g)[g] > 1)
@@ -83,7 +83,7 @@ def controls(ids, g, y, x, refs, parts, region):
     (design, prior), population = models["shared_field"]
     schedule_data = {}
     split4 = partition(g, n)
-    for prefix in ("fold", "fresh", "test"):
+    for prefix in prefixes:
         is_test = prefix == "test"
         rows = np.arange(n, len(g)) if is_test else np.arange(n)
         bill, zone, person = np.full((3, len(g)), np.nan)
@@ -117,6 +117,12 @@ def controls(ids, g, y, x, refs, parts, region):
         for field, scope in [(zone, gates["party"]), (person, party16)]:
             np.testing.assert_array_equal(np.isfinite(field[rows]), valid & scope[rows])
         schedule_data[prefix] = tuple(v[rows] for v in (bill, up, zone, person))
+    return schedule_data
+
+
+def controls(ids, g, y, x, refs, parts, region):
+    n = len(y)
+    schedule_data = schedule_inputs(ids, g, y, x, refs, parts, ("fold", "fresh", "test"))
     results = {}
     for key, source in [
         ("test", "test"),
