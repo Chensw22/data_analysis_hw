@@ -27,13 +27,13 @@ WEIGHTS = ART / "causilo_d02/model.safetensors"
 CACHED = ART / "causilo_four_member_context_d02"
 
 
-def cluster(x, g, t, b, k):
+def cluster(x, g, t, b, k, out=OUT):
     distance, route = distances(x, t, b)
     received = np.full(len(b), np.nan)
     for c in np.unique(route):
         selected = np.sort(t[np.argsort(distance[:, c], kind="stable")[:2048]])
         ask = b[route == c]
-        path = OUT / f"regional_{k}_{c}.npz"
+        path = out / f"regional_{k}_{c}.npz"
         assert not np.intersect1d(g[selected], g[ask]).size
         if not path.exists():
             with tempfile.TemporaryDirectory() as tmp:
@@ -108,10 +108,9 @@ def overlays(base, regional, zone):
     )
 
 
-def historical(s):
+def routed_predictions(s):
     ids, g, y, _, bases, views = s
     n = len(y)
-    party = graph(ids, g, 0.5)[2]["party"]
     routed = {k: np.full(len(ids), np.nan) for k in bases}
     for tag, (requested, _) in views.items():
         t, q = get_rows(tag)
@@ -134,6 +133,14 @@ def historical(s):
     with np.load(CACHED / "aligned.npz") as z:
         np.testing.assert_array_equal(ids[:n], z["ids"])
         np.testing.assert_array_equal(routed["fold"][:n], z["cluster4"])
+    return routed
+
+
+def historical(s):
+    ids, g, y, _, bases, _ = s
+    n = len(y)
+    party = graph(ids, g, 0.5)[2]["party"]
+    routed = routed_predictions(s)
     with np.load(OUT / "joint_party.npz") as z:
         np.testing.assert_array_equal(ids[n:], z["ids"])
         old = dict(fold=np.r_[z["fold"], z["delta"]], alt=np.r_[z["alt"], np.full(len(ids) - n, np.nan)])

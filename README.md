@@ -2,11 +2,11 @@
 
 ## 12 月 14 日备选方案
 
-**先试 01 账单修正。** 12 月 14 日北京时间 09:05 本机按[提交计划](reports/online_iteration_d14/authorization.json)运行。如果 01 刷新纪录，第二次试 06 组合版，否则试 05 舱位版。每次提交前核对官方额度和最高分，回执不明确时停止。02、03、04、07、08 仅作备选。
+**先试 01 账单修正。** 12 月 14 日北京时间 09:05 本机按[提交计划](reports/online_iteration_d14/authorization.json)运行。如果 01 刷新纪录，第二次试 06 组合版，否则试 05 舱位版。每次提交前核对官方额度和最高分，回执不明确时停止。02、03、04 及 07–10 仅作备选。
 
-12 月 13 日 14:21 [官方查询](reports/rank_first/official.json)显示账号第 11 / 2,359 名，当天提交次数已用完。八份候选均以 `59789584`（0.83797）为基准，各有 4,277 行。乘客顺序、布尔值、概率重载及去重已核验，均未评分。八份合计改动 68 个不同判定。按榜首 0.96539 估算，追平需净增约 545 人。
+12 月 13 日 14:21 [官方查询](reports/rank_first/official.json)显示账号第 11 / 2,359 名，当天提交次数已用完。十份候选均以 `59789584`（0.83797）为基准，各有 4,277 行。乘客顺序、布尔值、概率重载及去重已核验，均未评分。十份合计只覆盖 89 个不同改判，单份最多改判 66 人。按榜首 0.96539 估算，追平需净增约 545 人，单靠这批候选无法达到。
 
-[按编号整理的本地 CSV](artifacts/local_d14/shortlist/) · [01–04 验证](reports/local_d14/shortlist.json) · [05–06 验证](reports/local_d14/zone.json) · [新划分复核](reports/local_d14/replication.json) · [07–08 验证](reports/local_d14/regional.json)
+[按编号整理的本地 CSV](artifacts/local_d14/shortlist/) · [01–04 验证](reports/local_d14/shortlist.json) · [05–06 验证](reports/local_d14/zone.json) · [新划分复核](reports/local_d14/replication.json) · [07–08 验证](reports/local_d14/regional.json) · [09–10 验证](reports/local_d14/paid.json)
 
 | 文件 | 改动 | 主验证修对／误改 | 主验证净增 | 另一划分净增 | 测试改判 |
 |---|---|---:|---:|---:|---:|
@@ -18,6 +18,8 @@
 | `06_bills_zone.csv` | 合并 01 和 05，适用人群互斥 | 31／17 | +14 | +28 | 19 |
 | `07_regional.csv` | 同一批 G 层乘客，结合舱位预测与分区 Causilo | 45／35 | +10 | +11 | 42 |
 | `08_bills_regional.csv` | 合并 01 和 07，适用人群互斥 | 53／38 | +15 | +26 | 49 |
+| `09_paid.csv` | 按舱层和消费构成，单向采用分区 Causilo 的修正 | 24／11 | +13 | +35 | 24 |
+| `10_paid_regional.csv` | 合并 09 和 07，适用人群互斥 | 69／46 | +23 | +46 | 66 |
 
 **为什么优先 01**　把每张完整账单依次遮掉一项，学习如何处理只有一项未知的付费乘客。对来自地球的付费乘客，只有训练和预测两种交换餐饮、购物金额的方式给出同向修正时，才取较小的改动。两项修正都按 0.6 倍加到基准的对数赔率。
 
@@ -30,6 +32,10 @@
 **扩大覆盖的备选**　07 对 05 适用的 395 名测试乘客重新估计传送概率。舱位模型和分区 Causilo 的对数赔率分别占 75% 和 25%。07 保留了 05 的 12 个改判，额外改判 30 人。将舱位间距在距离计算中的权重从一半改为四分之一或四分之三，分别改变 2 个和 1 个判定。07 相对 05 在主验证净增 1 人，在另一划分净减 2 人，在重训四折净增 7 人。主验证相对原始基准的整单重采样 95% 区间为 −7 至 +28 人。
 
 07 在重训四折里修对 54 人、误改 32 人，各折净增 +7、+10、+7、−2。看过这些结果后，将 01 与 07 合成 08，四折共修对 81 人、误改 54 人，各折净增 +12、+11、+9、−5。两份备选均未加入早晨自动提交队列。
+
+**付费乘客**　09 覆盖了前八份候选从未改判的 21 人。E、G 层有正消费时，仅在分区 Causilo 给出更高概率时采用对数赔率差的 75%，测试改判 9 人。A–D 层餐饮与购物合计超过另三项时，仅在分区预测更低时采用该预测，测试改判 15 人。缺失金额按零处理。前一项主验证净增 10 人，按订单重采样的 95% 区间为 +3 到 +18。后一项净增 3 人，区间为 −6 到 +12。合并后净增 13 人，区间为 +2 到 +25。主验证五折分别净增 0、0、7、6、0 人。两项都允许双向调整时，主验证净增为零。
+
+**为什么四折结果偏高**　09 在重训四折中净增 88 人，10 净增 110 人。该参照由四个基础模型组成，尚未使用分区 Causilo。事后将分区预测以 0%、20%、40%、60%、80% 的权重先混入参照的对数赔率，再用同一规则修正，09 的净增依次为 +88、+48、+13、+4、−3 人。这组权重仅用于检验敏感性。当前最高分模型已用过分区信息，不能将 88 人的改善外推到线上。舱层、方向和权重均经过历史数据筛选。
 
 **验证范围**　补算历史前四折 24 个区域后，主验证可比较 8,532 人，基准判对 7,208 人，与旧代理有 5 个判定不同。原有 1,033 人匹配折在其中，剩余 161 人仍缺预测。另一划分覆盖 8,693 人，使用另一套基础模型。两套划分重复使用了相同乘客，且参与过选型。复核衡量对分组和种子的敏感性，无法据此承诺公榜增分。登记信息的相似乘客补值和遮挡训练分别净减 15 人和 10 人，单独重拟合邻域在四次重新分组中三次退步，未单独导出。
 
@@ -71,7 +77,7 @@
 <details>
 <summary>用本机缓存复现</summary>
 
-在项目根目录运行 `.venv/bin/python -m experiments.local_d14.shortlist`，可从已保留的区域预测和分项修正重建 01–04。运行 `.venv/bin/python -m experiments.zone_d14.assess` 重建 05–06，再运行 `.venv/bin/python -m experiments.zone_d14.regional` 重建 07–08。完整实验依赖本机已有的历史模型、预测及官方原始数据。按以下顺序重跑本次新增实验。
+在项目根目录运行 `.venv/bin/python -m experiments.local_d14.shortlist`，可从已保留的区域预测和分项修正重建 01–04。运行 `.venv/bin/python -m experiments.zone_d14.assess` 重建 05–06，再运行 `.venv/bin/python -m experiments.zone_d14.regional` 重建 07–08。运行 `.venv/bin/python -m experiments.zone_d14.paid` 重建 09–10。完整实验依赖本机已有的历史模型、预测及官方原始数据。按以下顺序重跑本次新增实验。
 
 ```sh
 .venv-mitra/bin/python -m experiments.local_d14.coverage
@@ -87,6 +93,7 @@
 DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .venv-tabpfn/bin/python -m experiments.replication_d14.run
 .venv/bin/python -m experiments.zone_d14.assess
 .venv/bin/python -m experiments.zone_d14.regional
+.venv/bin/python -m experiments.zone_d14.paid
 .venv/bin/python -m experiments.bills_d14.allocation
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run

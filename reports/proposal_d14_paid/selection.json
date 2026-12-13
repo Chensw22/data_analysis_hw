@@ -1,0 +1,103 @@
+{
+  "version": "d14_paid",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "On E/G with positive spend, take 75% of upward regional Causilo log-odds gaps. On A-D where FoodCourt and ShoppingMall together exceed other recorded charges, take all downward gaps.",
+  "details": "reports/local_d14/paid.json",
+  "sources": {
+    "artifacts/causilo_four_member_context_d02/full_cluster0.npz": "b81f54967f7b8c2e97023d571a69ec498763c018cc1e8f9ee1342d35cb8d44d0",
+    "artifacts/causilo_four_member_context_d02/full_cluster1.npz": "d9973958db2d2515b2363ed31761d58477d82ab8153206e9d4a85f814dfe1c4e",
+    "artifacts/causilo_four_member_context_d02/full_cluster2.npz": "c3c5264edb463888ba7a3d134dd72ed63407b2e95963405550d3b86fe9c459ce",
+    "artifacts/causilo_four_member_context_d02/full_cluster3.npz": "c5ccd958f987e106bf316e500fb7bfeb8238773a4ae823ae2453fd053290b639",
+    "artifacts/causilo_four_member_context_d02/full_cluster4.npz": "9535f169c3f82a72d12cd5b4a0ad3ea837839f3c1b2e98af8ffabe5bce90f214",
+    "artifacts/causilo_four_member_context_d02/full_cluster5.npz": "67bb4d2e3d2ce04224b83d442cfcda7bb2cff08001f4df85b2d9009143908556"
+  },
+  "validation": {
+    "historical": {
+      "fold": [
+        24,
+        11,
+        28.505
+      ],
+      "alt": [
+        55,
+        20,
+        52.261
+      ],
+      "fold4": [
+        2,
+        2,
+        1.051
+      ],
+      "fold_net": [
+        0,
+        0,
+        7,
+        6,
+        0
+      ],
+      "alt_net": [
+        3,
+        10,
+        4,
+        9,
+        9
+      ],
+      "changes": 24,
+      "orders_fold": {
+        "orders_up": 24,
+        "orders_down": 11,
+        "net_without_best": 12,
+        "interval": [
+          2.0,
+          25.0
+        ]
+      },
+      "reassign_fold": [
+        12,
+        13,
+        13,
+        14
+      ],
+      "orders_alt": {
+        "orders_up": 55,
+        "orders_down": 20,
+        "net_without_best": 34,
+        "interval": [
+          18.0,
+          52.0
+        ]
+      },
+      "reassign_alt": [
+        36,
+        36,
+        35,
+        31
+      ]
+    },
+    "partition_20261214": {
+      "fixed": 110,
+      "harmed": 22,
+      "net": 88,
+      "log_gain": 113.182,
+      "fold_net": [
+        29,
+        15,
+        13,
+        31
+      ],
+      "orders": {
+        "orders_up": 110,
+        "orders_down": 22,
+        "net_without_best": 87,
+        "interval": [
+          66.0,
+          111.0
+        ]
+      }
+    }
+  }
+}
