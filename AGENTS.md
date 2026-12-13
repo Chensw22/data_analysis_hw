@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 15:06（北京时间），本地备选扩展至 08，原定 12 月 14 日 09:05 的两步提交安排不变。07 将 05 的舱位模型与分区 Causilo 按 3 比 1 混合对数赔率，08 另含 01。全员重训四折净增分别为 22、27 人，末折均退步。两份都只保留作备选，见 reports/local_d14/regional.json。八份 CSV 合计涉及 68 个不同改判，已与 232 份历史提交去重。八折投票补回上游 v131 的 49 个判定，见 reports/local_d14/coverage.json。不要把它们当作当前基准的预测，主验证仍覆盖 8,532 人。新增训练只缓存小型预测，无新增模型检查点。
+
 - 2026-12-13 14:21（北京时间），用户已恢复绝对第一名目标，允许自主规划每天的提交时间及次数、下载和删除淘汰方案的检查点。仅在刷新主账号最高分或当天官方次数耗尽时通知，覆盖旧的每笔提醒要求。主账号第 11 / 2,359，最佳 59789584 = 0.83797，榜首 0.96539，今日余 0。明早 09:05 由本机任务 `com.chensw22.spaceship-titanic.20261214-0905` 运行 `online_iteration_d14.py --scheduled`。先试 bills，严格刷新最高分则试 bills_zone，未刷新则试 zone，最多两次。系统任务已加载，首轮日期保护退出码 0。达到第一、额度耗尽或回执不明确就停止队列，不重复提交。其余候选单独选。补充模型的核验见 reports/local_d14/zone.json、replication.json，候选 05 和 06 已另行编号。以 reports/online_iteration_d14/authorization.json、attempts/、正式回执及 reports/rank_first/official.json 为准。本地使用不带参数的脚本只校验。Mitra v1 淘汰权重已删除，固定来源和六份留出预测见 reports/rank_first/retired_mitra_v1_d14.json。
 
 - 前一轮记录（2026-12-13，后续已恢复第一名目标），按用户要求仅在本机准备 12 月 14 日备选。最佳仍为 `59789584`，今天十次已用完，未新增上传、预留或排队。四份文件位于 `artifacts/local_d14/shortlist/`，首选 `01_bills.csv`。见 README 首节及 `reports/local_d14/shortlist.json`。不改原始回执和 `scored_neighborhood_incumbent.load()` 的 1,033 人覆盖范围。新增 `experiments.local_d14.evaluate.reference` 补算另四折，得到 8,532 人历史预测，留在 `artifacts/local_d14/reference.npz`。两套划分均反复参与选型。候选尚未评分，`reports/online_iteration_d14/authorization.json` 记录本次仅本地准备的范围，不代表官方额度。

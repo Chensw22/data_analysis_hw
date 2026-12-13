@@ -1,0 +1,96 @@
+{
+  "version": "d14_regional",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "On the G-deck party scope of 05 use 75% marginal spatial and 25% regional Causilo log odds. Keep all other predictions fixed.",
+  "sources": {
+    "artifacts/zone_d14/joint_party.npz": "cfb99378c5154d95db198852ed8cda3e02e049022a74687efccfd0b74e4be94f",
+    "artifacts/causilo_four_member_context_d02/full_cluster0.npz": "b81f54967f7b8c2e97023d571a69ec498763c018cc1e8f9ee1342d35cb8d44d0",
+    "artifacts/causilo_four_member_context_d02/full_cluster1.npz": "d9973958db2d2515b2363ed31761d58477d82ab8153206e9d4a85f814dfe1c4e",
+    "artifacts/causilo_four_member_context_d02/full_cluster2.npz": "c3c5264edb463888ba7a3d134dd72ed63407b2e95963405550d3b86fe9c459ce",
+    "artifacts/causilo_four_member_context_d02/full_cluster3.npz": "c5ccd958f987e106bf316e500fb7bfeb8238773a4ae823ae2453fd053290b639",
+    "artifacts/causilo_four_member_context_d02/full_cluster4.npz": "9535f169c3f82a72d12cd5b4a0ad3ea837839f3c1b2e98af8ffabe5bce90f214",
+    "artifacts/causilo_four_member_context_d02/full_cluster5.npz": "67bb4d2e3d2ce04224b83d442cfcda7bb2cff08001f4df85b2d9009143908556"
+  },
+  "validation": {
+    "historical": {
+      "fold": [
+        45,
+        35,
+        14.088
+      ],
+      "alt": [
+        53,
+        42,
+        5.991
+      ],
+      "fold4": [
+        0,
+        0,
+        0.082
+      ],
+      "fold_net": [
+        4,
+        -3,
+        7,
+        2,
+        0
+      ],
+      "alt_net": [
+        2,
+        0,
+        5,
+        2,
+        2
+      ],
+      "changes": 42,
+      "changes_vs_05": 30,
+      "orders_fold": {
+        "orders_up": 33,
+        "orders_down": 29,
+        "net_without_best": 7,
+        "interval": [
+          -7.0,
+          28.0
+        ]
+      },
+      "relative_to_05_fold": {
+        "fixed": 22,
+        "harmed": 21,
+        "net": 1,
+        "log_gain": -0.863
+      },
+      "orders_alt": {
+        "orders_up": 40,
+        "orders_down": 28,
+        "net_without_best": 9,
+        "interval": [
+          -6.0,
+          28.0
+        ]
+      },
+      "relative_to_05_alt": {
+        "fixed": 11,
+        "harmed": 13,
+        "net": -2,
+        "log_gain": 1.41
+      }
+    },
+    "partition_20261214": {
+      "fixed": 54,
+      "harmed": 32,
+      "net": 22,
+      "log_gain": 7.57,
+      "fold_net": [
+        7,
+        10,
+        7,
+        -2
+      ]
+    }
+  },
+  "details": "reports/local_d14/regional.json"
+}

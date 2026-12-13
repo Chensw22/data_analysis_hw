@@ -2,11 +2,11 @@
 
 ## 12 月 14 日备选方案
 
-**先试 01 账单修正。** 12 月 14 日北京时间 09:05 本机按[提交计划](reports/online_iteration_d14/authorization.json)运行。如果 01 刷新纪录，第二次试 06 组合版，否则试 05 舱位版。每次提交前核对官方额度和最高分，回执不明确时停止。02、03、04 仅作备选。
+**先试 01 账单修正。** 12 月 14 日北京时间 09:05 本机按[提交计划](reports/online_iteration_d14/authorization.json)运行。如果 01 刷新纪录，第二次试 06 组合版，否则试 05 舱位版。每次提交前核对官方额度和最高分，回执不明确时停止。02、03、04、07、08 仅作备选。
 
-12 月 13 日 14:21 [官方查询](reports/rank_first/official.json)显示账号第 11 / 2,359 名，当天提交次数已用完。六份候选均以 `59789584`（0.83797）为基准，各有 4,277 行。乘客顺序、布尔值、概率重载及去重已核验，均未评分。六份合计改动 38 个不同判定。按榜首 0.96539 估算，追平需净增约 545 人。
+12 月 13 日 14:21 [官方查询](reports/rank_first/official.json)显示账号第 11 / 2,359 名，当天提交次数已用完。八份候选均以 `59789584`（0.83797）为基准，各有 4,277 行。乘客顺序、布尔值、概率重载及去重已核验，均未评分。八份合计改动 68 个不同判定。按榜首 0.96539 估算，追平需净增约 545 人。
 
-[按编号整理的本地 CSV](artifacts/local_d14/shortlist/) · [01–04 验证](reports/local_d14/shortlist.json) · [05–06 验证](reports/local_d14/zone.json) · [新划分复核](reports/local_d14/replication.json)
+[按编号整理的本地 CSV](artifacts/local_d14/shortlist/) · [01–04 验证](reports/local_d14/shortlist.json) · [05–06 验证](reports/local_d14/zone.json) · [新划分复核](reports/local_d14/replication.json) · [07–08 验证](reports/local_d14/regional.json)
 
 | 文件 | 改动 | 主验证修对／误改 | 主验证净增 | 另一划分净增 | 测试改判 |
 |---|---|---:|---:|---:|---:|
@@ -16,6 +16,8 @@
 | `04_pooled.csv` | 将 01 的两项修正各用五个随机种子训练后取平均 | 7／3 | +4 | +5 | 6 |
 | `05_zone.csv` | G 层地球乘客的舱位和同单关联 | 23／14 | +9 | +13 | 12 |
 | `06_bills_zone.csv` | 合并 01 和 05，适用人群互斥 | 31／17 | +14 | +28 | 19 |
+| `07_regional.csv` | 同一批 G 层乘客，结合舱位预测与分区 Causilo | 45／35 | +10 | +11 | 42 |
+| `08_bills_regional.csv` | 合并 01 和 07，适用人群互斥 | 53／38 | +15 | +26 | 49 |
 
 **为什么优先 01**　把每张完整账单依次遮掉一项，学习如何处理只有一项未知的付费乘客。对来自地球的付费乘客，只有训练和预测两种交换餐饮、购物金额的方式给出同向修正时，才取较小的改动。两项修正都按 0.6 倍加到基准的对数赔率。
 
@@ -24,6 +26,10 @@
 **舱位修正**　05 仅作用于来自地球、住 G 层、本人无已知正消费的多人订单乘客。同侧相邻订单按舱位间距和登记号间距建立相关性，同一订单的人共享一个随机效应，预测时对这个效应取平均。主验证中剔除贡献最大的单张订单，仍净增 7 人。按整单重采样的 95% 区间为 −3 到 +21 人，包含零。该版本从多种结构和适用范围中选出，实际公榜收益未知。
 
 **换组重训**　重新随机分配 6,217 个订单，将 8,693 人分成四折。以两个 CatBoost、TabICL 和 Causilo 重训的基础模型为参照，01、05、06 分别净增 5、15、20 人。06 的四折净增分别为 +10、+10、+9、−9。第四折退步，且基础模型及分组有变化。这次复核仅衡量方法在不同训练条件下的表现。另试过按订单合付建模，四个分支均未通过双划分筛选。
+
+**扩大覆盖的备选**　07 对 05 适用的 395 名测试乘客重新估计传送概率。舱位模型和分区 Causilo 的对数赔率分别占 75% 和 25%。07 保留了 05 的 12 个改判，额外改判 30 人。将舱位间距在距离计算中的权重从一半改为四分之一或四分之三，分别改变 2 个和 1 个判定。07 相对 05 在主验证净增 1 人，在另一划分净减 2 人，在重训四折净增 7 人。主验证相对原始基准的整单重采样 95% 区间为 −7 至 +28 人。
+
+07 在重训四折里修对 54 人、误改 32 人，各折净增 +7、+10、+7、−2。看过这些结果后，将 01 与 07 合成 08，四折共修对 81 人、误改 54 人，各折净增 +12、+11、+9、−5。两份备选均未加入早晨自动提交队列。
 
 **验证范围**　补算历史前四折 24 个区域后，主验证可比较 8,532 人，基准判对 7,208 人，与旧代理有 5 个判定不同。原有 1,033 人匹配折在其中，剩余 161 人仍缺预测。另一划分覆盖 8,693 人，使用另一套基础模型。两套划分重复使用了相同乘客，且参与过选型。复核衡量对分组和种子的敏感性，无法据此承诺公榜增分。登记信息的相似乘客补值和遮挡训练分别净减 15 人和 10 人，单独重拟合邻域在四次重新分组中三次退步，未单独导出。
 
@@ -61,7 +67,7 @@
 <details>
 <summary>用本机缓存复现</summary>
 
-在项目根目录运行 `.venv/bin/python -m experiments.local_d14.shortlist`，可从已保留的区域预测和分项修正重建 01–04。运行 `.venv/bin/python -m experiments.zone_d14.assess` 重建 05–06。完整实验依赖本机已有的历史模型、预测及官方原始数据。按以下顺序重跑本次新增实验。
+在项目根目录运行 `.venv/bin/python -m experiments.local_d14.shortlist`，可从已保留的区域预测和分项修正重建 01–04。运行 `.venv/bin/python -m experiments.zone_d14.assess` 重建 05–06，再运行 `.venv/bin/python -m experiments.zone_d14.regional` 重建 07–08。完整实验依赖本机已有的历史模型、预测及官方原始数据。按以下顺序重跑本次新增实验。
 
 ```sh
 .venv-mitra/bin/python -m experiments.local_d14.coverage
@@ -76,6 +82,7 @@
 .venv/bin/python -m experiments.zone_d14.random_effect
 DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .venv-tabpfn/bin/python -m experiments.replication_d14.run
 .venv/bin/python -m experiments.zone_d14.assess
+.venv/bin/python -m experiments.zone_d14.regional
 .venv/bin/python -m experiments.bills_d14.allocation
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run
