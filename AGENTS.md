@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 00:13（北京时间），在新增六折前固定 `experiments.local_d14.receipt_union`。把 mars_ratio、missing_position、receipt_mix 相对 59789584 的三项对数赔率变化相加，与原首选比较，覆盖 20 处改判。已有六套 payer_age 参照相对 mars_ratio 多判对 14 至 29 人，历史两套多 17、29 人。补充比较固定 20270115 整单随机六折，重训 cat、budget 和训练折内三折残差，分别核对整套、相对原首选、按四组实际改判数量重加权。此步只导出新包，不修改调度。
+
 - 2026-12-14 00:07（北京时间），`b60d5d4` 预先指定的 Causilo 账单输入对照已跑完。底模单独多判对 37 人，但替代原有修正相对 outer_peak 少判对 36 人，叠加少判对 31 人。淘汰，见 `reports/local_d14/ratio_context.json`。无新增权重。仍以 sleep_receipts 为本地起点，线上调度不变。
 
 - 2026-12-14 00:05（北京时间），开发基线更新为 `experiments.local_d14.sleep_receipts.load()` 再叠加 `artifacts/complete_d14/sleep_receipts.npz` 的 chosen、aligned、third、block、repeat、macro，持续全错为 680，六列共同错为 959。六套各判对 7,456、7,460、7,427、7,422、7,386、7,388 人。最高 85.82%，离 98% 差 1,060 人。地球休眠者的同单消费组成及缺失记录修正六套净增 5 至 13 人，历史回放仅多判对 1 人。保持 09:05 队列不变。
