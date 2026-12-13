@@ -1,0 +1,540 @@
+{
+  "method": "In the Earth no-positive-charge group, use passengers recorded as asleep. Feature is the retail-majority fraction among complete paying Earth companions. Use -1 when paying companions exist but none has a complete bill, and 0 for no paying companions. Fit one coefficient to inner booking-held residuals, penalty 16.",
+  "limits": "Exploratory choices of population, fee completeness, companion count, density and sign. Six panels reuse labels. Incomplete-only group has few independent orders.",
+  "sources": [
+    "b1fd15d827628ae2e5302c97f923c2cfaf7719d3a8940a1c672dad92cae7e7a5",
+    "87a741af0458b38ca85e9c112b3f5efa5133c245bc32dd140b9553ae8537cb13"
+  ],
+  "groups": {
+    "retail_present": {
+      "rows": 193,
+      "orders": 125,
+      "test": 98,
+      "positive": 139,
+      "expected": 121.40994204559335,
+      "change": {
+        "mixed": 5,
+        "aligned": 7,
+        "third": 5,
+        "block": 11,
+        "repeat": 4,
+        "macro": 9
+      }
+    },
+    "only_incomplete": {
+      "rows": 40,
+      "orders": 28,
+      "test": 17,
+      "positive": 19,
+      "expected": 25.352886547103758,
+      "change": {
+        "mixed": 0,
+        "aligned": 0,
+        "third": 1,
+        "block": 2,
+        "repeat": 1,
+        "macro": -2
+      }
+    }
+  },
+  "full_slope": 0.3256100380148536,
+  "before": 964,
+  "after": 959,
+  "recovered": 10,
+  "introduced": 5,
+  "persistent_before": 683,
+  "persistent_after": 680,
+  "legacy_test_changes": 1,
+  "validation": {
+    "mixed": {
+      "fixed": 13,
+      "harmed": 8,
+      "net": 5,
+      "log_gain": 4.263,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 11,
+        "orders_down": 6,
+        "net_without_best": 4,
+        "interval": [
+          -3.0,
+          13.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": -0.052
+      },
+      "correct": 7456,
+      "accuracy": 0.8577015989876913,
+      "shortfall": 1064,
+      "test_delta": 15
+    },
+    "aligned": {
+      "fixed": 14,
+      "harmed": 7,
+      "net": 7,
+      "log_gain": 4.39,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 12,
+        "orders_down": 5,
+        "net_without_best": 6,
+        "interval": [
+          -1.0,
+          15.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 0.073
+      },
+      "correct": 7460,
+      "accuracy": 0.8581617393304958,
+      "shortfall": 1060,
+      "test_delta": 15,
+      "by_fold": [
+        3,
+        1,
+        -1,
+        4
+      ]
+    },
+    "third": {
+      "fixed": 16,
+      "harmed": 10,
+      "net": 6,
+      "log_gain": 4.58,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 13,
+        "orders_down": 7,
+        "net_without_best": 4,
+        "interval": [
+          -4.0,
+          16.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -0.023
+      },
+      "correct": 7427,
+      "accuracy": 0.8543655815023582,
+      "shortfall": 1093,
+      "test_delta": 15,
+      "by_fold": [
+        3,
+        0,
+        3
+      ]
+    },
+    "legacy": {
+      "fixed": 3,
+      "harmed": 2,
+      "net": 1,
+      "log_gain": 4.047,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 3,
+        "orders_down": 2,
+        "net_without_best": 0,
+        "interval": [
+          -3.0,
+          5.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 0.048
+      },
+      "by_fold": [
+        -1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "alternate": {
+      "fixed": 10,
+      "harmed": 9,
+      "net": 1,
+      "log_gain": 3.181,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 8,
+        "net_without_best": 0,
+        "interval": [
+          -8.0,
+          10.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": -0.594
+      },
+      "by_fold": [
+        2,
+        0,
+        -2,
+        0,
+        1
+      ]
+    },
+    "block": {
+      "fixed": 19,
+      "harmed": 6,
+      "net": 13,
+      "log_gain": 3.468,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 15,
+        "orders_down": 5,
+        "net_without_best": 11,
+        "interval": [
+          3.0,
+          24.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -0.173
+      },
+      "correct": 7422,
+      "accuracy": 0.8537904060738525,
+      "shortfall": 1098,
+      "test_delta": 15,
+      "by_fold": [
+        6,
+        3,
+        4,
+        0
+      ]
+    },
+    "repeat": {
+      "fixed": 13,
+      "harmed": 8,
+      "net": 5,
+      "log_gain": 3.827,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 6,
+        "net_without_best": 3,
+        "interval": [
+          -3.0,
+          14.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -0.338
+      },
+      "correct": 7386,
+      "accuracy": 0.8496491429886115,
+      "shortfall": 1134,
+      "test_delta": 15,
+      "by_fold": [
+        0,
+        0,
+        5
+      ]
+    },
+    "macro": {
+      "fixed": 12,
+      "harmed": 5,
+      "net": 7,
+      "log_gain": 4.663,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 5,
+        "net_without_best": 5,
+        "interval": [
+          -2.0,
+          17.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.048
+      },
+      "correct": 7388,
+      "accuracy": 0.8498792131600138,
+      "shortfall": 1132,
+      "test_delta": 15,
+      "by_fold": [
+        5,
+        1,
+        1
+      ]
+    }
+  },
+  "controls": {
+    "share": {
+      "mixed": [
+        4,
+        2.117
+      ],
+      "aligned": [
+        6,
+        2.106
+      ],
+      "third": [
+        1,
+        2.153
+      ],
+      "legacy": [
+        0,
+        1.213
+      ],
+      "alternate": [
+        -1,
+        1.149
+      ],
+      "block": [
+        10,
+        1.314
+      ],
+      "repeat": [
+        5,
+        1.902
+      ],
+      "macro": [
+        2,
+        1.846
+      ]
+    },
+    "missing": {
+      "mixed": [
+        -1,
+        1.072
+      ],
+      "aligned": [
+        0,
+        1.018
+      ],
+      "third": [
+        0,
+        1.389
+      ],
+      "legacy": [
+        1,
+        2.112
+      ],
+      "alternate": [
+        2,
+        1.575
+      ],
+      "block": [
+        1,
+        1.346
+      ],
+      "repeat": [
+        0,
+        0.698
+      ],
+      "macro": [
+        -2,
+        0.314
+      ]
+    },
+    "flag": {
+      "mixed": [
+        5,
+        4.326
+      ],
+      "aligned": [
+        8,
+        4.419
+      ],
+      "third": [
+        6,
+        4.544
+      ],
+      "legacy": [
+        0,
+        3.774
+      ],
+      "alternate": [
+        1,
+        3.392
+      ],
+      "block": [
+        13,
+        2.41
+      ],
+      "repeat": [
+        7,
+        3.458
+      ],
+      "macro": [
+        5,
+        4.351
+      ]
+    },
+    "no_payers_too": {
+      "mixed": [
+        0,
+        4.655
+      ],
+      "aligned": [
+        5,
+        5.153
+      ],
+      "third": [
+        1,
+        4.306
+      ],
+      "legacy": [
+        1,
+        4.366
+      ],
+      "alternate": [
+        0,
+        4.102
+      ],
+      "block": [
+        7,
+        4.551
+      ],
+      "repeat": [
+        0,
+        2.91
+      ],
+      "macro": [
+        8,
+        3.232
+      ]
+    },
+    "density": {
+      "mixed": [
+        5,
+        3.705
+      ],
+      "aligned": [
+        6,
+        3.845
+      ],
+      "third": [
+        6,
+        4.22
+      ],
+      "legacy": [
+        2,
+        1.846
+      ],
+      "alternate": [
+        1,
+        2.289
+      ],
+      "block": [
+        9,
+        2.792
+      ],
+      "repeat": [
+        5,
+        3.034
+      ],
+      "macro": [
+        6,
+        4.399
+      ]
+    },
+    "penalty_8": {
+      "mixed": [
+        4,
+        4.736
+      ],
+      "aligned": [
+        6,
+        4.929
+      ],
+      "third": [
+        5,
+        5.214
+      ],
+      "legacy": [
+        2,
+        4.586
+      ],
+      "alternate": [
+        2,
+        3.374
+      ],
+      "block": [
+        13,
+        3.806
+      ],
+      "repeat": [
+        8,
+        4.363
+      ],
+      "macro": [
+        6,
+        5.373
+      ]
+    },
+    "penalty_32": {
+      "mixed": [
+        5,
+        3.483
+      ],
+      "aligned": [
+        6,
+        3.538
+      ],
+      "third": [
+        2,
+        3.618
+      ],
+      "legacy": [
+        1,
+        3.228
+      ],
+      "alternate": [
+        0,
+        2.729
+      ],
+      "block": [
+        11,
+        2.864
+      ],
+      "repeat": [
+        7,
+        3.027
+      ],
+      "macro": [
+        3,
+        3.641
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "test": {
+    "file": "artifacts/complete_d14/sleep_receipts.csv",
+    "sha256": "a566a02843b714a84c7f321380d0cdd6233c49f90aad24755ad32d35ffe80c29",
+    "changes_from_official": 354
+  }
+}
