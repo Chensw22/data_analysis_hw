@@ -1,0 +1,52 @@
+{
+  "version": "d14_roster_rare",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "scheduled": false,
+  "method": "Use the larger of two corrected-budget rarity shifts, computed without labels on all complete Earth/Mars receipts.",
+  "sources": {
+    "artifacts/complete_d14/inner_trees.npz": "5659b2ffa934914aaaa28422e96c9f7356223c073c3614813b3949b02b0c9a96",
+    "artifacts/local_d14/reference.npz": "4d99406a811df67bc562fb20ec8908b6afd539980201c806a35c89440e6a7232"
+  },
+  "validation": {
+    "mixed": {
+      "rows": 8693,
+      "fixed": 29,
+      "harmed": 16,
+      "net": 13,
+      "log_gain": 10.83
+    },
+    "aligned": {
+      "rows": 8693,
+      "fixed": 29,
+      "harmed": 20,
+      "net": 9,
+      "log_gain": 9.313
+    },
+    "third": {
+      "rows": 8693,
+      "fixed": 24,
+      "harmed": 19,
+      "net": 5,
+      "log_gain": 7.17
+    },
+    "legacy": {
+      "rows": 8532,
+      "fixed": 11,
+      "harmed": 6,
+      "net": 5,
+      "log_gain": 23.003
+    },
+    "alternate": {
+      "rows": 8693,
+      "fixed": 25,
+      "harmed": 15,
+      "net": 10,
+      "log_gain": 20.116
+    }
+  },
+  "details": "reports/local_d14/roster_contrasts.json"
+}
