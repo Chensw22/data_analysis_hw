@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-13",
+  "account": "chen532",
+  "competition": "spaceship-titanic",
+  "objective": "Absolute official public leaderboard rank <= 3",
+  "maximum_new_submissions": 10,
+  "authorization": "User requested a project review, then up to ten new submissions toward the top three. Prior batches are closed.",
+  "prior_scored_submissions": 222,
+  "initial_official_available": 10,
+  "initial_rank": 13,
+  "initial_teams": 2354,
+  "initial_third_score": 0.85854,
+  "baseline_ref": "59755884",
+  "baseline_score": 0.83703,
+  "diagnosis": [
+    "The current third-place score corresponds to 92 additional correct predictions, plus one more to pass it. Recent improvements cover only three.",
+    "There are four closely related members. All 185 errors of the matching 1033-row historical holdout are shared by all four.",
+    "The recent model has only one matching held fold. Historical 8532-row validation is a proxy using the earlier 59446939 model. It has been reused for many choices."
+  ],
+  "selection": "Use only official input data, pretrained models and our own predictions. Evaluate whole model candidates, with priority for new evidence and complementary views. No per-row inference from public scores. Deduplicate and replay each packet before submission."
+}
