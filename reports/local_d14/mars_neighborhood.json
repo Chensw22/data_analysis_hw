@@ -1,0 +1,547 @@
+{
+  "method": "Complete Mars receipts with a recorded deck. Use the 10,20,...,100 closest raw totals across different bookings, retaining all ties at the boundary. Average positive log((other deck count+4)/(same deck count+4)). Fit one logit shift with penalty 16 on the outer training bookings' inner residuals.",
+  "limits": "Reused labels. Neighbor counts, smoothing, other planets and service weighting were explored. Full unlabeled roster used in the main estimate. Permutations do not account for rule selection. Historical models exclude 161 passengers.",
+  "parent_sha256": "b1a5089a320979b3c4581d884b7632281733eaf75f913f16cbeddc321e53ca0b",
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "counts": {
+    "eligible_train": 861,
+    "train": 526,
+    "test": 278,
+    "common": 50
+  },
+  "validation": {
+    "mixed": {
+      "fixed": 11,
+      "harmed": 3,
+      "net": 8,
+      "log_gain": 3.852,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 11,
+        "orders_down": 3,
+        "net_without_best": 7,
+        "interval": [
+          1.0,
+          16.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 6.99
+      },
+      "correct": 7369,
+      "accuracy": 0.8476935465316922,
+      "shortfall": 1151,
+      "test_delta": 9
+    },
+    "aligned": {
+      "fixed": 13,
+      "harmed": 6,
+      "net": 7,
+      "log_gain": 3.103,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 13,
+        "orders_down": 6,
+        "net_without_best": 6,
+        "interval": [
+          -1.0,
+          16.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 7.034
+      },
+      "correct": 7367,
+      "accuracy": 0.8474634763602898,
+      "shortfall": 1153,
+      "test_delta": 9
+    },
+    "third": {
+      "fixed": 10,
+      "harmed": 7,
+      "net": 3,
+      "log_gain": 3.461,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 7,
+        "net_without_best": 2,
+        "interval": [
+          -5.0,
+          11.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 6.448
+      },
+      "correct": 7331,
+      "accuracy": 0.8433222132750489,
+      "shortfall": 1189,
+      "test_delta": 9
+    },
+    "legacy": {
+      "fixed": 7,
+      "harmed": 0,
+      "net": 7,
+      "log_gain": 6.243,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 7,
+        "orders_down": 0,
+        "net_without_best": 6,
+        "interval": [
+          2.0,
+          13.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 6.883
+      }
+    },
+    "alternate": {
+      "fixed": 8,
+      "harmed": 6,
+      "net": 2,
+      "log_gain": 5.913,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 8,
+        "orders_down": 6,
+        "net_without_best": 1,
+        "interval": [
+          -5.0,
+          9.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 7.678
+      }
+    }
+  },
+  "by_size": {
+    "10": {
+      "mixed": [
+        3,
+        1.58
+      ],
+      "aligned": [
+        5,
+        1.328
+      ],
+      "third": [
+        0,
+        0.971
+      ],
+      "legacy": [
+        0,
+        1.805
+      ],
+      "alternate": [
+        -2,
+        2.472
+      ]
+    },
+    "20": {
+      "mixed": [
+        7,
+        4.235
+      ],
+      "aligned": [
+        4,
+        3.528
+      ],
+      "third": [
+        3,
+        3.386
+      ],
+      "legacy": [
+        5,
+        5.433
+      ],
+      "alternate": [
+        2,
+        6.364
+      ]
+    },
+    "30": {
+      "mixed": [
+        8,
+        3.81
+      ],
+      "aligned": [
+        4,
+        3.057
+      ],
+      "third": [
+        4,
+        3.251
+      ],
+      "legacy": [
+        6,
+        5.272
+      ],
+      "alternate": [
+        2,
+        6.453
+      ]
+    },
+    "40": {
+      "mixed": [
+        9,
+        4.271
+      ],
+      "aligned": [
+        7,
+        3.652
+      ],
+      "third": [
+        0,
+        3.956
+      ],
+      "legacy": [
+        7,
+        6.419
+      ],
+      "alternate": [
+        2,
+        6.589
+      ]
+    },
+    "50": {
+      "mixed": [
+        8,
+        4.632
+      ],
+      "aligned": [
+        6,
+        3.906
+      ],
+      "third": [
+        1,
+        3.975
+      ],
+      "legacy": [
+        7,
+        6.679
+      ],
+      "alternate": [
+        2,
+        6.544
+      ]
+    },
+    "60": {
+      "mixed": [
+        8,
+        3.712
+      ],
+      "aligned": [
+        5,
+        3.001
+      ],
+      "third": [
+        2,
+        3.393
+      ],
+      "legacy": [
+        7,
+        5.968
+      ],
+      "alternate": [
+        2,
+        5.624
+      ]
+    },
+    "70": {
+      "mixed": [
+        8,
+        3.046
+      ],
+      "aligned": [
+        8,
+        2.26
+      ],
+      "third": [
+        2,
+        2.781
+      ],
+      "legacy": [
+        7,
+        5.296
+      ],
+      "alternate": [
+        4,
+        4.687
+      ]
+    },
+    "80": {
+      "mixed": [
+        7,
+        2.651
+      ],
+      "aligned": [
+        8,
+        1.873
+      ],
+      "third": [
+        4,
+        2.455
+      ],
+      "legacy": [
+        6,
+        5.266
+      ],
+      "alternate": [
+        1,
+        4.357
+      ]
+    },
+    "90": {
+      "mixed": [
+        5,
+        2.496
+      ],
+      "aligned": [
+        6,
+        1.719
+      ],
+      "third": [
+        5,
+        2.431
+      ],
+      "legacy": [
+        6,
+        5.334
+      ],
+      "alternate": [
+        1,
+        4.151
+      ]
+    },
+    "100": {
+      "mixed": [
+        5,
+        2.378
+      ],
+      "aligned": [
+        6,
+        1.535
+      ],
+      "third": [
+        7,
+        2.478
+      ],
+      "legacy": [
+        6,
+        5.403
+      ],
+      "alternate": [
+        4,
+        3.975
+      ]
+    }
+  },
+  "alternatives": {
+    "personal": {
+      "mixed": [
+        6,
+        1.824
+      ],
+      "aligned": [
+        5,
+        1.196
+      ],
+      "third": [
+        0,
+        1.853
+      ],
+      "legacy": [
+        4,
+        6.003
+      ],
+      "alternate": [
+        1,
+        4.296
+      ]
+    },
+    "retail": {
+      "mixed": [
+        7,
+        4.647
+      ],
+      "aligned": [
+        9,
+        4.117
+      ],
+      "third": [
+        5,
+        4.229
+      ],
+      "legacy": [
+        7,
+        5.251
+      ],
+      "alternate": [
+        1,
+        5.707
+      ]
+    },
+    "adjusted": {
+      "mixed": [
+        8,
+        3.935
+      ],
+      "aligned": [
+        6,
+        3.198
+      ],
+      "third": [
+        2,
+        3.527
+      ],
+      "legacy": [
+        7,
+        6.335
+      ],
+      "alternate": [
+        2,
+        6.006
+      ]
+    },
+    "labeled": {
+      "mixed": [
+        6,
+        3.283
+      ],
+      "aligned": [
+        7,
+        2.628
+      ],
+      "third": [
+        8,
+        2.924
+      ],
+      "legacy": [
+        5,
+        5.455
+      ],
+      "alternate": [
+        2,
+        4.491
+      ]
+    },
+    "europa": {
+      "mixed": [
+        1,
+        -0.425
+      ],
+      "aligned": [
+        -1,
+        -0.424
+      ],
+      "third": [
+        1,
+        -0.437
+      ],
+      "legacy": [
+        0,
+        -0.617
+      ],
+      "alternate": [
+        0,
+        -0.18
+      ]
+    }
+  },
+  "training_only": {
+    "fixed": {
+      "mixed": [
+        4,
+        2.51
+      ],
+      "aligned": [
+        4,
+        1.597
+      ],
+      "third": [
+        4,
+        2.14
+      ],
+      "legacy": [
+        4,
+        4.685
+      ],
+      "alternate": [
+        1,
+        3.844
+      ]
+    },
+    "scaled_to_bank": {
+      "mixed": [
+        4,
+        3.38
+      ],
+      "aligned": [
+        5,
+        2.56
+      ],
+      "third": [
+        5,
+        3.071
+      ],
+      "legacy": [
+        4,
+        5.346
+      ],
+      "alternate": [
+        1,
+        4.745
+      ]
+    }
+  },
+  "control": {
+    "method": "Shuffle the neighborhood feature within deck, 500-unit total bin capped at 10 and count of positive charges. Refit and count draws reaching the observed gain.",
+    "seed": 20261226,
+    "repeats": 999,
+    "counts": {
+      "mixed": [
+        41,
+        68
+      ],
+      "aligned": [
+        254,
+        80
+      ],
+      "third": [
+        740,
+        62
+      ],
+      "all_three": [
+        32,
+        47
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/mars_neighborhood.csv",
+    "sha256": "f9c5c17af220a9348d844d3c4afe7c139a9b79de4be2d3dd016cce4ef5d0d7e4",
+    "changes_from_official": 295
+  }
+}
