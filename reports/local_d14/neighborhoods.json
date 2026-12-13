@@ -1,0 +1,1010 @@
+{
+  "method": "On unbilled solo Earth G passengers, sum the centered solo indicator over G passengers of the same side at nonzero distances up to r. Standardize among target passengers and clip to [-2,2]. Select r from 1..32 by the largest squared inner gradient over penalized curvature in each outer training set. For complete Earth F/G payers, within two units of total on other orders, use positive log((other deck count+4)/(same deck count+4)) times (0.5+personal service share). Both fits use penalty 16.",
+  "limits": "Uses the full unlabeled roster. Training-index-only and labeled-index-only checks retain normalization over all solo targets. Exploratory search included 288 spatial definitions plus different amount indices, widths, weights and smoothing. Permutations control the radius selection within the selected spatial definition only. The same outcomes were reused. Legacy and alternate omit 161 passengers. The 850 prior common errors are diagnostic only.",
+  "source_sha256": "8ae8775f7d3175c8ae6e1f3b1b3011f8c938044941117111bb71284075cd9138",
+  "selected_radii": {
+    "fresh": [
+      11,
+      11,
+      11,
+      11
+    ],
+    "alt": [
+      11,
+      11,
+      11,
+      11,
+      12
+    ],
+    "fold": [
+      11,
+      11,
+      12,
+      11,
+      11
+    ],
+    "full": [
+      11
+    ],
+    "third": [
+      11,
+      11,
+      11
+    ]
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "validation": {
+    "solo": {
+      "mixed": {
+        "fixed": 58,
+        "harmed": 39,
+        "net": 19,
+        "log_gain": 4.212,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 58,
+          "orders_down": 39,
+          "net_without_best": 18,
+          "interval": [
+            0.0,
+            38.0
+          ]
+        },
+        "common": {
+          "fixed": 25,
+          "harmed": 0,
+          "net": 25,
+          "log_gain": 3.4
+        },
+        "correct": 7353,
+        "accuracy": 0.8458529851604739,
+        "shortfall": 1167,
+        "test_delta": 39
+      },
+      "aligned": {
+        "fixed": 61,
+        "harmed": 32,
+        "net": 29,
+        "log_gain": 4.682,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 61,
+          "orders_down": 32,
+          "net_without_best": 28,
+          "interval": [
+            10.0,
+            48.0
+          ]
+        },
+        "common": {
+          "fixed": 30,
+          "harmed": 0,
+          "net": 30,
+          "log_gain": 3.742
+        },
+        "correct": 7351,
+        "accuracy": 0.8456229149890717,
+        "shortfall": 1169,
+        "test_delta": 39
+      },
+      "third": {
+        "fixed": 54,
+        "harmed": 38,
+        "net": 16,
+        "log_gain": 4.314,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 54,
+          "orders_down": 38,
+          "net_without_best": 15,
+          "interval": [
+            -3.0,
+            35.0
+          ]
+        },
+        "common": {
+          "fixed": 23,
+          "harmed": 0,
+          "net": 23,
+          "log_gain": 3.315
+        },
+        "correct": 7316,
+        "accuracy": 0.8415966869895318,
+        "shortfall": 1204,
+        "test_delta": 39
+      },
+      "legacy": {
+        "fixed": 3,
+        "harmed": 2,
+        "net": 1,
+        "log_gain": 5.205,
+        "rows": 8532,
+        "orders": {
+          "orders_up": 3,
+          "orders_down": 2,
+          "net_without_best": 0,
+          "interval": [
+            -3.0,
+            5.0
+          ]
+        },
+        "common": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "log_gain": 3.929
+        }
+      },
+      "alternate": {
+        "fixed": 40,
+        "harmed": 45,
+        "net": -5,
+        "log_gain": 4.514,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 40,
+          "orders_down": 45,
+          "net_without_best": -6,
+          "interval": [
+            -23.0,
+            13.0
+          ]
+        },
+        "common": {
+          "fixed": 14,
+          "harmed": 9,
+          "net": 5,
+          "log_gain": 3.124
+        }
+      }
+    },
+    "charges": {
+      "mixed": {
+        "fixed": 13,
+        "harmed": 5,
+        "net": 8,
+        "log_gain": 14.2,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 13,
+          "orders_down": 5,
+          "net_without_best": 7,
+          "interval": [
+            0.0,
+            17.0
+          ]
+        },
+        "common": {
+          "fixed": 5,
+          "harmed": 0,
+          "net": 5,
+          "log_gain": 7.608
+        },
+        "correct": 7342,
+        "accuracy": 0.8445875992177614,
+        "shortfall": 1178,
+        "test_delta": 15
+      },
+      "aligned": {
+        "fixed": 13,
+        "harmed": 4,
+        "net": 9,
+        "log_gain": 14.005,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 13,
+          "orders_down": 4,
+          "net_without_best": 8,
+          "interval": [
+            1.0,
+            17.0
+          ]
+        },
+        "common": {
+          "fixed": 5,
+          "harmed": 0,
+          "net": 5,
+          "log_gain": 7.055
+        },
+        "correct": 7331,
+        "accuracy": 0.8433222132750489,
+        "shortfall": 1189,
+        "test_delta": 15
+      },
+      "third": {
+        "fixed": 17,
+        "harmed": 5,
+        "net": 12,
+        "log_gain": 15.905,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 17,
+          "orders_down": 5,
+          "net_without_best": 11,
+          "interval": [
+            3.0,
+            22.0
+          ]
+        },
+        "common": {
+          "fixed": 5,
+          "harmed": 0,
+          "net": 5,
+          "log_gain": 6.912
+        },
+        "correct": 7312,
+        "accuracy": 0.8411365466467272,
+        "shortfall": 1208,
+        "test_delta": 15
+      },
+      "legacy": {
+        "fixed": 7,
+        "harmed": 6,
+        "net": 1,
+        "log_gain": 15.601,
+        "rows": 8532,
+        "orders": {
+          "orders_up": 7,
+          "orders_down": 6,
+          "net_without_best": 0,
+          "interval": [
+            -6.0,
+            8.0
+          ]
+        },
+        "common": {
+          "fixed": 2,
+          "harmed": 1,
+          "net": 1,
+          "log_gain": 7.64
+        }
+      },
+      "alternate": {
+        "fixed": 34,
+        "harmed": 4,
+        "net": 30,
+        "log_gain": 39.33,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 34,
+          "orders_down": 4,
+          "net_without_best": 29,
+          "interval": [
+            18.0,
+            43.0
+          ]
+        },
+        "common": {
+          "fixed": 2,
+          "harmed": 0,
+          "net": 2,
+          "log_gain": 9.541
+        }
+      }
+    },
+    "joint": {
+      "mixed": {
+        "fixed": 71,
+        "harmed": 44,
+        "net": 27,
+        "log_gain": 18.413,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 71,
+          "orders_down": 44,
+          "net_without_best": 26,
+          "interval": [
+            6.0,
+            48.0
+          ]
+        },
+        "common": {
+          "fixed": 30,
+          "harmed": 0,
+          "net": 30,
+          "log_gain": 11.007
+        },
+        "correct": 7361,
+        "accuracy": 0.846773265846083,
+        "shortfall": 1159,
+        "test_delta": 54
+      },
+      "aligned": {
+        "fixed": 74,
+        "harmed": 36,
+        "net": 38,
+        "log_gain": 18.686,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 74,
+          "orders_down": 36,
+          "net_without_best": 37,
+          "interval": [
+            18.0,
+            59.0
+          ]
+        },
+        "common": {
+          "fixed": 35,
+          "harmed": 0,
+          "net": 35,
+          "log_gain": 10.798
+        },
+        "correct": 7360,
+        "accuracy": 0.8466582307603819,
+        "shortfall": 1160,
+        "test_delta": 54
+      },
+      "third": {
+        "fixed": 71,
+        "harmed": 43,
+        "net": 28,
+        "log_gain": 20.219,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 71,
+          "orders_down": 43,
+          "net_without_best": 27,
+          "interval": [
+            7.0,
+            49.0
+          ]
+        },
+        "common": {
+          "fixed": 28,
+          "harmed": 0,
+          "net": 28,
+          "log_gain": 10.227
+        },
+        "correct": 7328,
+        "accuracy": 0.8429771080179455,
+        "shortfall": 1192,
+        "test_delta": 54
+      },
+      "legacy": {
+        "fixed": 10,
+        "harmed": 8,
+        "net": 2,
+        "log_gain": 20.806,
+        "rows": 8532,
+        "orders": {
+          "orders_up": 10,
+          "orders_down": 8,
+          "net_without_best": 1,
+          "interval": [
+            -6.0,
+            10.0
+          ]
+        },
+        "common": {
+          "fixed": 2,
+          "harmed": 1,
+          "net": 1,
+          "log_gain": 11.569
+        }
+      },
+      "alternate": {
+        "fixed": 74,
+        "harmed": 49,
+        "net": 25,
+        "log_gain": 43.843,
+        "rows": 8693,
+        "orders": {
+          "orders_up": 74,
+          "orders_down": 49,
+          "net_without_best": 24,
+          "interval": [
+            3.0,
+            47.0
+          ]
+        },
+        "common": {
+          "fixed": 16,
+          "harmed": 9,
+          "net": 7,
+          "log_gain": 12.665
+        }
+      }
+    }
+  },
+  "counts": {
+    "solo": {
+      "train": 883,
+      "test": 425,
+      "prior_common": 227
+    },
+    "charges": {
+      "train": 127,
+      "test": 62,
+      "prior_common": 12
+    },
+    "joint": {
+      "train": 1010,
+      "test": 487,
+      "prior_common": 239
+    }
+  },
+  "neighborhood_index": {
+    "labeled": {
+      "selected": {
+        "fresh": [
+          10,
+          4,
+          11,
+          11
+        ],
+        "alt": [
+          4,
+          4,
+          11,
+          11,
+          11
+        ],
+        "fold": [
+          11,
+          11,
+          13,
+          11,
+          11
+        ],
+        "full": [
+          11
+        ],
+        "third": [
+          11,
+          4,
+          11
+        ]
+      },
+      "scores": {
+        "solo": {
+          "mixed": [
+            11,
+            0.711
+          ],
+          "aligned": [
+            9,
+            -0.179
+          ],
+          "third": [
+            10,
+            1.036
+          ],
+          "legacy": [
+            0,
+            3.466
+          ],
+          "alternate": [
+            -2,
+            1.333
+          ]
+        },
+        "charges": {
+          "mixed": [
+            5,
+            12.956
+          ],
+          "aligned": [
+            8,
+            12.717
+          ],
+          "third": [
+            12,
+            14.357
+          ],
+          "legacy": [
+            3,
+            12.961
+          ],
+          "alternate": [
+            30,
+            35.409
+          ]
+        },
+        "joint": {
+          "mixed": [
+            16,
+            13.667
+          ],
+          "aligned": [
+            17,
+            12.537
+          ],
+          "third": [
+            22,
+            15.392
+          ],
+          "legacy": [
+            3,
+            16.427
+          ],
+          "alternate": [
+            28,
+            36.743
+          ]
+        }
+      }
+    },
+    "training": {
+      "selected": {
+        "fresh": [
+          10,
+          3,
+          11,
+          12
+        ],
+        "alt": [
+          4,
+          11,
+          11,
+          11,
+          2
+        ],
+        "fold": [
+          11,
+          13,
+          23,
+          10,
+          11
+        ],
+        "full": [
+          11
+        ],
+        "third": [
+          4,
+          5,
+          11
+        ]
+      },
+      "scores": {
+        "solo": {
+          "mixed": [
+            5,
+            1.678
+          ],
+          "aligned": [
+            6,
+            0.351
+          ],
+          "third": [
+            10,
+            -0.144
+          ],
+          "legacy": [
+            -4,
+            0.542
+          ],
+          "alternate": [
+            -6,
+            2.354
+          ]
+        },
+        "charges": {
+          "mixed": [
+            4,
+            11.722
+          ],
+          "aligned": [
+            7,
+            11.378
+          ],
+          "third": [
+            10,
+            12.831
+          ],
+          "legacy": [
+            0,
+            9.866
+          ],
+          "alternate": [
+            29,
+            32.037
+          ]
+        },
+        "joint": {
+          "mixed": [
+            9,
+            13.4
+          ],
+          "aligned": [
+            13,
+            11.729
+          ],
+          "third": [
+            20,
+            12.687
+          ],
+          "legacy": [
+            -4,
+            10.408
+          ],
+          "alternate": [
+            23,
+            34.39
+          ]
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "radius_4": {
+      "mixed": [
+        10,
+        2.46
+      ],
+      "aligned": [
+        20,
+        2.155
+      ],
+      "third": [
+        13,
+        3.089
+      ],
+      "legacy": [
+        -3,
+        2.71
+      ],
+      "alternate": [
+        0,
+        2.686
+      ]
+    },
+    "radius_8": {
+      "mixed": [
+        21,
+        1.528
+      ],
+      "aligned": [
+        23,
+        1.408
+      ],
+      "third": [
+        17,
+        1.959
+      ],
+      "legacy": [
+        0,
+        2.129
+      ],
+      "alternate": [
+        1,
+        1.686
+      ]
+    },
+    "radius_11": {
+      "mixed": [
+        21,
+        4.53
+      ],
+      "aligned": [
+        29,
+        4.682
+      ],
+      "third": [
+        16,
+        4.314
+      ],
+      "legacy": [
+        1,
+        5.334
+      ],
+      "alternate": [
+        -2,
+        5.035
+      ]
+    },
+    "radius_16": {
+      "mixed": [
+        7,
+        1.634
+      ],
+      "aligned": [
+        6,
+        1.544
+      ],
+      "third": [
+        5,
+        -0.808
+      ],
+      "legacy": [
+        -3,
+        1.435
+      ],
+      "alternate": [
+        -7,
+        2.04
+      ]
+    },
+    "radius_24": {
+      "mixed": [
+        0,
+        0.005
+      ],
+      "aligned": [
+        9,
+        0.088
+      ],
+      "third": [
+        -3,
+        -1.306
+      ],
+      "legacy": [
+        0,
+        -0.484
+      ],
+      "alternate": [
+        -11,
+        -0.311
+      ]
+    },
+    "radius_32": {
+      "mixed": [
+        -1,
+        0.462
+      ],
+      "aligned": [
+        4,
+        0.749
+      ],
+      "third": [
+        1,
+        -0.106
+      ],
+      "legacy": [
+        -3,
+        0.085
+      ],
+      "alternate": [
+        -7,
+        0.075
+      ]
+    },
+    "width_1": {
+      "mixed": [
+        5,
+        12.202
+      ],
+      "aligned": [
+        6,
+        11.635
+      ],
+      "third": [
+        9,
+        13.434
+      ],
+      "legacy": [
+        -1,
+        11.017
+      ],
+      "alternate": [
+        27,
+        33.856
+      ]
+    },
+    "width_2": {
+      "mixed": [
+        8,
+        14.2
+      ],
+      "aligned": [
+        9,
+        14.005
+      ],
+      "third": [
+        12,
+        15.905
+      ],
+      "legacy": [
+        1,
+        15.601
+      ],
+      "alternate": [
+        30,
+        39.33
+      ]
+    },
+    "width_3": {
+      "mixed": [
+        4,
+        12.025
+      ],
+      "aligned": [
+        5,
+        11.962
+      ],
+      "third": [
+        12,
+        13.156
+      ],
+      "legacy": [
+        -2,
+        15.883
+      ],
+      "alternate": [
+        24,
+        37.328
+      ]
+    },
+    "width_4": {
+      "mixed": [
+        1,
+        9.051
+      ],
+      "aligned": [
+        2,
+        9.321
+      ],
+      "third": [
+        7,
+        9.889
+      ],
+      "legacy": [
+        0,
+        13.957
+      ],
+      "alternate": [
+        17,
+        33.434
+      ]
+    },
+    "rounding": {
+      "mixed": [
+        6,
+        13.714
+      ],
+      "aligned": [
+        9,
+        13.23
+      ],
+      "third": [
+        11,
+        14.838
+      ],
+      "legacy": [
+        3,
+        14.728
+      ],
+      "alternate": [
+        29,
+        38.653
+      ]
+    },
+    "plain": {
+      "mixed": [
+        5,
+        13.581
+      ],
+      "aligned": [
+        5,
+        13.313
+      ],
+      "third": [
+        9,
+        14.112
+      ],
+      "legacy": [
+        2,
+        13.698
+      ],
+      "alternate": [
+        29,
+        34.322
+      ]
+    },
+    "penalty_8": {
+      "mixed": [
+        26,
+        16.286
+      ],
+      "aligned": [
+        30,
+        16.013
+      ],
+      "third": [
+        29,
+        19.561
+      ],
+      "legacy": [
+        3,
+        20.805
+      ],
+      "alternate": [
+        25,
+        45.368
+      ]
+    },
+    "penalty_24": {
+      "mixed": [
+        26,
+        18.546
+      ],
+      "aligned": [
+        33,
+        18.726
+      ],
+      "third": [
+        28,
+        19.727
+      ],
+      "legacy": [
+        3,
+        19.861
+      ],
+      "alternate": [
+        26,
+        41.405
+      ]
+    },
+    "penalty_32": {
+      "mixed": [
+        27,
+        18.127
+      ],
+      "aligned": [
+        28,
+        18.248
+      ],
+      "third": [
+        28,
+        18.874
+      ],
+      "legacy": [
+        4,
+        18.7
+      ],
+      "alternate": [
+        25,
+        38.802
+      ]
+    }
+  },
+  "permutations": {
+    "method": "Count draws reaching each observed gain after shuffling solo profiles within side, cabin number // 250, TRAPPIST-1e status and sleep status, or charge signals within deck, 500-unit bill bin capped at 6 and positive item count. Refit on each draw.",
+    "seed": 20261226,
+    "repeats": 999,
+    "solo": {
+      "mixed": [
+        5,
+        10
+      ],
+      "aligned": [
+        0,
+        6
+      ],
+      "third": [
+        27,
+        9
+      ],
+      "all_three": [
+        0,
+        4
+      ]
+    },
+    "charges": {
+      "mixed": [
+        0,
+        0
+      ],
+      "aligned": [
+        0,
+        0
+      ],
+      "third": [
+        0,
+        0
+      ],
+      "all_three": [
+        0,
+        0
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/neighborhoods.csv",
+    "sha256": "9bc4ebbbd827a3e0b40b7fdac4e2a4797d3c99a267fb1a9ceb14a5d2a4c0ce18",
+    "changes_from_official": 294
+  }
+}

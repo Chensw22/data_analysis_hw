@@ -1,5 +1,9 @@
 # 项目约定
 
+- 2026-12-13 19:33（北京时间），新指示限定本轮可提交十次。以 19:29 官方记录累计 232 次为起点，本轮不因跨天追加次数。账号第 11 / 2,374，最佳 59789584 仍为 0.83797。优先选择跨模型收益一致、改判互补的方案。
+
+- 2026-12-13 19:33（北京时间），`experiments.local_d14.neighborhoods` 加入 G 层独行者邻舱人数与 F、G 层相近账单对比，新基准 `artifacts/complete_d14/neighborhoods.npz`。混合分折 7,361（84.68%），四折 7,360（84.67%），三折 7,328（84.30%）。前序 850 个共同错例中仍有 809 人三列全错。独行修正旧模型迁移不一致。见 `reports/local_d14/neighborhoods.json`。
+
 - 2026-12-13 19:26（北京时间），`experiments.local_d14.second_fares` 在 payer_pair 上加入历史二等舱票价距离，全员混合分折 7,334（84.37%），四折 7,322（84.23%），三折 7,300（83.98%）。新基线 `artifacts/complete_d14/second_fares.npz`。12 月 14 日前五次都未刷新时，第六次用三项账单修正 `proposal_d14_receipt_mix`，替换仅用稀有账单的版本。历史重放净增 11 人，两种树模型新六折净增 20、2 人。相对 59789584 改判 9 人。详见 `reports/local_d14/second_fares.json` 与 `reports/online_iteration_d14/authorization.json`。
 
 - 2026-12-13 19:19（北京时间），`experiments.local_d14.payer_pair` 在 roster_contrasts 上加入同单两名地球付费者的账单高低对比，混合分折 7,321（84.22%），四折 7,312（84.11%），三折 7,289（83.85%）。用 `artifacts/complete_d14/payer_pair.npz` 继续全员比较。测试集改判 11 人，仅本地保留。见 `reports/local_d14/payer_pair.json`。
