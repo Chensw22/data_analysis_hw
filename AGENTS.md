@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 17:45（北京时间），混合分折开发记录 7,285 / 8,693（83.80%），统一四折 7,264（83.56%），分别差 1,235、1,256 人达到 98%。`experiments.local_d14.itinerary` 在 `peer_sleep` 基础上按同单前往其他已知目的地的地球无正消费人数修正，见 `reports/local_d14/itinerary.json`、`artifacts/complete_d14/itinerary.csv`。对六名无正消费乘客的订单敏感，历史两套参照净 +2、−4，未改自动提交计划。新方案仍属开发筛选，后续应优先检验能同时提高两套全员分数和历史参照的改动。
+
 - 2026-12-13 17:41（北京时间），在火星 E 层方案上加入非地球付费乘客的休眠同行修正，混合分折 7,281 / 8,693（83.76%），统一四折 7,258（83.49%）。`artifacts/complete_d14/peer_sleep.csv` 是本地探索候选，统一四折条件置换可追平净增的比例 41.2%，历史重放净增 1 人、对数似然下降，保留明早原安排。另验证地球 G 层训练时去掉右舷高传送区，未采用。见 `reports/local_d14/{peer_sleep,censor}.json`。
 
 - 2026-12-13 17:31（北京时间），本地保留小额消费半幅修正和火星 E 层休眠分组。混合分折 7,276 / 8,693（83.70%），统一四折 7,254（83.45%），达 98% 各差 1,244、1,266 人。两套验证共用 `artifacts/complete_d14/charges_sleep.csv` 全量测试输出，分数只用于开发。火星修正单独加到线上最佳为 `artifacts/complete_d14/mars_on_official.csv`，测试改判 18 人中新增 17 人，历史两套参照净 +1、0，暂不排入 12 月 14 日 09:05 的任务。依次运行 `experiments.local_d14.aligned_global`、`experiments.local_d14.aligned_eval`、`experiments.local_d14.cryosleep`。见 `reports/local_d14/{aligned,cryosleep}.json`。旧全局分折曾依赖历史预测能否恢复，新四折只按订单号产生，未见直接同单回流。全局训练第一遍单进程最大 9,148 MiB，第二遍把 Causilo 计算分块的内存比例改为 0.25 后最大 5,639 MiB。继续训练时优先采用小分块，逐折释放。
