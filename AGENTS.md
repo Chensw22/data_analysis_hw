@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 20:39（北京时间），`experiments.local_d14.nearby_services` 为 F、G 层地球多人订单加入同侧邻舱消费。本地混合 7,392（85.03%）、统一四折 7,383（84.93%）、三折 7,350（84.55%）、连续订单四折 7,349（84.54%），共同错例 787 降至 772。仅用外折训练订单查邻居时净增 11、7、−8、−5，换用另一套树模型估计系数时净增 3、4、−1、13。本地后续用 `artifacts/complete_d14/nearby_services.npz`，列名 chosen、aligned、third、block。见 `reports/local_d14/nearby_services.json`。
+
 - 2026-12-13 20:32（北京时间），`experiments.local_d14.f_density` 按 F 层独行地球付费者的邻舱人数修正，本地混合 7,386（84.96%）、统一四折 7,379（84.88%）、三折 7,342（84.46%）、连续订单四折 7,334（84.37%）。共同错例 792 降至 787。训练折限定查询净增 −5、−2、+4、+1，历史重放净减 4。只用作本地基线 `artifacts/complete_d14/f_density.npz`，列名 chosen、aligned、third、block。早间候选及调度不变。见 `reports/local_d14/f_density.json`。
 
 - 2026-12-13 20:24（北京时间），12 月 14 日 09:05 首试改为 `proposal_d14_compact_wide`，只有确认持平或退步才试 `proposal_d14_compact`，balanced 移出首批。首批最多两次，累计 232 至 242 次上限不变。本条取代 20:03 的顺序。首选相对 59789584 改判 126 人，其中 77 人在两个原候选以外。18 项相关开发比较相对 compact 净增 4 至 72，连续订单四折付费年龄版净增 5，新增范围净减 3，不能断言稳定领先。运行 `experiments.local_d14.selective_full` 可核验。见 `reports/local_d14/selective_full.json` 和 `reports/online_iteration_d14/authorization.json`。

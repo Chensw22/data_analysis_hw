@@ -1,0 +1,636 @@
+{
+  "method": "Multiple-person Earth bookings. On G with no positive charge use nearby frequency of VR spending. On F with charges use VR and sign of FoodCourt+ShoppingMall minus the other three fees. Center values on each deck. Sum on the same side excluding the entire cabin, standardize per feature and radius among targets, clip at +/-2. Select each radius from 1..15 by squared inner gradient over penalized curvature. Sum logit steps with penalty 8.",
+  "limits": "Exploratory after about 800 comparisons over populations and neighborhood fields plus weighting, radius and penalty comparisons on these labels. The main feature uses the unlabeled roster. Rotations move whole cabins independently along each lane and reselect radii, but do not repeat feature selection. Restricted indices keep normalization over all target rows. The alternate teacher replaces only the new correction residuals, using service ranks and party features. All splits reuse passengers.",
+  "parent_sha256": "34e261f33bea979c8a4ec00987a522e53cccfd584dddb4eef6c8b8b800e3ff57",
+  "features": [
+    "G_vr",
+    "F_vr",
+    "F_balance"
+  ],
+  "selected_radii": {
+    "fresh": [
+      [
+        6,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        8
+      ],
+      [
+        5,
+        9,
+        6
+      ]
+    ],
+    "alt": [
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        8,
+        6
+      ],
+      [
+        5,
+        9,
+        6
+      ]
+    ],
+    "fold": [
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        15,
+        6
+      ],
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        6,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        6
+      ]
+    ],
+    "full": [
+      [
+        5,
+        9,
+        6
+      ]
+    ],
+    "third": [
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        9
+      ],
+      [
+        5,
+        9,
+        6
+      ]
+    ],
+    "block": [
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        6
+      ],
+      [
+        5,
+        9,
+        7
+      ],
+      [
+        5,
+        9,
+        6
+      ]
+    ]
+  },
+  "rows": {
+    "train": 1168,
+    "test": 584,
+    "orders": 497,
+    "prior_common": 787,
+    "covered": 159,
+    "still_wrong": 772
+  },
+  "validation": {
+    "mixed": {
+      "fixed": 45,
+      "harmed": 39,
+      "net": 6,
+      "log_gain": 9.519,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 37,
+        "orders_down": 32,
+        "net_without_best": 4,
+        "interval": [
+          -11.0,
+          23.0
+        ]
+      },
+      "common": {
+        "fixed": 10,
+        "harmed": 0,
+        "net": 10,
+        "log_gain": 2.908
+      },
+      "correct": 7392,
+      "accuracy": 0.8503393535028183,
+      "shortfall": 1128,
+      "test_delta": 57
+    },
+    "aligned": {
+      "fixed": 47,
+      "harmed": 43,
+      "net": 4,
+      "log_gain": 9.61,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 38,
+        "orders_down": 35,
+        "net_without_best": 2,
+        "interval": [
+          -15.0,
+          23.0
+        ]
+      },
+      "common": {
+        "fixed": 11,
+        "harmed": 0,
+        "net": 11,
+        "log_gain": 3.3
+      },
+      "correct": 7383,
+      "accuracy": 0.8493040377315081,
+      "shortfall": 1137,
+      "test_delta": 57,
+      "by_fold": [
+        -6,
+        -3,
+        9,
+        4
+      ]
+    },
+    "third": {
+      "fixed": 36,
+      "harmed": 28,
+      "net": 8,
+      "log_gain": 6.294,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 31,
+        "orders_down": 23,
+        "net_without_best": 6,
+        "interval": [
+          -7.0,
+          23.024999999999636
+        ]
+      },
+      "common": {
+        "fixed": 8,
+        "harmed": 0,
+        "net": 8,
+        "log_gain": 1.175
+      },
+      "correct": 7350,
+      "accuracy": 0.8455078799033705,
+      "shortfall": 1170,
+      "test_delta": 57,
+      "by_fold": [
+        1,
+        7,
+        0
+      ]
+    },
+    "legacy": {
+      "fixed": 9,
+      "harmed": 6,
+      "net": 3,
+      "log_gain": 6.677,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 9,
+        "orders_down": 6,
+        "net_without_best": 2,
+        "interval": [
+          -4.0,
+          11.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": 3.096
+      }
+    },
+    "alternate": {
+      "fixed": 46,
+      "harmed": 32,
+      "net": 14,
+      "log_gain": 7.107,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 37,
+        "orders_down": 26,
+        "net_without_best": 12,
+        "interval": [
+          -3.0,
+          32.0
+        ]
+      },
+      "common": {
+        "fixed": 8,
+        "harmed": 1,
+        "net": 7,
+        "log_gain": 3.358
+      }
+    },
+    "block": {
+      "fixed": 46,
+      "harmed": 31,
+      "net": 15,
+      "log_gain": 10.163,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 40,
+        "orders_down": 24,
+        "net_without_best": 13,
+        "interval": [
+          -2.0,
+          32.0
+        ]
+      },
+      "common": {
+        "fixed": 9,
+        "harmed": 0,
+        "net": 9,
+        "log_gain": 3.19
+      },
+      "correct": 7349,
+      "accuracy": 0.8453928448176694,
+      "shortfall": 1171,
+      "test_delta": 57,
+      "by_fold": [
+        -1,
+        3,
+        5,
+        8
+      ],
+      "block_interval": [
+        -1.0,
+        31.0
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "controls": {
+    "penalty_4": {
+      "mixed": [
+        5,
+        9.501
+      ],
+      "aligned": [
+        5,
+        9.541
+      ],
+      "third": [
+        6,
+        5.971
+      ],
+      "legacy": [
+        2,
+        6.73
+      ],
+      "alternate": [
+        13,
+        6.949
+      ],
+      "block": [
+        14,
+        10.086
+      ]
+    },
+    "penalty_12": {
+      "mixed": [
+        7,
+        9.459
+      ],
+      "aligned": [
+        2,
+        9.58
+      ],
+      "third": [
+        7,
+        6.458
+      ],
+      "legacy": [
+        2,
+        6.578
+      ],
+      "alternate": [
+        14,
+        7.178
+      ],
+      "block": [
+        15,
+        10.136
+      ]
+    },
+    "penalty_16": {
+      "mixed": [
+        6,
+        9.353
+      ],
+      "aligned": [
+        0,
+        9.489
+      ],
+      "third": [
+        9,
+        6.525
+      ],
+      "legacy": [
+        2,
+        6.454
+      ],
+      "alternate": [
+        15,
+        7.19
+      ],
+      "block": [
+        15,
+        10.043
+      ]
+    },
+    "penalty_24": {
+      "mixed": [
+        7,
+        9.065
+      ],
+      "aligned": [
+        1,
+        9.209
+      ],
+      "third": [
+        -2,
+        4.384
+      ],
+      "legacy": [
+        1,
+        6.174
+      ],
+      "alternate": [
+        13,
+        7.11
+      ],
+      "block": [
+        14,
+        9.753
+      ]
+    },
+    "penalty_32": {
+      "mixed": [
+        6,
+        8.736
+      ],
+      "aligned": [
+        1,
+        8.873
+      ],
+      "third": [
+        -1,
+        4.345
+      ],
+      "legacy": [
+        1,
+        5.888
+      ],
+      "alternate": [
+        12,
+        6.954
+      ],
+      "block": [
+        15,
+        9.401
+      ]
+    },
+    "G_vr": {
+      "mixed": [
+        5,
+        4.051
+      ],
+      "aligned": [
+        -2,
+        3.653
+      ],
+      "third": [
+        8,
+        0.526
+      ],
+      "legacy": [
+        2,
+        0.636
+      ],
+      "alternate": [
+        12,
+        3.281
+      ],
+      "block": [
+        11,
+        4.881
+      ]
+    },
+    "F_vr": {
+      "mixed": [
+        -2,
+        2.17
+      ],
+      "aligned": [
+        3,
+        3.108
+      ],
+      "third": [
+        3,
+        3.113
+      ],
+      "legacy": [
+        0,
+        1.219
+      ],
+      "alternate": [
+        -1,
+        0.654
+      ],
+      "block": [
+        7,
+        2.26
+      ]
+    },
+    "F_balance": {
+      "mixed": [
+        -2,
+        4.155
+      ],
+      "aligned": [
+        4,
+        3.928
+      ],
+      "third": [
+        1,
+        3.526
+      ],
+      "legacy": [
+        1,
+        5.577
+      ],
+      "alternate": [
+        2,
+        3.843
+      ],
+      "block": [
+        1,
+        4.129
+      ]
+    },
+    "labeled_only": {
+      "mixed": [
+        16,
+        7.873
+      ],
+      "aligned": [
+        18,
+        8.646
+      ],
+      "third": [
+        13,
+        3.308
+      ],
+      "legacy": [
+        2,
+        5.019
+      ],
+      "alternate": [
+        18,
+        4.151
+      ],
+      "block": [
+        6,
+        8.681
+      ]
+    },
+    "training_only": {
+      "mixed": [
+        11,
+        7.06
+      ],
+      "aligned": [
+        7,
+        7.088
+      ],
+      "third": [
+        -8,
+        -1.934
+      ],
+      "legacy": [
+        0,
+        -4.162
+      ],
+      "alternate": [
+        17,
+        2.611
+      ],
+      "block": [
+        -5,
+        1.3
+      ]
+    },
+    "ranked_teacher": {
+      "mixed": [
+        3,
+        8.985
+      ],
+      "aligned": [
+        4,
+        8.724
+      ],
+      "third": [
+        -1,
+        5.534
+      ],
+      "legacy": [
+        4,
+        6.582
+      ],
+      "alternate": [
+        16,
+        6.909
+      ],
+      "block": [
+        13,
+        9.528
+      ]
+    }
+  },
+  "rotation": {
+    "seed": 20261231,
+    "repeats": 999,
+    "at_least_observed": {
+      "mixed": [
+        2,
+        0
+      ],
+      "aligned": [
+        94,
+        0
+      ],
+      "third": [
+        2,
+        1
+      ],
+      "block": [
+        2,
+        0
+      ],
+      "all_four": [
+        0,
+        0
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/nearby_services.csv",
+    "sha256": "a4923489401483516405fd0fc55e5760fe4ec298afcdaec1df7fccffe1b9282e",
+    "changes_from_official": 317
+  }
+}
