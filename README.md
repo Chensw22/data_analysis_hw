@@ -69,6 +69,9 @@
 | 在 05 上加入同舱、同姓乘客信息和付费衰减 | +5 | +8 | — | 相比 05 分别少判对 4 人和 5 人 |
 | 地球 G 层按消费构成估计舱位风险的空间位移 | 0 | −1 | — | 将 G 层休眠者曲线迁移到 F 层分别净减 1 和 4 人。两层的效果均低于错开半条舱道的对照 |
 | [Titanic3 历史票价](https://hbiostat.org/data/repo/ctitanic3)与消费额匹配 | −3 | −2 | — | 加入消费构成的交互项后分别净减 7 和 5 人 |
+| F、G 两层右舷按舱号共用高传送率区间 | −17 | +3 | — | 分别与相对位置、订单号、各层单独拟合比较，三种对照方向都支持时仍为 −1 和 +2 |
+
+对主验证残差做频谱检查。在九组乘客中分别按舱号、订单号、全体和组内登记顺序找周期，峰值最大为 10.81。按整单随机翻转残差符号，每次重复同样搜索，1,023 次中有 975 次的最大峰值不低于实测。未采用周期修正。
 
 票价实验只读取票价、舱等、船票、年龄、亲属人数和登船港。假设火星对应二等舱，将历史票价放大 100 倍，并为每项正消费补偿 0.5 的取整误差。在 1,314 名火星乘客的完整正消费账单中，273 笔离最近票价不超过 1.25。将账单分别增加和减少 16，匹配数降至 68 和 83。这个现象只能说明金额分布有重合，无法确定数据来源。
 
@@ -99,6 +102,8 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 .venv/bin/python -m experiments.farefront_d14.run
 .venv/bin/python -m experiments.exposure_d14.run
 .venv/bin/python -m experiments.exposure_d14.offsets
+.venv/bin/python -m experiments.exposure_d14.window
+.venv/bin/python -m experiments.zone_d14.spectrum
 .venv/bin/python -m experiments.bills_d14.fare_source
 .venv/bin/python -m experiments.zone_d14.partial_pool
 .venv/bin/python -m experiments.zone_d14.household
