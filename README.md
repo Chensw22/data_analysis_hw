@@ -28,6 +28,23 @@
 **验证范围**　补算历史前四折 24 个区域后，主验证可比较 8,532 人，基准判对 7,208 人，与旧代理有 5 个判定不同。原有 1,033 人匹配折在其中，剩余 161 人仍缺预测。另一划分覆盖 8,693 人，使用另一套基础模型。两套划分重复使用了相同乘客，且参与过选型。复核衡量对分组和种子的敏感性，无法据此承诺公榜增分。登记信息的相似乘客补值和遮挡训练分别净减 15 人和 10 人，单独重拟合邻域在四次重新分组中三次退步，未单独导出。
 
 <details>
+<summary>其他备选为何未进入提交队列</summary>
+
+各组以净多判对的人数衡量收益。主验证、另一划分和重训四折沿用上文定义，使用的是同一批历史乘客。下面列出影响选择的结果。
+
+| 试验 | 主验证 | 另一划分 | 四折 | 决定 |
+|---|---:|---:|---:|---|
+| 按相近订单的五个消费比例重分餐饮与购物支出 | +2 | +9 | +1 | 只改动 01 已改的 3 人。叠加缺失账单修正后，4,277 个判定与 01 完全一致 |
+| 地球 G 层独行休眠者的登记比例 | 0 | +7 | +1 | 删除登记比例特征后四折净增 5 人，测试判定相同 |
+| 地球 F 层餐饮、购物与其他消费间的替代及超支 | +1 | −1 | — | 六个模型均未在两套验证上同时提高正确数和对数似然 |
+| 从五项收费推断所在设施，限无正消费且两种对照方向一致 | +1 | +3 | −2 | 仅改动 1 个测试判定，四折误改多于修对 |
+| 单独拟合区域风险和个体敏感度，覆盖全部乘客 | −42 | −35 | — | 十二种修正均未通过两套验证 |
+| 按分组样本量决定是否分别估计地球 G 层和火星 E 层无消费乘客的风险 | −9 | −17 | — | 按订单大小降低样本权重后也未改善 |
+| 在 05 上加入同舱、同姓乘客信息和付费衰减 | +5 | +8 | — | 相比 05 分别少判对 4 人和 5 人 |
+
+</details>
+
+<details>
 <summary>用本机缓存复现</summary>
 
 在项目根目录运行 `.venv/bin/python -m experiments.local_d14.shortlist`，可从已保留的区域预测和分项修正重建 01–04。运行 `.venv/bin/python -m experiments.zone_d14.assess` 重建 05–06。完整实验依赖本机已有的历史模型、预测及官方原始数据。按以下顺序重跑本次新增实验。
@@ -45,6 +62,12 @@
 .venv/bin/python -m experiments.zone_d14.random_effect
 DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .venv-tabpfn/bin/python -m experiments.replication_d14.run
 .venv/bin/python -m experiments.zone_d14.assess
+.venv/bin/python -m experiments.bills_d14.allocation
+.venv/bin/python -m experiments.solo_d14.run --scan
+.venv/bin/python -m experiments.farefront_d14.run
+.venv/bin/python -m experiments.exposure_d14.run
+.venv/bin/python -m experiments.zone_d14.partial_pool
+.venv/bin/python -m experiments.zone_d14.household
 ```
 
 </details>
