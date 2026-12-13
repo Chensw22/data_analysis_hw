@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 18:37（北京时间），`experiments.local_d14.age_band` 在每个外折内部选择地球无正消费组的连续年龄区间。混合分折 7,291 / 8,693（83.87%），统一四折 7,272（83.65%），距 98% 分别还差 1,229、1,248 人。后续全员比较用 `artifacts/complete_d14/age_band.npz`，重放用 `reports/local_d14/age_band.json`。单独对 59789584 修正是 `proposal_d14_age_band`，改判 15 人，历史重放净增 3、6 人。均为开发筛选，备用文件未加入早间计划。
+
 - 2026-12-13 18:33（北京时间），`experiments.local_d14.selective` 在 59789584 上局部使用 itinerary，两个备用包 `proposal_d14_itinerary_paid_up`、`proposal_d14_itinerary_joint` 分别改判 25、73 人，未加入早间队列。历史可比 8,532 人对统一四折预测净增 9、16，扣掉前 20 份候选覆盖的改判后两者均净减 3。详见 `reports/local_d14/selective.json`，不应据此扩大早间额度。
 
 - 2026-12-13 18:31（北京时间），淘汰两种面向地球无正消费独行者的 CatBoost 直接替换方案。原八折相对混合分折净增 13、12 人，另一次八折只剩 +1、−2。统一四折也未能同时改善准确率和对数似然。见 `experiments.local_d14.solo_trees`、`reports/local_d14/solo_trees.json`，没有生成训练检查点或提交文件。
