@@ -1,0 +1,94 @@
+{
+  "version": "d14_compact_wide",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "From compact move 75 percent of the remaining logit gap to the full fare_peers prediction. For Earth payers take only positive gaps. For all other passengers take only negative gaps.",
+  "sources": {
+    "artifacts/complete_d14/fare_peers.npz": "50f09201a4643d8bba44bdd6907c18acc203db810ab0a464acfc4e3e232b9152",
+    "reports/local_d14/priority.json": "0a0ff55fa27254ce49c2dffc65e4a2998eb51ab47a97e3648e79d62d3a3b3eb1",
+    "artifacts/proposal_d14_balanced/prediction_packet.npz": "015f463a0c5183c372db16aa63ed3d4b8c8cc124a4870c9c1f6c94c795e25ee5",
+    "artifacts/proposal_d14_compact/prediction_packet.npz": "30108bb4916100e6ff84841a73c6f06cd65e658aefc151d0950f796f5b0a3241"
+  },
+  "validation": {
+    "fold_mixed": [
+      58,
+      18
+    ],
+    "fold_aligned": [
+      51,
+      11
+    ],
+    "fold_third": [
+      44,
+      4
+    ],
+    "fold_block": [
+      46,
+      6
+    ],
+    "rerouted_mixed": [
+      55,
+      20
+    ],
+    "rerouted_aligned": [
+      53,
+      18
+    ],
+    "rerouted_third": [
+      52,
+      17
+    ],
+    "rerouted_block": [
+      52,
+      17
+    ],
+    "alt_mixed": [
+      165,
+      72
+    ],
+    "alt_aligned": [
+      159,
+      66
+    ],
+    "alt_third": [
+      145,
+      52
+    ],
+    "alt_block": [
+      160,
+      67
+    ],
+    "fresh_global_pair": [
+      122,
+      56
+    ],
+    "fresh_blend": [
+      110,
+      46
+    ],
+    "fresh_payer_age": [
+      56,
+      24
+    ],
+    "block_global_pair": [
+      95,
+      33
+    ],
+    "block_blend": [
+      66,
+      29
+    ],
+    "block_payer_age": [
+      40,
+      5
+    ]
+  },
+  "fields": [
+    "net_over_reference",
+    "net_over_compact"
+  ],
+  "details": "reports/local_d14/selective_full.json"
+}

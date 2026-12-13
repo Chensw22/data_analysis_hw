@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 20:24（北京时间），12 月 14 日 09:05 首试改为 `proposal_d14_compact_wide`，只有确认持平或退步才试 `proposal_d14_compact`，balanced 移出首批。首批最多两次，累计 232 至 242 次上限不变。本条取代 20:03 的顺序。首选相对 59789584 改判 126 人，其中 77 人在两个原候选以外。18 项相关开发比较相对 compact 净增 4 至 72，连续订单四折付费年龄版净增 5，新增范围净减 3，不能断言稳定领先。运行 `experiments.local_d14.selective_full` 可核验。见 `reports/local_d14/selective_full.json` 和 `reports/online_iteration_d14/authorization.json`。
+
 - 2026-12-13 20:17（北京时间），`experiments.local_d14.fare_peers` 在同行休眠版后加入相近账单中的同龄乘客占比。混合 7,377（84.86%）、统一四折 7,375（84.84%）、三折 7,336（84.39%）、连续订单四折 7,316（84.16%）。原 793 人中仍错 792 人。只在训练折查询时净增 0、2、0、3，历史重放与另一五折净增 −1、+1。仅本地保留，后续用 `artifacts/complete_d14/fare_peers.npz`，列名 chosen、aligned、third、block。见 `reports/local_d14/fare_peers.json`。
 
 - 2026-12-13 20:10（北京时间），`experiments.local_d14.companion_sleep` 在火星账单版后加入同单乘客的姓氏与休眠对比，混合 7,372（84.80%）、统一四折 7,370（84.78%）、三折 7,334（84.37%）、连续订单四折 7,311（84.10%）。795 个共同错误中仍错 793 个。后续本地开发用 `artifacts/complete_d14/companion_sleep.npz`，四列为 chosen、aligned、third、block。历史和另一五折净增 0、−2，不进入自动队列。见 `reports/local_d14/companion_sleep.json`。

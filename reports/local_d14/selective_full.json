@@ -1,0 +1,1977 @@
+{
+  "method": "From compact move 75 percent of the remaining logit gap to the full fare_peers prediction. For Earth payers take only positive gaps. For all other passengers take only negative gaps.",
+  "weight": 0.75,
+  "limits": "Exploratory comparison of signs, scopes, parent and weights on the same labels. Historical and rerouted use 8532 people with potential cross-fold calibration effects. The alternate uses 8693. These three replays combine different training partitions with fixed rules. The other six comparisons match all components within their own folds. Intervals resample fixed predictions and exclude selection uncertainty. The 18 comparisons are correlated.",
+  "controls": "Net and log likelihood gain vs compact. Outside restricts to rows unchanged by both prior proposals.",
+  "validation": {
+    "fold_mixed": {
+      "base": {
+        "fixed": 169,
+        "harmed": 111,
+        "net": 58,
+        "log_gain": 180.23,
+        "by_fold": [
+          20,
+          1,
+          12,
+          17,
+          8
+        ],
+        "interval": [
+          26.0,
+          91.0
+        ],
+        "block_interval": [
+          24.0,
+          92.0
+        ]
+      },
+      "balanced": {
+        "fixed": 128,
+        "harmed": 106,
+        "net": 22,
+        "log_gain": 57.579,
+        "by_fold": [
+          5,
+          2,
+          2,
+          5,
+          8
+        ],
+        "interval": [
+          -9.0,
+          52.0
+        ],
+        "block_interval": [
+          -8.0,
+          51.0
+        ]
+      },
+      "compact": {
+        "fixed": 114,
+        "harmed": 96,
+        "net": 18,
+        "log_gain": 94.827,
+        "by_fold": [
+          13,
+          0,
+          -8,
+          10,
+          3
+        ],
+        "interval": [
+          -10.0,
+          46.0
+        ],
+        "block_interval": [
+          -10.0,
+          46.0
+        ]
+      },
+      "outside": {
+        "fixed": 81,
+        "harmed": 63,
+        "net": 18,
+        "log_gain": 92.824
+      },
+      "against_compact": {
+        "replace": [
+          37,
+          164.744
+        ],
+        "balanced": [
+          18,
+          104.015
+        ],
+        "dual": [
+          19,
+          57.981
+        ],
+        "earth": [
+          17,
+          49.588
+        ],
+        "opposite": [
+          -3,
+          83.801
+        ],
+        "0.5": [
+          -3,
+          81.81
+        ],
+        "0.625": [
+          2,
+          90.991
+        ],
+        "0.875": [
+          27,
+          92.823
+        ],
+        "1.0": [
+          49,
+          84.439
+        ]
+      }
+    },
+    "fold_aligned": {
+      "base": {
+        "fixed": 164,
+        "harmed": 113,
+        "net": 51,
+        "log_gain": 175.712,
+        "by_fold": [
+          13,
+          0,
+          15,
+          15,
+          8
+        ],
+        "interval": [
+          19.0,
+          84.0
+        ],
+        "block_interval": [
+          18.0,
+          83.0
+        ]
+      },
+      "balanced": {
+        "fixed": 126,
+        "harmed": 111,
+        "net": 15,
+        "log_gain": 53.061,
+        "by_fold": [
+          -2,
+          1,
+          5,
+          3,
+          8
+        ],
+        "interval": [
+          -16.0,
+          46.0
+        ],
+        "block_interval": [
+          -15.0,
+          43.0
+        ]
+      },
+      "compact": {
+        "fixed": 109,
+        "harmed": 98,
+        "net": 11,
+        "log_gain": 90.308,
+        "by_fold": [
+          6,
+          -1,
+          -5,
+          8,
+          3
+        ],
+        "interval": [
+          -17.0,
+          39.0
+        ],
+        "block_interval": [
+          -16.0,
+          39.0
+        ]
+      },
+      "outside": {
+        "fixed": 79,
+        "harmed": 65,
+        "net": 14,
+        "log_gain": 89.209
+      },
+      "against_compact": {
+        "replace": [
+          35,
+          154.978
+        ],
+        "balanced": [
+          22,
+          98.48
+        ],
+        "dual": [
+          15,
+          55.891
+        ],
+        "earth": [
+          11,
+          46.816
+        ],
+        "opposite": [
+          -7,
+          87.763
+        ],
+        "0.5": [
+          0,
+          80.631
+        ],
+        "0.625": [
+          -3,
+          88.422
+        ],
+        "0.875": [
+          34,
+          85.717
+        ],
+        "1.0": [
+          54,
+          74.022
+        ]
+      }
+    },
+    "fold_third": {
+      "base": {
+        "fixed": 165,
+        "harmed": 121,
+        "net": 44,
+        "log_gain": 182.312,
+        "by_fold": [
+          13,
+          -3,
+          14,
+          12,
+          8
+        ],
+        "interval": [
+          11.0,
+          78.0
+        ],
+        "block_interval": [
+          9.0,
+          79.0
+        ]
+      },
+      "balanced": {
+        "fixed": 128,
+        "harmed": 120,
+        "net": 8,
+        "log_gain": 59.661,
+        "by_fold": [
+          -2,
+          -2,
+          4,
+          0,
+          8
+        ],
+        "interval": [
+          -23.0,
+          39.0
+        ],
+        "block_interval": [
+          -22.0,
+          38.0
+        ]
+      },
+      "compact": {
+        "fixed": 108,
+        "harmed": 104,
+        "net": 4,
+        "log_gain": 96.908,
+        "by_fold": [
+          6,
+          -4,
+          -6,
+          5,
+          3
+        ],
+        "interval": [
+          -24.0,
+          32.0
+        ],
+        "block_interval": [
+          -25.0,
+          34.0
+        ]
+      },
+      "outside": {
+        "fixed": 81,
+        "harmed": 73,
+        "net": 8,
+        "log_gain": 96.705
+      },
+      "against_compact": {
+        "replace": [
+          -6,
+          139.217
+        ],
+        "balanced": [
+          4,
+          105.851
+        ],
+        "dual": [
+          10,
+          57.441
+        ],
+        "earth": [
+          8,
+          48.974
+        ],
+        "opposite": [
+          -23,
+          73.058
+        ],
+        "0.5": [
+          5,
+          86.401
+        ],
+        "0.625": [
+          -3,
+          94.863
+        ],
+        "0.875": [
+          23,
+          91.896
+        ],
+        "1.0": [
+          25,
+          79.183
+        ]
+      }
+    },
+    "fold_block": {
+      "base": {
+        "fixed": 163,
+        "harmed": 117,
+        "net": 46,
+        "log_gain": 182.742,
+        "by_fold": [
+          13,
+          -3,
+          15,
+          15,
+          6
+        ],
+        "interval": [
+          13.0,
+          79.0
+        ],
+        "block_interval": [
+          10.0,
+          83.0
+        ]
+      },
+      "balanced": {
+        "fixed": 125,
+        "harmed": 115,
+        "net": 10,
+        "log_gain": 60.091,
+        "by_fold": [
+          -2,
+          -2,
+          5,
+          3,
+          6
+        ],
+        "interval": [
+          -21.0,
+          41.0
+        ],
+        "block_interval": [
+          -23.0,
+          42.0
+        ]
+      },
+      "compact": {
+        "fixed": 107,
+        "harmed": 101,
+        "net": 6,
+        "log_gain": 97.338,
+        "by_fold": [
+          6,
+          -4,
+          -5,
+          8,
+          1
+        ],
+        "interval": [
+          -22.0,
+          35.0
+        ],
+        "block_interval": [
+          -26.0,
+          38.0
+        ]
+      },
+      "outside": {
+        "fixed": 78,
+        "harmed": 69,
+        "net": 9,
+        "log_gain": 93.4
+      },
+      "against_compact": {
+        "replace": [
+          -22,
+          161.73
+        ],
+        "balanced": [
+          12,
+          106.255
+        ],
+        "dual": [
+          12,
+          56.109
+        ],
+        "earth": [
+          9,
+          49.664
+        ],
+        "opposite": [
+          -19,
+          86.784
+        ],
+        "0.5": [
+          -1,
+          86.282
+        ],
+        "0.625": [
+          3,
+          94.946
+        ],
+        "0.875": [
+          18,
+          92.799
+        ],
+        "1.0": [
+          10,
+          80.632
+        ]
+      }
+    },
+    "rerouted_mixed": {
+      "base": {
+        "fixed": 167,
+        "harmed": 112,
+        "net": 55,
+        "log_gain": 208.288,
+        "by_fold": [
+          20,
+          1,
+          18,
+          11,
+          5
+        ],
+        "interval": [
+          23.0,
+          87.0
+        ],
+        "block_interval": [
+          22.0,
+          88.0
+        ]
+      },
+      "balanced": {
+        "fixed": 123,
+        "harmed": 106,
+        "net": 17,
+        "log_gain": 68.464,
+        "by_fold": [
+          3,
+          0,
+          5,
+          3,
+          6
+        ],
+        "interval": [
+          -12.0,
+          47.0
+        ],
+        "block_interval": [
+          -13.0,
+          46.0
+        ]
+      },
+      "compact": {
+        "fixed": 113,
+        "harmed": 93,
+        "net": 20,
+        "log_gain": 109.219,
+        "by_fold": [
+          13,
+          0,
+          -4,
+          9,
+          2
+        ],
+        "interval": [
+          -7.0,
+          47.0
+        ],
+        "block_interval": [
+          -8.0,
+          47.0
+        ]
+      },
+      "outside": {
+        "fixed": 77,
+        "harmed": 63,
+        "net": 14,
+        "log_gain": 106.44
+      },
+      "against_compact": {
+        "replace": [
+          51,
+          184.184
+        ],
+        "balanced": [
+          23,
+          120.82
+        ],
+        "dual": [
+          20,
+          59.966
+        ],
+        "earth": [
+          18,
+          51.574
+        ],
+        "opposite": [
+          4,
+          88.204
+        ],
+        "0.5": [
+          6,
+          93.072
+        ],
+        "0.625": [
+          13,
+          104.092
+        ],
+        "0.875": [
+          37,
+          107.854
+        ],
+        "1.0": [
+          55,
+          99.33
+        ]
+      }
+    },
+    "rerouted_aligned": {
+      "base": {
+        "fixed": 168,
+        "harmed": 115,
+        "net": 53,
+        "log_gain": 204.221,
+        "by_fold": [
+          14,
+          2,
+          17,
+          12,
+          8
+        ],
+        "interval": [
+          21.0,
+          86.0
+        ],
+        "block_interval": [
+          21.0,
+          84.0
+        ]
+      },
+      "balanced": {
+        "fixed": 127,
+        "harmed": 112,
+        "net": 15,
+        "log_gain": 64.398,
+        "by_fold": [
+          -3,
+          1,
+          4,
+          4,
+          9
+        ],
+        "interval": [
+          -16.0,
+          45.0
+        ],
+        "block_interval": [
+          -14.0,
+          43.0
+        ]
+      },
+      "compact": {
+        "fixed": 114,
+        "harmed": 96,
+        "net": 18,
+        "log_gain": 105.153,
+        "by_fold": [
+          7,
+          1,
+          -5,
+          10,
+          5
+        ],
+        "interval": [
+          -10.0,
+          46.0
+        ],
+        "block_interval": [
+          -10.0,
+          45.0
+        ]
+      },
+      "outside": {
+        "fixed": 82,
+        "harmed": 65,
+        "net": 17,
+        "log_gain": 103.389
+      },
+      "against_compact": {
+        "replace": [
+          49,
+          174.418
+        ],
+        "balanced": [
+          31,
+          115.775
+        ],
+        "dual": [
+          20,
+          58.175
+        ],
+        "earth": [
+          16,
+          49.099
+        ],
+        "opposite": [
+          4,
+          91.666
+        ],
+        "0.5": [
+          4,
+          92.199
+        ],
+        "0.625": [
+          2,
+          101.908
+        ],
+        "0.875": [
+          41,
+          101.25
+        ],
+        "1.0": [
+          59,
+          89.438
+        ]
+      }
+    },
+    "rerouted_third": {
+      "base": {
+        "fixed": 165,
+        "harmed": 113,
+        "net": 52,
+        "log_gain": 209.871,
+        "by_fold": [
+          14,
+          0,
+          18,
+          12,
+          8
+        ],
+        "interval": [
+          19.0,
+          85.0
+        ],
+        "block_interval": [
+          19.0,
+          85.0
+        ]
+      },
+      "balanced": {
+        "fixed": 130,
+        "harmed": 116,
+        "net": 14,
+        "log_gain": 70.047,
+        "by_fold": [
+          -3,
+          -1,
+          5,
+          4,
+          9
+        ],
+        "interval": [
+          -17.0,
+          45.0
+        ],
+        "block_interval": [
+          -15.0,
+          43.0
+        ]
+      },
+      "compact": {
+        "fixed": 110,
+        "harmed": 93,
+        "net": 17,
+        "log_gain": 110.803,
+        "by_fold": [
+          7,
+          -1,
+          -4,
+          10,
+          5
+        ],
+        "interval": [
+          -11.0,
+          44.0
+        ],
+        "block_interval": [
+          -12.0,
+          47.0
+        ]
+      },
+      "outside": {
+        "fixed": 81,
+        "harmed": 67,
+        "net": 14,
+        "log_gain": 110.052
+      },
+      "against_compact": {
+        "replace": [
+          8,
+          158.657
+        ],
+        "balanced": [
+          16,
+          122.167
+        ],
+        "dual": [
+          15,
+          59.313
+        ],
+        "earth": [
+          13,
+          50.845
+        ],
+        "opposite": [
+          -8,
+          78.28
+        ],
+        "0.5": [
+          20,
+          97.41
+        ],
+        "0.625": [
+          16,
+          107.622
+        ],
+        "0.875": [
+          35,
+          106.17
+        ],
+        "1.0": [
+          36,
+          92.93
+        ]
+      }
+    },
+    "rerouted_block": {
+      "base": {
+        "fixed": 167,
+        "harmed": 115,
+        "net": 52,
+        "log_gain": 210.602,
+        "by_fold": [
+          12,
+          -1,
+          21,
+          15,
+          5
+        ],
+        "interval": [
+          19.0,
+          86.0
+        ],
+        "block_interval": [
+          17.0,
+          87.0
+        ]
+      },
+      "balanced": {
+        "fixed": 129,
+        "harmed": 115,
+        "net": 14,
+        "log_gain": 70.778,
+        "by_fold": [
+          -5,
+          -2,
+          8,
+          7,
+          6
+        ],
+        "interval": [
+          -17.0,
+          45.0
+        ],
+        "block_interval": [
+          -19.0,
+          46.0
+        ]
+      },
+      "compact": {
+        "fixed": 112,
+        "harmed": 95,
+        "net": 17,
+        "log_gain": 111.533,
+        "by_fold": [
+          5,
+          -2,
+          -1,
+          13,
+          2
+        ],
+        "interval": [
+          -11.0,
+          45.0
+        ],
+        "block_interval": [
+          -15.0,
+          48.0
+        ]
+      },
+      "outside": {
+        "fixed": 80,
+        "harmed": 69,
+        "net": 11,
+        "log_gain": 106.848
+      },
+      "against_compact": {
+        "replace": [
+          -8,
+          181.17
+        ],
+        "balanced": [
+          19,
+          122.408
+        ],
+        "dual": [
+          15,
+          58.369
+        ],
+        "earth": [
+          12,
+          51.923
+        ],
+        "opposite": [
+          -15,
+          91.666
+        ],
+        "0.5": [
+          13,
+          97.492
+        ],
+        "0.625": [
+          14,
+          107.948
+        ],
+        "0.875": [
+          31,
+          107.454
+        ],
+        "1.0": [
+          18,
+          94.85
+        ]
+      }
+    },
+    "alt_mixed": {
+      "base": {
+        "fixed": 348,
+        "harmed": 183,
+        "net": 165,
+        "log_gain": 195.135,
+        "by_fold": [
+          32,
+          30,
+          40,
+          27,
+          36
+        ],
+        "interval": [
+          119.0,
+          210.0
+        ],
+        "block_interval": [
+          126.0,
+          204.0
+        ]
+      },
+      "balanced": {
+        "fixed": 169,
+        "harmed": 110,
+        "net": 59,
+        "log_gain": 28.53,
+        "by_fold": [
+          13,
+          18,
+          18,
+          3,
+          7
+        ],
+        "interval": [
+          26.0,
+          92.0
+        ],
+        "block_interval": [
+          27.0,
+          91.0
+        ]
+      },
+      "compact": {
+        "fixed": 162,
+        "harmed": 90,
+        "net": 72,
+        "log_gain": 69.675,
+        "by_fold": [
+          16,
+          9,
+          21,
+          5,
+          21
+        ],
+        "interval": [
+          42.0,
+          103.0
+        ],
+        "block_interval": [
+          43.0,
+          102.0
+        ]
+      },
+      "outside": {
+        "fixed": 116,
+        "harmed": 63,
+        "net": 53,
+        "log_gain": 61.975
+      },
+      "against_compact": {
+        "replace": [
+          132,
+          154.846
+        ],
+        "balanced": [
+          67,
+          93.089
+        ],
+        "dual": [
+          42,
+          39.665
+        ],
+        "earth": [
+          40,
+          33.228
+        ],
+        "opposite": [
+          36,
+          75.598
+        ],
+        "0.5": [
+          37,
+          56.495
+        ],
+        "0.625": [
+          42,
+          64.346
+        ],
+        "0.875": [
+          82,
+          72.492
+        ],
+        "1.0": [
+          98,
+          72.818
+        ]
+      }
+    },
+    "alt_aligned": {
+      "base": {
+        "fixed": 346,
+        "harmed": 187,
+        "net": 159,
+        "log_gain": 190.047,
+        "by_fold": [
+          31,
+          29,
+          41,
+          21,
+          37
+        ],
+        "interval": [
+          113.97500000000002,
+          205.0
+        ],
+        "block_interval": [
+          120.0,
+          198.0
+        ]
+      },
+      "balanced": {
+        "fixed": 174,
+        "harmed": 121,
+        "net": 53,
+        "log_gain": 23.442,
+        "by_fold": [
+          12,
+          17,
+          19,
+          -3,
+          8
+        ],
+        "interval": [
+          19.0,
+          87.0
+        ],
+        "block_interval": [
+          20.0,
+          85.0
+        ]
+      },
+      "compact": {
+        "fixed": 161,
+        "harmed": 95,
+        "net": 66,
+        "log_gain": 64.587,
+        "by_fold": [
+          15,
+          8,
+          22,
+          -1,
+          22
+        ],
+        "interval": [
+          35.0,
+          97.0
+        ],
+        "block_interval": [
+          37.0,
+          94.0
+        ]
+      },
+      "outside": {
+        "fixed": 117,
+        "harmed": 68,
+        "net": 49,
+        "log_gain": 59.541
+      },
+      "against_compact": {
+        "replace": [
+          130,
+          146.103
+        ],
+        "balanced": [
+          71,
+          87.707
+        ],
+        "dual": [
+          37,
+          35.08
+        ],
+        "earth": [
+          36,
+          29.285
+        ],
+        "opposite": [
+          38,
+          78.022
+        ],
+        "0.5": [
+          36,
+          54.435
+        ],
+        "0.625": [
+          53,
+          60.932
+        ],
+        "0.875": [
+          84,
+          65.425
+        ],
+        "1.0": [
+          96,
+          63.485
+        ]
+      }
+    },
+    "alt_third": {
+      "base": {
+        "fixed": 347,
+        "harmed": 202,
+        "net": 145,
+        "log_gain": 185.085,
+        "by_fold": [
+          20,
+          31,
+          39,
+          25,
+          30
+        ],
+        "interval": [
+          98.0,
+          191.0
+        ],
+        "block_interval": [
+          102.0,
+          187.0
+        ]
+      },
+      "balanced": {
+        "fixed": 182,
+        "harmed": 143,
+        "net": 39,
+        "log_gain": 18.481,
+        "by_fold": [
+          1,
+          19,
+          17,
+          1,
+          1
+        ],
+        "interval": [
+          3.0,
+          75.0
+        ],
+        "block_interval": [
+          1.0,
+          76.0
+        ]
+      },
+      "compact": {
+        "fixed": 167,
+        "harmed": 115,
+        "net": 52,
+        "log_gain": 59.625,
+        "by_fold": [
+          4,
+          10,
+          20,
+          3,
+          15
+        ],
+        "interval": [
+          19.0,
+          85.0
+        ],
+        "block_interval": [
+          20.0,
+          84.0
+        ]
+      },
+      "outside": {
+        "fixed": 127,
+        "harmed": 82,
+        "net": 45,
+        "log_gain": 54.328
+      },
+      "against_compact": {
+        "replace": [
+          91,
+          129.585
+        ],
+        "balanced": [
+          64,
+          81.721
+        ],
+        "dual": [
+          31,
+          33.195
+        ],
+        "earth": [
+          32,
+          32.259
+        ],
+        "opposite": [
+          31,
+          70.115
+        ],
+        "0.5": [
+          24,
+          50.9
+        ],
+        "0.625": [
+          38,
+          56.666
+        ],
+        "0.875": [
+          58,
+          59.788
+        ],
+        "1.0": [
+          69,
+          57.179
+        ]
+      }
+    },
+    "alt_block": {
+      "base": {
+        "fixed": 352,
+        "harmed": 192,
+        "net": 160,
+        "log_gain": 192.614,
+        "by_fold": [
+          29,
+          31,
+          31,
+          34,
+          35
+        ],
+        "interval": [
+          113.0,
+          206.0
+        ],
+        "block_interval": [
+          119.0,
+          202.0
+        ]
+      },
+      "balanced": {
+        "fixed": 185,
+        "harmed": 131,
+        "net": 54,
+        "log_gain": 26.009,
+        "by_fold": [
+          10,
+          19,
+          9,
+          10,
+          6
+        ],
+        "interval": [
+          19.0,
+          90.0
+        ],
+        "block_interval": [
+          17.0,
+          91.0
+        ]
+      },
+      "compact": {
+        "fixed": 170,
+        "harmed": 103,
+        "net": 67,
+        "log_gain": 67.154,
+        "by_fold": [
+          13,
+          10,
+          12,
+          12,
+          20
+        ],
+        "interval": [
+          35.0,
+          100.0
+        ],
+        "block_interval": [
+          35.0,
+          100.02499999999964
+        ]
+      },
+      "outside": {
+        "fixed": 123,
+        "harmed": 76,
+        "net": 47,
+        "log_gain": 58.172
+      },
+      "against_compact": {
+        "replace": [
+          71,
+          150.453
+        ],
+        "balanced": [
+          62,
+          88.177
+        ],
+        "dual": [
+          38,
+          41.999
+        ],
+        "earth": [
+          34,
+          36.34
+        ],
+        "opposite": [
+          18,
+          78.214
+        ],
+        "0.5": [
+          39,
+          56.274
+        ],
+        "0.625": [
+          58,
+          63.159
+        ],
+        "0.875": [
+          67,
+          68.272
+        ],
+        "1.0": [
+          67,
+          66.543
+        ]
+      }
+    },
+    "fresh_global_pair": {
+      "base": {
+        "fixed": 266,
+        "harmed": 144,
+        "net": 122,
+        "log_gain": 94.599,
+        "by_fold": [
+          30,
+          25,
+          26,
+          41
+        ],
+        "interval": [
+          82.0,
+          161.0
+        ],
+        "block_interval": [
+          85.0,
+          159.0
+        ]
+      },
+      "balanced": {
+        "fixed": 123,
+        "harmed": 92,
+        "net": 31,
+        "log_gain": 4.163,
+        "by_fold": [
+          7,
+          6,
+          5,
+          13
+        ],
+        "interval": [
+          1.0,
+          61.0
+        ],
+        "block_interval": [
+          3.9750000000000227,
+          59.0
+        ]
+      },
+      "compact": {
+        "fixed": 120,
+        "harmed": 64,
+        "net": 56,
+        "log_gain": 28.271,
+        "by_fold": [
+          11,
+          8,
+          13,
+          24
+        ],
+        "interval": [
+          29.0,
+          83.0
+        ],
+        "block_interval": [
+          31.0,
+          81.0
+        ]
+      },
+      "outside": {
+        "fixed": 67,
+        "harmed": 37,
+        "net": 30,
+        "log_gain": 20.062
+      },
+      "against_compact": {
+        "replace": [
+          99,
+          56.001
+        ],
+        "balanced": [
+          64,
+          39.445
+        ],
+        "dual": [
+          36,
+          21.306
+        ],
+        "earth": [
+          31,
+          17.853
+        ],
+        "opposite": [
+          21,
+          32.452
+        ],
+        "0.5": [
+          31,
+          25.91
+        ],
+        "0.625": [
+          41,
+          28.048
+        ],
+        "0.875": [
+          63,
+          26.455
+        ],
+        "1.0": [
+          73,
+          22.445
+        ]
+      }
+    },
+    "fresh_blend": {
+      "base": {
+        "fixed": 257,
+        "harmed": 147,
+        "net": 110,
+        "log_gain": 73.278,
+        "by_fold": [
+          26,
+          25,
+          25,
+          34
+        ],
+        "interval": [
+          70.0,
+          149.0
+        ],
+        "block_interval": [
+          73.0,
+          147.0
+        ]
+      },
+      "balanced": {
+        "fixed": 118,
+        "harmed": 94,
+        "net": 24,
+        "log_gain": 0.514,
+        "by_fold": [
+          2,
+          10,
+          4,
+          8
+        ],
+        "interval": [
+          -6.0,
+          54.0
+        ],
+        "block_interval": [
+          -4.0,
+          51.0
+        ]
+      },
+      "compact": {
+        "fixed": 112,
+        "harmed": 66,
+        "net": 46,
+        "log_gain": 22.614,
+        "by_fold": [
+          8,
+          11,
+          8,
+          19
+        ],
+        "interval": [
+          19.0,
+          73.0
+        ],
+        "block_interval": [
+          22.0,
+          71.0
+        ]
+      },
+      "outside": {
+        "fixed": 69,
+        "harmed": 37,
+        "net": 32,
+        "log_gain": 19.824
+      },
+      "against_compact": {
+        "replace": [
+          94,
+          55.193
+        ],
+        "balanced": [
+          53,
+          34.943
+        ],
+        "dual": [
+          30,
+          14.414
+        ],
+        "earth": [
+          26,
+          12.27
+        ],
+        "opposite": [
+          30,
+          32.536
+        ],
+        "0.5": [
+          28,
+          20.353
+        ],
+        "0.625": [
+          33,
+          22.161
+        ],
+        "0.875": [
+          55,
+          21.698
+        ],
+        "1.0": [
+          63,
+          19.403
+        ]
+      }
+    },
+    "fresh_payer_age": {
+      "base": {
+        "fixed": 169,
+        "harmed": 113,
+        "net": 56,
+        "log_gain": 33.692,
+        "by_fold": [
+          18,
+          12,
+          7,
+          19
+        ],
+        "interval": [
+          23.0,
+          90.0
+        ],
+        "block_interval": [
+          23.0,
+          90.0
+        ]
+      },
+      "balanced": {
+        "fixed": 91,
+        "harmed": 76,
+        "net": 15,
+        "log_gain": 1.392,
+        "by_fold": [
+          3,
+          5,
+          -3,
+          10
+        ],
+        "interval": [
+          -12.0,
+          43.0
+        ],
+        "block_interval": [
+          -10.0,
+          39.0
+        ]
+      },
+      "compact": {
+        "fixed": 64,
+        "harmed": 40,
+        "net": 24,
+        "log_gain": 0.623,
+        "by_fold": [
+          7,
+          2,
+          -2,
+          17
+        ],
+        "interval": [
+          2.0,
+          46.0
+        ],
+        "block_interval": [
+          4.0,
+          43.0
+        ]
+      },
+      "outside": {
+        "fixed": 13,
+        "harmed": 5,
+        "net": 8,
+        "log_gain": -1.775
+      },
+      "against_compact": {
+        "replace": [
+          54,
+          20.511
+        ],
+        "balanced": [
+          21,
+          2.119
+        ],
+        "dual": [
+          7,
+          -2.484
+        ],
+        "earth": [
+          3,
+          -2.957
+        ],
+        "opposite": [
+          20,
+          20.641
+        ],
+        "0.5": [
+          14,
+          2.402
+        ],
+        "0.625": [
+          14,
+          1.76
+        ],
+        "0.875": [
+          26,
+          -1.006
+        ],
+        "1.0": [
+          28,
+          -3.122
+        ]
+      }
+    },
+    "block_global_pair": {
+      "base": {
+        "fixed": 252,
+        "harmed": 157,
+        "net": 95,
+        "log_gain": 88.461,
+        "by_fold": [
+          7,
+          32,
+          13,
+          43
+        ],
+        "interval": [
+          56.0,
+          136.0
+        ],
+        "block_interval": [
+          56.0,
+          134.0
+        ]
+      },
+      "balanced": {
+        "fixed": 134,
+        "harmed": 96,
+        "net": 38,
+        "log_gain": 0.393,
+        "by_fold": [
+          0,
+          12,
+          -7,
+          33
+        ],
+        "interval": [
+          8.0,
+          69.0
+        ],
+        "block_interval": [
+          6.0,
+          70.0
+        ]
+      },
+      "compact": {
+        "fixed": 108,
+        "harmed": 75,
+        "net": 33,
+        "log_gain": 19.119,
+        "by_fold": [
+          -1,
+          16,
+          -2,
+          20
+        ],
+        "interval": [
+          6.0,
+          60.0
+        ],
+        "block_interval": [
+          5.0,
+          61.0
+        ]
+      },
+      "outside": {
+        "fixed": 70,
+        "harmed": 45,
+        "net": 25,
+        "log_gain": 14.309
+      },
+      "against_compact": {
+        "replace": [
+          43,
+          41.24
+        ],
+        "balanced": [
+          27,
+          28.359
+        ],
+        "dual": [
+          19,
+          14.109
+        ],
+        "earth": [
+          14,
+          11.369
+        ],
+        "opposite": [
+          19,
+          29.502
+        ],
+        "0.5": [
+          30,
+          19.225
+        ],
+        "0.625": [
+          32,
+          20.055
+        ],
+        "0.875": [
+          39,
+          16.296
+        ],
+        "1.0": [
+          31,
+          11.429
+        ]
+      }
+    },
+    "block_blend": {
+      "base": {
+        "fixed": 228,
+        "harmed": 162,
+        "net": 66,
+        "log_gain": 69.736,
+        "by_fold": [
+          12,
+          21,
+          3,
+          30
+        ],
+        "interval": [
+          27.0,
+          104.0
+        ],
+        "block_interval": [
+          28.0,
+          105.0
+        ]
+      },
+      "balanced": {
+        "fixed": 119,
+        "harmed": 97,
+        "net": 22,
+        "log_gain": -2.224,
+        "by_fold": [
+          -5,
+          9,
+          -9,
+          27
+        ],
+        "interval": [
+          -8.0,
+          52.0
+        ],
+        "block_interval": [
+          -8.0,
+          53.0
+        ]
+      },
+      "compact": {
+        "fixed": 100,
+        "harmed": 71,
+        "net": 29,
+        "log_gain": 16.129,
+        "by_fold": [
+          2,
+          16,
+          -1,
+          12
+        ],
+        "interval": [
+          3.0,
+          56.0
+        ],
+        "block_interval": [
+          3.0,
+          56.0
+        ]
+      },
+      "outside": {
+        "fixed": 66,
+        "harmed": 43,
+        "net": 23,
+        "log_gain": 15.259
+      },
+      "against_compact": {
+        "replace": [
+          41,
+          43.126
+        ],
+        "balanced": [
+          28,
+          26.879
+        ],
+        "dual": [
+          17,
+          10.918
+        ],
+        "earth": [
+          13,
+          9.259
+        ],
+        "opposite": [
+          17,
+          29.186
+        ],
+        "0.5": [
+          29,
+          15.648
+        ],
+        "0.625": [
+          37,
+          16.523
+        ],
+        "0.875": [
+          38,
+          14.439
+        ],
+        "1.0": [
+          30,
+          11.426
+        ]
+      }
+    },
+    "block_payer_age": {
+      "base": {
+        "fixed": 158,
+        "harmed": 118,
+        "net": 40,
+        "log_gain": 43.379,
+        "by_fold": [
+          12,
+          9,
+          4,
+          15
+        ],
+        "interval": [
+          8.0,
+          74.0
+        ],
+        "block_interval": [
+          8.0,
+          72.0
+        ]
+      },
+      "balanced": {
+        "fixed": 95,
+        "harmed": 77,
+        "net": 18,
+        "log_gain": 2.191,
+        "by_fold": [
+          -5,
+          4,
+          -9,
+          28
+        ],
+        "interval": [
+          -8.0,
+          45.0
+        ],
+        "block_interval": [
+          -11.0,
+          46.0
+        ]
+      },
+      "compact": {
+        "fixed": 47,
+        "harmed": 42,
+        "net": 5,
+        "log_gain": 0.047,
+        "by_fold": [
+          -4,
+          4,
+          -6,
+          11
+        ],
+        "interval": [
+          -15.0,
+          25.0
+        ],
+        "block_interval": [
+          -15.0,
+          25.0
+        ]
+      },
+      "outside": {
+        "fixed": 10,
+        "harmed": 13,
+        "net": -3,
+        "log_gain": -3.387
+      },
+      "against_compact": {
+        "replace": [
+          8,
+          12.798
+        ],
+        "balanced": [
+          -5,
+          -0.381
+        ],
+        "dual": [
+          0,
+          -1.922
+        ],
+        "earth": [
+          -2,
+          -2.024
+        ],
+        "opposite": [
+          11,
+          14.788
+        ],
+        "0.5": [
+          8,
+          1.787
+        ],
+        "0.625": [
+          0,
+          1.135
+        ],
+        "0.875": [
+          4,
+          -1.476
+        ],
+        "1.0": [
+          1,
+          -3.429
+        ]
+      }
+    }
+  },
+  "test": {
+    "changed": 126,
+    "novel": 77,
+    "nearest_previous": 124,
+    "changes_by_cell": [
+      23,
+      27,
+      9,
+      9,
+      57,
+      1
+    ],
+    "distances": {
+      "balanced": 122,
+      "compact": 102
+    },
+    "sensitivity": {
+      "0.5": 58,
+      "0.625": 30,
+      "0.875": 23,
+      "1.0": 66
+    },
+    "proposal": "proposal_d14_compact_wide",
+    "sha256": "635631849bdb50dec7d28334dccc69a5c08762562b0e489399df81254e7ad69d"
+  }
+}
