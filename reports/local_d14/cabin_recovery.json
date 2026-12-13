@@ -1,0 +1,354 @@
+{
+  "protocol": "Use an unchanged three-seed CatBoost teacher and vary the cabin, signed number and relative position for each held query. Only impute when all feasible home-compatible roster assignments agree. Mask four additional sets of 250 registered training rows, disjoint from the earlier 1250, to measure both reconstruction and the predictive value of seeing the true cabin. Only the actual gaps are eligible for export.",
+  "limitations": "All panels reuse labels. Historical anchor excludes 161 rows. Masked tests keep the measured cabin in the teacher training set for other folds. Tests on simulated gaps use only the teacher, with no prior passenger forecast.",
+  "reconstruction": {
+    "source": "e541edc8e1be94740e1162752f3fb28bdcecd5dc9131ddab6f296906d639cf11",
+    "emitted_masks": [
+      {
+        "correct": 182,
+        "emitted": 182
+      },
+      {
+        "correct": 188,
+        "emitted": 188
+      },
+      {
+        "correct": 199,
+        "emitted": 199
+      },
+      {
+        "correct": 200,
+        "emitted": 200
+      }
+    ],
+    "masked_rows": 1000,
+    "seed": 20261218
+  },
+  "train": 157,
+  "test": 77,
+  "common": 21,
+  "validation": {
+    "mixed": {
+      "masked": {
+        "fixed": 45,
+        "harmed": 25,
+        "net": 20,
+        "log_gain": 49.424
+      },
+      "actual": {
+        "fixed": 8,
+        "harmed": 3,
+        "net": 5,
+        "log_gain": 6.282
+      },
+      "full": {
+        "fixed": 9,
+        "harmed": 12,
+        "net": -3,
+        "log_gain": 3.33,
+        "common_recovered": 8,
+        "paired": {
+          "orders_up": 9,
+          "orders_down": 12,
+          "net_without_best": -4,
+          "interval": [
+            -12.0,
+            6.0
+          ]
+        }
+      },
+      "half": {
+        "fixed": 4,
+        "harmed": 5,
+        "net": -1,
+        "log_gain": 3.63,
+        "common_recovered": 3,
+        "paired": {
+          "orders_up": 4,
+          "orders_down": 5,
+          "net_without_best": -2,
+          "interval": [
+            -7.0,
+            5.0
+          ]
+        }
+      },
+      "teacher": {
+        "fixed": 9,
+        "harmed": 5,
+        "net": 4,
+        "log_gain": 5.112,
+        "common_recovered": 5,
+        "paired": {
+          "orders_up": 9,
+          "orders_down": 5,
+          "net_without_best": 3,
+          "interval": [
+            -3.0,
+            11.0
+          ]
+        }
+      }
+    },
+    "aligned": {
+      "masked": {
+        "fixed": 45,
+        "harmed": 29,
+        "net": 16,
+        "log_gain": 50.388
+      },
+      "actual": {
+        "fixed": 6,
+        "harmed": 4,
+        "net": 2,
+        "log_gain": 6.629
+      },
+      "full": {
+        "fixed": 9,
+        "harmed": 15,
+        "net": -6,
+        "log_gain": 2.706,
+        "common_recovered": 9,
+        "paired": {
+          "orders_up": 9,
+          "orders_down": 15,
+          "net_without_best": -7,
+          "interval": [
+            -16.0,
+            3.0
+          ]
+        }
+      },
+      "half": {
+        "fixed": 3,
+        "harmed": 5,
+        "net": -2,
+        "log_gain": 3.365,
+        "common_recovered": 3,
+        "paired": {
+          "orders_up": 3,
+          "orders_down": 5,
+          "net_without_best": -3,
+          "interval": [
+            -8.0,
+            3.0
+          ]
+        }
+      },
+      "teacher": {
+        "fixed": 7,
+        "harmed": 6,
+        "net": 1,
+        "log_gain": 5.593,
+        "common_recovered": 4,
+        "paired": {
+          "orders_up": 7,
+          "orders_down": 6,
+          "net_without_best": 0,
+          "interval": [
+            -6.0,
+            8.0
+          ]
+        }
+      }
+    },
+    "third": {
+      "masked": {
+        "fixed": 44,
+        "harmed": 23,
+        "net": 21,
+        "log_gain": 52.897
+      },
+      "actual": {
+        "fixed": 7,
+        "harmed": 7,
+        "net": 0,
+        "log_gain": 3.889
+      },
+      "full": {
+        "fixed": 8,
+        "harmed": 12,
+        "net": -4,
+        "log_gain": 0.005,
+        "common_recovered": 8,
+        "paired": {
+          "orders_up": 8,
+          "orders_down": 12,
+          "net_without_best": -5,
+          "interval": [
+            -13.0,
+            5.0
+          ]
+        }
+      },
+      "half": {
+        "fixed": 2,
+        "harmed": 4,
+        "net": -2,
+        "log_gain": 2.25,
+        "common_recovered": 2,
+        "paired": {
+          "orders_up": 2,
+          "orders_down": 4,
+          "net_without_best": -3,
+          "interval": [
+            -7.0,
+            3.0
+          ]
+        }
+      },
+      "teacher": {
+        "fixed": 8,
+        "harmed": 9,
+        "net": -1,
+        "log_gain": 0.976,
+        "common_recovered": 4,
+        "paired": {
+          "orders_up": 8,
+          "orders_down": 9,
+          "net_without_best": -2,
+          "interval": [
+            -9.0,
+            7.0
+          ]
+        }
+      }
+    },
+    "legacy": {
+      "masked": {
+        "fixed": 39,
+        "harmed": 29,
+        "net": 10,
+        "log_gain": 47.704
+      },
+      "actual": {
+        "fixed": 6,
+        "harmed": 4,
+        "net": 2,
+        "log_gain": 6.601
+      },
+      "full": {
+        "fixed": 5,
+        "harmed": 3,
+        "net": 2,
+        "log_gain": 7.74,
+        "common_recovered": 3,
+        "paired": {
+          "orders_up": 5,
+          "orders_down": 3,
+          "net_without_best": 1,
+          "interval": [
+            -3.0,
+            8.0
+          ]
+        }
+      },
+      "half": {
+        "fixed": 1,
+        "harmed": 1,
+        "net": 0,
+        "log_gain": 5.293,
+        "common_recovered": 2,
+        "paired": {
+          "orders_up": 1,
+          "orders_down": 1,
+          "net_without_best": -1,
+          "interval": [
+            -3.0,
+            3.0
+          ]
+        }
+      },
+      "teacher": {
+        "fixed": 9,
+        "harmed": 6,
+        "net": 3,
+        "log_gain": 10.549,
+        "common_recovered": 3,
+        "paired": {
+          "orders_up": 9,
+          "orders_down": 6,
+          "net_without_best": 2,
+          "interval": [
+            -4.0,
+            11.0
+          ]
+        }
+      }
+    },
+    "alternate": {
+      "masked": {
+        "fixed": 41,
+        "harmed": 29,
+        "net": 12,
+        "log_gain": 49.612
+      },
+      "actual": {
+        "fixed": 7,
+        "harmed": 5,
+        "net": 2,
+        "log_gain": 6.059
+      },
+      "full": {
+        "fixed": 15,
+        "harmed": 16,
+        "net": -1,
+        "log_gain": 3.333,
+        "common_recovered": 11,
+        "paired": {
+          "orders_up": 15,
+          "orders_down": 16,
+          "net_without_best": -2,
+          "interval": [
+            -12.0,
+            10.0
+          ]
+        }
+      },
+      "half": {
+        "fixed": 5,
+        "harmed": 4,
+        "net": 1,
+        "log_gain": 3.805,
+        "common_recovered": 3,
+        "paired": {
+          "orders_up": 5,
+          "orders_down": 4,
+          "net_without_best": 0,
+          "interval": [
+            -5.0,
+            7.0
+          ]
+        }
+      },
+      "teacher": {
+        "fixed": 11,
+        "harmed": 5,
+        "net": 6,
+        "log_gain": 6.628,
+        "common_recovered": 6,
+        "paired": {
+          "orders_up": 11,
+          "orders_down": 5,
+          "net_without_best": 5,
+          "interval": [
+            -2.0,
+            14.0
+          ]
+        }
+      }
+    }
+  },
+  "test_edits": {
+    "local": [
+      12,
+      6,
+      11
+    ],
+    "incumbent": [
+      4,
+      2,
+      14
+    ]
+  }
+}

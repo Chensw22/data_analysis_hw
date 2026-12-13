@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 19:04（北京时间），`experiments.local_d14.cabin_recovery` 重现 234 个可唯一补全的舱位，新遮挡 1,000 个恢复 769 个且全对。把补全前后树模型的对数赔率差加到 payer_age，在混合分折、四折、三折分别净减 3、6、4 人，未采用。详见 `reports/local_d14/cabin_recovery.json`。
+
 - 2026-12-13 18:59（北京时间），`experiments.local_d14.booking3`、`booking3_eval` 用种子 20261217 按订单三折重训，payer_age 判对 7,275 / 8,693（83.69%）。保留方案的混合分折、统一四折分别是 7,296、7,289。两项成人修正在新三折少判对 7、14 人，均已淘汰，不能把混合分折的 84.01% 当成稳定成绩。前 45 组共同错误仍有 881 人同时在三折和四折判错。见 `reports/local_d14/booking3.json`、`adult_age.json`。三折已用于本轮复核，后续不得称为未见数据。
 
 - 2026-12-13 18:52（北京时间），已清理淘汰的 run_039 AutoGluon 72 份子模型和 LightPFN 权重，释放 1,129,969,522 字节。旧折外预测、对照、训练审计与当前候选均保留。重新推理时 v73 需在新目录训练，LightPFN 需按原说明恢复权重。核验见 `reports/rank_first/retired_local_d14.json`。
