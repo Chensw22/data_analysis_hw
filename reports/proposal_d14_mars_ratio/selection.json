@@ -1,0 +1,83 @@
+{
+  "version": "d14_mars_ratio",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "Starting at 59789584, adjust only Mars service-majority complete bills. Compare cross-booking counts within one unit of exp(-0.0939) times the adjusted bill vs the original bill. Use log1p count difference, with separate coefficients for its positive and negative parts on inner CatBoost residuals with penalty 8.",
+  "sources": {
+    "artifacts/complete_d14/child_gap.npz": "bac746c90e39f30803f1ca4ca8adfebb22521c065b076376f4143965d7da324a",
+    "reports/local_d14/mars_ratio.json": "b19bf117941604bcc0f1f15ed84c128511d7068ff05e79f757ab46dd13c5b8cd",
+    "artifacts/local_d14/reference.npz": "4d99406a811df67bc562fb20ec8908b6afd539980201c806a35c89440e6a7232"
+  },
+  "validation": {
+    "mixed": [
+      7,
+      29.183
+    ],
+    "aligned": [
+      11,
+      27.077
+    ],
+    "third": [
+      13,
+      27.846
+    ],
+    "legacy": [
+      9,
+      46.66
+    ],
+    "alternate": [
+      11,
+      45.991
+    ],
+    "block": [
+      8,
+      28.152
+    ],
+    "repeat": [
+      10,
+      28.921
+    ],
+    "macro": [
+      9,
+      29.3
+    ]
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "extra": {
+    "cat": {
+      "fixed": 22,
+      "harmed": 11,
+      "net": 11,
+      "log_gain": 46.481,
+      "by_fold": [
+        3,
+        2,
+        1,
+        2,
+        0,
+        3
+      ]
+    },
+    "budget": {
+      "fixed": 31,
+      "harmed": 27,
+      "net": 4,
+      "log_gain": 46.703,
+      "by_fold": [
+        2,
+        0,
+        1,
+        1,
+        -2,
+        2
+      ]
+    }
+  },
+  "nearest_submitted": 5
+}
