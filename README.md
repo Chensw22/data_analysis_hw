@@ -110,8 +110,15 @@
 | 地球 G 层按消费构成估计舱位风险的空间位移 | 0 | −1 | — | 将 G 层休眠者曲线迁移到 F 层分别净减 1 和 4 人。两层的效果均低于错开半条舱道的对照 |
 | F 层客房服务、水疗和虚拟现实的独立消费曲线 | −12 | +3 | +5 | 测试改判 28 人，主验证五折全部退步 |
 | F 层消费曲线相对于内层三折 CatBoost 的残差 | −5 | +4 | +11 | 四折加强参照净增 5 人，主验证修对 3 人、误改 8 人 |
+| 地球 G 层独行且无正消费，按相邻舱位是否共享相同风险来推断分界 | −17 | −9 | −4 | 主验证上调 43 人，其中误改 31 人。下调 32 人，净增 2 人 |
+| 全船有舱位记录者，允许同一段舱位对不同乘客影响不同，混入一半预测 | −66 | −29 | +21 | 四折先加入 60% 的分区模型后，净减 49 人 |
+| 地球独行付费者，固定账单总额和正消费项数，估计每种整数拆分的可能性 | −19 | −16 | −3 | 测试改判 26 人。四折加强参照净减 24 人 |
 | [Titanic3 历史票价](https://hbiostat.org/data/repo/ctitanic3)与消费额匹配 | −3 | −2 | — | 加入消费构成的交互项后分别净减 7 和 5 人 |
 | F、G 两层右舷按舱号共用高传送率区间 | −17 | +3 | — | 分别与相对位置、订单号、各层单独拟合比较，三种对照方向都支持时仍为 −1 和 +2 |
+
+**舱位信息的增量**　用不含舱号、左右舷和订单号的 CatBoost 打底，在每个训练折内再按订单分三组，取得每名训练乘客的折外概率。沿每层两侧分别拟合风险分段，同时对不同分界及区间长度取概率平均。加上乘客状态对舱位影响的调节后，较这棵树在三套划分中净增 108、114、95 人。相对统一舱位影响，净增缩小为 24、4、4 人。与目前基准直接比较，各舱层按有无正消费分组后，全部替换预测在主验证里没有一组净增。
+
+**独行账单的局限**　1,942 名地球独行付费者有完整账单，其中 249 人在主验证、另一划分和重训四折里均判错。145 人的主验证置信度至少为 80%，11 种修正均未改变这些错判。将异常稀有的总额与错开金额区间的对照相比，主验证和加强参照的对数似然增益在重采样后均可能为负。
 
 **F 层分歧**　有正消费的乘客中，基准概率落在 0.4 至 0.6 的比例在主验证为 3.4%，测试集为 3.9%，其他三套参照为 12.6% 至 14.0%。加强参照的 41 个残差改判中，37 人在主验证得到同向修正，只有 2 人也改判。保留判定与置信度排序，将每折的置信度分布对齐内层树模型的加性拟合后，主验证修对 25 人、误改 35 人。十种修正的主验证均退步，全部淘汰。可运行 `experiments.fmixed_d14.run` 复核。
 
@@ -150,6 +157,9 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 .venv/bin/python -m experiments.cabin_party_d14.worker
 .venv/bin/python -m experiments.cabin_party_d14.evaluate --export
 .venv/bin/python -m experiments.fmixed_d14.run
+.venv/bin/python -m experiments.solo_paid_d14.run
+.venv/bin/python -m experiments.solo_zones_d14.run
+.venv/bin/python -m experiments.solo_zones_d14.affinity
 .venv/bin/python -m experiments.bills_d14.allocation
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run
