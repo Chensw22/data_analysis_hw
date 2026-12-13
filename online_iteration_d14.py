@@ -54,25 +54,33 @@ def scheduled(policy, now):
     if any((REPORT / "attempts").glob("*.json")):
         return
     status = refresh()
-    expected = policy["baseline_score"]
-    for step in policy["steps"]:
-        if (
-            status["goal_first_met"]
-            or status["submissions_available"] < 1
-            or status["best_public_score"] != expected
-        ):
+    if (
+        status["best_public_score"] != policy["baseline_score"]
+        or status["best_ref"] != policy["baseline_ref"]
+    ):
+        return
+    step = policy["steps"][0]
+    for index in range(2):
+        if status["goal_first_met"] or status["submissions_available"] < 1:
             break
         verify(step)
         name = step["proposal"]
         submit(name, "d14", notify_before=False)
         result = json.loads((REPORT / "attempts" / f"{name}.json").read_text())
+        previous = status
         status = refresh()
-        if result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
+        if index or result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
             break
         score = float(result["evaluation"]["Public Score"])
-        if score <= expected or status["best_ref"] != result["evaluation"]["Submission Ref"]:
+        improved = score > previous["best_public_score"]
+        if status["scored_submissions"] != previous["scored_submissions"] + 1:
             break
-        expected = score
+        if status["best_public_score"] != max(previous["best_public_score"], score):
+            break
+        if improved and status["best_ref"] != result["evaluation"]["Submission Ref"]:
+            break
+        branch = "first_improved" if improved else "first_did_not_improve"
+        (step,) = [s for s in policy["steps"][1:] if s["when"] == branch]
 
 
 if __name__ == "__main__":

@@ -1,0 +1,61 @@
+{
+  "version": "d14_bills_zone",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "validation": {
+    "historical": {
+      "fold": [
+        31,
+        17,
+        20.3
+      ],
+      "alt": [
+        79,
+        51,
+        20.272
+      ],
+      "fold4": [
+        1,
+        0,
+        0.395
+      ],
+      "fold_net": [
+        6,
+        0,
+        5,
+        2,
+        1
+      ],
+      "alt_net": [
+        4,
+        2,
+        7,
+        9,
+        6
+      ],
+      "changes": 19
+    },
+    "partition_20261214": {
+      "fixed": 74,
+      "harmed": 54,
+      "net": 20,
+      "log_gain": 22.136,
+      "fold_net": [
+        10,
+        10,
+        9,
+        -9
+      ]
+    }
+  },
+  "method": "G deck, Earth, multi-passenger orders without observed spending by target. Fit a Gaussian Markov field and integrate booking random effects. Transfer 75% of the logit gap. Add the disjoint D14 bills adjustment for paying passengers.",
+  "sources": {
+    "artifacts/zone_d14/joint_party.npz": "cfb99378c5154d95db198852ed8cda3e02e049022a74687efccfd0b74e4be94f",
+    "artifacts/bills_d14/retail_both.npz": "94de6d19b0d9b8f19e5771a36ccb3cb1a674bbb24427121935f1e9015567f353",
+    "artifacts/bills_d14/censor_pay.npz": "c97255975a0cea5dc950d718b25bb0ef4159a2b0d05def9a3202520256a87182"
+  },
+  "details": "reports/local_d14/zone.json"
+}

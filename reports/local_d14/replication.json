@@ -1,0 +1,90 @@
+{
+  "seed": 20261214,
+  "rows": 8693,
+  "bookings": 6217,
+  "split": "Four folds by permuted unique booking number without labels. Labels reused in past development.",
+  "reference": "Equal log odds of raw CatBoost, party CatBoost, TabICL and Causilo. Different from 59789584.",
+  "baseline_correct": 7069,
+  "screened_against": "Bills and two original G-deck variants fixed before retraining. Integrated joint and independent controls added while fitting, before viewing the new scores.",
+  "party_target": 797,
+  "fitted_predictions": {
+    "fold0.npz": "6c8858ef619e140058a96a7410bc10db39289372578677be987a5ca482da7197",
+    "fold1.npz": "88c0b530b3f9eacd2dfd022958fd139b1b9bf76e279a8aa893b69a895adb165b",
+    "fold2.npz": "40d2834f943f2faec8267571b2b8aa90c42104a2e554161cbfad06c8df40df30",
+    "fold3.npz": "9540441597b438eb86b2c210a383b821ebb9d4cb199c72a860b1e01ce781db41"
+  },
+  "results": {
+    "bills": {
+      "fixed": 27,
+      "harmed": 22,
+      "net": 5,
+      "log_gain": 16.354,
+      "fold_net": [
+        5,
+        1,
+        2,
+        -3
+      ]
+    },
+    "shared": {
+      "fixed": 62,
+      "harmed": 42,
+      "net": 20,
+      "log_gain": 6.031,
+      "fold_net": [
+        6,
+        7,
+        4,
+        3
+      ]
+    },
+    "long": {
+      "fixed": 70,
+      "harmed": 50,
+      "net": 20,
+      "log_gain": 5.396,
+      "fold_net": [
+        8,
+        4,
+        3,
+        5
+      ]
+    },
+    "joint": {
+      "fixed": 47,
+      "harmed": 32,
+      "net": 15,
+      "log_gain": 5.782,
+      "fold_net": [
+        5,
+        9,
+        7,
+        -6
+      ]
+    },
+    "independent": {
+      "fixed": 52,
+      "harmed": 34,
+      "net": 18,
+      "log_gain": 7.688,
+      "fold_net": [
+        5,
+        8,
+        3,
+        2
+      ]
+    },
+    "bills_joint": {
+      "fixed": 74,
+      "harmed": 54,
+      "net": 20,
+      "log_gain": 22.136,
+      "fold_net": [
+        10,
+        10,
+        9,
+        -9
+      ]
+    }
+  }
+}

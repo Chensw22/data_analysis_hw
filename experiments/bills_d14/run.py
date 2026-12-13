@@ -59,7 +59,7 @@ def prediction(m, x):
 
 def study(tag, x, s, seed=1401):
     ids, groups, y, *_, gates = s
-    t, q = get_rows(tag)
+    t, q = get_rows(tag) if isinstance(tag, str) else tag
     assert not np.isin(groups[t], groups[q]).any()
     assert np.max(t) < len(y)
     base = model(x[t], y[t], seed)

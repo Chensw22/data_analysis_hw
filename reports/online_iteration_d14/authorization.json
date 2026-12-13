@@ -15,13 +15,19 @@
       "sha256": "ac31671d07ac212ce0e78e3ba707120c9c46c1b159a80ee20d9646ee4b650b8b"
     },
     {
-      "proposal": "proposal_d14_complement",
-      "sha256": "785783e07b10f19a24aaeb7c43fe196af099bfe966e5da1e183059e01a802cb2"
+      "proposal": "proposal_d14_zone",
+      "sha256": "8383ad4fe9d406adf2e7ef481781def22a2dc26d8353b87d6a49b65c182770a7",
+      "when": "first_did_not_improve"
     },
     {
-      "proposal": "proposal_d14_stack",
-      "sha256": "a206c2a84021fa404de3d642737bdb0d14a4c080c4caeb863e860009050f21f4"
+      "proposal": "proposal_d14_bills_zone",
+      "sha256": "a9fae90fc28dfbd65ba4e37741036bccbdd52bfd7b4c861ee308b2ae4ec2cbe0",
+      "when": "first_improved"
     }
   ],
-  "rule": "Run bills first. Advance only if each preceding step strictly improves the account record. Stop on rank 1, lack of allowance, any uncertain outcome or a different baseline. Other submissions are separate decisions."
+  "rule": "Two scheduled submissions at most. First use bills. If it strictly improves the best, try bills plus zone. Otherwise try zone alone. Stop on rank 1, no allowance, changed best from another source, uncertain receipt or duplicate. Leave all other slots for separate model-level decisions.",
+  "additional_evidence": [
+    "reports/local_d14/zone.json",
+    "reports/local_d14/replication.json"
+  ]
 }
