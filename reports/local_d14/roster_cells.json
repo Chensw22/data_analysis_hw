@@ -1,0 +1,2920 @@
+{
+  "audit": {
+    "evaluated": 8532,
+    "omitted": 161,
+    "same_three_signs": 8086,
+    "folds": {
+      "fold0": {
+        "rows": 1844,
+        "active": 1386
+      },
+      "fold1": {
+        "rows": 1877,
+        "active": 1376
+      },
+      "fold2": {
+        "rows": 1909,
+        "active": 1393
+      },
+      "fold3": {
+        "rows": 1869,
+        "active": 1404
+      },
+      "fold4": {
+        "rows": 1033,
+        "active": 814
+      }
+    },
+    "active": 6373,
+    "bookings": 4951,
+    "max_replay_difference": 4.440892098500626e-16,
+    "calibration_rows_other_eight_fold": [
+      641,
+      1332
+    ],
+    "minimum_other_fold_rows_with_same_three_signs": 608,
+    "subtract_all": {
+      "probabilities_changed": 6373,
+      "decisions_changed": 26,
+      "max_abs_change": 0.20070652860393956
+    },
+    "subtract_other_eight_folds_only": {
+      "probabilities_changed": 6373,
+      "decisions_changed": 25,
+      "max_abs_change": 0.1850731135618927
+    },
+    "regional_offset": {
+      "changed": 39,
+      "correct": 7199,
+      "description": "Use same five-fold regional predictions for the calibration offsets and weighting only. This closes the identified path. The target still uses the legacy model."
+    }
+  },
+  "references": {
+    "fold": "Historical replay with cross-partition calibration exposure.",
+    "rerouted": "Same target, regional input for calibration only. Still excludes 161.",
+    "fresh": "Four-model refit by booking, no historical inputs.",
+    "strong": "40% fresh, 60% regional in log odds on the same outer split.",
+    "causal": "50% global Causilo, 50% regional in log odds on the same outer split.",
+    "alt": "Previous alternative partition, different four-model baseline."
+  },
+  "scope": "All passenger labels have been used in development. No untouched validation sample. Per-order intervals describe variation on these fitted predictions only.",
+  "planned": {
+    "fold": {
+      "correct": 7208,
+      "rows": 8532,
+      "results": {
+        "01": {
+          "fixed": 8,
+          "harmed": 3,
+          "net": 5,
+          "log_gain": 5.349,
+          "fold_net": [
+            3,
+            -2,
+            1,
+            2,
+            1
+          ],
+          "by_order": {
+            "orders_up": 8,
+            "orders_down": 3,
+            "net_without_best": 4,
+            "interval": [
+              -1.0,
+              12.0
+            ]
+          }
+        },
+        "05": {
+          "fixed": 23,
+          "harmed": 14,
+          "net": 9,
+          "log_gain": 14.95,
+          "fold_net": [
+            3,
+            2,
+            4,
+            0,
+            0
+          ],
+          "by_order": {
+            "orders_up": 22,
+            "orders_down": 14,
+            "net_without_best": 7,
+            "interval": [
+              -3.0,
+              21.0
+            ]
+          }
+        },
+        "06": {
+          "fixed": 31,
+          "harmed": 17,
+          "net": 14,
+          "log_gain": 20.3,
+          "fold_net": [
+            6,
+            0,
+            5,
+            2,
+            1
+          ]
+        },
+        "11": {
+          "fixed": 13,
+          "harmed": 3,
+          "net": 10,
+          "log_gain": 21.144,
+          "fold_net": [
+            1,
+            1,
+            5,
+            3,
+            0
+          ],
+          "by_order": {
+            "orders_up": 13,
+            "orders_down": 3,
+            "net_without_best": 9,
+            "interval": [
+              3.0,
+              18.0
+            ]
+          }
+        },
+        "12": {
+          "fixed": 20,
+          "harmed": 6,
+          "net": 14,
+          "log_gain": 26.168,
+          "fold_net": [
+            3,
+            -1,
+            6,
+            5,
+            1
+          ]
+        },
+        "13": {
+          "fixed": 36,
+          "harmed": 17,
+          "net": 19,
+          "log_gain": 36.094,
+          "fold_net": [
+            4,
+            3,
+            9,
+            3,
+            0
+          ]
+        },
+        "14": {
+          "fixed": 43,
+          "harmed": 20,
+          "net": 23,
+          "log_gain": 41.118,
+          "fold_net": [
+            6,
+            1,
+            10,
+            5,
+            1
+          ]
+        },
+        "16": {
+          "fixed": 53,
+          "harmed": 43,
+          "net": 10,
+          "log_gain": 15.126,
+          "fold_net": [
+            9,
+            -3,
+            0,
+            4,
+            0
+          ],
+          "by_order": {
+            "orders_up": 39,
+            "orders_down": 31,
+            "net_without_best": 7,
+            "interval": [
+              -9.0,
+              30.0
+            ]
+          }
+        },
+        "17": {
+          "fixed": 61,
+          "harmed": 46,
+          "net": 15,
+          "log_gain": 20.475,
+          "fold_net": [
+            12,
+            -5,
+            1,
+            6,
+            1
+          ]
+        },
+        "18": {
+          "fixed": 66,
+          "harmed": 46,
+          "net": 20,
+          "log_gain": 36.27,
+          "fold_net": [
+            10,
+            -2,
+            5,
+            7,
+            0
+          ]
+        },
+        "19": {
+          "fixed": 73,
+          "harmed": 49,
+          "net": 24,
+          "log_gain": 41.294,
+          "fold_net": [
+            12,
+            -4,
+            6,
+            9,
+            1
+          ]
+        },
+        "12_over_01": {
+          "fixed": 12,
+          "harmed": 3,
+          "net": 9,
+          "log_gain": 20.819,
+          "fold_net": [
+            0,
+            1,
+            5,
+            3,
+            0
+          ],
+          "by_order": {
+            "orders_up": 12,
+            "orders_down": 3,
+            "net_without_best": 8,
+            "interval": [
+              2.0,
+              17.0
+            ]
+          }
+        }
+      }
+    },
+    "rerouted": {
+      "correct": 7199,
+      "rows": 8532,
+      "results": {
+        "01": {
+          "fixed": 13,
+          "harmed": 3,
+          "net": 10,
+          "log_gain": 5.91,
+          "fold_net": [
+            5,
+            0,
+            3,
+            1,
+            1
+          ],
+          "by_order": {
+            "orders_up": 13,
+            "orders_down": 3,
+            "net_without_best": 9,
+            "interval": [
+              3.0,
+              18.0
+            ]
+          }
+        },
+        "05": {
+          "fixed": 20,
+          "harmed": 14,
+          "net": 6,
+          "log_gain": 27.148,
+          "fold_net": [
+            3,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "by_order": {
+            "orders_up": 19,
+            "orders_down": 14,
+            "net_without_best": 4,
+            "interval": [
+              -5.0,
+              18.0
+            ]
+          }
+        },
+        "06": {
+          "fixed": 33,
+          "harmed": 17,
+          "net": 16,
+          "log_gain": 33.058,
+          "fold_net": [
+            8,
+            1,
+            7,
+            -1,
+            1
+          ]
+        },
+        "11": {
+          "fixed": 13,
+          "harmed": 3,
+          "net": 10,
+          "log_gain": 21.113,
+          "fold_net": [
+            2,
+            1,
+            5,
+            2,
+            0
+          ],
+          "by_order": {
+            "orders_up": 13,
+            "orders_down": 3,
+            "net_without_best": 9,
+            "interval": [
+              3.0,
+              18.0
+            ]
+          }
+        },
+        "12": {
+          "fixed": 25,
+          "harmed": 6,
+          "net": 19,
+          "log_gain": 26.52,
+          "fold_net": [
+            6,
+            1,
+            8,
+            3,
+            1
+          ]
+        },
+        "13": {
+          "fixed": 33,
+          "harmed": 17,
+          "net": 16,
+          "log_gain": 48.261,
+          "fold_net": [
+            5,
+            2,
+            9,
+            0,
+            0
+          ]
+        },
+        "14": {
+          "fixed": 45,
+          "harmed": 20,
+          "net": 25,
+          "log_gain": 53.668,
+          "fold_net": [
+            9,
+            2,
+            12,
+            1,
+            1
+          ]
+        },
+        "16": {
+          "fixed": 49,
+          "harmed": 42,
+          "net": 7,
+          "log_gain": 29.07,
+          "fold_net": [
+            9,
+            -4,
+            0,
+            2,
+            0
+          ],
+          "by_order": {
+            "orders_up": 37,
+            "orders_down": 31,
+            "net_without_best": 4,
+            "interval": [
+              -12.0,
+              26.0
+            ]
+          }
+        },
+        "17": {
+          "fixed": 62,
+          "harmed": 45,
+          "net": 17,
+          "log_gain": 34.98,
+          "fold_net": [
+            14,
+            -4,
+            3,
+            3,
+            1
+          ]
+        },
+        "18": {
+          "fixed": 62,
+          "harmed": 45,
+          "net": 17,
+          "log_gain": 50.182,
+          "fold_net": [
+            11,
+            -3,
+            5,
+            4,
+            0
+          ]
+        },
+        "19": {
+          "fixed": 74,
+          "harmed": 48,
+          "net": 26,
+          "log_gain": 55.589,
+          "fold_net": [
+            15,
+            -3,
+            8,
+            5,
+            1
+          ]
+        },
+        "12_over_01": {
+          "fixed": 12,
+          "harmed": 3,
+          "net": 9,
+          "log_gain": 20.609,
+          "fold_net": [
+            1,
+            1,
+            5,
+            2,
+            0
+          ],
+          "by_order": {
+            "orders_up": 12,
+            "orders_down": 3,
+            "net_without_best": 8,
+            "interval": [
+              2.0,
+              17.0
+            ]
+          }
+        }
+      }
+    },
+    "fresh": {
+      "correct": 7069,
+      "rows": 8693,
+      "results": {
+        "01": {
+          "fixed": 27,
+          "harmed": 22,
+          "net": 5,
+          "log_gain": 16.354,
+          "fold_net": [
+            5,
+            1,
+            2,
+            -3
+          ],
+          "by_order": {
+            "orders_up": 27,
+            "orders_down": 22,
+            "net_without_best": 4,
+            "interval": [
+              -9.0,
+              19.0
+            ]
+          }
+        },
+        "05": {
+          "fixed": 47,
+          "harmed": 32,
+          "net": 15,
+          "log_gain": 5.782,
+          "fold_net": [
+            5,
+            9,
+            7,
+            -6
+          ],
+          "by_order": {
+            "orders_up": 36,
+            "orders_down": 24,
+            "net_without_best": 13,
+            "interval": [
+              -3.0,
+              33.0
+            ]
+          }
+        },
+        "06": {
+          "fixed": 74,
+          "harmed": 54,
+          "net": 20,
+          "log_gain": 22.136,
+          "fold_net": [
+            10,
+            10,
+            9,
+            -9
+          ]
+        },
+        "11": {
+          "fixed": 89,
+          "harmed": 11,
+          "net": 78,
+          "log_gain": 104.25,
+          "fold_net": [
+            28,
+            16,
+            12,
+            22
+          ],
+          "by_order": {
+            "orders_up": 89,
+            "orders_down": 11,
+            "net_without_best": 77,
+            "interval": [
+              59.0,
+              98.0
+            ]
+          }
+        },
+        "12": {
+          "fixed": 112,
+          "harmed": 26,
+          "net": 86,
+          "log_gain": 117.85,
+          "fold_net": [
+            31,
+            19,
+            14,
+            22
+          ]
+        },
+        "13": {
+          "fixed": 136,
+          "harmed": 43,
+          "net": 93,
+          "log_gain": 110.032,
+          "fold_net": [
+            33,
+            25,
+            19,
+            16
+          ]
+        },
+        "14": {
+          "fixed": 159,
+          "harmed": 58,
+          "net": 101,
+          "log_gain": 123.631,
+          "fold_net": [
+            36,
+            28,
+            21,
+            16
+          ]
+        },
+        "16": {
+          "fixed": 62,
+          "harmed": 31,
+          "net": 31,
+          "log_gain": 8.601,
+          "fold_net": [
+            9,
+            8,
+            9,
+            5
+          ],
+          "by_order": {
+            "orders_up": 44,
+            "orders_down": 22,
+            "net_without_best": 28,
+            "interval": [
+              9.0,
+              53.0
+            ]
+          }
+        },
+        "17": {
+          "fixed": 89,
+          "harmed": 53,
+          "net": 36,
+          "log_gain": 24.955,
+          "fold_net": [
+            14,
+            9,
+            11,
+            2
+          ]
+        },
+        "18": {
+          "fixed": 151,
+          "harmed": 42,
+          "net": 109,
+          "log_gain": 112.851,
+          "fold_net": [
+            37,
+            24,
+            21,
+            27
+          ]
+        },
+        "19": {
+          "fixed": 174,
+          "harmed": 57,
+          "net": 117,
+          "log_gain": 126.45,
+          "fold_net": [
+            40,
+            27,
+            23,
+            27
+          ]
+        },
+        "12_over_01": {
+          "fixed": 94,
+          "harmed": 13,
+          "net": 81,
+          "log_gain": 101.495,
+          "fold_net": [
+            26,
+            18,
+            12,
+            25
+          ],
+          "by_order": {
+            "orders_up": 94,
+            "orders_down": 13,
+            "net_without_best": 80,
+            "interval": [
+              61.0,
+              102.0
+            ]
+          }
+        }
+      }
+    },
+    "strong": {
+      "correct": 7199,
+      "rows": 8693,
+      "results": {
+        "01": {
+          "fixed": 28,
+          "harmed": 25,
+          "net": 3,
+          "log_gain": 9.676,
+          "fold_net": [
+            4,
+            1,
+            -1,
+            -1
+          ],
+          "by_order": {
+            "orders_up": 28,
+            "orders_down": 25,
+            "net_without_best": 2,
+            "interval": [
+              -11.0,
+              17.0
+            ]
+          }
+        },
+        "05": {
+          "fixed": 37,
+          "harmed": 36,
+          "net": 1,
+          "log_gain": 1.16,
+          "fold_net": [
+            -2,
+            4,
+            8,
+            -9
+          ],
+          "by_order": {
+            "orders_up": 31,
+            "orders_down": 29,
+            "net_without_best": -1,
+            "interval": [
+              -16.0,
+              18.0
+            ]
+          }
+        },
+        "06": {
+          "fixed": 65,
+          "harmed": 61,
+          "net": 4,
+          "log_gain": 10.836,
+          "fold_net": [
+            2,
+            5,
+            7,
+            -10
+          ]
+        },
+        "11": {
+          "fixed": 7,
+          "harmed": 5,
+          "net": 2,
+          "log_gain": 10.421,
+          "fold_net": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "by_order": {
+            "orders_up": 7,
+            "orders_down": 5,
+            "net_without_best": 1,
+            "interval": [
+              -5.0,
+              9.0
+            ]
+          }
+        },
+        "12": {
+          "fixed": 32,
+          "harmed": 26,
+          "net": 6,
+          "log_gain": 18.618,
+          "fold_net": [
+            4,
+            2,
+            -2,
+            2
+          ]
+        },
+        "13": {
+          "fixed": 44,
+          "harmed": 41,
+          "net": 3,
+          "log_gain": 11.581,
+          "fold_net": [
+            -1,
+            4,
+            8,
+            -8
+          ]
+        },
+        "14": {
+          "fixed": 69,
+          "harmed": 62,
+          "net": 7,
+          "log_gain": 19.778,
+          "fold_net": [
+            2,
+            6,
+            6,
+            -7
+          ]
+        },
+        "16": {
+          "fixed": 46,
+          "harmed": 33,
+          "net": 13,
+          "log_gain": 3.263,
+          "fold_net": [
+            2,
+            3,
+            9,
+            -1
+          ],
+          "by_order": {
+            "orders_up": 35,
+            "orders_down": 24,
+            "net_without_best": 11,
+            "interval": [
+              -5.0,
+              31.0
+            ]
+          }
+        },
+        "17": {
+          "fixed": 74,
+          "harmed": 58,
+          "net": 16,
+          "log_gain": 12.939,
+          "fold_net": [
+            6,
+            4,
+            8,
+            -2
+          ]
+        },
+        "18": {
+          "fixed": 53,
+          "harmed": 38,
+          "net": 15,
+          "log_gain": 13.684,
+          "fold_net": [
+            3,
+            3,
+            9,
+            0
+          ]
+        },
+        "19": {
+          "fixed": 78,
+          "harmed": 59,
+          "net": 19,
+          "log_gain": 21.881,
+          "fold_net": [
+            6,
+            5,
+            7,
+            1
+          ]
+        },
+        "12_over_01": {
+          "fixed": 10,
+          "harmed": 7,
+          "net": 3,
+          "log_gain": 8.942,
+          "fold_net": [
+            0,
+            1,
+            -1,
+            3
+          ],
+          "by_order": {
+            "orders_up": 10,
+            "orders_down": 7,
+            "net_without_best": 2,
+            "interval": [
+              -5.0,
+              11.0
+            ]
+          }
+        }
+      }
+    },
+    "causal": {
+      "correct": 7199,
+      "rows": 8693,
+      "results": {
+        "01": {
+          "fixed": 29,
+          "harmed": 22,
+          "net": 7,
+          "log_gain": 5.793,
+          "fold_net": [
+            2,
+            -1,
+            3,
+            3
+          ],
+          "by_order": {
+            "orders_up": 29,
+            "orders_down": 22,
+            "net_without_best": 6,
+            "interval": [
+              -7.0,
+              21.0
+            ]
+          }
+        },
+        "05": {
+          "fixed": 40,
+          "harmed": 45,
+          "net": -5,
+          "log_gain": 0.749,
+          "fold_net": [
+            2,
+            -2,
+            3,
+            -8
+          ],
+          "by_order": {
+            "orders_up": 30,
+            "orders_down": 35,
+            "net_without_best": -7,
+            "interval": [
+              -23.024999999999977,
+              13.0
+            ]
+          }
+        },
+        "06": {
+          "fixed": 69,
+          "harmed": 67,
+          "net": 2,
+          "log_gain": 6.542,
+          "fold_net": [
+            4,
+            -3,
+            6,
+            -5
+          ]
+        },
+        "11": {
+          "fixed": 8,
+          "harmed": 6,
+          "net": 2,
+          "log_gain": 14.652,
+          "fold_net": [
+            1,
+            0,
+            -1,
+            2
+          ],
+          "by_order": {
+            "orders_up": 8,
+            "orders_down": 6,
+            "net_without_best": 1,
+            "interval": [
+              -5.0,
+              9.0
+            ]
+          }
+        },
+        "12": {
+          "fixed": 36,
+          "harmed": 23,
+          "net": 13,
+          "log_gain": 20.135,
+          "fold_net": [
+            3,
+            2,
+            1,
+            7
+          ]
+        },
+        "13": {
+          "fixed": 48,
+          "harmed": 51,
+          "net": -3,
+          "log_gain": 15.401,
+          "fold_net": [
+            3,
+            -2,
+            2,
+            -6
+          ]
+        },
+        "14": {
+          "fixed": 76,
+          "harmed": 68,
+          "net": 8,
+          "log_gain": 20.884,
+          "fold_net": [
+            5,
+            0,
+            4,
+            -1
+          ]
+        },
+        "16": {
+          "fixed": 42,
+          "harmed": 34,
+          "net": 8,
+          "log_gain": 2.231,
+          "fold_net": [
+            4,
+            -1,
+            6,
+            -1
+          ],
+          "by_order": {
+            "orders_up": 33,
+            "orders_down": 28,
+            "net_without_best": 6,
+            "interval": [
+              -10.0,
+              26.0
+            ]
+          }
+        },
+        "17": {
+          "fixed": 71,
+          "harmed": 56,
+          "net": 15,
+          "log_gain": 8.023,
+          "fold_net": [
+            6,
+            -2,
+            9,
+            2
+          ]
+        },
+        "18": {
+          "fixed": 50,
+          "harmed": 40,
+          "net": 10,
+          "log_gain": 16.883,
+          "fold_net": [
+            5,
+            -1,
+            5,
+            1
+          ]
+        },
+        "19": {
+          "fixed": 78,
+          "harmed": 57,
+          "net": 21,
+          "log_gain": 22.366,
+          "fold_net": [
+            7,
+            1,
+            7,
+            6
+          ]
+        },
+        "12_over_01": {
+          "fixed": 13,
+          "harmed": 7,
+          "net": 6,
+          "log_gain": 14.343,
+          "fold_net": [
+            1,
+            3,
+            -2,
+            4
+          ],
+          "by_order": {
+            "orders_up": 13,
+            "orders_down": 7,
+            "net_without_best": 5,
+            "interval": [
+              -3.0,
+              15.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "specialists": {
+    "analysis": "Matched raw/ranked predictions. Transfer half the log-odds gap. Pool averages the two. Contrast takes half of ranked minus raw. Agree uses the smaller gap if signs match. The Earth payer restriction, reduced fields and seed replication were selected after seeing the first four-fold results.",
+    "features": [
+      15,
+      27,
+      20
+    ],
+    "seeds": [
+      441,
+      17771
+    ],
+    "seed_check": "Identical ranked probabilities on all four fresh folds for both single-member seeds. No separate evidence. Earth_mean averages ranked and reduced fields. Earth_agree takes the smaller of both corrections when signs match. Both combinations examined post hoc.",
+    "cells": [
+      "Earth pay F",
+      "Earth pay other",
+      "Mars pay",
+      "Europa pay",
+      "Earth zero",
+      "other zero"
+    ],
+    "train": [
+      1638,
+      1304,
+      970,
+      1128,
+      1777,
+      1876
+    ],
+    "test": [
+      825,
+      619,
+      520,
+      509,
+      861,
+      943
+    ],
+    "by_reference": {
+      "strong": {
+        "raw": {
+          "fixed": 110,
+          "harmed": 105,
+          "net": 5,
+          "log_gain": 50.262,
+          "fold_net": [
+            5,
+            2,
+            1,
+            -3
+          ],
+          "cell_net": [
+            6,
+            0,
+            -8,
+            7,
+            2,
+            -2
+          ],
+          "common_fixed": 49,
+          "missed_by_first19_on_fold": 36
+        },
+        "rank": {
+          "fixed": 132,
+          "harmed": 108,
+          "net": 24,
+          "log_gain": 63.76,
+          "fold_net": [
+            2,
+            8,
+            -1,
+            15
+          ],
+          "cell_net": [
+            13,
+            11,
+            -8,
+            0,
+            12,
+            -4
+          ],
+          "common_fixed": 55,
+          "missed_by_first19_on_fold": 41,
+          "by_order": {
+            "orders_up": 121,
+            "orders_down": 100,
+            "net_without_best": 22,
+            "interval": [
+              -6.0,
+              54.0
+            ]
+          }
+        },
+        "pool": {
+          "fixed": 107,
+          "harmed": 99,
+          "net": 8,
+          "log_gain": 64.306,
+          "fold_net": [
+            2,
+            6,
+            -1,
+            1
+          ],
+          "cell_net": [
+            8,
+            3,
+            -8,
+            3,
+            6,
+            -4
+          ],
+          "common_fixed": 44,
+          "missed_by_first19_on_fold": 32
+        },
+        "contrast": {
+          "fixed": 100,
+          "harmed": 94,
+          "net": 6,
+          "log_gain": -5.362,
+          "fold_net": [
+            -6,
+            10,
+            -1,
+            3
+          ],
+          "cell_net": [
+            4,
+            4,
+            -1,
+            -1,
+            4,
+            -4
+          ],
+          "common_fixed": 49,
+          "missed_by_first19_on_fold": 38
+        },
+        "agree": {
+          "fixed": 73,
+          "harmed": 66,
+          "net": 7,
+          "log_gain": 54.072,
+          "fold_net": [
+            2,
+            1,
+            -2,
+            6
+          ],
+          "cell_net": [
+            8,
+            1,
+            -7,
+            0,
+            8,
+            -3
+          ],
+          "common_fixed": 35,
+          "missed_by_first19_on_fold": 23
+        },
+        "earth": {
+          "fixed": 79,
+          "harmed": 55,
+          "net": 24,
+          "log_gain": 59.198,
+          "fold_net": [
+            1,
+            10,
+            -2,
+            15
+          ],
+          "cell_net": [
+            13,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 49,
+          "missed_by_first19_on_fold": 39,
+          "by_order": {
+            "orders_up": 76,
+            "orders_down": 54,
+            "net_without_best": 22,
+            "interval": [
+              1.0,
+              47.0
+            ]
+          }
+        },
+        "earth_short": {
+          "fixed": 74,
+          "harmed": 57,
+          "net": 17,
+          "log_gain": 55.993,
+          "fold_net": [
+            0,
+            7,
+            0,
+            10
+          ],
+          "cell_net": [
+            5,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 46,
+          "missed_by_first19_on_fold": 37,
+          "by_order": {
+            "orders_up": 73,
+            "orders_down": 57,
+            "net_without_best": 15,
+            "interval": [
+              -5.0,
+              40.0
+            ]
+          }
+        },
+        "earth_mean": {
+          "fixed": 75,
+          "harmed": 55,
+          "net": 20,
+          "log_gain": 58.806,
+          "fold_net": [
+            1,
+            9,
+            -1,
+            11
+          ],
+          "cell_net": [
+            7,
+            13,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 48,
+          "missed_by_first19_on_fold": 38,
+          "by_order": {
+            "orders_up": 73,
+            "orders_down": 54,
+            "net_without_best": 18,
+            "interval": [
+              -2.0,
+              43.0
+            ]
+          }
+        },
+        "earth_agree": {
+          "fixed": 62,
+          "harmed": 43,
+          "net": 19,
+          "log_gain": 55.459,
+          "fold_net": [
+            0,
+            13,
+            -4,
+            10
+          ],
+          "cell_net": [
+            7,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 40,
+          "missed_by_first19_on_fold": 31,
+          "by_order": {
+            "orders_up": 61,
+            "orders_down": 43,
+            "net_without_best": 17,
+            "interval": [
+              -1.0,
+              40.0
+            ]
+          }
+        }
+      },
+      "causal": {
+        "raw": {
+          "fixed": 137,
+          "harmed": 114,
+          "net": 23,
+          "log_gain": 48.763,
+          "fold_net": [
+            18,
+            -3,
+            5,
+            3
+          ],
+          "cell_net": [
+            15,
+            6,
+            1,
+            2,
+            5,
+            -6
+          ],
+          "common_fixed": 59,
+          "missed_by_first19_on_fold": 42
+        },
+        "rank": {
+          "fixed": 153,
+          "harmed": 121,
+          "net": 32,
+          "log_gain": 60.574,
+          "fold_net": [
+            18,
+            2,
+            -2,
+            14
+          ],
+          "cell_net": [
+            20,
+            12,
+            -4,
+            0,
+            7,
+            -3
+          ],
+          "common_fixed": 65,
+          "missed_by_first19_on_fold": 48,
+          "by_order": {
+            "orders_up": 143,
+            "orders_down": 116,
+            "net_without_best": 30,
+            "interval": [
+              0.0,
+              65.0
+            ]
+          }
+        },
+        "pool": {
+          "fixed": 126,
+          "harmed": 105,
+          "net": 21,
+          "log_gain": 61.844,
+          "fold_net": [
+            12,
+            -1,
+            -3,
+            13
+          ],
+          "cell_net": [
+            12,
+            5,
+            -1,
+            2,
+            9,
+            -6
+          ],
+          "common_fixed": 54,
+          "missed_by_first19_on_fold": 37
+        },
+        "contrast": {
+          "fixed": 112,
+          "harmed": 83,
+          "net": 29,
+          "log_gain": -8.79,
+          "fold_net": [
+            -5,
+            17,
+            7,
+            10
+          ],
+          "cell_net": [
+            19,
+            5,
+            4,
+            -1,
+            0,
+            2
+          ],
+          "common_fixed": 73,
+          "missed_by_first19_on_fold": 57
+        },
+        "agree": {
+          "fixed": 92,
+          "harmed": 76,
+          "net": 16,
+          "log_gain": 54.005,
+          "fold_net": [
+            14,
+            -8,
+            2,
+            8
+          ],
+          "cell_net": [
+            12,
+            4,
+            -1,
+            0,
+            4,
+            -3
+          ],
+          "common_fixed": 47,
+          "missed_by_first19_on_fold": 29
+        },
+        "earth": {
+          "fixed": 90,
+          "harmed": 58,
+          "net": 32,
+          "log_gain": 63.971,
+          "fold_net": [
+            9,
+            6,
+            3,
+            14
+          ],
+          "cell_net": [
+            20,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 70,
+          "missed_by_first19_on_fold": 52,
+          "by_order": {
+            "orders_up": 87,
+            "orders_down": 57,
+            "net_without_best": 30,
+            "interval": [
+              8.0,
+              56.0
+            ]
+          }
+        },
+        "earth_short": {
+          "fixed": 87,
+          "harmed": 56,
+          "net": 31,
+          "log_gain": 61.781,
+          "fold_net": [
+            6,
+            8,
+            3,
+            14
+          ],
+          "cell_net": [
+            18,
+            13,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 70,
+          "missed_by_first19_on_fold": 53,
+          "by_order": {
+            "orders_up": 85,
+            "orders_down": 56,
+            "net_without_best": 29,
+            "interval": [
+              8.0,
+              55.0
+            ]
+          }
+        },
+        "earth_mean": {
+          "fixed": 85,
+          "harmed": 59,
+          "net": 26,
+          "log_gain": 64.087,
+          "fold_net": [
+            6,
+            8,
+            -1,
+            13
+          ],
+          "cell_net": [
+            15,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 67,
+          "missed_by_first19_on_fold": 49,
+          "by_order": {
+            "orders_up": 82,
+            "orders_down": 58,
+            "net_without_best": 24,
+            "interval": [
+              2.0,
+              50.0
+            ]
+          }
+        },
+        "earth_agree": {
+          "fixed": 73,
+          "harmed": 46,
+          "net": 27,
+          "log_gain": 60.236,
+          "fold_net": [
+            6,
+            10,
+            0,
+            11
+          ],
+          "cell_net": [
+            17,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 63,
+          "missed_by_first19_on_fold": 46,
+          "by_order": {
+            "orders_up": 72,
+            "orders_down": 46,
+            "net_without_best": 25,
+            "interval": [
+              6.0,
+              49.0
+            ]
+          }
+        }
+      },
+      "fresh": {
+        "raw": {
+          "fixed": 234,
+          "harmed": 119,
+          "net": 115,
+          "log_gain": 247.148,
+          "fold_net": [
+            33,
+            25,
+            25,
+            32
+          ],
+          "cell_net": [
+            18,
+            69,
+            -2,
+            23,
+            7,
+            0
+          ],
+          "common_fixed": 29,
+          "missed_by_first19_on_fold": 25
+        },
+        "rank": {
+          "fixed": 249,
+          "harmed": 130,
+          "net": 119,
+          "log_gain": 253.859,
+          "fold_net": [
+            24,
+            28,
+            25,
+            42
+          ],
+          "cell_net": [
+            19,
+            82,
+            -2,
+            19,
+            8,
+            -7
+          ],
+          "common_fixed": 37,
+          "missed_by_first19_on_fold": 33,
+          "by_order": {
+            "orders_up": 230,
+            "orders_down": 121,
+            "net_without_best": 116,
+            "interval": [
+              81.0,
+              158.0
+            ]
+          }
+        },
+        "pool": {
+          "fixed": 231,
+          "harmed": 118,
+          "net": 113,
+          "log_gain": 258.458,
+          "fold_net": [
+            29,
+            25,
+            19,
+            40
+          ],
+          "cell_net": [
+            22,
+            69,
+            -3,
+            23,
+            9,
+            -7
+          ],
+          "common_fixed": 27,
+          "missed_by_first19_on_fold": 24
+        },
+        "contrast": {
+          "fixed": 103,
+          "harmed": 97,
+          "net": 6,
+          "log_gain": -36.888,
+          "fold_net": [
+            -5,
+            9,
+            -7,
+            9
+          ],
+          "cell_net": [
+            9,
+            1,
+            0,
+            0,
+            6,
+            -10
+          ],
+          "common_fixed": 38,
+          "missed_by_first19_on_fold": 36
+        },
+        "agree": {
+          "fixed": 187,
+          "harmed": 80,
+          "net": 107,
+          "log_gain": 229.98,
+          "fold_net": [
+            29,
+            18,
+            24,
+            36
+          ],
+          "cell_net": [
+            11,
+            75,
+            -2,
+            20,
+            5,
+            -2
+          ],
+          "common_fixed": 15,
+          "missed_by_first19_on_fold": 13
+        },
+        "earth": {
+          "fixed": 152,
+          "harmed": 51,
+          "net": 101,
+          "log_gain": 195.201,
+          "fold_net": [
+            27,
+            24,
+            25,
+            25
+          ],
+          "cell_net": [
+            19,
+            82,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 27,
+          "missed_by_first19_on_fold": 25,
+          "by_order": {
+            "orders_up": 148,
+            "orders_down": 49,
+            "net_without_best": 99,
+            "interval": [
+              73.0,
+              129.0
+            ]
+          }
+        },
+        "earth_short": {
+          "fixed": 154,
+          "harmed": 57,
+          "net": 97,
+          "log_gain": 192.662,
+          "fold_net": [
+            30,
+            24,
+            14,
+            29
+          ],
+          "cell_net": [
+            14,
+            83,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 26,
+          "missed_by_first19_on_fold": 24,
+          "by_order": {
+            "orders_up": 150,
+            "orders_down": 55,
+            "net_without_best": 95,
+            "interval": [
+              69.0,
+              126.0
+            ]
+          }
+        },
+        "earth_mean": {
+          "fixed": 156,
+          "harmed": 49,
+          "net": 107,
+          "log_gain": 195.261,
+          "fold_net": [
+            29,
+            25,
+            25,
+            28
+          ],
+          "cell_net": [
+            22,
+            85,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 27,
+          "missed_by_first19_on_fold": 25,
+          "by_order": {
+            "orders_up": 152,
+            "orders_down": 47,
+            "net_without_best": 105,
+            "interval": [
+              79.0,
+              136.0
+            ]
+          }
+        },
+        "earth_agree": {
+          "fixed": 142,
+          "harmed": 40,
+          "net": 102,
+          "log_gain": 186.001,
+          "fold_net": [
+            28,
+            26,
+            22,
+            26
+          ],
+          "cell_net": [
+            22,
+            80,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 22,
+          "missed_by_first19_on_fold": 20,
+          "by_order": {
+            "orders_up": 138,
+            "orders_down": 38,
+            "net_without_best": 100,
+            "interval": [
+              76.0,
+              129.0
+            ]
+          }
+        }
+      },
+      "fold": {
+        "raw": {
+          "fixed": 59,
+          "harmed": 75,
+          "net": -16,
+          "log_gain": 145.881,
+          "fold_net": [
+            1,
+            0,
+            -2,
+            -13,
+            -2
+          ],
+          "cell_net": [
+            -3,
+            2,
+            -4,
+            -1,
+            -6,
+            -4
+          ],
+          "common_fixed": 20,
+          "missed_by_first19_on_fold": 14,
+          "outside_previous_changes": {
+            "fixed": 35,
+            "harmed": 54,
+            "net": -19,
+            "log_gain": 135.582
+          }
+        },
+        "rank": {
+          "fixed": 71,
+          "harmed": 79,
+          "net": -8,
+          "log_gain": 152.66,
+          "fold_net": [
+            4,
+            2,
+            -5,
+            -7,
+            -2
+          ],
+          "cell_net": [
+            5,
+            1,
+            -5,
+            -8,
+            1,
+            -2
+          ],
+          "common_fixed": 25,
+          "missed_by_first19_on_fold": 20,
+          "outside_previous_changes": {
+            "fixed": 43,
+            "harmed": 57,
+            "net": -14,
+            "log_gain": 143.465
+          },
+          "by_order": {
+            "orders_up": 70,
+            "orders_down": 77,
+            "net_without_best": -9,
+            "interval": [
+              -32.0,
+              16.0
+            ]
+          }
+        },
+        "pool": {
+          "fixed": 60,
+          "harmed": 74,
+          "net": -14,
+          "log_gain": 154.691,
+          "fold_net": [
+            3,
+            -1,
+            -5,
+            -8,
+            -3
+          ],
+          "cell_net": [
+            -1,
+            -2,
+            -4,
+            -1,
+            -2,
+            -4
+          ],
+          "common_fixed": 22,
+          "missed_by_first19_on_fold": 14,
+          "outside_previous_changes": {
+            "fixed": 32,
+            "harmed": 55,
+            "net": -23,
+            "log_gain": 144.605
+          }
+        },
+        "contrast": {
+          "fixed": 23,
+          "harmed": 33,
+          "net": -10,
+          "log_gain": -4.119,
+          "fold_net": [
+            -1,
+            -5,
+            -3,
+            -2,
+            1
+          ],
+          "cell_net": [
+            4,
+            -9,
+            -4,
+            -5,
+            4,
+            0
+          ],
+          "common_fixed": 12,
+          "missed_by_first19_on_fold": 8,
+          "outside_previous_changes": {
+            "fixed": 14,
+            "harmed": 26,
+            "net": -12,
+            "log_gain": -2.913
+          }
+        },
+        "agree": {
+          "fixed": 42,
+          "harmed": 51,
+          "net": -9,
+          "log_gain": 140.174,
+          "fold_net": [
+            1,
+            3,
+            -2,
+            -9,
+            -2
+          ],
+          "cell_net": [
+            -3,
+            2,
+            -3,
+            -1,
+            -2,
+            -2
+          ],
+          "common_fixed": 10,
+          "missed_by_first19_on_fold": 8,
+          "outside_previous_changes": {
+            "fixed": 23,
+            "harmed": 34,
+            "net": -11,
+            "log_gain": 130.63
+          }
+        },
+        "earth": {
+          "fixed": 43,
+          "harmed": 37,
+          "net": 6,
+          "log_gain": 80.355,
+          "fold_net": [
+            7,
+            3,
+            -2,
+            0,
+            -2
+          ],
+          "cell_net": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 20,
+          "missed_by_first19_on_fold": 18,
+          "outside_previous_changes": {
+            "fixed": 33,
+            "harmed": 30,
+            "net": 3,
+            "log_gain": 78.85
+          },
+          "by_order": {
+            "orders_up": 43,
+            "orders_down": 36,
+            "net_without_best": 5,
+            "interval": [
+              -12.0,
+              24.0
+            ]
+          }
+        },
+        "earth_short": {
+          "fixed": 35,
+          "harmed": 37,
+          "net": -2,
+          "log_gain": 77.133,
+          "fold_net": [
+            5,
+            -2,
+            -3,
+            0,
+            -2
+          ],
+          "cell_net": [
+            0,
+            -2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 16,
+          "missed_by_first19_on_fold": 12,
+          "outside_previous_changes": {
+            "fixed": 25,
+            "harmed": 29,
+            "net": -4,
+            "log_gain": 74.39
+          },
+          "by_order": {
+            "orders_up": 35,
+            "orders_down": 37,
+            "net_without_best": -3,
+            "interval": [
+              -19.0,
+              15.0
+            ]
+          }
+        },
+        "earth_mean": {
+          "fixed": 38,
+          "harmed": 35,
+          "net": 3,
+          "log_gain": 79.61,
+          "fold_net": [
+            7,
+            0,
+            -2,
+            -1,
+            -1
+          ],
+          "cell_net": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 18,
+          "missed_by_first19_on_fold": 14,
+          "outside_previous_changes": {
+            "fixed": 27,
+            "harmed": 28,
+            "net": -1,
+            "log_gain": 77.427
+          },
+          "by_order": {
+            "orders_up": 38,
+            "orders_down": 35,
+            "net_without_best": 2,
+            "interval": [
+              -13.024999999999977,
+              20.0
+            ]
+          }
+        },
+        "earth_agree": {
+          "fixed": 29,
+          "harmed": 30,
+          "net": -1,
+          "log_gain": 75.452,
+          "fold_net": [
+            3,
+            1,
+            -2,
+            -1,
+            -2
+          ],
+          "cell_net": [
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 11,
+          "missed_by_first19_on_fold": 9,
+          "outside_previous_changes": {
+            "fixed": 21,
+            "harmed": 23,
+            "net": -2,
+            "log_gain": 73.677
+          },
+          "by_order": {
+            "orders_up": 29,
+            "orders_down": 30,
+            "net_without_best": -2,
+            "interval": [
+              -16.0,
+              14.0
+            ]
+          }
+        }
+      },
+      "rerouted": {
+        "raw": {
+          "fixed": 55,
+          "harmed": 56,
+          "net": -1,
+          "log_gain": 171.667,
+          "fold_net": [
+            3,
+            1,
+            4,
+            -9,
+            0
+          ],
+          "cell_net": [
+            4,
+            4,
+            -4,
+            -1,
+            -3,
+            -1
+          ],
+          "common_fixed": 22,
+          "missed_by_first19_on_fold": 15
+        },
+        "rank": {
+          "fixed": 60,
+          "harmed": 65,
+          "net": -5,
+          "log_gain": 178.281,
+          "fold_net": [
+            4,
+            1,
+            -3,
+            -3,
+            -4
+          ],
+          "cell_net": [
+            9,
+            -1,
+            -5,
+            -8,
+            1,
+            -1
+          ],
+          "common_fixed": 24,
+          "missed_by_first19_on_fold": 19,
+          "by_order": {
+            "orders_up": 59,
+            "orders_down": 63,
+            "net_without_best": -6,
+            "interval": [
+              -27.0,
+              17.0
+            ]
+          }
+        },
+        "pool": {
+          "fixed": 51,
+          "harmed": 55,
+          "net": -4,
+          "log_gain": 180.318,
+          "fold_net": [
+            3,
+            0,
+            1,
+            -4,
+            -4
+          ],
+          "cell_net": [
+            7,
+            -1,
+            -4,
+            -1,
+            -4,
+            -1
+          ],
+          "common_fixed": 20,
+          "missed_by_first19_on_fold": 13
+        },
+        "contrast": {
+          "fixed": 30,
+          "harmed": 32,
+          "net": -2,
+          "log_gain": -4.194,
+          "fold_net": [
+            3,
+            -3,
+            -2,
+            -2,
+            2
+          ],
+          "cell_net": [
+            9,
+            -6,
+            -4,
+            -5,
+            2,
+            2
+          ],
+          "common_fixed": 16,
+          "missed_by_first19_on_fold": 10
+        },
+        "agree": {
+          "fixed": 36,
+          "harmed": 39,
+          "net": -3,
+          "log_gain": 164.191,
+          "fold_net": [
+            0,
+            2,
+            3,
+            -6,
+            -2
+          ],
+          "cell_net": [
+            1,
+            1,
+            -3,
+            -1,
+            0,
+            -1
+          ],
+          "common_fixed": 11,
+          "missed_by_first19_on_fold": 8
+        },
+        "earth": {
+          "fixed": 42,
+          "harmed": 34,
+          "net": 8,
+          "log_gain": 85.465,
+          "fold_net": [
+            9,
+            3,
+            -1,
+            0,
+            -3
+          ],
+          "cell_net": [
+            9,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 22,
+          "missed_by_first19_on_fold": 17,
+          "by_order": {
+            "orders_up": 41,
+            "orders_down": 32,
+            "net_without_best": 7,
+            "interval": [
+              -9.0,
+              25.0
+            ]
+          }
+        },
+        "earth_short": {
+          "fixed": 40,
+          "harmed": 32,
+          "net": 8,
+          "log_gain": 82.689,
+          "fold_net": [
+            7,
+            0,
+            0,
+            3,
+            -2
+          ],
+          "cell_net": [
+            7,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 21,
+          "missed_by_first19_on_fold": 14,
+          "by_order": {
+            "orders_up": 40,
+            "orders_down": 32,
+            "net_without_best": 7,
+            "interval": [
+              -9.0,
+              25.0
+            ]
+          }
+        },
+        "earth_mean": {
+          "fixed": 42,
+          "harmed": 31,
+          "net": 11,
+          "log_gain": 84.933,
+          "fold_net": [
+            10,
+            1,
+            0,
+            1,
+            -1
+          ],
+          "cell_net": [
+            9,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 24,
+          "missed_by_first19_on_fold": 17,
+          "by_order": {
+            "orders_up": 42,
+            "orders_down": 31,
+            "net_without_best": 10,
+            "interval": [
+              -6.0,
+              28.0
+            ]
+          }
+        },
+        "earth_agree": {
+          "fixed": 33,
+          "harmed": 28,
+          "net": 5,
+          "log_gain": 80.409,
+          "fold_net": [
+            6,
+            2,
+            -1,
+            1,
+            -3
+          ],
+          "cell_net": [
+            6,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 15,
+          "missed_by_first19_on_fold": 10,
+          "by_order": {
+            "orders_up": 33,
+            "orders_down": 28,
+            "net_without_best": 4,
+            "interval": [
+              -10.0,
+              20.0
+            ]
+          }
+        }
+      },
+      "alt": {
+        "raw": {
+          "fixed": 188,
+          "harmed": 128,
+          "net": 60,
+          "log_gain": 136.055,
+          "fold_net": [
+            13,
+            7,
+            23,
+            7,
+            10
+          ],
+          "cell_net": [
+            28,
+            23,
+            3,
+            7,
+            -4,
+            3
+          ],
+          "common_fixed": 36,
+          "missed_by_first19_on_fold": 29,
+          "outside_previous_changes": {
+            "fixed": 93,
+            "harmed": 70,
+            "net": 23,
+            "log_gain": 111.035
+          }
+        },
+        "rank": {
+          "fixed": 189,
+          "harmed": 147,
+          "net": 42,
+          "log_gain": 143.846,
+          "fold_net": [
+            7,
+            -5,
+            26,
+            9,
+            5
+          ],
+          "cell_net": [
+            15,
+            26,
+            0,
+            5,
+            0,
+            -4
+          ],
+          "common_fixed": 29,
+          "missed_by_first19_on_fold": 24,
+          "outside_previous_changes": {
+            "fixed": 90,
+            "harmed": 88,
+            "net": 2,
+            "log_gain": 119.65
+          },
+          "by_order": {
+            "orders_up": 177,
+            "orders_down": 139,
+            "net_without_best": 40,
+            "interval": [
+              6.975000000000023,
+              79.0
+            ]
+          }
+        },
+        "pool": {
+          "fixed": 188,
+          "harmed": 133,
+          "net": 55,
+          "log_gain": 147.269,
+          "fold_net": [
+            14,
+            -3,
+            24,
+            8,
+            12
+          ],
+          "cell_net": [
+            20,
+            26,
+            3,
+            6,
+            0,
+            0
+          ],
+          "common_fixed": 26,
+          "missed_by_first19_on_fold": 21,
+          "outside_previous_changes": {
+            "fixed": 89,
+            "harmed": 73,
+            "net": 16,
+            "log_gain": 122.094
+          }
+        },
+        "contrast": {
+          "fixed": 95,
+          "harmed": 105,
+          "net": -10,
+          "log_gain": -24.204,
+          "fold_net": [
+            0,
+            -9,
+            2,
+            0,
+            -3
+          ],
+          "cell_net": [
+            5,
+            -5,
+            -3,
+            -3,
+            -3,
+            -1
+          ],
+          "common_fixed": 30,
+          "missed_by_first19_on_fold": 28,
+          "outside_previous_changes": {
+            "fixed": 56,
+            "harmed": 72,
+            "net": -16,
+            "log_gain": -20.955
+          }
+        },
+        "agree": {
+          "fixed": 137,
+          "harmed": 93,
+          "net": 44,
+          "log_gain": 124.944,
+          "fold_net": [
+            5,
+            4,
+            24,
+            7,
+            4
+          ],
+          "cell_net": [
+            14,
+            28,
+            1,
+            7,
+            -5,
+            -1
+          ],
+          "common_fixed": 16,
+          "missed_by_first19_on_fold": 13,
+          "outside_previous_changes": {
+            "fixed": 59,
+            "harmed": 52,
+            "net": 7,
+            "log_gain": 102.963
+          }
+        },
+        "earth": {
+          "fixed": 96,
+          "harmed": 55,
+          "net": 41,
+          "log_gain": 107.593,
+          "fold_net": [
+            3,
+            5,
+            10,
+            9,
+            14
+          ],
+          "cell_net": [
+            15,
+            26,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 24,
+          "missed_by_first19_on_fold": 22,
+          "outside_previous_changes": {
+            "fixed": 49,
+            "harmed": 34,
+            "net": 15,
+            "log_gain": 86.275
+          },
+          "by_order": {
+            "orders_up": 94,
+            "orders_down": 53,
+            "net_without_best": 40,
+            "interval": [
+              18.0,
+              65.0
+            ]
+          }
+        },
+        "earth_short": {
+          "fixed": 101,
+          "harmed": 54,
+          "net": 47,
+          "log_gain": 104.707,
+          "fold_net": [
+            7,
+            6,
+            7,
+            11,
+            16
+          ],
+          "cell_net": [
+            17,
+            30,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 23,
+          "missed_by_first19_on_fold": 20,
+          "outside_previous_changes": {
+            "fixed": 52,
+            "harmed": 35,
+            "net": 17,
+            "log_gain": 82.668
+          },
+          "by_order": {
+            "orders_up": 99,
+            "orders_down": 52,
+            "net_without_best": 46,
+            "interval": [
+              23.0,
+              71.0
+            ]
+          }
+        },
+        "earth_mean": {
+          "fixed": 98,
+          "harmed": 53,
+          "net": 45,
+          "log_gain": 107.221,
+          "fold_net": [
+            5,
+            6,
+            10,
+            8,
+            16
+          ],
+          "cell_net": [
+            16,
+            29,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 21,
+          "missed_by_first19_on_fold": 18,
+          "outside_previous_changes": {
+            "fixed": 51,
+            "harmed": 33,
+            "net": 18,
+            "log_gain": 85.44
+          },
+          "by_order": {
+            "orders_up": 96,
+            "orders_down": 51,
+            "net_without_best": 44,
+            "interval": [
+              22.0,
+              69.0
+            ]
+          }
+        },
+        "earth_agree": {
+          "fixed": 87,
+          "harmed": 47,
+          "net": 40,
+          "log_gain": 101.043,
+          "fold_net": [
+            3,
+            5,
+            10,
+            7,
+            15
+          ],
+          "cell_net": [
+            12,
+            28,
+            0,
+            0,
+            0,
+            0
+          ],
+          "common_fixed": 18,
+          "missed_by_first19_on_fold": 16,
+          "outside_previous_changes": {
+            "fixed": 43,
+            "harmed": 30,
+            "net": 13,
+            "log_gain": 80.291
+          },
+          "by_order": {
+            "orders_up": 85,
+            "orders_down": 45,
+            "net_without_best": 39,
+            "interval": [
+              18.0,
+              63.0
+            ]
+          }
+        }
+      }
+    },
+    "common_errors": 1048,
+    "common_not_fixed_by_first19_on_fold": 993,
+    "fresh_direct": {
+      "raw": 7199,
+      "ranked": 7202,
+      "replacement": {
+        "fixed": 186,
+        "harmed": 183,
+        "net": 3,
+        "log_gain": 1.764,
+        "fold_net": [
+          -10,
+          14,
+          -15,
+          14
+        ]
+      }
+    },
+    "fold_direct": {
+      "raw": 7101,
+      "ranked": 7114,
+      "replacement": {
+        "fixed": 175,
+        "harmed": 162,
+        "net": 13,
+        "log_gain": -8.167,
+        "fold_net": [
+          16,
+          1,
+          2,
+          -2,
+          -4
+        ]
+      }
+    },
+    "alt_direct": {
+      "raw": 7200,
+      "ranked": 7218,
+      "replacement": {
+        "fixed": 175,
+        "harmed": 157,
+        "net": 18,
+        "log_gain": 8.133,
+        "fold_net": [
+          -2,
+          4,
+          7,
+          4,
+          5
+        ]
+      }
+    },
+    "inference": {
+      "raw": {
+        "changes": 51,
+        "new": 35,
+        "by_cell": [
+          15,
+          15,
+          4,
+          6,
+          7,
+          4
+        ]
+      },
+      "rank": {
+        "changes": 53,
+        "new": 39,
+        "by_cell": [
+          12,
+          18,
+          5,
+          9,
+          6,
+          3
+        ]
+      },
+      "pool": {
+        "changes": 54,
+        "new": 39,
+        "by_cell": [
+          14,
+          18,
+          5,
+          6,
+          7,
+          4
+        ]
+      },
+      "contrast": {
+        "changes": 25,
+        "new": 17,
+        "by_cell": [
+          8,
+          8,
+          4,
+          1,
+          2,
+          2
+        ]
+      },
+      "agree": {
+        "changes": 33,
+        "new": 23,
+        "by_cell": [
+          8,
+          9,
+          4,
+          4,
+          5,
+          3
+        ]
+      },
+      "earth": {
+        "changes": 30,
+        "new": 28,
+        "by_cell": [
+          12,
+          18,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "earth_short": {
+        "changes": 30,
+        "new": 27,
+        "by_cell": [
+          13,
+          17,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "earth_mean": {
+        "changes": 26,
+        "new": 24,
+        "by_cell": [
+          10,
+          16,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "earth_agree": {
+        "changes": 26,
+        "new": 24,
+        "by_cell": [
+          10,
+          16,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "earth_drop_quarter": {
+      "target": 30,
+      "per_trial": [
+        37,
+        42,
+        38,
+        37
+      ],
+      "retained": [
+        1,
+        0,
+        3,
+        9,
+        17
+      ],
+      "additional": [
+        1372,
+        33,
+        7,
+        2,
+        0
+      ]
+    },
+    "common_fixed_fold_alt_strong": {
+      "raw": 8,
+      "rank": 10,
+      "pool": 4,
+      "contrast": 2,
+      "agree": 4,
+      "earth": 9,
+      "earth_short": 2,
+      "earth_mean": 4,
+      "earth_agree": 1
+    },
+    "new_common_fixed_fold_alt_strong": {
+      "raw": 7,
+      "rank": 10,
+      "pool": 4,
+      "contrast": 2,
+      "agree": 4,
+      "earth": 9,
+      "earth_short": 1,
+      "earth_mean": 3,
+      "earth_agree": 1
+    },
+    "largest_single_worker_mib": 3123
+  },
+  "candidate": {
+    "name": "proposal_d14_roster_earth",
+    "sha256": "8561b3ca531da5bb22c8c7b5315068dffa27dbfb9ab6c01ed3a56d68a6a4723b",
+    "file": "artifacts/local_d14/shortlist/20_roster_earth.csv",
+    "scheduled": false
+  }
+}

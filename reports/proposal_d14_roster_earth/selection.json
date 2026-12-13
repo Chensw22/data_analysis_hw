@@ -1,0 +1,216 @@
+{
+  "version": "d14_roster_earth",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 0.5,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "Half of the log odds gap to ranked charge and booking Causilo for positive-charge passengers routed to Earth. Separate contexts by F deck versus other. Subgroup selected on reused labels.",
+  "details": "reports/local_d14/roster_cells.json",
+  "sources": {
+    "artifacts/roster_cells_d14/full.npz": "36112d31613a838555d6eea410fc3d46e516f16ac43e3ef67d63b48f4c57b4cf"
+  },
+  "validation": {
+    "strong": {
+      "fixed": 79,
+      "harmed": 55,
+      "net": 24,
+      "log_gain": 59.198,
+      "fold_net": [
+        1,
+        10,
+        -2,
+        15
+      ],
+      "cell_net": [
+        13,
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_fixed": 49,
+      "missed_by_first19_on_fold": 39,
+      "by_order": {
+        "orders_up": 76,
+        "orders_down": 54,
+        "net_without_best": 22,
+        "interval": [
+          1.0,
+          47.0
+        ]
+      }
+    },
+    "causal": {
+      "fixed": 90,
+      "harmed": 58,
+      "net": 32,
+      "log_gain": 63.971,
+      "fold_net": [
+        9,
+        6,
+        3,
+        14
+      ],
+      "cell_net": [
+        20,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_fixed": 70,
+      "missed_by_first19_on_fold": 52,
+      "by_order": {
+        "orders_up": 87,
+        "orders_down": 57,
+        "net_without_best": 30,
+        "interval": [
+          8.0,
+          56.0
+        ]
+      }
+    },
+    "fresh": {
+      "fixed": 152,
+      "harmed": 51,
+      "net": 101,
+      "log_gain": 195.201,
+      "fold_net": [
+        27,
+        24,
+        25,
+        25
+      ],
+      "cell_net": [
+        19,
+        82,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_fixed": 27,
+      "missed_by_first19_on_fold": 25,
+      "by_order": {
+        "orders_up": 148,
+        "orders_down": 49,
+        "net_without_best": 99,
+        "interval": [
+          73.0,
+          129.0
+        ]
+      }
+    },
+    "fold": {
+      "fixed": 43,
+      "harmed": 37,
+      "net": 6,
+      "log_gain": 80.355,
+      "fold_net": [
+        7,
+        3,
+        -2,
+        0,
+        -2
+      ],
+      "cell_net": [
+        5,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_fixed": 20,
+      "missed_by_first19_on_fold": 18,
+      "outside_previous_changes": {
+        "fixed": 33,
+        "harmed": 30,
+        "net": 3,
+        "log_gain": 78.85
+      },
+      "by_order": {
+        "orders_up": 43,
+        "orders_down": 36,
+        "net_without_best": 5,
+        "interval": [
+          -12.0,
+          24.0
+        ]
+      }
+    },
+    "rerouted": {
+      "fixed": 42,
+      "harmed": 34,
+      "net": 8,
+      "log_gain": 85.465,
+      "fold_net": [
+        9,
+        3,
+        -1,
+        0,
+        -3
+      ],
+      "cell_net": [
+        9,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_fixed": 22,
+      "missed_by_first19_on_fold": 17,
+      "by_order": {
+        "orders_up": 41,
+        "orders_down": 32,
+        "net_without_best": 7,
+        "interval": [
+          -9.0,
+          25.0
+        ]
+      }
+    },
+    "alt": {
+      "fixed": 96,
+      "harmed": 55,
+      "net": 41,
+      "log_gain": 107.593,
+      "fold_net": [
+        3,
+        5,
+        10,
+        9,
+        14
+      ],
+      "cell_net": [
+        15,
+        26,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_fixed": 24,
+      "missed_by_first19_on_fold": 22,
+      "outside_previous_changes": {
+        "fixed": 49,
+        "harmed": 34,
+        "net": 15,
+        "log_gain": 86.275
+      },
+      "by_order": {
+        "orders_up": 94,
+        "orders_down": 53,
+        "net_without_best": 40,
+        "interval": [
+          18.0,
+          65.0
+        ]
+      }
+    }
+  }
+}
