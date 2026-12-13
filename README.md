@@ -65,6 +65,10 @@
 
 **验证范围**　补算历史前四折 24 个区域后，主验证可比较 8,532 人，基准判对 7,208 人，与旧代理有 5 个判定不同。原有 1,033 人匹配折在其中，剩余 161 人仍缺预测。另一划分覆盖 8,693 人，使用另一套基础模型。两套划分重复使用了相同乘客，且参与过选型。复核衡量对分组和种子的敏感性，无法据此承诺公榜增分。登记信息的相似乘客补值和遮挡训练分别净减 15 人和 10 人，单独重拟合邻域在四次重新分组中三次退步，未单独导出。
 
+**候选能纠正哪些错例**　[逐乘客复核](reports/local_d14/overlap.json)显示，主验证的 1,324 个错例中有 1,048 人在另一划分与重训四折里也被判错。十四份候选中至少一份能修对其中 39 人，只有 15 人能被同一份候选在主验证和另一划分同时修对。剩下 1,009 人中，有 358 人住在 G 层且无已知正消费，307 人住在 F 层且有正消费。上述统计合并了多份候选各自修对的人，单次提交无法获得全部收益。
+
+将双种子全局 Causilo 与重训四折的分区 Causilo 等权平均，8,693 人中判对 7,242 人，其中 80 人属于主验证遗漏者。在可比的 8,532 人中，该组合修对 177 人、误改 223 人，净减 46 人。把该组合在对数赔率中的权重降到 25% 仍净减 12 人，未采用整体替换。
+
 **遗漏乘客对选型的影响**　[逐订单复核](reports/local_d14/coverage.json)发现，缺少历史预测的 161 人来自 152 张订单，其中 138 人来自地球、住 G 层且无已知正消费。四套可覆盖全员的参照模型在这 161 人中仅判对 78 至 85 人。若把这部分人排除，四套模型的准确率都会提高 0.54 至 0.64 个百分点。主验证 7,208 / 8,532 只能描述已覆盖人群，不能直接据此估算全员表现。
 
 | 参照模型和样本 | 01 账单 | 05 舱位 | 06 合并 |
@@ -126,6 +130,7 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 .venv/bin/python -m experiments.bills_d14.concentration
 .venv/bin/python -m experiments.zone_d14.sequence
 .venv/bin/python -m experiments.zone_d14.transfer
+.venv/bin/python -m experiments.local_d14.overlap
 .venv/bin/python -m experiments.bills_d14.allocation
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run
