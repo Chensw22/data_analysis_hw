@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 21:11（北京时间），木卫二分区完整账单的 Probit 回归仅用于客房、Spa 和 VR 占多数者。混合、统一四折、第一套三折、连续分块、第二套三折分别判对 7,397、7,389、7,356、7,359、7,313 人，历史重放净增 5，另一五折净增 3。原 760 名共同错例仍错 758 人。相对公榜最佳单独改判 1 人，与首批两候选均不重合，供后续组合。调度不变。见 `reports/local_d14/europa_position.json`。后续用 `experiments.local_d14.europa_position.load()` 和 `artifacts/complete_d14/europa_position.npz` 的 chosen、aligned、third、block、repeat。五套划分均已用于选型。
+
 - 2026-12-13 20:59（北京时间），`0cbb0f1` 固定的新三折复验完成，`911dd10` 的全员版 7,309 / 8,693（84.08%），补充火星账单版 7,312（84.11%）。原四套最高 85.07%。此前 771 个共同错误有 760 个在新三折火星账单版仍错。付费年龄主比较中 wide_services 对 compact 净增 19（逐折 +2、+8、+9），对 compact_wide 净增 20。首批顺序及累计上限不变。复现步骤见 README，证据见 `reports/local_d14/repeat_booking.json`。缓存 `artifacts/complete_d14/booking3_20270101/comparison.npz` 的 mars_tariff、fold 和 inner0 至 inner2 供后续作为第五套开发划分。该划分已有评分，后续仅作开发验证。
 
 - 2026-12-13 20:52（北京时间），`experiments.local_d14.mars_tariff` 只用训练订单估计火星三档价格与舱层的关系，排除同单。本地混合 7,395（85.07%）、统一四折 7,386（84.96%）、三折 7,352（84.57%）、连续订单四折 7,354（84.60%）。共同错例仍有 771 人。历史持平，保留本地 `artifacts/complete_d14/mars_tariff.npz`，不加到首批。见 `reports/local_d14/mars_tariff.json`。新三折复验在出分前加入此项补充比较，主模型保持 `911dd10`。旧分块的四阶段预测重放误差小于 4e−16，三组参照下的候选净增、修误、对数增益及分折结果均一致。

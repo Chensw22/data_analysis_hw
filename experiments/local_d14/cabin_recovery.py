@@ -61,8 +61,9 @@ def align(deltas, n):
         legacy=get("fold"),
         alternate=get("alt"),
     )
-    if "block" in deltas:
-        aligned["block"] = get("block")
+    for key in ("block", "repeat"):
+        if key in deltas:
+            aligned[key] = get(key)
     return aligned
 
 
