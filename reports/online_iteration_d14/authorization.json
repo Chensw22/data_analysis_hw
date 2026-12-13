@@ -25,7 +25,7 @@
       "when": "first_improved"
     }
   ],
-  "rule": "At most six scheduled submissions. First try 01. If it strictly improves, try 06 next, otherwise 05. Third, add the E/G positive adjustment to the current best. If the second trial failed to improve, apply 16 to the best after three trials. Only if all four have failed to improve, submit the standalone Earth specialist 20. Only if none of the first five improves, try the rare receipt adjustment on the original baseline. Retain the earlier best on ties. Stop at first place, quota exhaustion or unresolved receipts.",
+  "rule": "At most six scheduled submissions. First try 01. If it strictly improves, try 06 next, otherwise 05. Third, add the E/G positive adjustment to the current best. If the second trial failed to improve, apply 16 to the best after three trials. Only if all four have failed to improve, submit the standalone Earth specialist 20. Only if none of the first five improves, try the combined rare receipt, Earth pair and second-class fare adjustment on the original baseline. Retain the earlier best on ties. Stop at first place, quota exhaustion or unresolved receipts.",
   "additional_evidence": [
     "reports/local_d14/zone.json",
     "reports/local_d14/replication.json",
@@ -36,7 +36,9 @@
     "reports/local_d14/resample.json",
     "reports/local_d14/roster_cells.json",
     "reports/local_d14/roster_stability.json",
-    "reports/local_d14/roster_contrasts.json"
+    "reports/local_d14/roster_contrasts.json",
+    "reports/local_d14/payer_pair.json",
+    "reports/local_d14/second_fares.json"
   ],
   "baseline_proposal": "proposal_d13_neighborhood",
   "third_after": {
@@ -80,7 +82,7 @@
     "sha256": "8561b3ca531da5bb22c8c7b5315068dffa27dbfb9ab6c01ed3a56d68a6a4723b"
   },
   "unchanged_after_five": {
-    "proposal": "proposal_d14_roster_rare",
-    "sha256": "829983b96fb81e1b09bb046fe27570cb32d4c6d8ce0bcd576fd55d560cb7a53c"
+    "proposal": "proposal_d14_receipt_mix",
+    "sha256": "40c4a774b4674935ee81d2e859ef99d9a668da8d436f36b8354c034681fe93fe"
   }
 }

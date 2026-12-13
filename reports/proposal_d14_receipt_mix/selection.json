@@ -1,0 +1,52 @@
+{
+  "version": "d14_receipt_mix",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "Combine rare receipts, complete Earth payer pairs and second-class fare distance on the original public-best probabilities. No surname adjustment.",
+  "sources": {
+    "artifacts/complete_d14/inner_trees.npz": "5659b2ffa934914aaaa28422e96c9f7356223c073c3614813b3949b02b0c9a96",
+    "artifacts/complete_d14/second_fares.npy": "f9e8e3265781a4af7c69526d2e358e34dd989b994a0d0e88dc8c20bfcf5cdf46",
+    "artifacts/local_d14/reference.npz": "4d99406a811df67bc562fb20ec8908b6afd539980201c806a35c89440e6a7232"
+  },
+  "validation": {
+    "mixed": {
+      "rows": 8693,
+      "fixed": 57,
+      "harmed": 23,
+      "net": 34,
+      "log_gain": 22.537
+    },
+    "aligned": {
+      "rows": 8693,
+      "fixed": 53,
+      "harmed": 30,
+      "net": 23,
+      "log_gain": 21.233
+    },
+    "third": {
+      "rows": 8693,
+      "fixed": 49,
+      "harmed": 26,
+      "net": 23,
+      "log_gain": 18.263
+    },
+    "legacy": {
+      "rows": 8532,
+      "fixed": 19,
+      "harmed": 8,
+      "net": 11,
+      "log_gain": 30.083
+    },
+    "alternate": {
+      "rows": 8693,
+      "fixed": 48,
+      "harmed": 26,
+      "net": 22,
+      "log_gain": 32.021
+    }
+  },
+  "details": "reports/local_d14/second_fares.json"
+}

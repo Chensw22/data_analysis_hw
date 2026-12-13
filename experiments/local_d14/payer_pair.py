@@ -24,9 +24,9 @@ KEYS = ("mixed", "aligned", "third")
 PENALTY = 16
 
 
-def parent():
+def parent(path=PARENT):
     x, y, g, ids, refs, common, blocks = load()
-    with np.load(PARENT) as cache:
+    with np.load(path) as cache:
         for k, a in dict(ids=ids, y=y, group=g).items():
             np.testing.assert_array_equal(cache[k], a)
         for k, col in zip(KEYS, ("chosen", "aligned", "third")):
@@ -50,6 +50,28 @@ def direction(total, a, b):
     return z
 
 
+def draw_counts(z, ix, y, g, refs, blocks, expected, penalty):
+    inv = np.full(len(g), -1)
+    inv[ix] = np.arange(len(ix))
+    short = []
+    for key, t, q, grad, w in blocks:
+        keep = inv[t] >= 0
+        short.append((key, inv[t[keep]], inv[q][inv[q] >= 0], grad[keep], w[keep]))
+    deltas, _ = signals(z, short, len(ix), penalty)
+    hits = {}
+    for k in KEYS:
+        eta = odds(refs[k][ix])
+        revised = eta + deltas[k]
+        diff = ((revised >= 0) == y[ix]).sum(1) - ((eta >= 0) == y[ix]).sum()
+        sign = np.where(y[ix], -1, 1)
+        gain = np.logaddexp(0, sign * eta).sum() - np.logaddexp(0, sign * revised).sum(1)
+        rows = np.c_[diff, np.round(gain, 3)]
+        np.testing.assert_array_equal(rows[0], expected[k])
+        hits[k] = rows[1:] >= rows[0]
+    hits["all_three"] = np.logical_and.reduce(list(hits.values()))
+    return {k: v.sum(0).tolist() for k, v in hits.items()}
+
+
 def controls(total, a, b, y, g, refs, blocks, expected):
     # Keep the eligible passengers fixed. All synthetic pairings depend only on
     # their unlabeled bills, booking and registration order.
@@ -57,12 +79,6 @@ def controls(total, a, b, y, g, refs, blocks, expected):
     np.testing.assert_array_equal(a < n, b < n)
     a, b = a[a < n], b[b < n]
     ix = np.r_[a, b]
-    inv = np.full(len(g), -1)
-    inv[ix] = np.arange(len(ix))
-    short = []
-    for key, t, q, grad, w in blocks:
-        keep = inv[t] >= 0
-        short.append((key, inv[t[keep]], inv[q][inv[q] >= 0], grad[keep], w[keep]))
     seed = 20261223
     rng = np.random.default_rng(seed)
     draws = 2000
@@ -80,20 +96,22 @@ def controls(total, a, b, y, g, refs, blocks, expected):
     right[row, partner] = -left
     result = dict(seed=seed, repeats=draws - 1, fields=["net", "log_gain"])
     for mode, z in (("random_sign", np.c_[flip, -flip]), ("cross_booking", np.c_[left, right])):
-        deltas, _ = signals(z, short, len(ix), PENALTY)
-        hits = {}
-        for k in KEYS:
-            eta = odds(refs[k][ix])
-            revised = eta + deltas[k]
-            diff = ((revised >= 0) == y[ix]).sum(1) - ((eta >= 0) == y[ix]).sum()
-            sign = np.where(y[ix], -1, 1)
-            gain = np.logaddexp(0, sign * eta).sum() - np.logaddexp(0, sign * revised).sum(1)
-            rows = np.c_[diff, np.round(gain, 3)]
-            np.testing.assert_array_equal(rows[0], expected[k])
-            hits[k] = rows[1:] >= rows[0]
-        hits["all_three"] = np.logical_and.reduce(list(hits.values()))
-        result[mode] = {k: v.sum(0).tolist() for k, v in hits.items()}
+        result[mode] = draw_counts(z, ix, y, g, refs, blocks, expected, PENALTY)
     return result
+
+
+def save(name, ids, y, g, refs, z, shift, report):
+    n = len(y)
+    out = {}
+    for k in KEYS:
+        p = expit(odds(refs[k]) + np.r_[shift[0][k], shift[1]])
+        np.testing.assert_array_equal(p[z == 0] >= 0.5, refs[k][z == 0] >= 0.5)
+        if out:
+            np.testing.assert_allclose(p[n:], out["chosen"][n:], rtol=0, atol=1e-12)
+        out["chosen" if k == "mixed" else k] = p
+    report["test"] = export(name, ids[n:], out["chosen"][n:], refs["legacy"][n:] >= 0.5)
+    np.savez_compressed(CACHE / f"{name}.npz", ids=ids, group=g, y=y, **out)
+    (REPORT / f"{name}.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
 def run():
@@ -140,16 +158,7 @@ def run():
         comparison={k: score(y, refs, signals(v, blocks, n, PENALTY)) for k, v in controls_z.items()},
         randomization=controls(total, a, b, y, g, refs, blocks, check),
     )
-    out = {}
-    for k in KEYS:
-        p = expit(odds(refs[k]) + np.r_[shift[0][k], shift[1]])
-        np.testing.assert_array_equal(p[z == 0] >= 0.5, refs[k][z == 0] >= 0.5)
-        if out:
-            np.testing.assert_allclose(p[n:], out["chosen"][n:], rtol=0, atol=1e-12)
-        out["chosen" if k == "mixed" else k] = p
-    report["test"] = export("payer_pair", ids[n:], out["chosen"][n:], refs["legacy"][n:] >= 0.5)
-    np.savez_compressed(CACHE / "payer_pair.npz", ids=ids, group=g, y=y, **out)
-    (REPORT / "payer_pair.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    save("payer_pair", ids, y, g, refs, z, shift, report)
     print(check, report["pairs"], report["randomization"], report["test"])
 
 
