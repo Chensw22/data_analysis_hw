@@ -52,15 +52,17 @@ def extra(x, y, g, ids, cell, inner):
     return dict(zip(NAMES, output, strict=True)), selected
 
 
-def models(x, y, g, ids, repeat):
+def models(x, y, g, ids, repeat, *, macro=False):
     n = len(y)
     cell = profiles(x, g)[0]
-    fold = booking3.partition(g, n, not repeat, repeat=repeat)
-    directory = DIR if repeat else booking3.BLOCK_DIR
-    splits = [booking3.split(g, n, k, not repeat, repeat=repeat) for k in np.unique(fold)]
-    pair, region, expert, peak = booking3_eval.predictions(x, y, g, ids, cell, not repeat, repeat=repeat)
+    blocked = not (repeat or macro)
+    opts = dict(blocked=blocked, repeat=repeat, macro=macro)
+    directory = booking3.output_dir(**opts)
+    fold = booking3.partition(g, n, **opts)
+    splits = [booking3.split(g, n, k, **opts) for k in np.unique(fold)]
+    pair, region, expert, peak = booking3_eval.predictions(x, y, g, ids, cell, **opts)
     inner = []
-    if repeat:
+    if not blocked:
         raw, _ = booking3_eval.stages(x, y, g, ids, fold, pair, region, expert, inner=inner)
     else:
         with np.load(directory / "comparison.npz") as z:
@@ -185,12 +187,16 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--replay", action="store_true")
     mode.add_argument("--party", action="store_true")
+    mode.add_argument("--party128", action="store_true")
     args = parser.parse_args()
-    with threadpool_limits(3 if args.party else 1):
+    with threadpool_limits(3 if args.party or args.party128 else 1):
         if args.replay:
             replay()
-        elif args.party:
+        elif args.party or args.party128:
             _, y, g, _ = booking3.load_manifest()
-            block_priority.party(DIR, [booking3.split(g, len(y), k, repeat=True) for k in range(3)])
+            opts = dict(blocked=False, repeat=args.party, macro=args.party128)
+            block_priority.party(
+                booking3.output_dir(**opts), [booking3.split(g, len(y), k, **opts) for k in range(3)]
+            )
         else:
             run()

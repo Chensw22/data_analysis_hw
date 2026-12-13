@@ -1,4 +1,4 @@
-"""Refit the stack with separate bookings, or hold out contiguous 64-order blocks."""
+"""Refit the stack with separate bookings, or hold out contiguous blocks of 64 or 128 order numbers."""
 
 import argparse
 import os
@@ -27,46 +27,52 @@ DIR = OUT / "booking3"
 BLOCK_DIR = OUT / "block64"
 BLOCK_SEED = 20261227
 WIDTH = 64
+MACRO_SEED = 20270113
+MACRO_WIDTH = 128
 
 
-def output_dir(blocked, repeat):
-    if blocked and repeat:
+def output_dir(blocked, repeat, macro=False):
+    if sum((blocked, repeat, macro)) > 1:
         raise ValueError("Choose a single partition")
+    if macro:
+        return OUT / "block128"
     if repeat:
         return OUT / f"booking3_{REPEAT_SEED}"
     return BLOCK_DIR if blocked else DIR
 
 
-def partition(g, n, blocked=False, *, repeat=False):
-    if blocked:
-        groups, idx = np.unique((g[:n] - 1) // WIDTH, return_inverse=True)
-        return (np.random.default_rng(BLOCK_SEED).permutation(len(groups)) % 4)[idx]
+def partition(g, n, blocked=False, *, repeat=False, macro=False):
+    if blocked or macro:
+        seed, width, count = (MACRO_SEED, MACRO_WIDTH, 3) if macro else (BLOCK_SEED, WIDTH, 4)
+        groups, idx = np.unique((g[:n] - 1) // width, return_inverse=True)
+        return (np.random.default_rng(seed).permutation(len(groups)) % count)[idx]
     orders, idx = np.unique(g[:n], return_inverse=True)
     return (np.random.default_rng(REPEAT_SEED if repeat else SEED).permutation(len(orders)) % 3)[idx]
 
 
-def split(g, n, k, blocked=False, *, repeat=False):
-    fold = partition(g, n, blocked, repeat=repeat)
+def split(g, n, k, blocked=False, *, repeat=False, macro=False):
+    fold = partition(g, n, blocked, repeat=repeat, macro=macro)
     t, q = np.flatnonzero(fold != k), np.flatnonzero(fold == k)
     assert not np.intersect1d(g[t], g[q]).size
-    if blocked:
-        assert not np.intersect1d((g[t] - 1) // WIDTH, (g[q] - 1) // WIDTH).size
+    if blocked or macro:
+        width = MACRO_WIDTH if macro else WIDTH
+        assert not np.intersect1d((g[t] - 1) // width, (g[q] - 1) // width).size
     return t, q
 
 
-def predict(k, blocked=False, *, repeat=False):
+def predict(k, blocked=False, *, repeat=False, macro=False):
     import torch
 
     torch.set_num_threads(3)
     x, y, g, ids = load_manifest()
-    directory = output_dir(blocked, repeat)
-    t, q = split(g, len(y), k, blocked, repeat=repeat)
+    directory = output_dir(blocked, repeat, macro)
+    t, q = split(g, len(y), k, blocked, repeat=repeat, macro=macro)
     cell, table = profiles(x, g)
     start = time.monotonic()
     sys.path.insert(0, str(SOURCE / "packages"))
     from causilo.v1_5.execution import memory
 
-    memory.EXECUTION_MEMORY_FRACTION = 0.2
+    memory.EXECUTION_MEMORY_FRACTION = 0.12 if macro else 0.2
     factory = model_factory("causilo_full")
     for seed in (*SEEDS, 0):
         dest = directory / f"{k}_{seed}.npz"
@@ -94,10 +100,10 @@ def predict(k, blocked=False, *, repeat=False):
         print(k, seed, len(t), len(ask), peak, "MiB", round(time.monotonic() - start, 1), "s", flush=True)
 
 
-def run(blocked=False, *, repeat=False):
+def run(blocked=False, *, repeat=False, macro=False):
     from experiments.zone_d14.regional import cluster
 
-    directory = output_dir(blocked, repeat)
+    directory = output_dir(blocked, repeat, macro)
     directory.mkdir(exist_ok=True)
     x, y, g, ids = load_manifest()
     assert sha256(SOURCE / "model.safetensors") == WEIGHT
@@ -105,7 +111,7 @@ def run(blocked=False, *, repeat=False):
         os.environ, DYLD_LIBRARY_PATH=str(ROOT / ".venv-tabpfn/lib/python3.12/site-packages/torch/lib")
     )
     for k in range(4 if blocked else 3):
-        t, q = split(g, len(y), k, blocked, repeat=repeat)
+        t, q = split(g, len(y), k, blocked, repeat=repeat, macro=macro)
         if not all((directory / f"{k}_{s}.npz").exists() for s in (*SEEDS, 0)):
             subprocess.run(
                 [
@@ -116,6 +122,7 @@ def run(blocked=False, *, repeat=False):
                     str(k),
                     *(["--blocks"] if blocked else []),
                     *(["--repeat"] if repeat else []),
+                    *(["--block128"] if macro else []),
                 ],
                 cwd=ROOT,
                 env=env,
@@ -130,9 +137,10 @@ if __name__ == "__main__":
     partition_args = parser.add_mutually_exclusive_group()
     partition_args.add_argument("--blocks", action="store_true")
     partition_args.add_argument("--repeat", action="store_true")
+    partition_args.add_argument("--block128", action="store_true")
     args = parser.parse_args()
     with threadpool_limits(3 if args.fold is not None else 1):
         if args.fold is not None:
-            predict(args.fold, args.blocks, repeat=args.repeat)
+            predict(args.fold, args.blocks, repeat=args.repeat, macro=args.block128)
         else:
-            run(args.blocks, repeat=args.repeat)
+            run(args.blocks, repeat=args.repeat, macro=args.block128)
