@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 18:52（北京时间），已清理淘汰的 run_039 AutoGluon 72 份子模型和 LightPFN 权重，释放 1,129,969,522 字节。旧折外预测、对照、训练审计与当前候选均保留。重新推理时 v73 需在新目录训练，LightPFN 需按原说明恢复权重。核验见 `reports/rank_first/retired_local_d14.json`。
+
 - 2026-12-13 18:44（北京时间），`experiments.local_d14.payer_age` 在 age_band 后加入两组付费乘客年龄与账单修正，惩罚 16 下混合分折 7,296 / 8,693（83.93%），统一四折 7,289（83.85%），距 98% 分别差 1,224、1,231 人。惩罚 8 是混合单项最高 7,300（83.98%），统一四折 7,286。保留 `artifacts/complete_d14/payer_age.npz`（惩罚 16）。`reports/local_d14/payer_age.json` 记录历史净减 9 人，不转入早间队列。
 
 - 2026-12-13 18:37（北京时间），`experiments.local_d14.age_band` 在每个外折内部选择地球无正消费组的连续年龄区间。混合分折 7,291 / 8,693（83.87%），统一四折 7,272（83.65%），距 98% 分别还差 1,229、1,248 人。后续全员比较用 `artifacts/complete_d14/age_band.npz`，重放用 `reports/local_d14/age_band.json`。单独对 59789584 修正是 `proposal_d14_age_band`，改判 15 人，历史重放净增 3、6 人。均为开发筛选，备用文件未加入早间计划。

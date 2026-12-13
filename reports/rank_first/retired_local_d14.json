@@ -1,0 +1,47 @@
+{
+  "evidence": [
+    "reports/run_039/SUMMARY.md",
+    "reports/run_039/gate.json",
+    "reports/lightpfn_d02/results.json"
+  ],
+  "decision": "Retire the rejected v73 AutoGluon fold weights and the unused LightPFN weights. Recover v73 in a fresh directory by retraining the archived recipe. The saved predictors cannot be loaded for new inference. The evaluation caches and audit files remain.",
+  "bytes": 1129969522,
+  "files": 73,
+  "retired": [
+    {
+      "root": "artifacts/run_039/predictors/seed20261112_38b837397a8e",
+      "pattern": "models/*/S1F*/model.pkl",
+      "count": 24,
+      "bytes": 371969706,
+      "sha256_of_sorted_checksums": "b21eb9043238a78961958554e1bfd0e49ee91f3e8a94ef6819984d0811751a85"
+    },
+    {
+      "root": "artifacts/run_039/predictors/seed20261113_38e7dd3e5f8b",
+      "pattern": "models/*/S1F*/model.pkl",
+      "count": 24,
+      "bytes": 372262792,
+      "sha256_of_sorted_checksums": "544bc75d2f33b7ab54bdd60a99b60eb0259d8948389d40f8cebeadf7175ea9f2"
+    },
+    {
+      "root": "artifacts/run_039/predictors/seed20261114_00e1e32df8e7",
+      "pattern": "models/*/S1F*/model.pkl",
+      "count": 24,
+      "bytes": 367270872,
+      "sha256_of_sorted_checksums": "dcb9075abe9ce45f2522788ba6819dbfd6021fc7e8efaf3364aa2d84a8de137b"
+    },
+    {
+      "path": "artifacts/lightpfn_d02/weights/model.safetensors",
+      "bytes": 18466152,
+      "sha256": "9a51d4bcbb3cc2a5f007e8bf4d511edc5daa958bd6204afa43432d18e8d84f5f",
+      "restore": "experiments/lightpfn_d02/README.md"
+    }
+  ],
+  "retained_sha256": {
+    "artifacts/run_039/v73_AutoGluon_multilayer_seed20261112.npz": "60b0489e9d94293888ae24727c7473e02554df26a2f67a0e824ecc358799d961",
+    "artifacts/lightpfn_d02/aligned.npz": "913425d6ba45d9a8a50c84032166fc10c2d291f391e5719afa70828a0c27aff1",
+    "artifacts/run_039/v6_no_id_features_seed20261112.npz": "3f2541912e367de595b82689d7f6b8e31e859aad5508d607601b8601ef76b204",
+    "artifacts/run_039/predictors/seed20261112_38b837397a8e/outer_audit.json": "27eaa6d0c7ca4b5109e850cf784ae1e5a3f0e14d0d330cddd6cdaf6d2c9018f9",
+    "artifacts/run_039/predictors/seed20261113_38e7dd3e5f8b/outer_audit.json": "6a17345c9b75f504b70798036e1070406813fac63c83cbffbcb918c2042839b9",
+    "artifacts/run_039/predictors/seed20261114_00e1e32df8e7/outer_audit.json": "9f9d06255e211bb7b7b1ddbe2179b0f33f884c0c00c185d5a95ca252ce40ee4a"
+  }
+}
