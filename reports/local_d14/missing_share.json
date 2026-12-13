@@ -1,0 +1,645 @@
+{
+  "method": "One missing fee and positive observed spending. Use other training orders with complete bills in the same origin group as budget donors. Estimate the median missing share from beta marginal interval masses. Sign positive for food or shopping, negative for the other three. Apply a single ridge step on inner tree residuals.",
+  "limits": "Exploratory. Allocation shapes informed by unlabeled marginal distributions, with screened thresholds, summaries and population rules. The five development panels reuse labels. Mask checks concern fee imputation only. The historical reference lacks 161 rows. Matched replays substitute local bases for the public model.",
+  "source_sha256": "a1a88b8541aa139d4f52658b4063fb36bb19c5272ad5d296c2c2dc6baf2cbcea",
+  "alpha": [
+    [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    [
+      0.5,
+      0.05,
+      0.3,
+      0.1,
+      0.05
+    ],
+    [
+      0.05,
+      0.5,
+      0.05,
+      0.3,
+      0.3
+    ]
+  ],
+  "slopes": {
+    "fresh": [
+      0.7713350369441049,
+      1.00144907199156,
+      0.7025429573187192,
+      0.95779759839601
+    ],
+    "alt": [
+      0.8024349446315947,
+      0.9439088641327912,
+      0.9095632931506213,
+      0.9542463756084764,
+      0.8770498597293603
+    ],
+    "fold": [
+      0.9552939533014363,
+      0.8609131205771069,
+      0.8819794308251362,
+      0.8041335725619582,
+      0.9515878293059146
+    ],
+    "full": [
+      1.0673733440807756
+    ],
+    "third": [
+      0.7841360852255528,
+      0.8347206778136503,
+      0.8228743675991292
+    ],
+    "block": [
+      0.8896780035344202,
+      0.9679056201984861,
+      0.8864387418873257,
+      0.8168553882510738
+    ],
+    "repeat": [
+      0.7527059010373689,
+      0.9807268579064043,
+      0.7804381077497232
+    ]
+  },
+  "rows": {
+    "train": 485,
+    "test": 255,
+    "prior_common": 758,
+    "covered": 49,
+    "still_wrong": 757
+  },
+  "masked": {
+    "seed": 20270107,
+    "rows": 1500,
+    "donors": 3274,
+    "by_origin": {
+      "Earth": {
+        "rows": 861,
+        "actual_over_250": 231,
+        "correct_over_250": 797,
+        "mae": 111.2,
+        "zero_mae": 231.24
+      },
+      "Mars": {
+        "rows": 298,
+        "actual_over_250": 89,
+        "correct_over_250": 250,
+        "mae": 289.13,
+        "zero_mae": 433.56
+      },
+      "Europa": {
+        "rows": 341,
+        "actual_over_250": 156,
+        "correct_over_250": 251,
+        "mae": 1094.08,
+        "zero_mae": 1415.06
+      }
+    }
+  },
+  "validation": {
+    "mixed": {
+      "fixed": 8,
+      "harmed": 4,
+      "net": 4,
+      "log_gain": 3.127,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 8,
+        "orders_down": 4,
+        "net_without_best": 3,
+        "interval": [
+          -3.0,
+          11.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -2.024
+      },
+      "correct": 7401,
+      "accuracy": 0.8513746692741286,
+      "shortfall": 1119,
+      "test_delta": 7
+    },
+    "aligned": {
+      "fixed": 7,
+      "harmed": 3,
+      "net": 4,
+      "log_gain": 2.842,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 7,
+        "orders_down": 3,
+        "net_without_best": 3,
+        "interval": [
+          -2.0,
+          10.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -1.958
+      },
+      "correct": 7393,
+      "accuracy": 0.8504543885885195,
+      "shortfall": 1127,
+      "test_delta": 7,
+      "by_fold": [
+        2,
+        0,
+        0,
+        2
+      ]
+    },
+    "third": {
+      "fixed": 4,
+      "harmed": 2,
+      "net": 2,
+      "log_gain": 4.339,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 4,
+        "orders_down": 2,
+        "net_without_best": 1,
+        "interval": [
+          -3.0,
+          7.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -1.786
+      },
+      "correct": 7358,
+      "accuracy": 0.8464281605889796,
+      "shortfall": 1162,
+      "test_delta": 7,
+      "by_fold": [
+        0,
+        1,
+        1
+      ]
+    },
+    "legacy": {
+      "fixed": 5,
+      "harmed": 2,
+      "net": 3,
+      "log_gain": 2.953,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 5,
+        "orders_down": 2,
+        "net_without_best": 2,
+        "interval": [
+          -2.0,
+          8.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -1.925
+      }
+    },
+    "alternate": {
+      "fixed": 11,
+      "harmed": 3,
+      "net": 8,
+      "log_gain": 7.604,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 11,
+        "orders_down": 3,
+        "net_without_best": 7,
+        "interval": [
+          1.0,
+          16.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -1.787
+      }
+    },
+    "block": {
+      "fixed": 7,
+      "harmed": 4,
+      "net": 3,
+      "log_gain": 3.579,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 7,
+        "orders_down": 4,
+        "net_without_best": 2,
+        "interval": [
+          -3.0,
+          10.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -2.083
+      },
+      "correct": 7362,
+      "accuracy": 0.8468883009317842,
+      "shortfall": 1158,
+      "test_delta": 7,
+      "by_fold": [
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    "repeat": {
+      "fixed": 7,
+      "harmed": 2,
+      "net": 5,
+      "log_gain": 3.975,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 7,
+        "orders_down": 2,
+        "net_without_best": 4,
+        "interval": [
+          -1.0,
+          11.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -1.985
+      },
+      "correct": 7318,
+      "accuracy": 0.8418267571609341,
+      "shortfall": 1202,
+      "test_delta": 7,
+      "by_fold": [
+        3,
+        1,
+        1
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "controls": {
+    "roster": {
+      "mixed": [
+        4,
+        3.152
+      ],
+      "aligned": [
+        4,
+        2.875
+      ],
+      "third": [
+        2,
+        4.358
+      ],
+      "legacy": [
+        3,
+        2.904
+      ],
+      "alternate": [
+        8,
+        7.627
+      ],
+      "block": [
+        3,
+        3.57
+      ],
+      "repeat": [
+        5,
+        4.075
+      ]
+    },
+    "mean": {
+      "mixed": [
+        5,
+        2.937
+      ],
+      "aligned": [
+        4,
+        2.633
+      ],
+      "third": [
+        1,
+        4.084
+      ],
+      "legacy": [
+        3,
+        2.658
+      ],
+      "alternate": [
+        6,
+        7.407
+      ],
+      "block": [
+        3,
+        3.412
+      ],
+      "repeat": [
+        5,
+        3.862
+      ]
+    },
+    "flag": {
+      "mixed": [
+        -1,
+        -1.334
+      ],
+      "aligned": [
+        -2,
+        -0.769
+      ],
+      "third": [
+        -8,
+        -4.451
+      ],
+      "legacy": [
+        -2,
+        -4.291
+      ],
+      "alternate": [
+        3,
+        -1.046
+      ],
+      "block": [
+        -3,
+        -1.546
+      ],
+      "repeat": [
+        0,
+        -0.869
+      ]
+    },
+    "weaker": {
+      "mixed": [
+        2,
+        2.938
+      ],
+      "aligned": [
+        4,
+        2.68
+      ],
+      "third": [
+        1,
+        4.651
+      ],
+      "legacy": [
+        4,
+        3.063
+      ],
+      "alternate": [
+        8,
+        8.486
+      ],
+      "block": [
+        4,
+        3.532
+      ],
+      "repeat": [
+        5,
+        4.185
+      ]
+    },
+    "stronger": {
+      "mixed": [
+        3,
+        2.779
+      ],
+      "aligned": [
+        2,
+        2.505
+      ],
+      "third": [
+        2,
+        3.474
+      ],
+      "legacy": [
+        3,
+        2.395
+      ],
+      "alternate": [
+        6,
+        6.013
+      ],
+      "block": [
+        3,
+        3.075
+      ],
+      "repeat": [
+        6,
+        3.224
+      ]
+    },
+    "narrow": {
+      "mixed": [
+        4,
+        3.179
+      ],
+      "aligned": [
+        5,
+        2.921
+      ],
+      "third": [
+        3,
+        4.422
+      ],
+      "legacy": [
+        3,
+        3.198
+      ],
+      "alternate": [
+        7,
+        7.67
+      ],
+      "block": [
+        3,
+        3.576
+      ],
+      "repeat": [
+        5,
+        3.844
+      ]
+    },
+    "broad": {
+      "mixed": [
+        4,
+        3.085
+      ],
+      "aligned": [
+        4,
+        2.811
+      ],
+      "third": [
+        2,
+        4.33
+      ],
+      "legacy": [
+        3,
+        2.805
+      ],
+      "alternate": [
+        7,
+        7.529
+      ],
+      "block": [
+        3,
+        3.558
+      ],
+      "repeat": [
+        5,
+        3.978
+      ]
+    },
+    "symmetric": {
+      "mixed": [
+        4,
+        2.757
+      ],
+      "aligned": [
+        3,
+        2.644
+      ],
+      "third": [
+        3,
+        4.034
+      ],
+      "legacy": [
+        4,
+        2.178
+      ],
+      "alternate": [
+        9,
+        6.526
+      ],
+      "block": [
+        3,
+        3.176
+      ],
+      "repeat": [
+        5,
+        3.207
+      ]
+    }
+  },
+  "reserve": {
+    "reference": "59789584",
+    "exploratory": true,
+    "method": "Apply the estimated signed missing share to incomplete positive bills and replace personal-heavy complete Europa probabilities with the probit model. These populations are disjoint.",
+    "validation": {
+      "legacy": {
+        "fixed": 12,
+        "harmed": 4,
+        "net": 8,
+        "log_gain": 12.486
+      },
+      "alternate": {
+        "fixed": 20,
+        "harmed": 9,
+        "net": 11,
+        "log_gain": 18.613
+      }
+    },
+    "status": "Unscheduled reserve only. Does not replace wide_services or compact.",
+    "proposal": "proposal_d14_missing_position",
+    "sha256": "954b3439b2edf4cfb1f08972f639b7eca7992a55bc3b77b141d49053cf6bf10f",
+    "changed": 6,
+    "nearest": 6,
+    "overlap": {
+      "compact": {
+        "shared": 4,
+        "on_top": 6,
+        "reversals": 0
+      },
+      "wide_services": {
+        "shared": 4,
+        "on_top": 7,
+        "reversals": 1
+      }
+    },
+    "on_top_of_services": {
+      "fresh_global_pair": {
+        "fixed": 8,
+        "harmed": 12,
+        "net": -4,
+        "log_gain": 7.14
+      },
+      "fresh_blend": {
+        "fixed": 8,
+        "harmed": 10,
+        "net": -2,
+        "log_gain": 7.462
+      },
+      "fresh_payer_age": {
+        "fixed": 10,
+        "harmed": 8,
+        "net": 2,
+        "log_gain": 7.719
+      },
+      "block_global_pair": {
+        "fixed": 11,
+        "harmed": 3,
+        "net": 8,
+        "log_gain": 7.257
+      },
+      "block_blend": {
+        "fixed": 9,
+        "harmed": 4,
+        "net": 5,
+        "log_gain": 7.753
+      },
+      "block_payer_age": {
+        "fixed": 10,
+        "harmed": 4,
+        "net": 6,
+        "log_gain": 7.982
+      },
+      "repeat_global_pair": {
+        "fixed": 7,
+        "harmed": 6,
+        "net": 1,
+        "log_gain": 6.493
+      },
+      "repeat_blend": {
+        "fixed": 8,
+        "harmed": 7,
+        "net": 1,
+        "log_gain": 7.298
+      },
+      "repeat_payer_age": {
+        "fixed": 7,
+        "harmed": 7,
+        "net": 0,
+        "log_gain": 7.848
+      }
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/missing_share.csv",
+    "sha256": "476eab85df72ab629f0f6630abbdde427781ac9faf3ddb510728e937fbc5ffd1",
+    "changes_from_official": 326
+  }
+}
