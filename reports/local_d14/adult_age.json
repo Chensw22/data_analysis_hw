@@ -1,0 +1,1582 @@
+{
+  "protocol": "Compare two exploratory rules after observing the first two panels. Separate corrects all paying ages 25 to 39 and Earth nonpositive spend ages 40 and over with two coefficients. Contrast uses a single opposite-sign coefficient for payers from Earth or Mars in the two age ranges. Exclude missing ages. Fit on inner group-held CatBoost residuals at penalty 16.",
+  "limits": "Screened adult cuts, scopes and sign conventions on repeated development labels. The two listed rules were fixed before evaluating the third partition. All panels use previously seen passengers. The other rows are sensitivity checks and are ineligible for selection. Do not change the submission queue.",
+  "primary": {
+    "contrast_40_16": {
+      "results": {
+        "mixed": {
+          "fixed": 23,
+          "harmed": 21,
+          "net": 2,
+          "log_gain": 1.849,
+          "orders": {
+            "orders_up": 23,
+            "orders_down": 21,
+            "net_without_best": 1,
+            "interval": [
+              -11.0,
+              15.0
+            ]
+          },
+          "correct": 7298,
+          "accuracy": 0.8395260554469113
+        },
+        "aligned": {
+          "fixed": 20,
+          "harmed": 19,
+          "net": 1,
+          "log_gain": 1.685,
+          "orders": {
+            "orders_up": 20,
+            "orders_down": 19,
+            "net_without_best": 0,
+            "interval": [
+              -11.0,
+              13.0
+            ]
+          },
+          "correct": 7290,
+          "accuracy": 0.8386057747613022
+        },
+        "legacy": {
+          "fixed": 7,
+          "harmed": 6,
+          "net": 1,
+          "log_gain": 0.913,
+          "orders": {
+            "orders_up": 7,
+            "orders_down": 6,
+            "net_without_best": 0,
+            "interval": [
+              -6.0,
+              8.0
+            ]
+          }
+        },
+        "alternate": {
+          "fixed": 23,
+          "harmed": 21,
+          "net": 2,
+          "log_gain": 1.682,
+          "orders": {
+            "orders_up": 23,
+            "orders_down": 21,
+            "net_without_best": 1,
+            "interval": [
+              -11.0,
+              15.0
+            ]
+          }
+        },
+        "third": {
+          "fixed": 17,
+          "harmed": 24,
+          "net": -7,
+          "log_gain": 1.897,
+          "orders": {
+            "orders_up": 17,
+            "orders_down": 24,
+            "net_without_best": -8,
+            "interval": [
+              -20.0,
+              6.0
+            ]
+          },
+          "correct": 7268,
+          "accuracy": 0.8360750028758771
+        }
+      },
+      "coefficients": [
+        -0.1448294097560771,
+        -0.0,
+        0.1448294097560771
+      ],
+      "passed_local": false,
+      "changes_on_parent": 5
+    },
+    "separate_40_16": {
+      "results": {
+        "mixed": {
+          "fixed": 38,
+          "harmed": 31,
+          "net": 7,
+          "log_gain": 2.074,
+          "orders": {
+            "orders_up": 38,
+            "orders_down": 31,
+            "net_without_best": 6,
+            "interval": [
+              -9.0,
+              23.0
+            ]
+          },
+          "correct": 7303,
+          "accuracy": 0.840101230875417
+        },
+        "aligned": {
+          "fixed": 33,
+          "harmed": 27,
+          "net": 6,
+          "log_gain": 2.031,
+          "orders": {
+            "orders_up": 33,
+            "orders_down": 27,
+            "net_without_best": 5,
+            "interval": [
+              -9.0,
+              21.0
+            ]
+          },
+          "correct": 7295,
+          "accuracy": 0.8391809501898079
+        },
+        "legacy": {
+          "fixed": 3,
+          "harmed": 8,
+          "net": -5,
+          "log_gain": -2.667,
+          "orders": {
+            "orders_up": 3,
+            "orders_down": 8,
+            "net_without_best": -6,
+            "interval": [
+              -12.0,
+              1.0
+            ]
+          }
+        },
+        "alternate": {
+          "fixed": 36,
+          "harmed": 31,
+          "net": 5,
+          "log_gain": 1.676,
+          "orders": {
+            "orders_up": 36,
+            "orders_down": 31,
+            "net_without_best": 4,
+            "interval": [
+              -11.0,
+              21.0
+            ]
+          }
+        },
+        "third": {
+          "fixed": 33,
+          "harmed": 47,
+          "net": -14,
+          "log_gain": -1.091,
+          "orders": {
+            "orders_up": 33,
+            "orders_down": 47,
+            "net_without_best": -15,
+            "interval": [
+              -31.0,
+              3.0
+            ]
+          },
+          "correct": 7261,
+          "accuracy": 0.8352697572759692
+        }
+      },
+      "coefficients": [
+        -0.21067890591642635,
+        -0.12555102413538044,
+        -0.0
+      ],
+      "passed_local": false,
+      "changes_on_parent": 6
+    }
+  },
+  "sensitivity": {
+    "paid_35_8": {
+      "mixed": [
+        2,
+        0.947
+      ],
+      "aligned": [
+        1,
+        1.089
+      ],
+      "legacy": [
+        0,
+        -3.589
+      ],
+      "alternate": [
+        1,
+        0.541
+      ],
+      "third": [
+        -4,
+        -0.831
+      ]
+    },
+    "unbilled_35_8": {
+      "mixed": [
+        3,
+        -0.395
+      ],
+      "aligned": [
+        -1,
+        -0.047
+      ],
+      "legacy": [
+        -6,
+        1.325
+      ],
+      "alternate": [
+        -5,
+        -0.722
+      ],
+      "third": [
+        -15,
+        -2.385
+      ]
+    },
+    "common_35_8": {
+      "mixed": [
+        3,
+        1.178
+      ],
+      "aligned": [
+        4,
+        1.382
+      ],
+      "legacy": [
+        -5,
+        -2.436
+      ],
+      "alternate": [
+        2,
+        0.759
+      ],
+      "third": [
+        -1,
+        -1.408
+      ]
+    },
+    "symmetric_35_8": {
+      "mixed": [
+        -4,
+        0.656
+      ],
+      "aligned": [
+        6,
+        0.594
+      ],
+      "legacy": [
+        -6,
+        0.443
+      ],
+      "alternate": [
+        3,
+        0.832
+      ],
+      "third": [
+        -1,
+        -0.628
+      ]
+    },
+    "contrast_35_8": {
+      "mixed": [
+        8,
+        0.779
+      ],
+      "aligned": [
+        4,
+        0.464
+      ],
+      "legacy": [
+        -1,
+        1.104
+      ],
+      "alternate": [
+        2,
+        1.362
+      ],
+      "third": [
+        -1,
+        0.454
+      ]
+    },
+    "all_payers_35_8": {
+      "mixed": [
+        -1,
+        0.579
+      ],
+      "aligned": [
+        4,
+        0.3
+      ],
+      "legacy": [
+        -3,
+        0.616
+      ],
+      "alternate": [
+        4,
+        1.091
+      ],
+      "third": [
+        -1,
+        -0.461
+      ]
+    },
+    "paid_40_8": {
+      "mixed": [
+        2,
+        1.315
+      ],
+      "aligned": [
+        1,
+        1.321
+      ],
+      "legacy": [
+        -2,
+        -4.211
+      ],
+      "alternate": [
+        4,
+        0.843
+      ],
+      "third": [
+        -5,
+        0.656
+      ]
+    },
+    "unbilled_40_8": {
+      "mixed": [
+        0,
+        0.752
+      ],
+      "aligned": [
+        2,
+        0.708
+      ],
+      "legacy": [
+        -5,
+        1.48
+      ],
+      "alternate": [
+        0,
+        0.799
+      ],
+      "third": [
+        -7,
+        -2.421
+      ]
+    },
+    "common_40_8": {
+      "mixed": [
+        4,
+        2.184
+      ],
+      "aligned": [
+        8,
+        2.271
+      ],
+      "legacy": [
+        -3,
+        -4.018
+      ],
+      "alternate": [
+        1,
+        1.58
+      ],
+      "third": [
+        -6,
+        0.415
+      ]
+    },
+    "symmetric_40_8": {
+      "mixed": [
+        5,
+        2.12
+      ],
+      "aligned": [
+        4,
+        1.885
+      ],
+      "legacy": [
+        -4,
+        -0.466
+      ],
+      "alternate": [
+        4,
+        2.077
+      ],
+      "third": [
+        -7,
+        1.53
+      ]
+    },
+    "contrast_40_8": {
+      "mixed": [
+        2,
+        1.829
+      ],
+      "aligned": [
+        -2,
+        1.662
+      ],
+      "legacy": [
+        1,
+        0.876
+      ],
+      "alternate": [
+        2,
+        1.644
+      ],
+      "third": [
+        -7,
+        1.872
+      ]
+    },
+    "all_payers_40_8": {
+      "mixed": [
+        5,
+        1.524
+      ],
+      "aligned": [
+        0,
+        1.063
+      ],
+      "legacy": [
+        0,
+        0.706
+      ],
+      "alternate": [
+        8,
+        1.951
+      ],
+      "third": [
+        -2,
+        1.596
+      ]
+    },
+    "paid_45_8": {
+      "mixed": [
+        5,
+        0.325
+      ],
+      "aligned": [
+        6,
+        0.339
+      ],
+      "legacy": [
+        -3,
+        -3.593
+      ],
+      "alternate": [
+        1,
+        -0.039
+      ],
+      "third": [
+        -7,
+        -0.13
+      ]
+    },
+    "unbilled_45_8": {
+      "mixed": [
+        -4,
+        2.89
+      ],
+      "aligned": [
+        0,
+        2.832
+      ],
+      "legacy": [
+        -4,
+        3.733
+      ],
+      "alternate": [
+        -1,
+        2.985
+      ],
+      "third": [
+        -3,
+        0.178
+      ]
+    },
+    "common_45_8": {
+      "mixed": [
+        6,
+        1.323
+      ],
+      "aligned": [
+        3,
+        1.358
+      ],
+      "legacy": [
+        -3,
+        -4.601
+      ],
+      "alternate": [
+        2,
+        0.713
+      ],
+      "third": [
+        -6,
+        0.122
+      ]
+    },
+    "symmetric_45_8": {
+      "mixed": [
+        3,
+        1.244
+      ],
+      "aligned": [
+        2,
+        0.894
+      ],
+      "legacy": [
+        -3,
+        -2.901
+      ],
+      "alternate": [
+        7,
+        1.185
+      ],
+      "third": [
+        -6,
+        0.92
+      ]
+    },
+    "contrast_45_8": {
+      "mixed": [
+        3,
+        0.497
+      ],
+      "aligned": [
+        2,
+        0.215
+      ],
+      "legacy": [
+        -1,
+        -2.147
+      ],
+      "alternate": [
+        1,
+        0.233
+      ],
+      "third": [
+        -10,
+        0.246
+      ]
+    },
+    "all_payers_45_8": {
+      "mixed": [
+        1,
+        0.279
+      ],
+      "aligned": [
+        3,
+        0.084
+      ],
+      "legacy": [
+        -2,
+        -1.93
+      ],
+      "alternate": [
+        6,
+        0.347
+      ],
+      "third": [
+        -10,
+        -0.133
+      ]
+    },
+    "separate_35_8": {
+      "mixed": [
+        5,
+        0.552
+      ],
+      "aligned": [
+        0,
+        1.042
+      ],
+      "legacy": [
+        -6,
+        -2.265
+      ],
+      "alternate": [
+        -4,
+        -0.18
+      ],
+      "third": [
+        -19,
+        -3.216
+      ]
+    },
+    "separate_40_8": {
+      "mixed": [
+        2,
+        2.067
+      ],
+      "aligned": [
+        3,
+        2.029
+      ],
+      "legacy": [
+        -7,
+        -2.732
+      ],
+      "alternate": [
+        4,
+        1.642
+      ],
+      "third": [
+        -12,
+        -1.765
+      ]
+    },
+    "separate_45_8": {
+      "mixed": [
+        1,
+        3.215
+      ],
+      "aligned": [
+        6,
+        3.171
+      ],
+      "legacy": [
+        -7,
+        0.141
+      ],
+      "alternate": [
+        0,
+        2.946
+      ],
+      "third": [
+        -10,
+        0.048
+      ]
+    },
+    "paid_35_16": {
+      "mixed": [
+        3,
+        0.949
+      ],
+      "aligned": [
+        0,
+        1.078
+      ],
+      "legacy": [
+        -1,
+        -3.337
+      ],
+      "alternate": [
+        2,
+        0.575
+      ],
+      "third": [
+        -4,
+        -0.707
+      ]
+    },
+    "unbilled_35_16": {
+      "mixed": [
+        1,
+        -0.272
+      ],
+      "aligned": [
+        3,
+        0.032
+      ],
+      "legacy": [
+        -5,
+        1.205
+      ],
+      "alternate": [
+        -1,
+        -0.551
+      ],
+      "third": [
+        -11,
+        -1.962
+      ]
+    },
+    "common_35_16": {
+      "mixed": [
+        1,
+        1.2
+      ],
+      "aligned": [
+        3,
+        1.391
+      ],
+      "legacy": [
+        -5,
+        -2.274
+      ],
+      "alternate": [
+        3,
+        0.806
+      ],
+      "third": [
+        1,
+        -1.252
+      ]
+    },
+    "symmetric_35_16": {
+      "mixed": [
+        -5,
+        0.666
+      ],
+      "aligned": [
+        3,
+        0.605
+      ],
+      "legacy": [
+        -6,
+        0.455
+      ],
+      "alternate": [
+        3,
+        0.841
+      ],
+      "third": [
+        -3,
+        -0.586
+      ]
+    },
+    "contrast_35_16": {
+      "mixed": [
+        7,
+        0.794
+      ],
+      "aligned": [
+        3,
+        0.491
+      ],
+      "legacy": [
+        0,
+        1.097
+      ],
+      "alternate": [
+        2,
+        1.361
+      ],
+      "third": [
+        -2,
+        0.478
+      ]
+    },
+    "all_payers_35_16": {
+      "mixed": [
+        -1,
+        0.589
+      ],
+      "aligned": [
+        4,
+        0.319
+      ],
+      "legacy": [
+        -3,
+        0.622
+      ],
+      "alternate": [
+        4,
+        1.091
+      ],
+      "third": [
+        -2,
+        -0.417
+      ]
+    },
+    "paid_40_16": {
+      "mixed": [
+        3,
+        1.315
+      ],
+      "aligned": [
+        2,
+        1.315
+      ],
+      "legacy": [
+        -2,
+        -3.985
+      ],
+      "alternate": [
+        4,
+        0.873
+      ],
+      "third": [
+        -4,
+        0.694
+      ]
+    },
+    "unbilled_40_16": {
+      "mixed": [
+        4,
+        0.759
+      ],
+      "aligned": [
+        4,
+        0.716
+      ],
+      "legacy": [
+        -3,
+        1.318
+      ],
+      "alternate": [
+        1,
+        0.803
+      ],
+      "third": [
+        -10,
+        -1.785
+      ]
+    },
+    "common_40_16": {
+      "mixed": [
+        0,
+        2.186
+      ],
+      "aligned": [
+        8,
+        2.262
+      ],
+      "legacy": [
+        -3,
+        -3.805
+      ],
+      "alternate": [
+        1,
+        1.614
+      ],
+      "third": [
+        -3,
+        0.496
+      ]
+    },
+    "symmetric_40_16": {
+      "mixed": [
+        4,
+        2.126
+      ],
+      "aligned": [
+        5,
+        1.893
+      ],
+      "legacy": [
+        -4,
+        -0.416
+      ],
+      "alternate": [
+        5,
+        2.089
+      ],
+      "third": [
+        -6,
+        1.55
+      ]
+    },
+    "contrast_40_16": {
+      "mixed": [
+        2,
+        1.849
+      ],
+      "aligned": [
+        1,
+        1.685
+      ],
+      "legacy": [
+        1,
+        0.913
+      ],
+      "alternate": [
+        2,
+        1.682
+      ],
+      "third": [
+        -7,
+        1.897
+      ]
+    },
+    "all_payers_40_16": {
+      "mixed": [
+        6,
+        1.54
+      ],
+      "aligned": [
+        -1,
+        1.09
+      ],
+      "legacy": [
+        -2,
+        0.732
+      ],
+      "alternate": [
+        9,
+        1.964
+      ],
+      "third": [
+        -2,
+        1.615
+      ]
+    },
+    "paid_45_16": {
+      "mixed": [
+        4,
+        0.33
+      ],
+      "aligned": [
+        5,
+        0.341
+      ],
+      "legacy": [
+        -3,
+        -3.446
+      ],
+      "alternate": [
+        1,
+        -0.017
+      ],
+      "third": [
+        -7,
+        -0.102
+      ]
+    },
+    "unbilled_45_16": {
+      "mixed": [
+        1,
+        2.657
+      ],
+      "aligned": [
+        -1,
+        2.565
+      ],
+      "legacy": [
+        -4,
+        3.144
+      ],
+      "alternate": [
+        -1,
+        2.773
+      ],
+      "third": [
+        0,
+        0.683
+      ]
+    },
+    "common_45_16": {
+      "mixed": [
+        5,
+        1.327
+      ],
+      "aligned": [
+        1,
+        1.357
+      ],
+      "legacy": [
+        -4,
+        -4.407
+      ],
+      "alternate": [
+        4,
+        0.744
+      ],
+      "third": [
+        -7,
+        0.176
+      ]
+    },
+    "symmetric_45_16": {
+      "mixed": [
+        2,
+        1.248
+      ],
+      "aligned": [
+        2,
+        0.904
+      ],
+      "legacy": [
+        -4,
+        -2.811
+      ],
+      "alternate": [
+        6,
+        1.195
+      ],
+      "third": [
+        -8,
+        0.934
+      ]
+    },
+    "contrast_45_16": {
+      "mixed": [
+        3,
+        0.508
+      ],
+      "aligned": [
+        2,
+        0.233
+      ],
+      "legacy": [
+        -1,
+        -2.038
+      ],
+      "alternate": [
+        1,
+        0.257
+      ],
+      "third": [
+        -10,
+        0.277
+      ]
+    },
+    "all_payers_45_16": {
+      "mixed": [
+        1,
+        0.289
+      ],
+      "aligned": [
+        2,
+        0.098
+      ],
+      "legacy": [
+        -2,
+        -1.86
+      ],
+      "alternate": [
+        4,
+        0.359
+      ],
+      "third": [
+        -11,
+        -0.106
+      ]
+    },
+    "separate_35_16": {
+      "mixed": [
+        4,
+        0.677
+      ],
+      "aligned": [
+        3,
+        1.11
+      ],
+      "legacy": [
+        -6,
+        -2.132
+      ],
+      "alternate": [
+        1,
+        0.023
+      ],
+      "third": [
+        -15,
+        -2.669
+      ]
+    },
+    "separate_40_16": {
+      "mixed": [
+        7,
+        2.074
+      ],
+      "aligned": [
+        6,
+        2.031
+      ],
+      "legacy": [
+        -5,
+        -2.667
+      ],
+      "alternate": [
+        5,
+        1.676
+      ],
+      "third": [
+        -14,
+        -1.091
+      ]
+    },
+    "separate_45_16": {
+      "mixed": [
+        5,
+        2.988
+      ],
+      "aligned": [
+        4,
+        2.907
+      ],
+      "legacy": [
+        -7,
+        -0.302
+      ],
+      "alternate": [
+        0,
+        2.756
+      ],
+      "third": [
+        -7,
+        0.581
+      ]
+    },
+    "paid_35_32": {
+      "mixed": [
+        4,
+        0.939
+      ],
+      "aligned": [
+        0,
+        1.046
+      ],
+      "legacy": [
+        -1,
+        -2.924
+      ],
+      "alternate": [
+        2,
+        0.617
+      ],
+      "third": [
+        -3,
+        -0.52
+      ]
+    },
+    "unbilled_35_32": {
+      "mixed": [
+        -2,
+        -0.133
+      ],
+      "aligned": [
+        4,
+        0.108
+      ],
+      "legacy": [
+        -4,
+        1.014
+      ],
+      "alternate": [
+        2,
+        -0.348
+      ],
+      "third": [
+        -2,
+        -1.435
+      ]
+    },
+    "common_35_32": {
+      "mixed": [
+        5,
+        1.225
+      ],
+      "aligned": [
+        2,
+        1.394
+      ],
+      "legacy": [
+        -6,
+        -2.001
+      ],
+      "alternate": [
+        3,
+        0.874
+      ],
+      "third": [
+        2,
+        -1.0
+      ]
+    },
+    "symmetric_35_32": {
+      "mixed": [
+        -6,
+        0.683
+      ],
+      "aligned": [
+        6,
+        0.625
+      ],
+      "legacy": [
+        -5,
+        0.474
+      ],
+      "alternate": [
+        2,
+        0.856
+      ],
+      "third": [
+        -2,
+        -0.512
+      ]
+    },
+    "contrast_35_32": {
+      "mixed": [
+        6,
+        0.815
+      ],
+      "aligned": [
+        3,
+        0.533
+      ],
+      "legacy": [
+        0,
+        1.078
+      ],
+      "alternate": [
+        0,
+        1.352
+      ],
+      "third": [
+        -2,
+        0.514
+      ]
+    },
+    "all_payers_35_32": {
+      "mixed": [
+        0,
+        0.606
+      ],
+      "aligned": [
+        5,
+        0.35
+      ],
+      "legacy": [
+        -3,
+        0.629
+      ],
+      "alternate": [
+        3,
+        1.088
+      ],
+      "third": [
+        -1,
+        -0.341
+      ]
+    },
+    "paid_40_32": {
+      "mixed": [
+        5,
+        1.306
+      ],
+      "aligned": [
+        1,
+        1.295
+      ],
+      "legacy": [
+        -4,
+        -3.598
+      ],
+      "alternate": [
+        2,
+        0.915
+      ],
+      "third": [
+        -4,
+        0.746
+      ]
+    },
+    "unbilled_40_32": {
+      "mixed": [
+        2,
+        0.696
+      ],
+      "aligned": [
+        6,
+        0.656
+      ],
+      "legacy": [
+        -2,
+        1.064
+      ],
+      "alternate": [
+        2,
+        0.738
+      ],
+      "third": [
+        -8,
+        -1.134
+      ]
+    },
+    "common_40_32": {
+      "mixed": [
+        -2,
+        2.175
+      ],
+      "aligned": [
+        8,
+        2.235
+      ],
+      "legacy": [
+        -3,
+        -3.436
+      ],
+      "alternate": [
+        4,
+        1.66
+      ],
+      "third": [
+        -2,
+        0.621
+      ]
+    },
+    "symmetric_40_32": {
+      "mixed": [
+        4,
+        2.132
+      ],
+      "aligned": [
+        5,
+        1.904
+      ],
+      "legacy": [
+        -4,
+        -0.326
+      ],
+      "alternate": [
+        7,
+        2.108
+      ],
+      "third": [
+        -6,
+        1.581
+      ]
+    },
+    "contrast_40_32": {
+      "mixed": [
+        1,
+        1.872
+      ],
+      "aligned": [
+        3,
+        1.713
+      ],
+      "legacy": [
+        1,
+        0.966
+      ],
+      "alternate": [
+        1,
+        1.735
+      ],
+      "third": [
+        -7,
+        1.924
+      ]
+    },
+    "all_payers_40_32": {
+      "mixed": [
+        7,
+        1.564
+      ],
+      "aligned": [
+        -1,
+        1.134
+      ],
+      "legacy": [
+        -2,
+        0.771
+      ],
+      "alternate": [
+        7,
+        1.982
+      ],
+      "third": [
+        -2,
+        1.64
+      ]
+    },
+    "paid_45_32": {
+      "mixed": [
+        3,
+        0.338
+      ],
+      "aligned": [
+        5,
+        0.344
+      ],
+      "legacy": [
+        -3,
+        -3.186
+      ],
+      "alternate": [
+        0,
+        0.019
+      ],
+      "third": [
+        -7,
+        -0.056
+      ]
+    },
+    "unbilled_45_32": {
+      "mixed": [
+        0,
+        2.171
+      ],
+      "aligned": [
+        0,
+        2.064
+      ],
+      "legacy": [
+        -4,
+        2.359
+      ],
+      "alternate": [
+        -2,
+        2.29
+      ],
+      "third": [
+        0,
+        0.864
+      ]
+    },
+    "common_45_32": {
+      "mixed": [
+        6,
+        1.328
+      ],
+      "aligned": [
+        1,
+        1.347
+      ],
+      "legacy": [
+        -4,
+        -4.064
+      ],
+      "alternate": [
+        3,
+        0.792
+      ],
+      "third": [
+        -5,
+        0.264
+      ]
+    },
+    "symmetric_45_32": {
+      "mixed": [
+        2,
+        1.254
+      ],
+      "aligned": [
+        4,
+        0.919
+      ],
+      "legacy": [
+        -4,
+        -2.645
+      ],
+      "alternate": [
+        7,
+        1.21
+      ],
+      "third": [
+        -10,
+        0.955
+      ]
+    },
+    "contrast_45_32": {
+      "mixed": [
+        5,
+        0.524
+      ],
+      "aligned": [
+        3,
+        0.262
+      ],
+      "legacy": [
+        -1,
+        -1.849
+      ],
+      "alternate": [
+        0,
+        0.296
+      ],
+      "third": [
+        -12,
+        0.327
+      ]
+    },
+    "all_payers_45_32": {
+      "mixed": [
+        2,
+        0.306
+      ],
+      "aligned": [
+        2,
+        0.123
+      ],
+      "legacy": [
+        -2,
+        -1.732
+      ],
+      "alternate": [
+        3,
+        0.379
+      ],
+      "third": [
+        -10,
+        -0.06
+      ]
+    },
+    "separate_35_32": {
+      "mixed": [
+        2,
+        0.805
+      ],
+      "aligned": [
+        4,
+        1.154
+      ],
+      "legacy": [
+        -5,
+        -1.91
+      ],
+      "alternate": [
+        4,
+        0.269
+      ],
+      "third": [
+        -5,
+        -1.955
+      ]
+    },
+    "separate_40_32": {
+      "mixed": [
+        7,
+        2.002
+      ],
+      "aligned": [
+        7,
+        1.951
+      ],
+      "legacy": [
+        -6,
+        -2.534
+      ],
+      "alternate": [
+        4,
+        1.652
+      ],
+      "third": [
+        -12,
+        -0.388
+      ]
+    },
+    "separate_45_32": {
+      "mixed": [
+        3,
+        2.508
+      ],
+      "aligned": [
+        5,
+        2.408
+      ],
+      "legacy": [
+        -7,
+        -0.827
+      ],
+      "alternate": [
+        -2,
+        2.309
+      ],
+      "third": [
+        -7,
+        0.808
+      ]
+    }
+  },
+  "values": [
+    "net",
+    "log_gain"
+  ]
+}
