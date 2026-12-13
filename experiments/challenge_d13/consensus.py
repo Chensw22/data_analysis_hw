@@ -95,6 +95,11 @@ def compose():
                context_robust=(np.median(np.c_[median,base,both],axis=1)-base),
                context_pooled=np.mean(np.c_[both,a,l],axis=1)-margin,
                context_vote=.5*(both+no_vote)-margin)
+        # Only override on agreement of the new risk model, a seven-model
+        # median and a pool giving equal voice to global and regional fits.
+        agreement=(both*median>0)&(median*(a+l)>0)
+        shifts['context_unanimous']=np.where(agreement,median-margin,0.)
+        shifts['context_unanimous_half']=.5*shifts['context_unanimous']
         for key,value in shifts.items():
             if key.startswith('context_'):
                 value[~np.isfinite(both)]=np.nan
