@@ -1,5 +1,6 @@
-"""Refit the complete stack on a third, label-free partition of bookings."""
+"""Refit the stack with separate bookings, or hold out contiguous 64-order blocks."""
 
+import argparse
 import os
 import subprocess
 import sys
@@ -22,26 +23,35 @@ from experiments.roster_cells_d14.worker import profiles, forecast
 
 SEED = 20261217
 DIR = OUT / "booking3"
+BLOCK_DIR = OUT / "block64"
+BLOCK_SEED = 20261227
+WIDTH = 64
 
 
-def partition(g, n):
+def partition(g, n, blocked=False):
+    if blocked:
+        groups, idx = np.unique((g[:n] - 1) // WIDTH, return_inverse=True)
+        return (np.random.default_rng(BLOCK_SEED).permutation(len(groups)) % 4)[idx]
     orders, idx = np.unique(g[:n], return_inverse=True)
     return (np.random.default_rng(SEED).permutation(len(orders)) % 3)[idx]
 
 
-def split(g, n, k):
-    fold = partition(g, n)
+def split(g, n, k, blocked=False):
+    fold = partition(g, n, blocked)
     t, q = np.flatnonzero(fold != k), np.flatnonzero(fold == k)
     assert not np.intersect1d(g[t], g[q]).size
+    if blocked:
+        assert not np.intersect1d((g[t] - 1) // WIDTH, (g[q] - 1) // WIDTH).size
     return t, q
 
 
-def predict(k):
+def predict(k, blocked=False):
     import torch
 
     torch.set_num_threads(3)
     x, y, g, ids = load_manifest()
-    t, q = split(g, len(y), k)
+    directory = BLOCK_DIR if blocked else DIR
+    t, q = split(g, len(y), k, blocked)
     cell, table = profiles(x, g)
     start = time.monotonic()
     sys.path.insert(0, str(SOURCE / "packages"))
@@ -50,7 +60,7 @@ def predict(k):
     memory.EXECUTION_MEMORY_FRACTION = 0.2
     factory = model_factory("causilo_full")
     for seed in (*SEEDS, 0):
-        dest = DIR / f"{k}_{seed}.npz"
+        dest = directory / f"{k}_{seed}.npz"
         if dest.exists():
             continue
         if seed:
@@ -75,18 +85,19 @@ def predict(k):
         print(k, seed, len(t), len(ask), peak, "MiB", round(time.monotonic() - start, 1), "s", flush=True)
 
 
-def run():
+def run(blocked=False):
     from experiments.zone_d14.regional import cluster
 
-    DIR.mkdir(exist_ok=True)
+    directory = BLOCK_DIR if blocked else DIR
+    directory.mkdir(exist_ok=True)
     x, y, g, ids = load_manifest()
     assert sha256(SOURCE / "model.safetensors") == WEIGHT
     env = dict(
         os.environ, DYLD_LIBRARY_PATH=str(ROOT / ".venv-tabpfn/lib/python3.12/site-packages/torch/lib")
     )
-    for k in range(3):
-        t, q = split(g, len(y), k)
-        if not all((DIR / f"{k}_{s}.npz").exists() for s in (*SEEDS, 0)):
+    for k in range(4 if blocked else 3):
+        t, q = split(g, len(y), k, blocked)
+        if not all((directory / f"{k}_{s}.npz").exists() for s in (*SEEDS, 0)):
             subprocess.run(
                 [
                     str(ROOT / ".venv-tabpfn/bin/python"),
@@ -94,17 +105,22 @@ def run():
                     "-m",
                     "experiments.local_d14.booking3",
                     str(k),
+                    *(["--blocks"] if blocked else []),
                 ],
                 cwd=ROOT,
                 env=env,
                 check=True,
             )
-        cluster(x, g, t, q, k, out=DIR)
+        cluster(x, g, t, q, k, out=directory)
 
 
 if __name__ == "__main__":
-    with threadpool_limits(3 if len(sys.argv) > 1 else 1):
-        if len(sys.argv) > 1:
-            predict(int(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fold", type=int, nargs="?")
+    parser.add_argument("--blocks", action="store_true")
+    args = parser.parse_args()
+    with threadpool_limits(3 if args.fold is not None else 1):
+        if args.fold is not None:
+            predict(args.fold, args.blocks)
         else:
-            run()
+            run(args.blocks)

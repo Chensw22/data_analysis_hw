@@ -6,7 +6,17 @@ from scipy.special import expit
 from threadpoolctl import threadpool_limits
 
 from experiments.local_d14 import age_band, cryosleep, payer_age, peer_sleep, small_charges
-from experiments.local_d14.booking3 import DIR, SEED, WEIGHT, SEEDS, partition, profiles, split, load_manifest
+from experiments.local_d14.booking3 import (
+    BLOCK_DIR,
+    DIR,
+    SEED,
+    WEIGHT,
+    SEEDS,
+    partition,
+    profiles,
+    split,
+    load_manifest,
+)
 from experiments.local_d14.complete import CACHE
 from experiments.local_d14.evaluate import REPORT, compare, odds
 from experiments.local_d14.itinerary import itinerary_features, inputs, inner_teacher
@@ -16,15 +26,16 @@ from experiments.zone_d14.paid import masks
 from experiments.causilo_cluster_context_d02.geometry import distances
 
 
-def predictions(x, y, g, ids, cell):
+def predictions(x, y, g, ids, cell, blocked=False):
+    directory = BLOCK_DIR if blocked else DIR
     n = len(y)
     first, second, regional, ranked = np.full((4, n), np.nan)
     peaks = []
-    for k in range(3):
-        t, q = split(g, n, k)
+    for k in range(4 if blocked else 3):
+        t, q = split(g, n, k, blocked)
         for seed, out in zip((*SEEDS, 0), (first, second, ranked), strict=True):
             ask = q if seed else q[cell[q] < 2]
-            with np.load(DIR / f"{k}_{seed}.npz") as z:
+            with np.load(directory / f"{k}_{seed}.npz") as z:
                 for field, value in dict(
                     ids=ids[ask], q=ask, t=t, labels=y[t], seed=seed, weights=WEIGHT
                 ).items():
@@ -35,7 +46,7 @@ def predictions(x, y, g, ids, cell):
         for j in range(6):
             selected = np.sort(t[np.argsort(dist[:, j], kind="stable")[:2048]])
             ask = q[route == j]
-            with np.load(DIR / f"regional_{k}_{j}.npz") as z:
+            with np.load(directory / f"regional_{k}_{j}.npz") as z:
                 np.testing.assert_array_equal(z["train"], selected)
                 np.testing.assert_array_equal(z["query"], ask)
                 assert np.isnan(regional[ask]).all()
@@ -46,7 +57,7 @@ def predictions(x, y, g, ids, cell):
     return (first + second) / 2, regional, ranked, max(peaks)
 
 
-def stages(x, y, g, ids, fold, global_pair, regional, ranked):
+def stages(x, y, g, ids, fold, global_pair, regional, ranked, *, inner=None):
     n = len(y)
     cell = profiles(x, g)[0]
     base = (global_pair + regional) / 2
@@ -83,6 +94,8 @@ def stages(x, y, g, ids, fold, global_pair, regional, ranked):
         v = np.where(mars[0][q], cryosleep.estimate(mars, t, q, y, g), v)
         record("mars", v)
         p = inner_teacher(teacher_x, g, y, t)[t]
+        if inner is not None:
+            inner.append((t, q, p))
         res = y[t] - p
         w = p * (1 - p)
 
