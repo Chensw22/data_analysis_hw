@@ -100,10 +100,10 @@ def controls(total, a, b, y, g, refs, blocks, expected):
     return result
 
 
-def save(name, ids, y, g, refs, z, shift, report):
+def save(name, ids, y, g, refs, z, shift, report, keys=KEYS):
     n = len(y)
     out = {}
-    for k in KEYS:
+    for k in keys:
         p = expit(odds(refs[k]) + np.r_[shift[0][k], shift[1]])
         np.testing.assert_array_equal(p[z == 0] >= 0.5, refs[k][z == 0] >= 0.5)
         if out:

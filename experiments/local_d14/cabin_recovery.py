@@ -54,13 +54,16 @@ def align(deltas, n):
     def get(key):
         return deltas[key][..., :n]
 
-    return dict(
+    aligned = dict(
         mixed=(get("fresh") + get("alt")) / 2,
         aligned=get("fresh"),
         third=get("third"),
         legacy=get("fold"),
         alternate=get("alt"),
     )
+    if "block" in deltas:
+        aligned["block"] = get("block")
+    return aligned
 
 
 def reconstruct(x, y, g, ids):

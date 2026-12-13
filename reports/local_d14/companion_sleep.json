@@ -1,0 +1,394 @@
+{
+  "method": "Earth route without positive charges in a group. Exclude self and companions with the same observed last name. A counts other companions recorded asleep, B the rest. Use (A^2-B^2)/(booking size-1)^2. Estimate one coefficient on inner residuals of each training split with penalty 16.",
+  "limits": "Development only. Selected after roughly 1700 exploratory comparisons. Shuffling known last names within bookings preserves missing positions and does not account for selection. Missing names cannot establish kinship. The historical replay covers 8532 rows. Alternate and all development panels cover 8693.",
+  "parents": {
+    "mars_neighborhood.npz": "7cd7183665e9863d9312794407d5d4d2e3af0e21918d1e389e8452c6f7d7a203",
+    "comparison.npz": "d7a5b43de175e4b595af33a8d0958ea55fcceae58eb448fe456ee2ad1d10dc67"
+  },
+  "coefficients": {
+    "fresh": [
+      -0.2883598994556064,
+      -0.33773222980357137,
+      -0.34703278006490984,
+      -0.32340927169779915
+    ],
+    "alt": [
+      -0.38057663424173477,
+      -0.3303518000226857,
+      -0.29183388219559087,
+      -0.34226130798552135,
+      -0.4101949895965645
+    ],
+    "fold": [
+      -0.3472666159837018,
+      -0.32458609170523994,
+      -0.30726120165347054,
+      -0.26731508931188386,
+      -0.3546976188460115
+    ],
+    "full": [
+      -0.3920973261703294
+    ],
+    "third": [
+      -0.2606145903697998,
+      -0.30962443161716674,
+      -0.31579642886307485
+    ],
+    "block": [
+      -0.24368258245262253,
+      -0.3626611341358893,
+      -0.36866632243993863,
+      -0.29500222724669534
+    ]
+  },
+  "rows": {
+    "eligible": 858,
+    "nonzero": 294,
+    "test_nonzero": 121,
+    "prior_errors": 795,
+    "covered": 49,
+    "still_wrong": 793
+  },
+  "validation": {
+    "mixed": {
+      "fixed": 8,
+      "harmed": 5,
+      "net": 3,
+      "log_gain": 3.148,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 7,
+        "orders_down": 5,
+        "net_without_best": 1,
+        "interval": [
+          -4.0,
+          11.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": 0.432
+      },
+      "correct": 7372,
+      "accuracy": 0.8480386517887956,
+      "shortfall": 1148,
+      "test_delta": 7
+    },
+    "aligned": {
+      "fixed": 9,
+      "harmed": 6,
+      "net": 3,
+      "log_gain": 3.095,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 9,
+        "orders_down": 5,
+        "net_without_best": 2,
+        "interval": [
+          -5.0,
+          11.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": 0.432
+      },
+      "correct": 7370,
+      "accuracy": 0.8478085816173933,
+      "shortfall": 1150,
+      "test_delta": 7,
+      "by_fold": [
+        1,
+        -2,
+        1,
+        3
+      ]
+    },
+    "third": {
+      "fixed": 6,
+      "harmed": 3,
+      "net": 3,
+      "log_gain": 2.842,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 3,
+        "net_without_best": 2,
+        "interval": [
+          -3.0,
+          9.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 0.472
+      },
+      "correct": 7334,
+      "accuracy": 0.8436673185321523,
+      "shortfall": 1186,
+      "test_delta": 7,
+      "by_fold": [
+        -1,
+        3,
+        1
+      ]
+    },
+    "legacy": {
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "log_gain": 1.892,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 0,
+        "orders_down": 0,
+        "net_without_best": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 0.389
+      }
+    },
+    "alternate": {
+      "fixed": 2,
+      "harmed": 4,
+      "net": -2,
+      "log_gain": 2.799,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 2,
+        "orders_down": 4,
+        "net_without_best": -3,
+        "interval": [
+          -7.0,
+          3.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 0.297
+      }
+    },
+    "block": {
+      "fixed": 13,
+      "harmed": 5,
+      "net": 8,
+      "log_gain": 2.874,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 11,
+        "orders_down": 4,
+        "net_without_best": 6,
+        "interval": [
+          0.0,
+          17.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": 0.519
+      },
+      "correct": 7311,
+      "accuracy": 0.8410215115610261,
+      "shortfall": 1209,
+      "test_delta": 7,
+      "by_fold": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "block_interval": [
+        1.0,
+        16.0
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "complete_names": {
+    "mixed": [
+      1,
+      1.905
+    ],
+    "aligned": [
+      0,
+      1.728
+    ],
+    "third": [
+      2,
+      1.832
+    ],
+    "legacy": [
+      0,
+      1.032
+    ],
+    "alternate": [
+      0,
+      1.906
+    ],
+    "block": [
+      4,
+      2.011
+    ]
+  },
+  "sensitivity": {
+    "8": {
+      "mixed": [
+        -2,
+        4.205
+      ],
+      "aligned": [
+        2,
+        4.171
+      ],
+      "third": [
+        2,
+        3.901
+      ],
+      "legacy": [
+        1,
+        2.525
+      ],
+      "alternate": [
+        -2,
+        3.67
+      ],
+      "block": [
+        10,
+        3.893
+      ]
+    },
+    "12": {
+      "mixed": [
+        1,
+        3.608
+      ],
+      "aligned": [
+        3,
+        3.56
+      ],
+      "third": [
+        4,
+        3.295
+      ],
+      "legacy": [
+        0,
+        2.169
+      ],
+      "alternate": [
+        0,
+        3.184
+      ],
+      "block": [
+        9,
+        3.311
+      ]
+    },
+    "20": {
+      "mixed": [
+        1,
+        2.788
+      ],
+      "aligned": [
+        3,
+        2.734
+      ],
+      "third": [
+        3,
+        2.495
+      ],
+      "legacy": [
+        0,
+        1.675
+      ],
+      "alternate": [
+        -2,
+        2.492
+      ],
+      "block": [
+        5,
+        2.535
+      ]
+    },
+    "32": {
+      "mixed": [
+        -1,
+        2.069
+      ],
+      "aligned": [
+        0,
+        2.018
+      ],
+      "third": [
+        3,
+        1.82
+      ],
+      "legacy": [
+        0,
+        1.24
+      ],
+      "alternate": [
+        -2,
+        1.868
+      ],
+      "block": [
+        3,
+        1.868
+      ]
+    }
+  },
+  "shuffle": {
+    "seed": 20261228,
+    "repeats": 1000,
+    "fields": [
+      "net",
+      "log_gain"
+    ],
+    "at_least_observed": {
+      "mixed": [
+        16,
+        1
+      ],
+      "aligned": [
+        80,
+        0
+      ],
+      "third": [
+        109,
+        1
+      ],
+      "block": [
+        10,
+        0
+      ],
+      "joint": [
+        0,
+        0
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/companion_sleep.csv",
+    "sha256": "ff0950bf443810b595fd3821df6756e66cabb6686a92fdcdf47e77aadc5783a9",
+    "changes_from_official": 294
+  }
+}

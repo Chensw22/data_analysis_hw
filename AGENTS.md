@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 20:10（北京时间），`experiments.local_d14.companion_sleep` 在火星账单版后加入同单乘客的姓氏与休眠对比，混合 7,372（84.80%）、统一四折 7,370（84.78%）、三折 7,334（84.37%）、连续订单四折 7,311（84.10%）。795 个共同错误中仍错 793 个。后续本地开发用 `artifacts/complete_d14/companion_sleep.npz`，四列为 chosen、aligned、third、block。历史和另一五折净增 0、−2，不进入自动队列。见 `reports/local_d14/companion_sleep.json`。
+
 - 2026-12-13 20:03（北京时间），`d1f0de8` 在计分前固定了每 64 个订单号为一段的四折验证。145 段、6,217 个训练订单、8,693 人。原方案判对 7,303 人（84.01%），距 98% 还差 1,217 人，原 808 个共同错例中仍错 795 人。分折、训练峰值、复现命令见 `reports/local_d14/block_validation.json` 和 README。该分折已看过结果，后续只作开发验证。
 
 - 2026-12-13 20:03（北京时间），12 月 14 日 09:05 首试改用 `proposal_d14_compact`，只有确认持平或退步才用 `proposal_d14_balanced`。两份文件不变，首批至多两次，累计 232 至 242 的上限不变。本条取代 19:39 的顺序。新增分块付费年龄版分别净增 35、22 人，compact 在原七套和新增三套参照共 43 个分折记录中均净增，包含相同乘客，不能按独立重复计算。见 `reports/local_d14/block_priority.json` 和 `reports/online_iteration_d14/authorization.json`。
