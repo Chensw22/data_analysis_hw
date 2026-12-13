@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 00:03（北京时间），在重训前固定分区 Causilo 对照 `experiments.local_d14.ratio_context`。对地球个人服务主导、地球零售主导、火星三组完整正账单，在已有统一四折上重训相同设置的两组单成员模型，第二组加账单金额比特征。主比较取两个模型对数赔率之差的一半，加到 child_gap，对比 outer_peak。另记录底模直接收益与两种对照，先不导出提交。
+
 - 2026-12-13 23:50（北京时间），`experiments.local_d14.ratio_extension` 一并生成本地补充结果 outer_peak。接续时在 ratio_extension 六列及持续错例掩码（685）上再叠加 `artifacts/complete_d14/outer_peak.npz`，持续错例为 683，六列共同错例 964。各判对 7,451、7,453、7,421、7,409、7,381、7,381 人。最高 85.74%，离 98% 差 1,067 人。部分增益依赖全体无标签账单的金额分布。只作开发，不改 `3445910` 的早上队列。
 
 - 2026-12-13 23:44（北京时间），开发基线更新为 `experiments.local_d14.ratio_extension.load()` 再叠加 `artifacts/complete_d14/ratio_extension.npz` 的 chosen、aligned、third、block、repeat、macro，更新 hard 后为 685，六列共同错 965。各判对 7,449、7,447、7,419、7,405、7,377、7,378 人。最高 85.69%，距离 98% 差 1,071 人。火星本地峰 0.09360 经过选型，地球餐饮项仅用各折训练邻居时在两列退步。暂不转入公榜。明早仍按 `3445910` 先试 mars_ratio（0.09390），条件备选 trappist，队列已通过本地校验。
