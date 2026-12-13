@@ -1,0 +1,639 @@
+{
+  "model": "bae9b80",
+  "frozen_sha256": "7cd7183665e9863d9312794407d5d4d2e3af0e21918d1e389e8452c6f7d7a203",
+  "method": "Shuffle consecutive 64-order blocks with seed 20261227 and take the shuffled index modulo four. Refit every supervised stage with disjoint blocks. Report cumulative predictions per stage and gains against the preceding stage. No tuning on this partition before scoring.",
+  "limits": "The labels were previously used to choose model families and corrections. Main prediction uses unlabeled roster features. The alternate limits receipt and cabin neighbor lookup to outer training orders but retains unlabeled roster normalization and group fields. Intervals resample fixed predictions.",
+  "seed": 20261227,
+  "width": 64,
+  "rows": 8693,
+  "orders": 6217,
+  "blocks": 145,
+  "folds": [
+    2228,
+    2100,
+    2216,
+    2149
+  ],
+  "weights_sha256": "b378d856b0d4cf894426b5d2023db186c44b5e0d1b9261046ccb1f433bc99bf2",
+  "max_worker_mib": 6787,
+  "old_replay_max_error": {
+    "payer_age": 0.0,
+    "roster_contrasts": 1.1102230246251565e-16,
+    "payer_pair": 2.7755575615628914e-17,
+    "second_fares": 5.551115123125783e-17,
+    "neighborhoods": 2.220446049250313e-16,
+    "mars_neighborhood": 2.220446049250313e-16
+  },
+  "coefficients": [
+    {
+      "orders": 1610,
+      "rows": 2228,
+      "sleeper": -0.2569759872239754,
+      "route": -0.2402289935390502,
+      "age": [
+        5,
+        12,
+        -0.45536549861494574
+      ],
+      "teen": -0.3988563593696751,
+      "young": 0.28277954064916944
+    },
+    {
+      "orders": 1514,
+      "rows": 2100,
+      "sleeper": -0.2472554523730899,
+      "route": -0.20195357545147224,
+      "age": [
+        5,
+        11,
+        -0.4162362409122407
+      ],
+      "teen": -0.4173705607512982,
+      "young": 0.19274748300929512
+    },
+    {
+      "orders": 1561,
+      "rows": 2216,
+      "sleeper": -0.2832398797815976,
+      "route": -0.16910417222786686,
+      "age": [
+        5,
+        11,
+        -0.48589909580665613
+      ],
+      "teen": -0.3761848738356861,
+      "young": 0.22900246247125997
+    },
+    {
+      "orders": 1532,
+      "rows": 2149,
+      "sleeper": -0.06524268860746511,
+      "route": -0.2646086710909755,
+      "age": [
+        5,
+        11,
+        -0.3986206892074239
+      ],
+      "teen": -0.48876886217927995,
+      "young": 0.23795199233377262
+    }
+  ],
+  "solo_radii": [
+    11,
+    11,
+    11,
+    11
+  ],
+  "training_index_radii": [
+    11,
+    2,
+    6,
+    4
+  ],
+  "errors": {
+    "previous_common": 808,
+    "still_wrong": 795,
+    "still_wrong_by_cell": [
+      163,
+      89,
+      89,
+      72,
+      336,
+      46
+    ],
+    "missed_in_all_four": 1120,
+    "gap_to_98": 1217
+  },
+  "solo_check": {
+    "method": "G solo adjustment by cabin number, both sides. Compare to a linear taper from cabin 750 to 1500, chosen after inspecting earlier partitions.",
+    "by_section": {
+      "0": {
+        "rows": 301,
+        "fixed": 34,
+        "harmed": 18,
+        "net": 16,
+        "log_gain": 1.654
+      },
+      "500": {
+        "rows": 304,
+        "fixed": 10,
+        "harmed": 9,
+        "net": 1,
+        "log_gain": 1.977
+      },
+      "1000": {
+        "rows": 278,
+        "fixed": 9,
+        "harmed": 12,
+        "net": -3,
+        "log_gain": -0.45
+      }
+    },
+    "taper_against_original": {
+      "fixed": 11,
+      "harmed": 8,
+      "net": 3,
+      "log_gain": 0.93,
+      "orders": {
+        "orders_up": 11,
+        "orders_down": 8,
+        "net_without_best": 2,
+        "interval": [
+          -6.0,
+          12.0
+        ]
+      },
+      "by_fold": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "correct": 7293,
+      "accuracy": 0.8389508800184056
+    }
+  },
+  "stages": {
+    "global_pair": {
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "log_gain": 0.0,
+      "orders": {
+        "orders_up": 0,
+        "orders_down": 0,
+        "net_without_best": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "by_fold": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "correct": 7211,
+      "accuracy": 0.8295180029909123
+    },
+    "blend": {
+      "fixed": 110,
+      "harmed": 83,
+      "net": 27,
+      "log_gain": 13.849,
+      "orders": {
+        "orders_up": 105,
+        "orders_down": 79,
+        "net_without_best": 25,
+        "interval": [
+          0.0,
+          54.0
+        ]
+      },
+      "by_fold": [
+        1,
+        15,
+        2,
+        9
+      ],
+      "correct": 7238,
+      "accuracy": 0.8326239503048429
+    },
+    "ranked": {
+      "fixed": 56,
+      "harmed": 61,
+      "net": -5,
+      "log_gain": 26.532,
+      "orders": {
+        "orders_up": 55,
+        "orders_down": 60,
+        "net_without_best": -6,
+        "interval": [
+          -26.0,
+          17.0
+        ]
+      },
+      "by_fold": [
+        6,
+        -2,
+        -7,
+        -2
+      ],
+      "correct": 7233,
+      "accuracy": 0.8320487748763373
+    },
+    "small_charges": {
+      "fixed": 10,
+      "harmed": 4,
+      "net": 6,
+      "log_gain": 1.295,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 4,
+        "net_without_best": 5,
+        "interval": [
+          -1.0,
+          14.0
+        ]
+      },
+      "by_fold": [
+        4,
+        0,
+        1,
+        1
+      ],
+      "correct": 7239,
+      "accuracy": 0.8327389853905441
+    },
+    "mars": {
+      "fixed": 17,
+      "harmed": 12,
+      "net": 5,
+      "log_gain": 0.217,
+      "orders": {
+        "orders_up": 16,
+        "orders_down": 11,
+        "net_without_best": 4,
+        "interval": [
+          -5.0,
+          15.0
+        ]
+      },
+      "by_fold": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "correct": 7244,
+      "accuracy": 0.8333141608190499
+    },
+    "peer_sleep": {
+      "fixed": 4,
+      "harmed": 2,
+      "net": 2,
+      "log_gain": 0.105,
+      "orders": {
+        "orders_up": 4,
+        "orders_down": 2,
+        "net_without_best": 1,
+        "interval": [
+          -3.0,
+          7.0
+        ]
+      },
+      "by_fold": [
+        -2,
+        2,
+        1,
+        1
+      ],
+      "correct": 7246,
+      "accuracy": 0.833544230990452
+    },
+    "itinerary": {
+      "fixed": 33,
+      "harmed": 23,
+      "net": 10,
+      "log_gain": 3.853,
+      "orders": {
+        "orders_up": 23,
+        "orders_down": 16,
+        "net_without_best": 8,
+        "interval": [
+          -3.0,
+          24.0
+        ]
+      },
+      "by_fold": [
+        -3,
+        4,
+        3,
+        6
+      ],
+      "correct": 7256,
+      "accuracy": 0.8346945818474635
+    },
+    "age_band": {
+      "fixed": 29,
+      "harmed": 16,
+      "net": 13,
+      "log_gain": 0.06,
+      "orders": {
+        "orders_up": 27,
+        "orders_down": 12,
+        "net_without_best": 12,
+        "interval": [
+          0.0,
+          26.0
+        ]
+      },
+      "by_fold": [
+        2,
+        2,
+        -1,
+        10
+      ],
+      "correct": 7269,
+      "accuracy": 0.8361900379615783
+    },
+    "payer_age": {
+      "fixed": 22,
+      "harmed": 18,
+      "net": 4,
+      "log_gain": 8.541,
+      "orders": {
+        "orders_up": 22,
+        "orders_down": 18,
+        "net_without_best": 3,
+        "interval": [
+          -8.0,
+          16.0
+        ]
+      },
+      "by_fold": [
+        -5,
+        7,
+        0,
+        2
+      ],
+      "correct": 7273,
+      "accuracy": 0.8366501783043828
+    },
+    "rare": {
+      "fixed": 19,
+      "harmed": 15,
+      "net": 4,
+      "log_gain": 10.874,
+      "orders": {
+        "orders_up": 19,
+        "orders_down": 15,
+        "net_without_best": 3,
+        "interval": [
+          -7.0,
+          15.0
+        ]
+      },
+      "by_fold": [
+        3,
+        4,
+        -2,
+        -1
+      ],
+      "correct": 7277,
+      "accuracy": 0.8371103186471874
+    },
+    "registration": {
+      "fixed": 34,
+      "harmed": 43,
+      "net": -9,
+      "log_gain": 3.544,
+      "orders": {
+        "orders_up": 29,
+        "orders_down": 34,
+        "net_without_best": -10,
+        "interval": [
+          -26.0,
+          8.0
+        ]
+      },
+      "by_fold": [
+        0,
+        -8,
+        3,
+        -4
+      ],
+      "correct": 7268,
+      "accuracy": 0.8360750028758771
+    },
+    "payer_pair": {
+      "fixed": 11,
+      "harmed": 8,
+      "net": 3,
+      "log_gain": 3.241,
+      "orders": {
+        "orders_up": 11,
+        "orders_down": 8,
+        "net_without_best": 2,
+        "interval": [
+          -6.0,
+          12.0
+        ]
+      },
+      "by_fold": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "correct": 7271,
+      "accuracy": 0.8364201081329805
+    },
+    "second_fares": {
+      "fixed": 9,
+      "harmed": 4,
+      "net": 5,
+      "log_gain": 8.637,
+      "orders": {
+        "orders_up": 9,
+        "orders_down": 4,
+        "net_without_best": 4,
+        "interval": [
+          -2.0,
+          12.0
+        ]
+      },
+      "by_fold": [
+        1,
+        -1,
+        2,
+        3
+      ],
+      "correct": 7276,
+      "accuracy": 0.8369952835614862
+    },
+    "solo": {
+      "fixed": 53,
+      "harmed": 39,
+      "net": 14,
+      "log_gain": 3.181,
+      "orders": {
+        "orders_up": 53,
+        "orders_down": 39,
+        "net_without_best": 13,
+        "interval": [
+          -5.0,
+          33.0
+        ]
+      },
+      "by_fold": [
+        5,
+        8,
+        -2,
+        3
+      ],
+      "correct": 7290,
+      "accuracy": 0.8386057747613022
+    },
+    "charges": {
+      "fixed": 17,
+      "harmed": 8,
+      "net": 9,
+      "log_gain": 15.231,
+      "orders": {
+        "orders_up": 17,
+        "orders_down": 8,
+        "net_without_best": 8,
+        "interval": [
+          -1.0,
+          19.0
+        ]
+      },
+      "by_fold": [
+        2,
+        1,
+        5,
+        1
+      ],
+      "correct": 7299,
+      "accuracy": 0.8396410905326125
+    },
+    "mars_neighborhood": {
+      "fixed": 10,
+      "harmed": 6,
+      "net": 4,
+      "log_gain": 3.673,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 6,
+        "net_without_best": 3,
+        "interval": [
+          -4.0,
+          12.0
+        ]
+      },
+      "by_fold": [
+        2,
+        2,
+        2,
+        -2
+      ],
+      "correct": 7303,
+      "accuracy": 0.840101230875417
+    }
+  },
+  "from_blend": {
+    "fixed": 281,
+    "harmed": 216,
+    "net": 65,
+    "log_gain": 88.985,
+    "orders": {
+      "orders_up": 250,
+      "orders_down": 186,
+      "net_without_best": 62,
+      "interval": [
+        22.0,
+        109.0
+      ]
+    },
+    "by_fold": [
+      15,
+      21,
+      9,
+      20
+    ],
+    "correct": 7303,
+    "accuracy": 0.840101230875417,
+    "block_interval": [
+      25.0,
+      105.0
+    ]
+  },
+  "later": {
+    "fixed": 152,
+    "harmed": 122,
+    "net": 30,
+    "log_gain": 48.382,
+    "orders": {
+      "orders_up": 146,
+      "orders_down": 111,
+      "net_without_best": 28,
+      "interval": [
+        -3.0,
+        63.0
+      ]
+    },
+    "by_fold": [
+      13,
+      7,
+      10,
+      0
+    ],
+    "correct": 7303,
+    "accuracy": 0.840101230875417,
+    "block_interval": [
+      -1.0,
+      59.0
+    ]
+  },
+  "limited_index": {
+    "fixed": 123,
+    "harmed": 108,
+    "net": 15,
+    "log_gain": 36.478,
+    "orders": {
+      "orders_up": 117,
+      "orders_down": 97,
+      "net_without_best": 13,
+      "interval": [
+        -15.0,
+        45.0
+      ]
+    },
+    "by_fold": [
+      11,
+      -4,
+      11,
+      -3
+    ],
+    "correct": 7288,
+    "accuracy": 0.8383757045899,
+    "block_interval": [
+      -15.0,
+      44.0
+    ]
+  },
+  "by_group": {
+    "0": {
+      "rows": 1638,
+      "early_errors": 309,
+      "final_errors": 298
+    },
+    "1": {
+      "rows": 1304,
+      "early_errors": 182,
+      "final_errors": 175
+    },
+    "2": {
+      "rows": 970,
+      "early_errors": 146,
+      "final_errors": 139
+    },
+    "3": {
+      "rows": 1128,
+      "early_errors": 109,
+      "final_errors": 109
+    },
+    "4": {
+      "rows": 1777,
+      "early_errors": 594,
+      "final_errors": 589
+    },
+    "5": {
+      "rows": 1876,
+      "early_errors": 80,
+      "final_errors": 80
+    }
+  }
+}
