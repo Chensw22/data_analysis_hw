@@ -1,0 +1,1176 @@
+{
+  "train": 8693,
+  "bookings": 6217,
+  "test": 4277,
+  "target_correct": 8520,
+  "allowed_errors": 173,
+  "method": "Each row in each constituent is predicted out of booking. Global averages two Causilo seeds. Base averages global and regional probabilities. Broad takes half the log odds gap to the ranked classifier for every passenger. Paid uses it only for the two Earth payer groups. Party replaces unbilled Earth G party probabilities by the individual model. Local uses both. Bills and sequence first add 01 or 12, respectively, then apply local. Mean averages the complete four- and five-fold branches. All test rows use full training fits.",
+  "caveat": "All labels previously used for development. Global and regional partitions differ. No supervised fitting on mixed predictions. No historical calibration or omitted passengers. These are not independent samples.",
+  "geometry": {
+    "design": "Fixed deck/side intercepts and a starboard Gaussian curve. None omits the curve, flat shares center and width, slant moves the center linearly with deck, shuffle uses a fixed permutation of heights, free uses independent centers and widths. People and absolute change the horizontal coordinate in slant.",
+    "added_column": "Cross-fitted Gaussian exposure for deck and side, using free after observing controls. Three inner booking folds per outer training set. The offset tree omits cabin numbers, booking number and side and is itself fitted out of booking on the curve training orders.",
+    "panels": {
+      "fresh": {
+        "none": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "log_gain": 0.0,
+          "correct": 6987
+        },
+        "flat": {
+          "fixed": 224,
+          "harmed": 152,
+          "net": 72,
+          "log_gain": 180.835,
+          "correct": 7059
+        },
+        "slant": {
+          "fixed": 246,
+          "harmed": 176,
+          "net": 70,
+          "log_gain": 216.656,
+          "correct": 7057
+        },
+        "shuffle": {
+          "fixed": 255,
+          "harmed": 156,
+          "net": 99,
+          "log_gain": 223.453,
+          "correct": 7086
+        },
+        "free": {
+          "fixed": 256,
+          "harmed": 162,
+          "net": 94,
+          "log_gain": 231.4,
+          "correct": 7081
+        },
+        "people": {
+          "fixed": 246,
+          "harmed": 171,
+          "net": 75,
+          "log_gain": 216.65,
+          "correct": 7062
+        },
+        "absolute": {
+          "fixed": 241,
+          "harmed": 150,
+          "net": 91,
+          "log_gain": 220.329,
+          "correct": 7078
+        },
+        "teacher": {
+          "fixed": 151,
+          "harmed": 206,
+          "net": -55,
+          "log_gain": -92.139,
+          "correct": 6932
+        },
+        "context": {
+          "fixed": 69,
+          "harmed": 63,
+          "net": 6,
+          "log_gain": 0.473,
+          "correct": 7208
+        }
+      },
+      "alt": {
+        "none": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "log_gain": 0.0,
+          "correct": 6996
+        },
+        "flat": {
+          "fixed": 223,
+          "harmed": 174,
+          "net": 49,
+          "log_gain": 174.887,
+          "correct": 7045
+        },
+        "slant": {
+          "fixed": 243,
+          "harmed": 191,
+          "net": 52,
+          "log_gain": 209.032,
+          "correct": 7048
+        },
+        "shuffle": {
+          "fixed": 256,
+          "harmed": 186,
+          "net": 70,
+          "log_gain": 212.895,
+          "correct": 7066
+        },
+        "free": {
+          "fixed": 249,
+          "harmed": 186,
+          "net": 63,
+          "log_gain": 222.419,
+          "correct": 7059
+        },
+        "people": {
+          "fixed": 245,
+          "harmed": 188,
+          "net": 57,
+          "log_gain": 207.838,
+          "correct": 7053
+        },
+        "absolute": {
+          "fixed": 232,
+          "harmed": 165,
+          "net": 67,
+          "log_gain": 214.653,
+          "correct": 7063
+        },
+        "teacher": {
+          "fixed": 155,
+          "harmed": 197,
+          "net": -42,
+          "log_gain": -87.897,
+          "correct": 6954
+        },
+        "context": {
+          "fixed": 74,
+          "harmed": 73,
+          "net": 1,
+          "log_gain": 10.395,
+          "correct": 7219
+        }
+      },
+      "fold": {
+        "none": {
+          "fixed": 0,
+          "harmed": 0,
+          "net": 0,
+          "log_gain": 0.0,
+          "correct": 6923
+        },
+        "flat": {
+          "fixed": 207,
+          "harmed": 168,
+          "net": 39,
+          "log_gain": 170.568,
+          "correct": 6962
+        },
+        "slant": {
+          "fixed": 239,
+          "harmed": 192,
+          "net": 47,
+          "log_gain": 196.569,
+          "correct": 6970
+        },
+        "shuffle": {
+          "fixed": 246,
+          "harmed": 176,
+          "net": 70,
+          "log_gain": 205.229,
+          "correct": 6993
+        },
+        "free": {
+          "fixed": 249,
+          "harmed": 181,
+          "net": 68,
+          "log_gain": 207.716,
+          "correct": 6991
+        },
+        "people": {
+          "fixed": 240,
+          "harmed": 191,
+          "net": 49,
+          "log_gain": 196.775,
+          "correct": 6972
+        },
+        "absolute": {
+          "fixed": 229,
+          "harmed": 167,
+          "net": 62,
+          "log_gain": 199.703,
+          "correct": 6985
+        },
+        "teacher": {
+          "fixed": 161,
+          "harmed": 190,
+          "net": -29,
+          "log_gain": -89.704,
+          "correct": 6894
+        },
+        "context": {
+          "fixed": 78,
+          "harmed": 56,
+          "net": 22,
+          "log_gain": -7.183,
+          "correct": 7136
+        }
+      }
+    },
+    "centers_and_widths_A_to_G": [
+      [
+        0.3911,
+        0.4163,
+        0.4234,
+        0.4805,
+        0.7123,
+        0.5229,
+        0.636
+      ],
+      [
+        0.1617,
+        0.2771,
+        0.2601,
+        0.1652,
+        0.1189,
+        0.1091,
+        0.098
+      ]
+    ],
+    "test_changed_native": 68
+  },
+  "controls": "By_activity is separate Causilo contexts by whether any charges are positive. Paid_pool and paid_alt keep the base regional predictions fixed while averaging in both ranked fits or the alternate fit on Earth payers only. Three_way averages global, the four-fold regional model and the mean of the two ranked specialists. Four_way also includes by_activity. Global_activity averages global and by_activity. Exposed variants add a single fold-specific location feature to the ranked model.",
+  "results": {
+    "fresh": {
+      "base": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 0.0,
+        "correct": 7242,
+        "accuracy": 0.8330840906476475,
+        "shortfall": 1278,
+        "test_delta": 0,
+        "orders": {
+          "orders_up": 0,
+          "orders_down": 0,
+          "net_without_best": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "correct_among_161": 80
+      },
+      "broad": {
+        "fixed": 114,
+        "harmed": 111,
+        "net": 3,
+        "log_gain": 27.642,
+        "correct": 7245,
+        "accuracy": 0.833429195904751,
+        "shortfall": 1275,
+        "test_delta": 131,
+        "orders": {
+          "orders_up": 108,
+          "orders_down": 105,
+          "net_without_best": 1,
+          "interval": [
+            -26.0,
+            32.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "paid": {
+        "fixed": 69,
+        "harmed": 50,
+        "net": 19,
+        "log_gain": 39.845,
+        "correct": 7261,
+        "accuracy": 0.8352697572759692,
+        "shortfall": 1259,
+        "test_delta": 71,
+        "orders": {
+          "orders_up": 67,
+          "orders_down": 49,
+          "net_without_best": 17,
+          "interval": [
+            -2.0,
+            40.0
+          ]
+        },
+        "correct_among_161": 80
+      },
+      "party": {
+        "fixed": 34,
+        "harmed": 37,
+        "net": -3,
+        "log_gain": -3.368,
+        "correct": 7239,
+        "accuracy": 0.8327389853905441,
+        "shortfall": 1281,
+        "test_delta": 38,
+        "orders": {
+          "orders_up": 30,
+          "orders_down": 33,
+          "net_without_best": -5,
+          "interval": [
+            -21.0,
+            15.0
+          ]
+        },
+        "correct_among_161": 82
+      },
+      "local": {
+        "fixed": 103,
+        "harmed": 87,
+        "net": 16,
+        "log_gain": 36.477,
+        "correct": 7258,
+        "accuracy": 0.8349246520188658,
+        "shortfall": 1262,
+        "test_delta": 109,
+        "orders": {
+          "orders_up": 87,
+          "orders_down": 71,
+          "net_without_best": 14,
+          "interval": [
+            -10.0,
+            42.0
+          ]
+        },
+        "correct_among_161": 82
+      },
+      "bills": {
+        "fixed": 106,
+        "harmed": 98,
+        "net": 8,
+        "log_gain": 42.863,
+        "correct": 7250,
+        "accuracy": 0.8340043713332567,
+        "shortfall": 1270,
+        "test_delta": 106,
+        "orders": {
+          "orders_up": 89,
+          "orders_down": 82,
+          "net_without_best": 6,
+          "interval": [
+            -20.0,
+            36.0
+          ]
+        },
+        "correct_among_161": 82
+      },
+      "sequence": {
+        "fixed": 106,
+        "harmed": 102,
+        "net": 4,
+        "log_gain": 41.696,
+        "correct": 7246,
+        "accuracy": 0.833544230990452,
+        "shortfall": 1274,
+        "test_delta": 111,
+        "orders": {
+          "orders_up": 89,
+          "orders_down": 86,
+          "net_without_best": 2,
+          "interval": [
+            -24.0,
+            32.0
+          ]
+        },
+        "correct_among_161": 82
+      },
+      "exposure_broad": {
+        "fixed": 124,
+        "harmed": 121,
+        "net": 3,
+        "log_gain": 27.591,
+        "correct": 7245,
+        "accuracy": 0.833429195904751,
+        "shortfall": 1275,
+        "test_delta": 138,
+        "orders": {
+          "orders_up": 117,
+          "orders_down": 116,
+          "net_without_best": 1,
+          "interval": [
+            -27.0,
+            34.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "exposure_paid": {
+        "fixed": 70,
+        "harmed": 53,
+        "net": 17,
+        "log_gain": 39.709,
+        "correct": 7259,
+        "accuracy": 0.8350396871045669,
+        "shortfall": 1261,
+        "test_delta": 70,
+        "orders": {
+          "orders_up": 68,
+          "orders_down": 52,
+          "net_without_best": 15,
+          "interval": [
+            -4.0,
+            39.0
+          ]
+        },
+        "correct_among_161": 80
+      },
+      "exposure_sequence": {
+        "fixed": 116,
+        "harmed": 101,
+        "net": 15,
+        "log_gain": 41.518,
+        "correct": 7257,
+        "accuracy": 0.8348096169331646,
+        "shortfall": 1263,
+        "test_delta": 114,
+        "orders": {
+          "orders_up": 101,
+          "orders_down": 87,
+          "net_without_best": 13,
+          "interval": [
+            -14.0,
+            44.0
+          ]
+        },
+        "correct_among_161": 82
+      }
+    },
+    "alt": {
+      "base": {
+        "fixed": 85,
+        "harmed": 92,
+        "net": -7,
+        "log_gain": 5.845,
+        "correct": 7235,
+        "accuracy": 0.8322788450477395,
+        "shortfall": 1285,
+        "test_delta": 0,
+        "orders": {
+          "orders_up": 83,
+          "orders_down": 89,
+          "net_without_best": -8,
+          "interval": [
+            -33.0,
+            18.024999999999636
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "broad": {
+        "fixed": 138,
+        "harmed": 144,
+        "net": -6,
+        "log_gain": 37.343,
+        "correct": 7236,
+        "accuracy": 0.8323938801334407,
+        "shortfall": 1284,
+        "test_delta": 131,
+        "orders": {
+          "orders_up": 132,
+          "orders_down": 137,
+          "net_without_best": -7,
+          "interval": [
+            -39.0,
+            26.0
+          ]
+        },
+        "correct_among_161": 76
+      },
+      "paid": {
+        "fixed": 116,
+        "harmed": 124,
+        "net": -8,
+        "log_gain": 44.631,
+        "correct": 7234,
+        "accuracy": 0.8321638099620384,
+        "shortfall": 1286,
+        "test_delta": 71,
+        "orders": {
+          "orders_up": 112,
+          "orders_down": 119,
+          "net_without_best": -10,
+          "interval": [
+            -39.0,
+            23.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "party": {
+        "fixed": 99,
+        "harmed": 113,
+        "net": -14,
+        "log_gain": 3.924,
+        "correct": 7228,
+        "accuracy": 0.8314735994478316,
+        "shortfall": 1292,
+        "test_delta": 38,
+        "orders": {
+          "orders_up": 92,
+          "orders_down": 104,
+          "net_without_best": -16,
+          "interval": [
+            -43.0,
+            15.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "local": {
+        "fixed": 130,
+        "harmed": 145,
+        "net": -15,
+        "log_gain": 42.71,
+        "correct": 7227,
+        "accuracy": 0.8313585643621304,
+        "shortfall": 1293,
+        "test_delta": 109,
+        "orders": {
+          "orders_up": 118,
+          "orders_down": 131,
+          "net_without_best": -17,
+          "interval": [
+            -48.0,
+            18.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "bills": {
+        "fixed": 136,
+        "harmed": 147,
+        "net": -11,
+        "log_gain": 49.42,
+        "correct": 7231,
+        "accuracy": 0.831818704704935,
+        "shortfall": 1289,
+        "test_delta": 106,
+        "orders": {
+          "orders_up": 123,
+          "orders_down": 130,
+          "net_without_best": -13,
+          "interval": [
+            -44.0,
+            22.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "sequence": {
+        "fixed": 140,
+        "harmed": 151,
+        "net": -11,
+        "log_gain": 49.36,
+        "correct": 7231,
+        "accuracy": 0.831818704704935,
+        "shortfall": 1289,
+        "test_delta": 111,
+        "orders": {
+          "orders_up": 127,
+          "orders_down": 134,
+          "net_without_best": -13,
+          "interval": [
+            -45.02499999999998,
+            23.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "exposure_broad": {
+        "fixed": 142,
+        "harmed": 135,
+        "net": 7,
+        "log_gain": 41.276,
+        "correct": 7249,
+        "accuracy": 0.8338893362475555,
+        "shortfall": 1271,
+        "test_delta": 138,
+        "orders": {
+          "orders_up": 133,
+          "orders_down": 128,
+          "net_without_best": 5,
+          "interval": [
+            -25.0,
+            41.0
+          ]
+        },
+        "correct_among_161": 82
+      },
+      "exposure_paid": {
+        "fixed": 120,
+        "harmed": 118,
+        "net": 2,
+        "log_gain": 46.298,
+        "correct": 7244,
+        "accuracy": 0.8333141608190499,
+        "shortfall": 1276,
+        "test_delta": 70,
+        "orders": {
+          "orders_up": 115,
+          "orders_down": 113,
+          "net_without_best": 0,
+          "interval": [
+            -29.0,
+            32.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "exposure_sequence": {
+        "fixed": 143,
+        "harmed": 147,
+        "net": -4,
+        "log_gain": 51.205,
+        "correct": 7238,
+        "accuracy": 0.8326239503048429,
+        "shortfall": 1282,
+        "test_delta": 114,
+        "orders": {
+          "orders_up": 130,
+          "orders_down": 131,
+          "net_without_best": -6,
+          "interval": [
+            -38.0,
+            30.0
+          ]
+        },
+        "correct_among_161": 77
+      }
+    },
+    "mean": {
+      "base": {
+        "fixed": 35,
+        "harmed": 43,
+        "net": -8,
+        "log_gain": 8.465,
+        "correct": 7234,
+        "accuracy": 0.8321638099620384,
+        "shortfall": 1286,
+        "test_delta": 0,
+        "orders": {
+          "orders_up": 34,
+          "orders_down": 43,
+          "net_without_best": -10,
+          "interval": [
+            -26.0,
+            10.0
+          ]
+        },
+        "correct_among_161": 77
+      },
+      "broad": {
+        "fixed": 115,
+        "harmed": 110,
+        "net": 5,
+        "log_gain": 43.683,
+        "correct": 7247,
+        "accuracy": 0.8336592660761533,
+        "shortfall": 1273,
+        "test_delta": 131,
+        "orders": {
+          "orders_up": 109,
+          "orders_down": 104,
+          "net_without_best": 3,
+          "interval": [
+            -24.0,
+            34.0
+          ]
+        },
+        "correct_among_161": 79
+      },
+      "paid": {
+        "fixed": 88,
+        "harmed": 75,
+        "net": 13,
+        "log_gain": 50.536,
+        "correct": 7255,
+        "accuracy": 0.8345795467617624,
+        "shortfall": 1265,
+        "test_delta": 71,
+        "orders": {
+          "orders_up": 85,
+          "orders_down": 74,
+          "net_without_best": 11,
+          "interval": [
+            -12.0,
+            38.0
+          ]
+        },
+        "correct_among_161": 78
+      },
+      "party": {
+        "fixed": 56,
+        "harmed": 70,
+        "net": -14,
+        "log_gain": 6.634,
+        "correct": 7228,
+        "accuracy": 0.8314735994478316,
+        "shortfall": 1292,
+        "test_delta": 38,
+        "orders": {
+          "orders_up": 53,
+          "orders_down": 63,
+          "net_without_best": -16,
+          "interval": [
+            -38.0,
+            9.0
+          ]
+        },
+        "correct_among_161": 75
+      },
+      "local": {
+        "fixed": 109,
+        "harmed": 102,
+        "net": 7,
+        "log_gain": 48.705,
+        "correct": 7249,
+        "accuracy": 0.8338893362475555,
+        "shortfall": 1271,
+        "test_delta": 109,
+        "orders": {
+          "orders_up": 99,
+          "orders_down": 88,
+          "net_without_best": 5,
+          "interval": [
+            -22.0,
+            36.0
+          ]
+        },
+        "correct_among_161": 76
+      },
+      "bills": {
+        "fixed": 114,
+        "harmed": 108,
+        "net": 6,
+        "log_gain": 55.714,
+        "correct": 7248,
+        "accuracy": 0.8337743011618544,
+        "shortfall": 1272,
+        "test_delta": 106,
+        "orders": {
+          "orders_up": 104,
+          "orders_down": 94,
+          "net_without_best": 4,
+          "interval": [
+            -24.0,
+            36.0
+          ]
+        },
+        "correct_among_161": 76
+      },
+      "sequence": {
+        "fixed": 114,
+        "harmed": 111,
+        "net": 3,
+        "log_gain": 55.66,
+        "correct": 7245,
+        "accuracy": 0.833429195904751,
+        "shortfall": 1275,
+        "test_delta": 111,
+        "orders": {
+          "orders_up": 104,
+          "orders_down": 97,
+          "net_without_best": 1,
+          "interval": [
+            -27.0,
+            33.0
+          ]
+        },
+        "correct_among_161": 76
+      },
+      "exposure_broad": {
+        "fixed": 116,
+        "harmed": 114,
+        "net": 2,
+        "log_gain": 45.339,
+        "correct": 7244,
+        "accuracy": 0.8333141608190499,
+        "shortfall": 1276,
+        "test_delta": 138,
+        "orders": {
+          "orders_up": 109,
+          "orders_down": 107,
+          "net_without_best": 0,
+          "interval": [
+            -28.0,
+            32.0
+          ]
+        },
+        "correct_among_161": 78
+      },
+      "exposure_paid": {
+        "fixed": 88,
+        "harmed": 78,
+        "net": 10,
+        "log_gain": 51.095,
+        "correct": 7252,
+        "accuracy": 0.834234441504659,
+        "shortfall": 1268,
+        "test_delta": 70,
+        "orders": {
+          "orders_up": 85,
+          "orders_down": 77,
+          "net_without_best": 8,
+          "interval": [
+            -15.0,
+            36.0
+          ]
+        },
+        "correct_among_161": 78
+      },
+      "exposure_sequence": {
+        "fixed": 117,
+        "harmed": 112,
+        "net": 5,
+        "log_gain": 56.303,
+        "correct": 7247,
+        "accuracy": 0.8336592660761533,
+        "shortfall": 1273,
+        "test_delta": 114,
+        "orders": {
+          "orders_up": 106,
+          "orders_down": 98,
+          "net_without_best": 3,
+          "interval": [
+            -25.0,
+            36.0
+          ]
+        },
+        "correct_among_161": 76
+      }
+    },
+    "control": {
+      "by_activity": {
+        "fixed": 132,
+        "harmed": 144,
+        "net": -12,
+        "log_gain": 26.437,
+        "correct": 7230,
+        "accuracy": 0.8317036696192339,
+        "shortfall": 1290,
+        "test_delta": 121,
+        "orders": {
+          "orders_up": 126,
+          "orders_down": 137,
+          "net_without_best": -14,
+          "interval": [
+            -45.0,
+            21.0
+          ]
+        },
+        "correct_among_161": 78
+      },
+      "paid_pool": {
+        "fixed": 65,
+        "harmed": 44,
+        "net": 21,
+        "log_gain": 38.914,
+        "correct": 7263,
+        "accuracy": 0.8354998274473715,
+        "shortfall": 1257,
+        "test_delta": 71,
+        "orders": {
+          "orders_up": 63,
+          "orders_down": 43,
+          "net_without_best": 19,
+          "interval": [
+            1.0,
+            42.0
+          ]
+        },
+        "correct_among_161": 80
+      },
+      "paid_alt": {
+        "fixed": 70,
+        "harmed": 53,
+        "net": 17,
+        "log_gain": 37.48,
+        "correct": 7259,
+        "accuracy": 0.8350396871045669,
+        "shortfall": 1261,
+        "test_delta": 71,
+        "orders": {
+          "orders_up": 68,
+          "orders_down": 52,
+          "net_without_best": 15,
+          "interval": [
+            -4.0,
+            39.0
+          ]
+        },
+        "correct_among_161": 79
+      },
+      "three_way": {
+        "fixed": 73,
+        "harmed": 62,
+        "net": 11,
+        "log_gain": 30.728,
+        "correct": 7253,
+        "accuracy": 0.8343494765903601,
+        "shortfall": 1267,
+        "test_delta": 91,
+        "orders": {
+          "orders_up": 70,
+          "orders_down": 60,
+          "net_without_best": 9,
+          "interval": [
+            -12.0,
+            34.0
+          ]
+        },
+        "correct_among_161": 79
+      },
+      "four_way": {
+        "fixed": 69,
+        "harmed": 67,
+        "net": 2,
+        "log_gain": 41.339,
+        "correct": 7244,
+        "accuracy": 0.8333141608190499,
+        "shortfall": 1276,
+        "test_delta": 83,
+        "orders": {
+          "orders_up": 64,
+          "orders_down": 63,
+          "net_without_best": 0,
+          "interval": [
+            -20.0,
+            25.0
+          ]
+        },
+        "correct_among_161": 78
+      },
+      "global_activity": {
+        "fixed": 99,
+        "harmed": 109,
+        "net": -10,
+        "log_gain": 16.24,
+        "correct": 7232,
+        "accuracy": 0.8319337397906361,
+        "shortfall": 1288,
+        "test_delta": 93,
+        "orders": {
+          "orders_up": 98,
+          "orders_down": 105,
+          "net_without_best": -12,
+          "interval": [
+            -39.0,
+            19.0
+          ]
+        },
+        "correct_among_161": 77
+      }
+    }
+  },
+  "model_dependence": {
+    "compared_forecasts": 45,
+    "description": "All listed local combinations plus global, both regional models, both raw/ranked models and both additional exposure views. Counts are diagnostic, never used to choose a passenger prediction.",
+    "common_wrong": 935,
+    "common_wrong_by_cell": [
+      175,
+      102,
+      98,
+      74,
+      439,
+      47
+    ],
+    "min_common_to_recover": 762
+  },
+  "best": {
+    "selected_after_screening": "control_paid_pool",
+    "correct": 7263,
+    "accuracy": 0.8354998274473715,
+    "shortfall": 1257,
+    "errors": 1430,
+    "test_diff_from_59789584": 231,
+    "groups": [
+      "Earth F paid",
+      "Earth other paid",
+      "Mars paid",
+      "Europa paid",
+      "Earth unbilled",
+      "other unbilled"
+    ],
+    "counts": [
+      1638,
+      1304,
+      970,
+      1128,
+      1777,
+      1876
+    ],
+    "errors_by_group": [
+      311,
+      179,
+      150,
+      108,
+      593,
+      89
+    ],
+    "by_global_fold_net": [
+      10,
+      -3,
+      8,
+      5,
+      1
+    ],
+    "among_omitted_161": 80,
+    "other_8532": 7183,
+    "test_csv_sha256": "328ebf7f47dc5b423ae477c0074b54bb6bbf2aa0cb2a55061780266d22e11d96",
+    "test_rows": 4277
+  },
+  "confidence": {
+    "edges": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "common_error_orders": 873,
+    "by_group": {
+      "all": {
+        "rows": [
+          1422,
+          993,
+          758,
+          1205,
+          4315
+        ],
+        "errors": [
+          638,
+          348,
+          194,
+          152,
+          98
+        ],
+        "common": [
+          240,
+          280,
+          174,
+          143,
+          98
+        ]
+      },
+      "earth_zero": {
+        "rows": [
+          829,
+          482,
+          175,
+          73,
+          218
+        ],
+        "errors": [
+          357,
+          168,
+          48,
+          14,
+          6
+        ],
+        "common": [
+          206,
+          166,
+          48,
+          13,
+          6
+        ]
+      },
+      "earth_zero_solo": {
+        "rows": [
+          428,
+          246,
+          97,
+          37,
+          111
+        ],
+        "errors": [
+          200,
+          91,
+          25,
+          5,
+          1
+        ],
+        "common": [
+          125,
+          91,
+          25,
+          5,
+          1
+        ]
+      },
+      "earth_zero_G": {
+        "rows": [
+          802,
+          447,
+          166,
+          58,
+          207
+        ],
+        "errors": [
+          348,
+          159,
+          44,
+          9,
+          3
+        ],
+        "common": [
+          201,
+          157,
+          44,
+          9,
+          3
+        ]
+      },
+      "earth_paid": {
+        "rows": [
+          388,
+          320,
+          371,
+          652,
+          1211
+        ],
+        "errors": [
+          184,
+          103,
+          85,
+          75,
+          43
+        ],
+        "common": [
+          17,
+          72,
+          72,
+          73,
+          43
+        ]
+      },
+      "other": {
+        "rows": [
+          205,
+          191,
+          212,
+          480,
+          2886
+        ],
+        "errors": [
+          97,
+          77,
+          61,
+          63,
+          49
+        ],
+        "common": [
+          17,
+          42,
+          54,
+          57,
+          49
+        ]
+      }
+    }
+  },
+  "legacy_sensitivity": {
+    "fixed": 203,
+    "harmed": 228,
+    "net": -25,
+    "log_gain": 179.38
+  }
+}
