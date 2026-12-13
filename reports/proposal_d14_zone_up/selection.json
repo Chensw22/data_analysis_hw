@@ -1,0 +1,86 @@
+{
+  "version": "d14_zone_up",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "predecessor": "proposal_d14_zone",
+  "increment": 9,
+  "details": "reports/local_d14/sequence.json",
+  "method": "Start from predecessor. For E/G with observed positive spending only, take 75% of any remaining positive log-odds gap to regional Causilo. No F adjustment.",
+  "sources": {
+    "artifacts/causilo_four_member_context_d02/full_cluster0.npz": "b81f54967f7b8c2e97023d571a69ec498763c018cc1e8f9ee1342d35cb8d44d0",
+    "artifacts/causilo_four_member_context_d02/full_cluster1.npz": "d9973958db2d2515b2363ed31761d58477d82ab8153206e9d4a85f814dfe1c4e",
+    "artifacts/causilo_four_member_context_d02/full_cluster2.npz": "c3c5264edb463888ba7a3d134dd72ed63407b2e95963405550d3b86fe9c459ce",
+    "artifacts/causilo_four_member_context_d02/full_cluster3.npz": "c5ccd958f987e106bf316e500fb7bfeb8238773a4ae823ae2453fd053290b639",
+    "artifacts/causilo_four_member_context_d02/full_cluster4.npz": "9535f169c3f82a72d12cd5b4a0ad3ea837839f3c1b2e98af8ffabe5bce90f214",
+    "artifacts/causilo_four_member_context_d02/full_cluster5.npz": "67bb4d2e3d2ce04224b83d442cfcda7bb2cff08001f4df85b2d9009143908556",
+    "artifacts/proposal_d14_zone/prediction_packet.npz": "2eede015f7aeac4090de3e3b79dac8a2b3467ef27be31e01cb8a2b3a5b7488b8",
+    "artifacts/zone_d14/joint_party.npz": "cfb99378c5154d95db198852ed8cda3e02e049022a74687efccfd0b74e4be94f"
+  },
+  "validation": {
+    "historical": {
+      "fold": [
+        36,
+        17,
+        36.094
+      ],
+      "alt": [
+        86,
+        45,
+        51.91
+      ],
+      "fold4": [
+        0,
+        0,
+        0.791
+      ],
+      "fold_net": [
+        4,
+        3,
+        9,
+        3,
+        0
+      ],
+      "alt_net": [
+        3,
+        7,
+        8,
+        10,
+        13
+      ],
+      "changes": 21,
+      "orders_fold": {
+        "orders_up": 35,
+        "orders_down": 17,
+        "net_without_best": 17,
+        "interval": [
+          5.0,
+          33.0
+        ]
+      },
+      "orders_alt": {
+        "orders_up": 74,
+        "orders_down": 33,
+        "net_without_best": 39,
+        "interval": [
+          20.0,
+          63.0
+        ]
+      }
+    },
+    "partition_20261214": {
+      "fixed": 136,
+      "harmed": 43,
+      "net": 93,
+      "log_gain": 110.032,
+      "fold_net": [
+        33,
+        25,
+        19,
+        16
+      ]
+    }
+  }
+}
