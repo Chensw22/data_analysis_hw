@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 19:14（北京时间），12 月 14 日 09:05 的自动计划最多六次。前五次都未刷新纪录时才尝试 `proposal_d14_roster_rare`。它在五套本地参照都净增，改判的 5 人里有 4 人未被前 23 份覆盖。仅在完整无标签名单上使用。组合版仍为本地对照。调度以 `reports/online_iteration_d14/authorization.json` 为准。
+
 - 2026-12-13 19:08（北京时间），`experiments.local_d14.roster_contrasts` 将账单稀有程度与同单同姓登记末位修正加到 payer_age，混合分折 7,313（84.13%），四折 7,308（84.07%），三折 7,282（83.77%）。`artifacts/complete_d14/roster_contrasts.npz` 保存三列，均为 12,970 行，三套测试部分共用同一次全量预测。用全名单的无标签消费判定稀有，限训练折查询时账单项四折净减 4 人。备用 `proposal_d14_roster_rare` 和 `proposal_d14_roster_joint` 在 59789584 基础上分别改 5、11 人，未改早间计划。见 `reports/local_d14/roster_contrasts.json`。
 
 - 2026-12-13 19:04（北京时间），`experiments.local_d14.cabin_recovery` 重现 234 个可唯一补全的舱位，新遮挡 1,000 个恢复 769 个且全对。把补全前后树模型的对数赔率差加到 payer_age，在混合分折、四折、三折分别净减 3、6、4 人，未采用。详见 `reports/local_d14/cabin_recovery.json`。

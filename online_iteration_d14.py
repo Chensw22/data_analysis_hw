@@ -61,7 +61,7 @@ def scheduled(policy, now):
         return
     step = policy["steps"][0]
     best = policy["baseline_proposal"]
-    for index in range(5):
+    for index in range(6):
         if status["goal_first_met"] or status["submissions_available"] < 1:
             break
         verify(step)
@@ -70,7 +70,7 @@ def scheduled(policy, now):
         result = json.loads((REPORT / "attempts" / f"{name}.json").read_text())
         previous = status
         status = refresh()
-        if index == 4 or result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
+        if result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
             break
         score = float(result["evaluation"]["Public Score"])
         improved = score > previous["best_public_score"]
@@ -97,8 +97,8 @@ def scheduled(policy, now):
             step = policy["fourth_after"].get(best)
             if step is None:
                 break
-        elif best == policy["baseline_proposal"]:
-            step = policy["unchanged_after_four"]
+        elif best == policy["baseline_proposal"] and index in (3, 4):
+            step = policy["unchanged_after_four" if index == 3 else "unchanged_after_five"]
         else:
             break
 
@@ -115,6 +115,7 @@ if __name__ == "__main__":
             *config["third_after"].values(),
             *config["fourth_after"].values(),
             config["unchanged_after_four"],
+            config["unchanged_after_five"],
         ]:
             verify(step)
             print("Verified", step["proposal"])

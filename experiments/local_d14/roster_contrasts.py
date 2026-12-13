@@ -66,7 +66,7 @@ def isolated(amount, home, groups, pool, radius=0, shift=0, reference=None):
         refs = refs[np.argsort(amount[refs])]
         idx = np.searchsorted(amount[refs], amount[ask] + shift - radius)
         stop = np.searchsorted(amount[refs], amount[ask] + shift + radius, side="right")
-        for i in range(int((stop - idx).max())):
+        for i in range(int((stop - idx).max(initial=0))):
             loc = np.flatnonzero(idx + i < stop)
             hits[ask[loc]] |= groups[ask[loc]] != groups[refs[idx[loc] + i]]
     return pool & ~hits
@@ -262,7 +262,6 @@ def release(key, ids, y, refs, pair, results, prior, earlier):
         evidence = dict(
             reference="59789584",
             exploratory=True,
-            scheduled=False,
             method="Use the larger of two corrected-budget rarity shifts, computed without labels on all complete Earth/Mars receipts."
             + (
                 " Also use the last registered unbilled Earth passenger in each multi-person surname subgroup."
@@ -308,7 +307,7 @@ def run():
         counts={},
         validation={},
         alternatives={},
-        scheduled=False,
+        scheduling_policy="reports/online_iteration_d14/authorization.json",
     )
     for name, m in dict(
         high=high, unique=unique, overlap=high & unique, either=high | unique, last=last != 0
