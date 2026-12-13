@@ -1,0 +1,56 @@
+{
+  "version": "d14_pooled",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": [
+    "Train a predictor under every single-charge omission. Apply 0.6 of the difference for paying passengers missing one charge. Average five tree seeds.",
+    "Swap FoodCourt and ShoppingMall on Earth training examples and paying Earth queries. Apply 0.6 of the smaller correction if prediction-time and training augmentation agree. Average five tree seeds."
+  ],
+  "sources": {
+    "artifacts/bills_d14/censor_pay.npz": "c97255975a0cea5dc950d718b25bb0ef4159a2b0d05def9a3202520256a87182",
+    "artifacts/bills_d14/retail_both.npz": "94de6d19b0d9b8f19e5771a36ccb3cb1a674bbb24427121935f1e9015567f353",
+    "artifacts/local_d14/bills_614.npz": "7ff10dceba31c4a67c4ddcd8b46031f39031e950bd966f0ea7b3b2be1f1c8b1f",
+    "artifacts/local_d14/bills_8614.npz": "0e9ee124096a6e7b0e023fa37e10484a783d30708e65d262dfabf7072541b300",
+    "artifacts/local_d14/bills_14614.npz": "28a49ad4ae200aa8cb888816c23de9843a01909755a42fdb3a80275815b92cb8",
+    "artifacts/local_d14/bills_20614.npz": "a62d3daf80f75895ca765a6095b404cba82a63c75d584fddd362b879bd760e0d"
+  },
+  "validation": {
+    "changed": 6,
+    "matched": {
+      "fixed": 0,
+      "harmed": 1,
+      "net": -1,
+      "log_gain": -0.162
+    },
+    "fold": {
+      "fixed": 7,
+      "harmed": 3,
+      "net": 4,
+      "log_gain": 4.077,
+      "net_by_fold": [
+        2,
+        -1,
+        2,
+        2,
+        -1
+      ]
+    },
+    "alt": {
+      "fixed": 26,
+      "harmed": 21,
+      "net": 5,
+      "log_gain": 12.439,
+      "net_by_fold": [
+        1,
+        -1,
+        0,
+        3,
+        2
+      ]
+    }
+  },
+  "details": "reports/local_d14/shortlist.json"
+}

@@ -1,0 +1,52 @@
+{
+  "version": "d14_bills",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": [
+    "Train a predictor under every single-charge omission. Apply 0.6 of the difference for paying passengers missing one charge.",
+    "Swap FoodCourt and ShoppingMall on Earth training examples and paying Earth queries. Apply 0.6 of the smaller correction if prediction-time and training augmentation agree."
+  ],
+  "sources": {
+    "artifacts/bills_d14/censor_pay.npz": "c97255975a0cea5dc950d718b25bb0ef4159a2b0d05def9a3202520256a87182",
+    "artifacts/bills_d14/retail_both.npz": "94de6d19b0d9b8f19e5771a36ccb3cb1a674bbb24427121935f1e9015567f353"
+  },
+  "validation": {
+    "changed": 7,
+    "matched": {
+      "fixed": 1,
+      "harmed": 0,
+      "net": 1,
+      "log_gain": 0.406
+    },
+    "fold": {
+      "fixed": 8,
+      "harmed": 3,
+      "net": 5,
+      "log_gain": 5.349,
+      "net_by_fold": [
+        3,
+        -2,
+        1,
+        2,
+        1
+      ]
+    },
+    "alt": {
+      "fixed": 31,
+      "harmed": 16,
+      "net": 15,
+      "log_gain": 15.692,
+      "net_by_fold": [
+        2,
+        2,
+        4,
+        5,
+        2
+      ]
+    }
+  },
+  "details": "reports/local_d14/shortlist.json"
+}

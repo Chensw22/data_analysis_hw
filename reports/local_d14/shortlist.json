@@ -1,0 +1,953 @@
+{
+  "date": "2026-12-13",
+  "prepared_for": "2026-12-14",
+  "status": "local only",
+  "submissions": 0,
+  "reference": "59789584",
+  "reference_public_score": 0.83797,
+  "seeds": [
+    1401,
+    614,
+    8614,
+    14614,
+    20614
+  ],
+  "primary": {
+    "rows": 8532,
+    "unavailable": 161,
+    "correct": 7208,
+    "proxy_disagreements": 5,
+    "source": "Matched model recipe on five reused booking splits. Recomputed four missing sets of regional predictions. Fold 4 and test outputs verified against archived probabilities."
+  },
+  "alternate": {
+    "rows": 8693,
+    "correct": 7152,
+    "source": "Different booking split and proxy ensemble. Same passengers, not an independent test."
+  },
+  "matched": "1033 passengers from fold 4, already included in primary.",
+  "caveat": "Adaptive screening on historical data, including 42 bill, 39 party and 63 neighborhood variants. Small differences have no established statistical or leaderboard advantage.",
+  "diagnostics": "Net = fixed minus harmed. Log gain is summed log likelihood in nats. Reassign changes inner calibration bookings only. Tree changes CatBoost seed only. Both in seed order excluding 1401. Cross matrices use those four assignments as rows and the four tree seeds as columns. Repeated measurements on the same outcomes.",
+  "historical_files_checked": 232,
+  "results": {
+    "censor": {
+      "changed": 5,
+      "matched": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 0.335
+      },
+      "fold": {
+        "fixed": 5,
+        "harmed": 3,
+        "net": 2,
+        "log_gain": 3.252,
+        "net_by_fold": [
+          -1,
+          -1,
+          1,
+          2,
+          1
+        ]
+      },
+      "alt": {
+        "fixed": 18,
+        "harmed": 6,
+        "net": 12,
+        "log_gain": 11.802,
+        "net_by_fold": [
+          1,
+          1,
+          3,
+          2,
+          5
+        ]
+      },
+      "stress": {
+        "tree_fold": [
+          -1,
+          2,
+          0,
+          0
+        ],
+        "reassign_fold": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "tree_alt": [
+          7,
+          4,
+          7,
+          10
+        ],
+        "reassign_alt": [
+          8,
+          10,
+          7,
+          11
+        ]
+      }
+    },
+    "retail": {
+      "changed": 3,
+      "matched": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 0.213
+      },
+      "fold": {
+        "fixed": 3,
+        "harmed": 1,
+        "net": 2,
+        "log_gain": 2.362,
+        "net_by_fold": [
+          3,
+          -1,
+          0,
+          0,
+          0
+        ]
+      },
+      "alt": {
+        "fixed": 14,
+        "harmed": 10,
+        "net": 4,
+        "log_gain": 4.273,
+        "net_by_fold": [
+          1,
+          1,
+          1,
+          2,
+          -1
+        ]
+      },
+      "stress": {
+        "tree_fold": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "reassign_fold": [
+          3,
+          0,
+          6,
+          5
+        ],
+        "tree_alt": [
+          3,
+          2,
+          -1,
+          3
+        ],
+        "reassign_alt": [
+          3,
+          5,
+          6,
+          -1
+        ]
+      }
+    },
+    "party": {
+      "changed": 4,
+      "matched": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 0.028
+      },
+      "fold": {
+        "fixed": 4,
+        "harmed": 2,
+        "net": 2,
+        "log_gain": 4.461,
+        "net_by_fold": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "alt": {
+        "fixed": 8,
+        "harmed": 7,
+        "net": 1,
+        "log_gain": 1.45,
+        "net_by_fold": [
+          0,
+          0,
+          0,
+          2,
+          -1
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          2,
+          -6,
+          0,
+          0
+        ],
+        "reassign_alt": [
+          2,
+          -3,
+          0,
+          -2
+        ]
+      }
+    },
+    "share": {
+      "changed": 2,
+      "matched": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.308
+      },
+      "fold": {
+        "fixed": 8,
+        "harmed": 7,
+        "net": 1,
+        "log_gain": 0.316,
+        "net_by_fold": [
+          1,
+          -1,
+          3,
+          -2,
+          0
+        ]
+      },
+      "alt": {
+        "fixed": 18,
+        "harmed": 11,
+        "net": 7,
+        "log_gain": -5.252,
+        "net_by_fold": [
+          1,
+          3,
+          -2,
+          3,
+          2
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          4,
+          7,
+          3,
+          4
+        ],
+        "reassign_alt": [
+          -3,
+          1,
+          -2,
+          2
+        ]
+      }
+    },
+    "local": {
+      "changed": 14,
+      "matched": {
+        "fixed": 4,
+        "harmed": 4,
+        "net": 0,
+        "log_gain": 1.239
+      },
+      "fold": {
+        "fixed": 19,
+        "harmed": 18,
+        "net": 1,
+        "log_gain": 0.896,
+        "net_by_fold": [
+          1,
+          0,
+          -2,
+          2,
+          0
+        ]
+      },
+      "alt": {
+        "fixed": 66,
+        "harmed": 48,
+        "net": 18,
+        "log_gain": 2.435,
+        "net_by_fold": [
+          3,
+          0,
+          7,
+          2,
+          6
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          6,
+          -11,
+          -1,
+          -2
+        ],
+        "reassign_alt": [
+          1,
+          5,
+          17,
+          15
+        ]
+      }
+    },
+    "donor": {
+      "changed": 5,
+      "matched": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": -0.234
+      },
+      "fold": {
+        "fixed": 2,
+        "harmed": 17,
+        "net": -15,
+        "log_gain": -2.508,
+        "net_by_fold": [
+          -6,
+          -2,
+          -3,
+          -3,
+          -1
+        ]
+      },
+      "alt": {
+        "fixed": 11,
+        "harmed": 11,
+        "net": 0,
+        "log_gain": 2.763,
+        "net_by_fold": [
+          -1,
+          -1,
+          1,
+          0,
+          1
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          -11,
+          -12,
+          -11,
+          -12
+        ],
+        "reassign_alt": [
+          1,
+          -9,
+          1,
+          -4
+        ]
+      }
+    },
+    "hidden": {
+      "changed": 1,
+      "matched": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": 0.4
+      },
+      "fold": {
+        "fixed": 2,
+        "harmed": 12,
+        "net": -10,
+        "log_gain": 1.172,
+        "net_by_fold": [
+          -3,
+          -4,
+          0,
+          -3,
+          0
+        ]
+      },
+      "alt": {
+        "fixed": 14,
+        "harmed": 7,
+        "net": 7,
+        "log_gain": 4.199,
+        "net_by_fold": [
+          4,
+          -2,
+          2,
+          2,
+          1
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          -3,
+          -8,
+          -5,
+          -6
+        ],
+        "reassign_alt": [
+          9,
+          6,
+          9,
+          6
+        ]
+      }
+    },
+    "bills": {
+      "changed": 7,
+      "matched": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 0.406
+      },
+      "fold": {
+        "fixed": 8,
+        "harmed": 3,
+        "net": 5,
+        "log_gain": 5.349,
+        "net_by_fold": [
+          3,
+          -2,
+          1,
+          2,
+          1
+        ]
+      },
+      "alt": {
+        "fixed": 31,
+        "harmed": 16,
+        "net": 15,
+        "log_gain": 15.692,
+        "net_by_fold": [
+          2,
+          2,
+          4,
+          5,
+          2
+        ]
+      },
+      "stress": {
+        "tree_fold": [
+          1,
+          4,
+          1,
+          2
+        ],
+        "reassign_fold": [
+          7,
+          3,
+          8,
+          9
+        ],
+        "cross_fold": [
+          [
+            5,
+            4,
+            1,
+            2
+          ],
+          [
+            4,
+            5,
+            3,
+            3
+          ],
+          [
+            4,
+            7,
+            2,
+            6
+          ],
+          [
+            3,
+            6,
+            2,
+            5
+          ]
+        ],
+        "tree_alt": [
+          6,
+          10,
+          3,
+          12
+        ],
+        "reassign_alt": [
+          10,
+          10,
+          15,
+          11
+        ],
+        "cross_alt": [
+          [
+            -1,
+            11,
+            2,
+            4
+          ],
+          [
+            6,
+            9,
+            6,
+            3
+          ],
+          [
+            9,
+            14,
+            12,
+            7
+          ],
+          [
+            10,
+            6,
+            8,
+            9
+          ]
+        ]
+      }
+    },
+    "complement": {
+      "changed": 11,
+      "matched": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 0.434
+      },
+      "fold": {
+        "fixed": 12,
+        "harmed": 5,
+        "net": 7,
+        "log_gain": 9.811,
+        "net_by_fold": [
+          3,
+          -1,
+          1,
+          3,
+          1
+        ]
+      },
+      "alt": {
+        "fixed": 39,
+        "harmed": 23,
+        "net": 16,
+        "log_gain": 17.141,
+        "net_by_fold": [
+          2,
+          2,
+          4,
+          7,
+          1
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          9,
+          -3,
+          8,
+          9
+        ],
+        "cross_fold": [
+          [
+            7,
+            6,
+            3,
+            4
+          ],
+          [
+            -2,
+            -1,
+            -3,
+            -3
+          ],
+          [
+            4,
+            7,
+            2,
+            6
+          ],
+          [
+            3,
+            6,
+            2,
+            5
+          ]
+        ],
+        "reassign_alt": [
+          12,
+          7,
+          15,
+          9
+        ],
+        "cross_alt": [
+          [
+            1,
+            13,
+            4,
+            6
+          ],
+          [
+            3,
+            6,
+            3,
+            0
+          ],
+          [
+            9,
+            14,
+            12,
+            7
+          ],
+          [
+            8,
+            4,
+            6,
+            7
+          ]
+        ]
+      }
+    },
+    "party_both": {
+      "changed": 6,
+      "matched": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.28
+      },
+      "fold": {
+        "fixed": 12,
+        "harmed": 9,
+        "net": 3,
+        "log_gain": 4.778,
+        "net_by_fold": [
+          1,
+          0,
+          3,
+          -1,
+          0
+        ]
+      },
+      "alt": {
+        "fixed": 26,
+        "harmed": 18,
+        "net": 8,
+        "log_gain": -3.802,
+        "net_by_fold": [
+          1,
+          3,
+          -2,
+          5,
+          1
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          6,
+          1,
+          3,
+          4
+        ],
+        "reassign_alt": [
+          -1,
+          -2,
+          -2,
+          0
+        ]
+      }
+    },
+    "stack": {
+      "changed": 24,
+      "matched": {
+        "fixed": 5,
+        "harmed": 3,
+        "net": 2,
+        "log_gain": 1.756
+      },
+      "fold": {
+        "fixed": 27,
+        "harmed": 17,
+        "net": 10,
+        "log_gain": 10.657,
+        "net_by_fold": [
+          4,
+          -1,
+          2,
+          3,
+          2
+        ]
+      },
+      "alt": {
+        "fixed": 99,
+        "harmed": 64,
+        "net": 35,
+        "log_gain": 19.383,
+        "net_by_fold": [
+          3,
+          4,
+          9,
+          9,
+          10
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          18,
+          1,
+          3,
+          9
+        ],
+        "cross_fold": [
+          [
+            13,
+            13,
+            11,
+            13
+          ],
+          [
+            -5,
+            -5,
+            -7,
+            -6
+          ],
+          [
+            0,
+            2,
+            -1,
+            1
+          ],
+          [
+            2,
+            3,
+            0,
+            4
+          ]
+        ],
+        "reassign_alt": [
+          20,
+          19,
+          30,
+          27
+        ],
+        "cross_alt": [
+          [
+            15,
+            24,
+            15,
+            16
+          ],
+          [
+            10,
+            15,
+            14,
+            9
+          ],
+          [
+            25,
+            30,
+            27,
+            27
+          ],
+          [
+            15,
+            22,
+            18,
+            19
+          ]
+        ]
+      }
+    },
+    "pooled": {
+      "changed": 6,
+      "matched": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": -0.162
+      },
+      "fold": {
+        "fixed": 7,
+        "harmed": 3,
+        "net": 4,
+        "log_gain": 4.077,
+        "net_by_fold": [
+          2,
+          -1,
+          2,
+          2,
+          -1
+        ]
+      },
+      "alt": {
+        "fixed": 26,
+        "harmed": 21,
+        "net": 5,
+        "log_gain": 12.439,
+        "net_by_fold": [
+          1,
+          -1,
+          0,
+          3,
+          2
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          4,
+          4,
+          4,
+          6
+        ],
+        "reassign_alt": [
+          3,
+          4,
+          8,
+          5
+        ]
+      }
+    },
+    "pooled_censor": {
+      "changed": 5,
+      "matched": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": -0.233
+      },
+      "fold": {
+        "fixed": 4,
+        "harmed": 3,
+        "net": 1,
+        "log_gain": 2.658,
+        "net_by_fold": [
+          -1,
+          0,
+          1,
+          2,
+          -1
+        ]
+      },
+      "alt": {
+        "fixed": 13,
+        "harmed": 8,
+        "net": 5,
+        "log_gain": 9.48,
+        "net_by_fold": [
+          0,
+          0,
+          1,
+          0,
+          4
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "reassign_alt": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "pooled_party": {
+      "changed": 10,
+      "matched": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": -0.134
+      },
+      "fold": {
+        "fixed": 11,
+        "harmed": 5,
+        "net": 6,
+        "log_gain": 8.538,
+        "net_by_fold": [
+          2,
+          0,
+          2,
+          3,
+          -1
+        ]
+      },
+      "alt": {
+        "fixed": 34,
+        "harmed": 28,
+        "net": 6,
+        "log_gain": 13.888,
+        "net_by_fold": [
+          1,
+          -1,
+          0,
+          5,
+          1
+        ]
+      },
+      "stress": {
+        "reassign_fold": [
+          6,
+          -2,
+          4,
+          6
+        ],
+        "reassign_alt": [
+          5,
+          1,
+          8,
+          3
+        ]
+      }
+    }
+  },
+  "shortlist": [
+    {
+      "name": "bills",
+      "file": "artifacts/proposal_d14_bills/submission.csv",
+      "sha256": "ac31671d07ac212ce0e78e3ba707120c9c46c1b159a80ee20d9646ee4b650b8b",
+      "ready": "artifacts/local_d14/shortlist/01_bills.csv"
+    },
+    {
+      "name": "complement",
+      "file": "artifacts/proposal_d14_complement/submission.csv",
+      "sha256": "785783e07b10f19a24aaeb7c43fe196af099bfe966e5da1e183059e01a802cb2",
+      "ready": "artifacts/local_d14/shortlist/02_complement.csv"
+    },
+    {
+      "name": "stack",
+      "file": "artifacts/proposal_d14_stack/submission.csv",
+      "sha256": "a206c2a84021fa404de3d642737bdb0d14a4c080c4caeb863e860009050f21f4",
+      "ready": "artifacts/local_d14/shortlist/03_stack.csv"
+    },
+    {
+      "name": "pooled",
+      "file": "artifacts/proposal_d14_pooled/submission.csv",
+      "sha256": "c15f8fb1a16eb19fdc701820fe858c7999de473c0a01c83ae8d02afa80155be3",
+      "ready": "artifacts/local_d14/shortlist/04_pooled.csv"
+    }
+  ],
+  "pairwise_test_differences": {
+    "bills": {},
+    "complement": {
+      "bills": 4
+    },
+    "stack": {
+      "bills": 21,
+      "complement": 17
+    },
+    "pooled": {
+      "bills": 3,
+      "complement": 7,
+      "stack": 20
+    }
+  },
+  "test_union": 27
+}

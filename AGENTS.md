@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13，按用户要求仅在本机准备 12 月 14 日备选。最佳仍为 `59789584`，今天十次已用完，未新增上传、预留或排队。四份文件位于 `artifacts/local_d14/shortlist/`，首选 `01_bills.csv`。见 README 首节及 `reports/local_d14/shortlist.json`。不改原始回执和 `scored_neighborhood_incumbent.load()` 的 1,033 人覆盖范围。新增 `experiments.local_d14.evaluate.reference` 补算另四折，得到 8,532 人历史预测，留在 `artifacts/local_d14/reference.npz`。两套划分均反复参与选型。候选尚未评分，`reports/online_iteration_d14/authorization.json` 记录本次仅本地准备的范围，不代表官方额度。
+
 - 2026-12-13 13:25（北京时间），冲击绝对前三的 10 次新授权已全部用完，十笔均 COMPLETE，累计 232 次，今日余 0。第 4 次 `59789584` 提至 **0.83797，第 11 / 2,354 名**，第三名 0.85854，前三未达。当前最佳重放 `scored_neighborhood_incumbent.load()`。正式 4,277 行及匹配 fold4 的 1,033 人（847 人正确），其余 7,660 个位置保持 NaN。保留 `experiments/support_d13/{zero,earth}.npz` 和 `artifacts/proposal_d13_neighborhood/`。旧 `scored_category_incumbent` 为本批起点，后文均为历史记录。无运行任务或追加提交。记录见 reports/online_iteration_d13/summary.json、after.json。
 
 - 12 月 12 日十次结束后的本地补查已完成：旧 fold4 的 185 个错例均为四个当前组合成员共同判错。补齐第三种循环类别编码的六区域反向视图后，原生模型改变 9 个测试判定，三种反向编码等权平均改变 6 个；加入最终组合后两版均为 0 改判，CSV 与当前最佳 59755884 逐字节相同。已按协议跳过 fold4 和上传，未预留新名额。固定反向视图下的三种同步循环编码已检查完；所有任务结束。见 reports/native_symmetry_d12/post_batch_category_cycle.json。
