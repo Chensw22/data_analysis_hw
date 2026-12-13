@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 18:44（北京时间），`experiments.local_d14.payer_age` 在 age_band 后加入两组付费乘客年龄与账单修正，惩罚 16 下混合分折 7,296 / 8,693（83.93%），统一四折 7,289（83.85%），距 98% 分别差 1,224、1,231 人。惩罚 8 是混合单项最高 7,300（83.98%），统一四折 7,286。保留 `artifacts/complete_d14/payer_age.npz`（惩罚 16）。`reports/local_d14/payer_age.json` 记录历史净减 9 人，不转入早间队列。
+
 - 2026-12-13 18:37（北京时间），`experiments.local_d14.age_band` 在每个外折内部选择地球无正消费组的连续年龄区间。混合分折 7,291 / 8,693（83.87%），统一四折 7,272（83.65%），距 98% 分别还差 1,229、1,248 人。后续全员比较用 `artifacts/complete_d14/age_band.npz`，重放用 `reports/local_d14/age_band.json`。单独对 59789584 修正是 `proposal_d14_age_band`，改判 15 人，历史重放净增 3、6 人。均为开发筛选，备用文件未加入早间计划。
 
 - 2026-12-13 18:33（北京时间），`experiments.local_d14.selective` 在 59789584 上局部使用 itinerary，两个备用包 `proposal_d14_itinerary_paid_up`、`proposal_d14_itinerary_joint` 分别改判 25、73 人，未加入早间队列。历史可比 8,532 人对统一四折预测净增 9、16，扣掉前 20 份候选覆盖的改判后两者均净减 3。详见 `reports/local_d14/selective.json`，不应据此扩大早间额度。
