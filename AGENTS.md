@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 13:25（北京时间），冲击绝对前三的 10 次新授权已全部用完，十笔均 COMPLETE，累计 232 次，今日余 0。第 4 次 `59789584` 提至 **0.83797，第 11 / 2,354 名**，第三名 0.85854，前三未达。当前最佳重放 `scored_neighborhood_incumbent.load()`。正式 4,277 行及匹配 fold4 的 1,033 人（847 人正确），其余 7,660 个位置保持 NaN。保留 `experiments/support_d13/{zero,earth}.npz` 和 `artifacts/proposal_d13_neighborhood/`。旧 `scored_category_incumbent` 为本批起点，后文均为历史记录。无运行任务或追加提交。记录见 reports/online_iteration_d13/summary.json、after.json。
+
 - 12 月 12 日十次结束后的本地补查已完成：旧 fold4 的 185 个错例均为四个当前组合成员共同判错。补齐第三种循环类别编码的六区域反向视图后，原生模型改变 9 个测试判定，三种反向编码等权平均改变 6 个；加入最终组合后两版均为 0 改判，CSV 与当前最佳 59755884 逐字节相同。已按协议跳过 fold4 和上传，未预留新名额。固定反向视图下的三种同步循环编码已检查完；所有任务结束。见 reports/native_symmetry_d12/post_batch_category_cycle.json。
 
 - 2026-12-12 21:31（北京时间）本批十次全部 COMPLETE，官方今日 10/10、余 0、累计 222 次。第十次 `59755884` 将最高分从 0.83680 提高至 **0.83703**，当前第 **12 / 2,375**，第五名 0.84054，绝对前五未达。方案为固定第二种 HomePlanet/Destination 编码的反向原生视图，保留区域系数 0.5、四成员概率平均和树搭档效应。两种编码平均、第二编码符号配对及原符号分支均重复，已跳过。全部训练／导出结束，没有运行或排队任务；本批不追加第十一次。见 reports/online_iteration_d12/summary.json、after.json。
