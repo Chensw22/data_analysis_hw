@@ -11,9 +11,9 @@
 | 05 舱位 | 13 |
 | 06 账单与舱位 | 14 |
 
-12 月 13 日 14:21 [官方查询](reports/rank_first/official.json)显示账号第 11 / 2,359 名，当天提交次数已用完。十四份候选均以 `59789584`（0.83797）为基准，各有 4,277 行。乘客顺序、布尔值、概率重载及去重已核验，均未评分。十四份合计只覆盖 89 个不同改判，单份最多改判 66 人。按榜首 0.96539 估算，追平需净增约 545 人，单靠这批候选无法达到。
+12 月 13 日 14:21 [官方查询](reports/rank_first/official.json)显示账号第 11 / 2,359 名，当天提交次数已用完。十五份候选均以 `59789584`（0.83797）为基准，各有 4,277 行。乘客顺序、布尔值、概率重载及去重已核验，均未评分。十五份合计只覆盖 94 个不同改判，单份最多改判 66 人。按榜首 0.96539 估算，追平需净增约 545 人，单靠这批候选无法达到。
 
-[按编号整理的本地 CSV](artifacts/local_d14/shortlist/) · [01–04 验证](reports/local_d14/shortlist.json) · [05–06 验证](reports/local_d14/zone.json) · [新划分复核](reports/local_d14/replication.json) · [07–08 验证](reports/local_d14/regional.json) · [09–10 验证](reports/local_d14/paid.json) · [11–14 验证](reports/local_d14/sequence.json)
+[按编号整理的本地 CSV](artifacts/local_d14/shortlist/) · [01–04 验证](reports/local_d14/shortlist.json) · [05–06 验证](reports/local_d14/zone.json) · [新划分复核](reports/local_d14/replication.json) · [07–08 验证](reports/local_d14/regional.json) · [09–10 验证](reports/local_d14/paid.json) · [11–14 验证](reports/local_d14/sequence.json) · [15 验证](reports/local_d14/earth.json)
 
 | 文件 | 改动 | 主验证修对／误改 | 主验证净增 | 另一划分净增 | 测试改判 |
 |---|---|---:|---:|---:|---:|
@@ -31,6 +31,7 @@
 | `12_bills_up.csv` | 先用 01，再对 E、G 层剩余差额上调 | 20／6 | +14 | +42 | 14 |
 | `13_zone_up.csv` | 05 加 11 | 36／17 | +19 | +41 | 21 |
 | `14_bills_zone_up.csv` | 06 加入 E、G 层剩余差额上调 | 43／20 | +23 | +55 | 26 |
+| `15_earth.csv` | 地球付费乘客专用模型，仅上调 E、G 层 | 16／11 | +5 | +25 | 9 |
 
 **为什么优先 01**　把每张完整账单依次遮掉一项，学习如何处理只有一项未知的付费乘客。对来自地球的付费乘客，只有训练和预测两种交换餐饮、购物金额的方式给出同向修正时，才取较小的改动。两项修正都按 0.6 倍加到基准的对数赔率。
 
@@ -65,7 +66,11 @@
 
 **验证范围**　补算历史前四折 24 个区域后，主验证可比较 8,532 人，基准判对 7,208 人，与旧代理有 5 个判定不同。原有 1,033 人匹配折在其中，剩余 161 人仍缺预测。另一划分覆盖 8,693 人，使用另一套基础模型。两套划分重复使用了相同乘客，且参与过选型。复核衡量对分组和种子的敏感性，无法据此承诺公榜增分。登记信息的相似乘客补值和遮挡训练分别净减 15 人和 10 人，单独重拟合邻域在四次重新分组中三次退步，未单独导出。
 
-**候选能纠正哪些错例**　[逐乘客复核](reports/local_d14/overlap.json)显示，主验证的 1,324 个错例中有 1,048 人在另一划分与重训四折里也被判错。十四份候选中至少一份能修对其中 39 人，只有 15 人能被同一份候选在主验证和另一划分同时修对。剩下 1,009 人中，有 358 人住在 G 层且无已知正消费，307 人住在 F 层且有正消费。上述统计合并了多份候选各自修对的人，单次提交无法获得全部收益。
+**独立备选 15**　仅用来自地球且有正消费的乘客训练 Causilo。每个随机种子分别预测原始账单、互换餐饮和购物、互换水疗和虚拟现实、同时交换两组的结果。保持总额不变，对两个种子共八种结果的对数赔率取平均。在 E、G 层只采用向上的差额，权重为 75%。这套限制经过多轮筛选。
+
+两个种子各自主验证净增 5、4 人，平均后净增 5 人，按整单重采样的 95% 区间为 −5 至 +15。重训四折的基础参照下净增 77 人，先混入 60% 分区预测后净增 14 人。新方案更改 9 个测试判定，其中 5 个此前未覆盖。若接在 11 或 12 后面继续上调，主验证都少判对 5 人。因此 15 仅留作单独备选，未改变早晨队列。
+
+**前十四份候选能纠正哪些错例**　[逐乘客复核](reports/local_d14/overlap.json)显示，主验证的 1,324 个错例中有 1,048 人在另一划分与重训四折里也被判错。十四份候选中至少一份能修对其中 39 人，只有 15 人能被同一份候选在主验证和另一划分同时修对。剩下 1,009 人中，有 358 人住在 G 层且无已知正消费，307 人住在 F 层且有正消费。上述统计合并了多份候选各自修对的人，单次提交无法获得全部收益。
 
 将双种子全局 Causilo 与重训四折的分区 Causilo 等权平均，8,693 人中判对 7,242 人，其中 80 人属于主验证遗漏者。在可比的 8,532 人中，该组合修对 177 人、误改 223 人，净减 46 人。把该组合在对数赔率中的权重降到 25% 仍净减 12 人，未采用整体替换。
 
@@ -131,6 +136,8 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 .venv/bin/python -m experiments.zone_d14.sequence
 .venv/bin/python -m experiments.zone_d14.transfer
 .venv/bin/python -m experiments.local_d14.overlap
+.venv/bin/python -m experiments.earth_d14.worker
+.venv/bin/python -m experiments.earth_d14.confirm
 .venv/bin/python -m experiments.bills_d14.allocation
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run
