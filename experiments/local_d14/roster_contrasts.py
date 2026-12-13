@@ -237,7 +237,7 @@ def evaluate(y, g, refs, common, pair):
         stat["rows"] = int(ok.sum())
         stat["orders"] = paired(g, y, b[:n], delta)
         stat["common"] = compare(y, b, delta, np.flatnonzero(ok & common))
-        if k in ("mixed", "aligned", "third", "block", "repeat"):
+        if k in ("mixed", "aligned", "third", "block", "repeat", "macro"):
             pred = expit(odds(b) + np.r_[delta, pair[1]])
             stat.update(stats(y, g, b, pred))
         results[k] = stat
