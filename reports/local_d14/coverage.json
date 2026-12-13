@@ -1,0 +1,200 @@
+{
+  "reference": 59789584,
+  "scope": "Historical development only. Coverage mask from v131. EXAONE and v44 retrained on those eight folds resolve upstream signs only. Current replay coverage is unchanged.",
+  "units": "Net correct passengers relative to each panel's own reference. Orders containing any omitted row are counted in full.",
+  "references": {
+    "fold": "59789584 historical replay",
+    "alt": "Alternate partition using a different ensemble",
+    "fresh": "Four-fold ensemble with new training orders",
+    "causilo_full": "Causilo alone using the primary order split",
+    "context": "Regionally routed Causilo alone using the alternate order split"
+  },
+  "upstream": {
+    "omitted_earth_G_unbilled": 138,
+    "omitted_solo": 70,
+    "possible_lower": 112,
+    "possible_raise": 49,
+    "vetoes": {
+      "exaone": 36,
+      "v44": 22
+    },
+    "vetoed_lower": 29,
+    "vetoed_raise": 20,
+    "remaining_v131": 112,
+    "remaining_current": 161
+  },
+  "panels": {
+    "covered": {
+      "rows": 8532,
+      "orders": 6147,
+      "correct": {
+        "fold": 7208,
+        "alt": 7074,
+        "causilo_full": 7130,
+        "context": 7113,
+        "fresh": 6984
+      },
+      "net": {
+        "fold": {
+          "bills": 5,
+          "zone": 9,
+          "both": 14
+        },
+        "alt": {
+          "bills": 15,
+          "zone": 11,
+          "both": 26
+        },
+        "causilo_full": {
+          "bills": 7,
+          "zone": 4,
+          "both": 11
+        },
+        "context": {
+          "bills": 7,
+          "zone": -8,
+          "both": -1
+        },
+        "fresh": {
+          "bills": 5,
+          "zone": 14,
+          "both": 19
+        }
+      }
+    },
+    "omitted": {
+      "rows": 161,
+      "orders": 152,
+      "correct": {
+        "alt": 78,
+        "causilo_full": 80,
+        "context": 83,
+        "fresh": 85
+      },
+      "net": {
+        "alt": {
+          "bills": 0,
+          "zone": 2,
+          "both": 2
+        },
+        "causilo_full": {
+          "bills": 0,
+          "zone": 0,
+          "both": 0
+        },
+        "context": {
+          "bills": 0,
+          "zone": -2,
+          "both": -2
+        },
+        "fresh": {
+          "bills": 0,
+          "zone": 1,
+          "both": 1
+        }
+      }
+    },
+    "affected_orders": {
+      "rows": 350,
+      "orders": 152,
+      "correct": {
+        "alt": 217,
+        "causilo_full": 223,
+        "context": 219,
+        "fresh": 220
+      },
+      "net": {
+        "alt": {
+          "bills": 0,
+          "zone": 6,
+          "both": 6
+        },
+        "causilo_full": {
+          "bills": -1,
+          "zone": 1,
+          "both": 0
+        },
+        "context": {
+          "bills": 1,
+          "zone": -1,
+          "both": 0
+        },
+        "fresh": {
+          "bills": -3,
+          "zone": 7,
+          "both": 4
+        }
+      }
+    },
+    "unaffected_orders": {
+      "rows": 8343,
+      "orders": 6065,
+      "correct": {
+        "fold": 7065,
+        "alt": 6935,
+        "causilo_full": 6987,
+        "context": 6977,
+        "fresh": 6849
+      },
+      "net": {
+        "fold": {
+          "bills": 5,
+          "zone": 7,
+          "both": 12
+        },
+        "alt": {
+          "bills": 15,
+          "zone": 7,
+          "both": 22
+        },
+        "causilo_full": {
+          "bills": 8,
+          "zone": 3,
+          "both": 11
+        },
+        "context": {
+          "bills": 6,
+          "zone": -9,
+          "both": -3
+        },
+        "fresh": {
+          "bills": 8,
+          "zone": 8,
+          "both": 16
+        }
+      }
+    },
+    "all": {
+      "rows": 8693,
+      "orders": 6217,
+      "correct": {
+        "alt": 7152,
+        "causilo_full": 7210,
+        "context": 7196,
+        "fresh": 7069
+      },
+      "net": {
+        "alt": {
+          "bills": 15,
+          "zone": 13,
+          "both": 28
+        },
+        "causilo_full": {
+          "bills": 7,
+          "zone": 4,
+          "both": 11
+        },
+        "context": {
+          "bills": 7,
+          "zone": -10,
+          "both": -3
+        },
+        "fresh": {
+          "bills": 5,
+          "zone": 15,
+          "both": 20
+        }
+      }
+    }
+  }
+}
