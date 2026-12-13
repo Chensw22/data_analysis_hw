@@ -1,0 +1,127 @@
+{
+  "version": "d14_compact_vote",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "Take the median probability across the incumbent, compact and the full local model. Keep a compact flip only if the local model also changes the classification.",
+  "sources": {
+    "artifacts/complete_d14/trappist.npz": "b97f90d34df29f60161ff68f56096c22e313c2463ddfe4bc9f4a3128aa8dad89",
+    "artifacts/proposal_d14_compact/prediction_packet.npz": "30108bb4916100e6ff84841a73c6f06cd65e658aefc151d0950f796f5b0a3241",
+    "artifacts/proposal_d14_trappist/prediction_packet.npz": "793efd7aa05e9a1cb38b4a732b6eb1b53886c491375378f4d04d11fedc363441"
+  },
+  "fields": [
+    "over_reference",
+    "over_compact",
+    "log_gain_over_compact"
+  ],
+  "validation": {
+    "fresh_global_pair": [
+      95,
+      29,
+      21.771
+    ],
+    "fresh_blend": [
+      81,
+      17,
+      21.773
+    ],
+    "fresh_payer_age": [
+      70,
+      38,
+      24.047
+    ],
+    "block_global_pair": [
+      68,
+      6,
+      12.927
+    ],
+    "block_blend": [
+      52,
+      15,
+      16.029
+    ],
+    "block_payer_age": [
+      53,
+      18,
+      14.031
+    ],
+    "repeat_global_pair": [
+      93,
+      15,
+      9.579
+    ],
+    "repeat_blend": [
+      53,
+      19,
+      8.926
+    ],
+    "repeat_payer_age": [
+      47,
+      10,
+      10.135
+    ],
+    "fold_mixed": [
+      41,
+      1,
+      25.505
+    ],
+    "fold_aligned": [
+      38,
+      -2,
+      27.244
+    ],
+    "fold_third": [
+      35,
+      -5,
+      22.117
+    ],
+    "fold_block": [
+      36,
+      -4,
+      26.259
+    ],
+    "rerouted_mixed": [
+      41,
+      6,
+      25.038
+    ],
+    "rerouted_aligned": [
+      37,
+      2,
+      26.047
+    ],
+    "rerouted_third": [
+      35,
+      0,
+      22.276
+    ],
+    "rerouted_block": [
+      36,
+      1,
+      25.153
+    ],
+    "alt_mixed": [
+      118,
+      25,
+      21.395
+    ],
+    "alt_aligned": [
+      114,
+      21,
+      20.092
+    ],
+    "alt_third": [
+      106,
+      13,
+      15.836
+    ],
+    "alt_block": [
+      103,
+      10,
+      21.98
+    ]
+  },
+  "details": "reports/local_d14/compact_vote.json"
+}

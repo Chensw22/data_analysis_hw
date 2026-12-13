@@ -229,6 +229,16 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 统一四折中，地球组单独少判对 1 人。三套主比较的区间都包含零。直接把两个修正叠加到公榜最佳的历史重放净减 2 人。选择下调方向和幅度时看过这些数据，结果不代表独立验证或公榜涨幅。运行 `.venv/bin/python -B -m experiments.local_d14.trappist` 可复现[验证与对照](reports/local_d14/trappist.json)及[候选摘要](reports/proposal_d14_trappist/selection.json)。
 
+**小范围投票方案 [compact_vote](reports/proposal_d14_compact_vote/manifest.json)**　对公榜最佳、compact 和全量本地模型取概率中位数。投票只保留 compact 与本地模型都支持的改判，38 人缩至 25 人，其中 24 人与 trappist 首选重合。剩余 13 处恢复公榜最佳判定。方案在连续 128 个订单号分段的验证启动后、出分前固定，作为原有两候选之外的补充比较。
+
+| 付费年龄参照 | 相对 compact 修对／误改 | 净增 | 逐折净增 | 按订单重采样的 95% 区间 |
+|---|---:|---:|---|---:|
+| 统一四折 | 88／50 | +38 | +7、+7、+3、+21 | +13 至 +63 |
+| 连续 64 个订单号分段 | 67／49 | +18 | +1、+5、+3、+9 | −4 至 +40 |
+| 第二套三折 | 70／60 | +10 | +4、+2、+4 | −13 至 +33 |
+
+相对 compact，九组同折比较净增 6 至 38 人。按地球与其他分区、付费与否、改判方向合计八类，分别用测试改判人数加权，九组结果仍优于 compact。十二组历史重放中八组提高、一组持平、三组下降。三组主要比较中投票方案相对各自参照改判 191 至 211 人，实际测试仅改 25 人。参照模型不同且改判规模差异大，不能用表中净增推算线上涨幅。运行 `.venv/bin/python -B -m experiments.local_d14.compact_vote` 可复现[投票、分折及加权比较](reports/local_d14/compact_vote.json)。
+
 **原首选 [earth_support](reports/proposal_d14_earth_support/manifest.json)**　在上述三个地球分区人群中，新版全量模型给出的概率同时高于旧本地版和 wide_services，或同时低于两者时，采用新版概率。其他人保留 wide_services 的判断。相对公榜最佳改判 166 人，和 compact 共同改判 31 人，compact 另改判 7 人。
 
 相对 wide_services 改判 31 张订单中的 33 人。其中 26 人新增改判，7 人改回公榜最佳的判定。另按新旧本地模型比较，26 人因新修正跨过 0.5，7 人沿用已有分歧。两种统计口径的人数恰好相同。只看跨过 0.5 的部分，九组同折比较均净增 7 至 17 人。已有分歧这部分净增 −2 至 +9 人。

@@ -1,0 +1,1316 @@
+{
+  "test": {
+    "changed": 25,
+    "removed": 13,
+    "shared_with_first": 24,
+    "counts": {
+      "compact": [
+        13,
+        1,
+        13,
+        2,
+        0,
+        0,
+        5,
+        4
+      ],
+      "vote": [
+        9,
+        1,
+        6,
+        1,
+        0,
+        0,
+        4,
+        4
+      ]
+    },
+    "proposal": "proposal_d14_compact_vote",
+    "sha256": "a2cd34da12198baf43e265adacc06c025934702db01629591991c6f094c11a38",
+    "nearest": 25
+  },
+  "method": "Take the median probability across the incumbent, compact and the full local model. Keep a compact flip only if the local model also changes the classification.",
+  "limits": "Screened interpolation weights and agreement rules on reused labels. Nine matched comparisons use proxy anchors. Twelve historical comparisons mix partitions, and eight omit 161 labels. Conditioning on fitted probabilities understates selection uncertainty.",
+  "mix": "Separate up and down changes for Earth payers, Earth zero, other zero and other payers. Multiply net per flip by test counts. A composition check only. Counts differ sharply between local and test references.",
+  "control": "Keep compact probabilities except where the vote cancels a flip. Compare with compact. The vote and this control have identical class predictions.",
+  "validation": {
+    "fresh_global_pair": {
+      "base": {
+        "fixed": 147,
+        "harmed": 52,
+        "net": 95,
+        "log_gain": 88.1,
+        "by_fold": [
+          23,
+          24,
+          21,
+          27
+        ],
+        "interval": [
+          67.0,
+          124.0
+        ],
+        "block_interval": [
+          68.0,
+          122.0
+        ]
+      },
+      "compact": {
+        "fixed": 68,
+        "harmed": 39,
+        "net": 29,
+        "log_gain": 21.771,
+        "by_fold": [
+          4,
+          7,
+          8,
+          10
+        ],
+        "interval": [
+          9.0,
+          49.0
+        ],
+        "block_interval": [
+          8.0,
+          50.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 306,
+          "missing": 0,
+          "weighted": 6.878
+        },
+        "vote": {
+          "changed": 199,
+          "missing": 0,
+          "weighted": 11.81
+        }
+      },
+      "label_only": {
+        "fixed": 68,
+        "harmed": 39,
+        "net": 29,
+        "log_gain": 7.237
+      }
+    },
+    "fresh_blend": {
+      "base": {
+        "fixed": 143,
+        "harmed": 62,
+        "net": 81,
+        "log_gain": 72.437,
+        "by_fold": [
+          24,
+          18,
+          19,
+          20
+        ],
+        "interval": [
+          53.0,
+          110.0
+        ],
+        "block_interval": [
+          53.0,
+          109.0
+        ]
+      },
+      "compact": {
+        "fixed": 53,
+        "harmed": 36,
+        "net": 17,
+        "log_gain": 21.773,
+        "by_fold": [
+          6,
+          4,
+          2,
+          5
+        ],
+        "interval": [
+          -2.0,
+          37.0
+        ],
+        "block_interval": [
+          -3.0,
+          36.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 294,
+          "missing": 0,
+          "weighted": 7.739
+        },
+        "vote": {
+          "changed": 205,
+          "missing": 0,
+          "weighted": 10.76
+        }
+      },
+      "label_only": {
+        "fixed": 53,
+        "harmed": 36,
+        "net": 17,
+        "log_gain": 4.761
+      }
+    },
+    "fresh_payer_age": {
+      "base": {
+        "fixed": 136,
+        "harmed": 66,
+        "net": 70,
+        "log_gain": 57.117,
+        "by_fold": [
+          18,
+          17,
+          12,
+          23
+        ],
+        "interval": [
+          42.0,
+          99.0
+        ],
+        "block_interval": [
+          41.0,
+          99.0
+        ]
+      },
+      "compact": {
+        "fixed": 88,
+        "harmed": 50,
+        "net": 38,
+        "log_gain": 24.047,
+        "by_fold": [
+          7,
+          7,
+          3,
+          21
+        ],
+        "interval": [
+          13.0,
+          63.0
+        ],
+        "block_interval": [
+          12.975000000000023,
+          62.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 340,
+          "missing": 0,
+          "weighted": 3.158
+        },
+        "vote": {
+          "changed": 202,
+          "missing": 0,
+          "weighted": 9.726
+        }
+      },
+      "label_only": {
+        "fixed": 88,
+        "harmed": 50,
+        "net": 38,
+        "log_gain": 8.22
+      }
+    },
+    "block_global_pair": {
+      "base": {
+        "fixed": 132,
+        "harmed": 64,
+        "net": 68,
+        "log_gain": 82.269,
+        "by_fold": [
+          17,
+          13,
+          15,
+          23
+        ],
+        "interval": [
+          41.0,
+          96.0
+        ],
+        "block_interval": [
+          42.0,
+          94.0
+        ]
+      },
+      "compact": {
+        "fixed": 53,
+        "harmed": 47,
+        "net": 6,
+        "log_gain": 12.927,
+        "by_fold": [
+          9,
+          -3,
+          0,
+          0
+        ],
+        "interval": [
+          -14.0,
+          27.0
+        ],
+        "block_interval": [
+          -15.0,
+          26.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 296,
+          "missing": 0,
+          "weighted": 7.693
+        },
+        "vote": {
+          "changed": 196,
+          "missing": 0,
+          "weighted": 8.13
+        }
+      },
+      "label_only": {
+        "fixed": 53,
+        "harmed": 47,
+        "net": 6,
+        "log_gain": 0.841
+      }
+    },
+    "block_blend": {
+      "base": {
+        "fixed": 122,
+        "harmed": 70,
+        "net": 52,
+        "log_gain": 69.637,
+        "by_fold": [
+          19,
+          7,
+          5,
+          21
+        ],
+        "interval": [
+          25.0,
+          80.0
+        ],
+        "block_interval": [
+          25.0,
+          78.0
+        ]
+      },
+      "compact": {
+        "fixed": 51,
+        "harmed": 36,
+        "net": 15,
+        "log_gain": 16.029,
+        "by_fold": [
+          9,
+          2,
+          1,
+          3
+        ],
+        "interval": [
+          -4.0,
+          34.0
+        ],
+        "block_interval": [
+          -3.0,
+          33.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 279,
+          "missing": 0,
+          "weighted": 6.44
+        },
+        "vote": {
+          "changed": 192,
+          "missing": 0,
+          "weighted": 9.038
+        }
+      },
+      "label_only": {
+        "fixed": 51,
+        "harmed": 36,
+        "net": 15,
+        "log_gain": 4.683
+      }
+    },
+    "block_payer_age": {
+      "base": {
+        "fixed": 122,
+        "harmed": 69,
+        "net": 53,
+        "log_gain": 57.363,
+        "by_fold": [
+          17,
+          10,
+          13,
+          13
+        ],
+        "interval": [
+          26.0,
+          81.0
+        ],
+        "block_interval": [
+          25.0,
+          80.0
+        ]
+      },
+      "compact": {
+        "fixed": 67,
+        "harmed": 49,
+        "net": 18,
+        "log_gain": 14.031,
+        "by_fold": [
+          1,
+          5,
+          3,
+          9
+        ],
+        "interval": [
+          -4.0,
+          40.0
+        ],
+        "block_interval": [
+          -8.0,
+          43.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 307,
+          "missing": 0,
+          "weighted": 3.388
+        },
+        "vote": {
+          "changed": 191,
+          "missing": 0,
+          "weighted": 7.359
+        }
+      },
+      "label_only": {
+        "fixed": 67,
+        "harmed": 49,
+        "net": 18,
+        "log_gain": 3.598
+      }
+    },
+    "repeat_global_pair": {
+      "base": {
+        "fixed": 171,
+        "harmed": 78,
+        "net": 93,
+        "log_gain": 96.038,
+        "by_fold": [
+          27,
+          33,
+          33
+        ],
+        "interval": [
+          63.0,
+          124.0
+        ],
+        "block_interval": [
+          62.0,
+          124.0
+        ]
+      },
+      "compact": {
+        "fixed": 58,
+        "harmed": 43,
+        "net": 15,
+        "log_gain": 9.579,
+        "by_fold": [
+          3,
+          5,
+          7
+        ],
+        "interval": [
+          -4.0,
+          34.0
+        ],
+        "block_interval": [
+          -5.0,
+          37.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 350,
+          "missing": 0,
+          "weighted": 11.447
+        },
+        "vote": {
+          "changed": 249,
+          "missing": 0,
+          "weighted": 13.577
+        }
+      },
+      "label_only": {
+        "fixed": 58,
+        "harmed": 43,
+        "net": 15,
+        "log_gain": 2.254
+      }
+    },
+    "repeat_blend": {
+      "base": {
+        "fixed": 135,
+        "harmed": 82,
+        "net": 53,
+        "log_gain": 70.875,
+        "by_fold": [
+          19,
+          11,
+          23
+        ],
+        "interval": [
+          24.0,
+          82.0
+        ],
+        "block_interval": [
+          23.0,
+          84.0
+        ]
+      },
+      "compact": {
+        "fixed": 62,
+        "harmed": 43,
+        "net": 19,
+        "log_gain": 8.926,
+        "by_fold": [
+          2,
+          10,
+          7
+        ],
+        "interval": [
+          0.0,
+          39.0
+        ],
+        "block_interval": [
+          -2.0,
+          41.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 322,
+          "missing": 0,
+          "weighted": 6.913
+        },
+        "vote": {
+          "changed": 217,
+          "missing": 0,
+          "weighted": 8.373
+        }
+      },
+      "label_only": {
+        "fixed": 62,
+        "harmed": 43,
+        "net": 19,
+        "log_gain": 4.797
+      }
+    },
+    "repeat_payer_age": {
+      "base": {
+        "fixed": 129,
+        "harmed": 82,
+        "net": 47,
+        "log_gain": 58.403,
+        "by_fold": [
+          15,
+          9,
+          23
+        ],
+        "interval": [
+          19.0,
+          76.0
+        ],
+        "block_interval": [
+          18.0,
+          77.0
+        ]
+      },
+      "compact": {
+        "fixed": 70,
+        "harmed": 60,
+        "net": 10,
+        "log_gain": 10.135,
+        "by_fold": [
+          4,
+          2,
+          4
+        ],
+        "interval": [
+          -13.0,
+          33.0
+        ],
+        "block_interval": [
+          -14.0,
+          34.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 341,
+          "missing": 0,
+          "weighted": 5.728
+        },
+        "vote": {
+          "changed": 211,
+          "missing": 0,
+          "weighted": 7.151
+        }
+      },
+      "label_only": {
+        "fixed": 70,
+        "harmed": 60,
+        "net": 10,
+        "log_gain": 3.044
+      }
+    },
+    "fold_mixed": {
+      "base": {
+        "fixed": 60,
+        "harmed": 19,
+        "net": 41,
+        "log_gain": 110.908,
+        "by_fold": [
+          8,
+          4,
+          18,
+          8,
+          3
+        ],
+        "interval": [
+          24.0,
+          59.0
+        ],
+        "block_interval": [
+          25.0,
+          58.0
+        ]
+      },
+      "compact": {
+        "fixed": 15,
+        "harmed": 14,
+        "net": 1,
+        "log_gain": 25.505,
+        "by_fold": [
+          1,
+          3,
+          -2,
+          1,
+          -2
+        ],
+        "interval": [
+          -10.0,
+          12.0
+        ],
+        "block_interval": [
+          -10.0,
+          11.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 108,
+          "missing": 0,
+          "weighted": 15.465
+        },
+        "vote": {
+          "changed": 79,
+          "missing": 0,
+          "weighted": 14.818
+        }
+      },
+      "label_only": {
+        "fixed": 15,
+        "harmed": 14,
+        "net": 1,
+        "log_gain": -0.354
+      }
+    },
+    "fold_aligned": {
+      "base": {
+        "fixed": 57,
+        "harmed": 19,
+        "net": 38,
+        "log_gain": 112.648,
+        "by_fold": [
+          8,
+          3,
+          15,
+          9,
+          3
+        ],
+        "interval": [
+          20.0,
+          56.0
+        ],
+        "block_interval": [
+          22.0,
+          54.0
+        ]
+      },
+      "compact": {
+        "fixed": 15,
+        "harmed": 17,
+        "net": -2,
+        "log_gain": 27.244,
+        "by_fold": [
+          1,
+          2,
+          -5,
+          2,
+          -2
+        ],
+        "interval": [
+          -14.0,
+          9.0
+        ],
+        "block_interval": [
+          -14.0,
+          9.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 108,
+          "missing": 0,
+          "weighted": 15.465
+        },
+        "vote": {
+          "changed": 76,
+          "missing": 0,
+          "weighted": 14.077
+        }
+      },
+      "label_only": {
+        "fixed": 15,
+        "harmed": 17,
+        "net": -2,
+        "log_gain": -1.49
+      }
+    },
+    "fold_third": {
+      "base": {
+        "fixed": 56,
+        "harmed": 21,
+        "net": 35,
+        "log_gain": 107.521,
+        "by_fold": [
+          11,
+          1,
+          15,
+          6,
+          2
+        ],
+        "interval": [
+          17.0,
+          52.0
+        ],
+        "block_interval": [
+          19.0,
+          51.0
+        ]
+      },
+      "compact": {
+        "fixed": 13,
+        "harmed": 18,
+        "net": -5,
+        "log_gain": 22.117,
+        "by_fold": [
+          4,
+          0,
+          -5,
+          -1,
+          -3
+        ],
+        "interval": [
+          -17.0,
+          6.0
+        ],
+        "block_interval": [
+          -16.0,
+          6.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 108,
+          "missing": 0,
+          "weighted": 15.465
+        },
+        "vote": {
+          "changed": 77,
+          "missing": 0,
+          "weighted": 12.626
+        }
+      },
+      "label_only": {
+        "fixed": 13,
+        "harmed": 18,
+        "net": -5,
+        "log_gain": -1.993
+      }
+    },
+    "fold_block": {
+      "base": {
+        "fixed": 56,
+        "harmed": 20,
+        "net": 36,
+        "log_gain": 111.663,
+        "by_fold": [
+          8,
+          3,
+          16,
+          7,
+          2
+        ],
+        "interval": [
+          19.0,
+          53.0
+        ],
+        "block_interval": [
+          20.0,
+          52.0
+        ]
+      },
+      "compact": {
+        "fixed": 14,
+        "harmed": 18,
+        "net": -4,
+        "log_gain": 26.259,
+        "by_fold": [
+          1,
+          2,
+          -4,
+          0,
+          -3
+        ],
+        "interval": [
+          -16.0,
+          7.0
+        ],
+        "block_interval": [
+          -15.0,
+          7.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 108,
+          "missing": 0,
+          "weighted": 15.465
+        },
+        "vote": {
+          "changed": 76,
+          "missing": 0,
+          "weighted": 13.943
+        }
+      },
+      "label_only": {
+        "fixed": 14,
+        "harmed": 18,
+        "net": -4,
+        "log_gain": -2.139
+      }
+    },
+    "rerouted_mixed": {
+      "base": {
+        "fixed": 63,
+        "harmed": 22,
+        "net": 41,
+        "log_gain": 124.106,
+        "by_fold": [
+          9,
+          5,
+          19,
+          7,
+          1
+        ],
+        "interval": [
+          23.0,
+          59.0
+        ],
+        "block_interval": [
+          24.0,
+          59.0
+        ]
+      },
+      "compact": {
+        "fixed": 16,
+        "harmed": 10,
+        "net": 6,
+        "log_gain": 25.038,
+        "by_fold": [
+          2,
+          4,
+          -3,
+          5,
+          -2
+        ],
+        "interval": [
+          -4.0,
+          16.0
+        ],
+        "block_interval": [
+          -4.0,
+          16.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 111,
+          "missing": 0,
+          "weighted": 12.694
+        },
+        "vote": {
+          "changed": 85,
+          "missing": 0,
+          "weighted": 14.636
+        }
+      },
+      "label_only": {
+        "fixed": 16,
+        "harmed": 10,
+        "net": 6,
+        "log_gain": 0.754
+      }
+    },
+    "rerouted_aligned": {
+      "base": {
+        "fixed": 58,
+        "harmed": 21,
+        "net": 37,
+        "log_gain": 125.115,
+        "by_fold": [
+          8,
+          5,
+          16,
+          6,
+          2
+        ],
+        "interval": [
+          20.0,
+          55.0
+        ],
+        "block_interval": [
+          20.0,
+          54.0
+        ]
+      },
+      "compact": {
+        "fixed": 17,
+        "harmed": 15,
+        "net": 2,
+        "log_gain": 26.047,
+        "by_fold": [
+          1,
+          4,
+          -6,
+          4,
+          -1
+        ],
+        "interval": [
+          -9.0,
+          13.0
+        ],
+        "block_interval": [
+          -9.0,
+          13.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 111,
+          "missing": 0,
+          "weighted": 12.694
+        },
+        "vote": {
+          "changed": 79,
+          "missing": 0,
+          "weighted": 12.785
+        }
+      },
+      "label_only": {
+        "fixed": 17,
+        "harmed": 15,
+        "net": 2,
+        "log_gain": -0.887
+      }
+    },
+    "rerouted_third": {
+      "base": {
+        "fixed": 57,
+        "harmed": 22,
+        "net": 35,
+        "log_gain": 121.344,
+        "by_fold": [
+          12,
+          4,
+          16,
+          3,
+          0
+        ],
+        "interval": [
+          17.0,
+          53.0
+        ],
+        "block_interval": [
+          18.0,
+          52.0
+        ]
+      },
+      "compact": {
+        "fixed": 16,
+        "harmed": 16,
+        "net": 0,
+        "log_gain": 22.276,
+        "by_fold": [
+          5,
+          3,
+          -6,
+          1,
+          -3
+        ],
+        "interval": [
+          -12.0,
+          11.0
+        ],
+        "block_interval": [
+          -12.0,
+          11.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 111,
+          "missing": 0,
+          "weighted": 12.694
+        },
+        "vote": {
+          "changed": 79,
+          "missing": 0,
+          "weighted": 13.535
+        }
+      },
+      "label_only": {
+        "fixed": 16,
+        "harmed": 16,
+        "net": 0,
+        "log_gain": -0.747
+      }
+    },
+    "rerouted_block": {
+      "base": {
+        "fixed": 58,
+        "harmed": 22,
+        "net": 36,
+        "log_gain": 124.222,
+        "by_fold": [
+          10,
+          5,
+          17,
+          3,
+          1
+        ],
+        "interval": [
+          18.0,
+          54.0
+        ],
+        "block_interval": [
+          19.0,
+          54.0
+        ]
+      },
+      "compact": {
+        "fixed": 16,
+        "harmed": 15,
+        "net": 1,
+        "log_gain": 25.153,
+        "by_fold": [
+          3,
+          4,
+          -5,
+          1,
+          -2
+        ],
+        "interval": [
+          -10.0,
+          12.0
+        ],
+        "block_interval": [
+          -10.0,
+          12.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 111,
+          "missing": 0,
+          "weighted": 12.694
+        },
+        "vote": {
+          "changed": 80,
+          "missing": 0,
+          "weighted": 14.156
+        }
+      },
+      "label_only": {
+        "fixed": 16,
+        "harmed": 15,
+        "net": 1,
+        "log_gain": -0.716
+      }
+    },
+    "alt_mixed": {
+      "base": {
+        "fixed": 184,
+        "harmed": 66,
+        "net": 118,
+        "log_gain": 146.855,
+        "by_fold": [
+          21,
+          27,
+          28,
+          25,
+          17
+        ],
+        "interval": [
+          86.0,
+          150.0
+        ],
+        "block_interval": [
+          89.0,
+          146.0
+        ]
+      },
+      "compact": {
+        "fixed": 58,
+        "harmed": 33,
+        "net": 25,
+        "log_gain": 21.395,
+        "by_fold": [
+          5,
+          6,
+          9,
+          3,
+          2
+        ],
+        "interval": [
+          7.0,
+          43.0
+        ],
+        "block_interval": [
+          7.0,
+          44.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 341,
+          "missing": 0,
+          "weighted": 12.865
+        },
+        "vote": {
+          "changed": 250,
+          "missing": 0,
+          "weighted": 14.106
+        }
+      },
+      "label_only": {
+        "fixed": 58,
+        "harmed": 33,
+        "net": 25,
+        "log_gain": 2.661
+      }
+    },
+    "alt_aligned": {
+      "base": {
+        "fixed": 183,
+        "harmed": 69,
+        "net": 114,
+        "log_gain": 145.552,
+        "by_fold": [
+          20,
+          25,
+          27,
+          24,
+          18
+        ],
+        "interval": [
+          82.0,
+          146.0
+        ],
+        "block_interval": [
+          85.0,
+          143.0
+        ]
+      },
+      "compact": {
+        "fixed": 55,
+        "harmed": 34,
+        "net": 21,
+        "log_gain": 20.092,
+        "by_fold": [
+          4,
+          4,
+          8,
+          2,
+          3
+        ],
+        "interval": [
+          3.0,
+          39.0
+        ],
+        "block_interval": [
+          2.9750000000000227,
+          40.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 341,
+          "missing": 0,
+          "weighted": 12.865
+        },
+        "vote": {
+          "changed": 252,
+          "missing": 0,
+          "weighted": 13.576
+        }
+      },
+      "label_only": {
+        "fixed": 55,
+        "harmed": 34,
+        "net": 21,
+        "log_gain": 2.419
+      }
+    },
+    "alt_third": {
+      "base": {
+        "fixed": 176,
+        "harmed": 70,
+        "net": 106,
+        "log_gain": 141.296,
+        "by_fold": [
+          21,
+          21,
+          25,
+          24,
+          15
+        ],
+        "interval": [
+          74.0,
+          137.02499999999964
+        ],
+        "block_interval": [
+          77.0,
+          136.0
+        ]
+      },
+      "compact": {
+        "fixed": 54,
+        "harmed": 41,
+        "net": 13,
+        "log_gain": 15.836,
+        "by_fold": [
+          5,
+          0,
+          6,
+          2,
+          0
+        ],
+        "interval": [
+          -5.0,
+          31.0
+        ],
+        "block_interval": [
+          -6.0,
+          33.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 341,
+          "missing": 0,
+          "weighted": 12.865
+        },
+        "vote": {
+          "changed": 246,
+          "missing": 0,
+          "weighted": 13.01
+        }
+      },
+      "label_only": {
+        "fixed": 54,
+        "harmed": 41,
+        "net": 13,
+        "log_gain": -0.831
+      }
+    },
+    "alt_block": {
+      "base": {
+        "fixed": 173,
+        "harmed": 70,
+        "net": 103,
+        "log_gain": 147.44,
+        "by_fold": [
+          21,
+          22,
+          23,
+          22,
+          15
+        ],
+        "interval": [
+          71.0,
+          134.0
+        ],
+        "block_interval": [
+          75.0,
+          131.0
+        ]
+      },
+      "compact": {
+        "fixed": 54,
+        "harmed": 44,
+        "net": 10,
+        "log_gain": 21.98,
+        "by_fold": [
+          5,
+          1,
+          4,
+          0,
+          0
+        ],
+        "interval": [
+          -10.0,
+          29.0
+        ],
+        "block_interval": [
+          -10.0,
+          30.0
+        ]
+      },
+      "mix": {
+        "compact": {
+          "changed": 341,
+          "missing": 0,
+          "weighted": 12.865
+        },
+        "vote": {
+          "changed": 243,
+          "missing": 0,
+          "weighted": 13.681
+        }
+      },
+      "label_only": {
+        "fixed": 54,
+        "harmed": 44,
+        "net": 10,
+        "log_gain": -0.133
+      }
+    }
+  }
+}
