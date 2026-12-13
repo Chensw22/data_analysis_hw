@@ -1,0 +1,62 @@
+{
+  "version": "d14_receipt_split",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "Apply mars_ratio, missing_position and the Earth changes from receipt_mix. A complete Mars bill receives only the mars_ratio correction.",
+  "components": [
+    "mars_ratio",
+    "missing_position",
+    "receipt_mix"
+  ],
+  "sources": {
+    "artifacts/proposal_d14_mars_ratio/prediction_packet.npz": "1c06d94fbf5e22e569034f32396ac4f3b848d5a41be81cdec3978de471a0bb41",
+    "artifacts/proposal_d14_missing_position/prediction_packet.npz": "d2ab4420d8880d0b6379b472df5c4f2c5c31b390c554f8a125d10925120ad140",
+    "artifacts/proposal_d14_receipt_mix/prediction_packet.npz": "be7bb49ad11c592a4960843d9cd3888b81badb9d01272427070d5ffcd99b4b5e",
+    "reports/local_d14/receipt_split.json": "b723f3fa3e2277e430dab9ffc2851f5d541bf88afe91b80a4538238a5824ec7b"
+  },
+  "net_over_reference_and_mars": {
+    "legacy": [
+      23,
+      14
+    ],
+    "alternate": [
+      34,
+      23
+    ],
+    "mixed": [
+      48,
+      32
+    ],
+    "aligned": [
+      39,
+      23
+    ],
+    "third": [
+      40,
+      27
+    ],
+    "block": [
+      30,
+      18
+    ],
+    "repeat": [
+      33,
+      18
+    ],
+    "macro": [
+      38,
+      26
+    ],
+    "cat": [
+      44,
+      33
+    ],
+    "budget": [
+      50,
+      51
+    ]
+  }
+}

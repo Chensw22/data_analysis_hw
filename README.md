@@ -282,6 +282,21 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 在 `b404b96` 固定两种树模型和种子 20270114，再按整单分六折重训。账单树模型的第五折少判对 2 人。主版本的对数金额差为 0.09390，改用 0.09360 或 0.09420 后仍各改判 5 人，具体名单分别与主版本相差 2 人。限制为只在各折训练订单中找邻居，六套仍然净增 5 至 15 人，对历史回放净增 3 人。以上比较共用标签，5 人的改判可能无法带来公榜提升。[验证与参数对照](reports/local_d14/mars_ratio.json)及导出可运行 `.venv/bin/python -B -m experiments.local_d14.mars_ratio` 复现。
 
+**本地候补，未排入首批**　在 59789584 的对数赔率上叠加 mars_ratio、missing_position 和 receipt_mix 三项改动。保留 5 人版作为首选。将修正整体乘以 0.8 至 1.2 的四个对照系数时，5 人的改判完全相同。两套组合更依赖修正幅度，而且都包含这 5 人。若首选刷新，再优先复核 16 人版。
+
+| 比较项 | [三项相加](reports/local_d14/receipt_union.json) | [按人群分开](reports/local_d14/receipt_split.json) |
+|---|---:|---:|
+| 相对 59789584 改判人数 | 20 | 16 |
+| 相对 mars_ratio 新增改判人数 | 15 | 11 |
+| 两套历史回放中比 mars_ratio 多判对 | 17、29 | 14、23 |
+| 六套付费年龄参照下比 mars_ratio 多判对 | 28、22、29、18、14、23 | 32、23、27、18、18、26 |
+| 新六折普通树、账单树对照下比 mars_ratio 多判对 | 38、45 | 33、51 |
+| 乘以 0.8 后撤回、乘以 1.2 后新增的改判 | 4、9 | 2、6 |
+
+20 人版在 `3de2fc3` 固定后按种子 20270115 重新分六折。账单树对照的新增收益集中在木卫二，按测试改判的四组人数重新加权时净变化为 −0.53。查看各组后另做 16 人版，只在地球组应用 receipt_mix，排除火星完整账单同时接受两种调整。其六套付费年龄参照的订单重采样区间下界均为正，但两个历史回放中，火星组没有相对首选的新增改判，无法据此重加权。以上结果共用标签且经过选型，不能换算为公榜涨幅。
+
+运行 `.venv/bin/python -B -m experiments.local_d14.receipt_union` 会按原有三份预测包核对每项变化并生成[20 人包](reports/proposal_d14_receipt_union/manifest.json)和[16 人包](reports/proposal_d14_receipt_split/manifest.json)。两份都未上传。
+
 **备选 [trappist](reports/proposal_d14_trappist/manifest.json)**　在 earth_support 上，只对新修正为负且修正后概率低于原候选的乘客，沿对数赔率差向本地方案移动 75%。相对公榜最佳改判 195 人，与 compact 共同改判 31 人。相对原首选新增 29 人，无回撤。其中 27 人是地球组，按 18–20、21–23、24–26 岁分为 10、10、7 人，另两人是火星组。
 
 | 付费年龄参照 | 相对 earth_support 修对／误改 | 净增 | 其中地球／火星 | 按订单重采样的 95% 区间 | 对 compact 净增 |

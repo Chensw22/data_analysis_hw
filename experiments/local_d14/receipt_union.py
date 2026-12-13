@@ -38,7 +38,10 @@ NAMES = ("mars_ratio", "missing_position", "receipt_mix")
 SEED = 20270115
 SOURCES = [ART / f"proposal_d14_{name}/prediction_packet.npz" for name in NAMES]
 METHOD = "Add the three unit-weight log-odds changes to 59789584 once each. Replace the Europa personal estimate and never stack that replacement on top of another change."
-DETAILS = REPORT / "receipt_union.json"
+SPLIT_METHOD = (
+    "Apply mars_ratio, missing_position and the Earth changes from receipt_mix. "
+    "A complete Mars bill receives only the mars_ratio correction."
+)
 
 
 def references(ids, y, g, old):
@@ -117,17 +120,17 @@ def metrics(y, g, base, delta, folds, cell, counts):
     by_cell = [compare(y, first, extra, valid[cell[valid] == j]) for j in range(4)]
     num = np.array([r["fixed"] + r["harmed"] for r in by_cell])
     net = np.array([r["net"] for r in by_cell])
-    assert num.min() > 0
+    weighted = float(counts @ (net / num)) if num.min() > 0 else None
     return dict(
         over_reference=diff(base, total),
         over_mars=diff(first, extra),
         extra_moves=num.tolist(),
         extra_net=net.tolist(),
-        reweighted=round(float(counts @ (net / num)), 3),
+        reweighted=round(weighted, 3) if weighted is not None else None,
     )
 
 
-def additional(x, y, g, ids, data, cell, counts):
+def additional(x, y, g, ids, data):
     n = len(y)
     raw = pd.read_csv(ROOT / "data/official/train.csv").drop(columns=["Transported", "Name"])
     np.testing.assert_array_equal(raw.PassengerId, ids[:n])
@@ -143,9 +146,29 @@ def additional(x, y, g, ids, data, cell, counts):
         for k, f in fits.items():
             pred[k][q] = f(t, q, i)
         folds.append(q)
-    return {
-        k: metrics(y, g, b, adjusted(delta, b, data[2][:n]), folds, cell, counts) for k, b in pred.items()
-    }
+    return pred, delta, folds
+
+
+def routed(delta, cell, separate):
+    if not separate:
+        return delta
+    v = delta.copy()
+    v[2, cell == 2] = 0.0
+    return v
+
+
+def stress(prior, delta):
+    before = prior >= 0
+    base = prior + delta >= 0
+    changed = base != before
+    out = {}
+    for factor in (0.8, 0.9, 1.1, 1.2):
+        revised = prior + factor * delta >= 0
+        out[str(factor)] = dict(
+            withdrawn=int((changed & (revised != base)).sum()),
+            added=int((~changed & (revised != base)).sum()),
+        )
+    return out
 
 
 def run():
@@ -165,6 +188,35 @@ def run():
             np.testing.assert_array_equal(z["ids"], ids[n:])
             np.testing.assert_allclose(z["parent"], incumbent, rtol=0, atol=1e-12)
             np.testing.assert_allclose(odds(replay(z)) - odds(incumbent), d, rtol=0, atol=1.0e-9)
+    additional_data = additional(x, y, g, ids, data)
+    history = archive(ids[n:])
+    for separate in (False, True):
+        review(
+            y,
+            g,
+            ids,
+            cell,
+            base,
+            incumbent,
+            pieces,
+            test,
+            blocks,
+            history,
+            data[2],
+            additional_data,
+            separate,
+        )
+
+
+def review(
+    y, g, ids, cell, base, incumbent, pieces, test, blocks, history, replace, additional_data, separate
+):
+    n = len(y)
+    tag_name, method = ("receipt_split", SPLIT_METHOD) if separate else ("receipt_union", METHOD)
+    details = REPORT / f"{tag_name}.json"
+    test = routed(test, cell[n:], separate)
+    if separate:
+        assert ((abs(test) > 1.0e-10).sum(0) <= 1).all()
     prior = odds(incumbent)
     total = test.sum(0)
     label = prior + total >= 0
@@ -173,12 +225,11 @@ def run():
     extra = label != first
     counts = np.bincount(cell[n:][extra], minlength=4)
     assert len(counts) == 4 and not np.any(extra & ~flips)
-    history = archive(ids[n:])
     near = min(int(np.sum(label != a)) for a in history.values())
     assert near > 0
     moves = ((prior + test) >= 0) != (incumbent >= 0.5)
     report = dict(
-        method=METHOD,
+        method=method,
         limits="Selected after screening individual and combined candidates. Historical reference excludes 161 rows. Matched local references are payer_age, before these bill changes. All tests reuse labels. Reweighting across four payer groups is descriptive.",
         changed=int(flips.sum()),
         extra_over_mars=int(extra.sum()),
@@ -189,23 +240,29 @@ def run():
         shared_decisions=int((moves.sum(0) > 1).sum()),
         joint_only=int((flips & ~moves.any(0)).sum()),
         validation={},
+        weight_stress=dict(combined=stress(prior, total), mars_only=stress(prior, test[0])),
+        after_inspecting_group_effects=separate,
         seed=SEED,
     )
     for k, b in base.items():
         tag = {"legacy": "fold", "alternate": "alt", "aligned": "fresh"}.get(k, k)
         folds = [q for name, _, q, _, _ in blocks if name == tag]
-        delta = adjusted(pieces[k], b, data[2][:n])
+        delta = routed(adjusted(pieces[k], b, replace[:n]), cell[:n], separate)
         result = metrics(y, g, b, delta, folds, cell, counts)
         report["validation"][k] = result
         print(
             k, result["over_reference"]["net"], result["over_mars"]["net"], result["reweighted"], flush=True
         )
-    report["additional"] = additional(x, y, g, ids, data, cell, counts)
+    pred, raw, folds = additional_data
+    report["additional"] = {
+        k: metrics(y, g, b, routed(adjusted(raw, b, replace[:n]), cell[:n], separate), folds, cell, counts)
+        for k, b in pred.items()
+    }
     for k, r in report["additional"].items():
         print(
             k, r["over_reference"]["net"], r["over_mars"]["net"], r["over_mars"]["by_fold"], r["reweighted"]
         )
-    DETAILS.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    details.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     packet = dict(
         ids=ids[n:],
         parent=incumbent,
@@ -217,15 +274,15 @@ def run():
     evidence = dict(
         reference="59789584",
         exploratory=True,
-        method=METHOD,
+        method=method,
         components=NAMES,
-        sources={str(p.relative_to(ROOT)): sha256(p) for p in [*SOURCES, DETAILS]},
+        sources={str(p.relative_to(ROOT)): sha256(p) for p in [*SOURCES, details]},
         net_over_reference_and_mars={
             k: [r["over_reference"]["net"], r["over_mars"]["net"]]
             for k, r in {**report["validation"], **report["additional"]}.items()
         },
     )
-    name = freeze("receipt_union", packet, evidence, batch="d14")
+    name = freeze(tag_name, packet, evidence, batch="d14")
     np.testing.assert_array_equal(pd.read_csv(ART / name / "submission.csv").Transported, label)
 
 
