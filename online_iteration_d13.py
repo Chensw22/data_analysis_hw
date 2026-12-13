@@ -67,6 +67,61 @@ def build(name):
             if k==name:
                 return export(name,ids,p,p,prob[-len(p):],1.,desc,[ROOT/'experiments/challenge_d13/gate.py',
                   A/'dec02_audit_exact_profile_donors/aligned.npz'],metrics(s,prob))
+    if name in ('fare','fare_uncut','zero','earth','neighborhood','fare_zero'):
+        paths=[]
+        from scored_partner_incumbent import load as proxy
+        b=ROOT/'experiments/bills_d13/prediction.npz'
+        e=ROOT/'experiments/support_d13/earth.npz'
+        z=e.with_name('zero.npz')
+        selected={'fare':[b],'fare_uncut':[b],'zero':[z],'earth':[e],'neighborhood':[e,z],'fare_zero':[b,z]}[name]
+        sums={}
+        for part in selected:
+            paths.extend([part,part.with_name('run.py')])
+            with np.load(part) as a:
+                np.testing.assert_array_equal(a['ids'],ids)
+                np.testing.assert_array_equal(a['parent'],p)
+                key='raw' if name=='fare_uncut' else 'delta'
+                if part==b:
+                    delta=a[key]
+                else:
+                    delta=(a['x']@a['beta'])*a['gate']
+                    np.testing.assert_allclose(expit(delta),a['new'],atol=1e-12)
+                sums['test']=sums.get('test',0.)+delta
+                for alternate in [False,True]:
+                    pref='alt' if alternate else 'fold'
+                    order,labels,base,k,_=proxy(alternate)
+                    if part==b:
+                        held=a[pref+'_'+key]
+                    else:
+                        np.testing.assert_array_equal(a['held_ids'],order[:len(labels)])
+                        held=odds(a['alternate' if alternate else 'held'])-odds(base[:len(labels)])
+                    sums[pref]=sums.get(pref,0.)+held
+        check={}
+        for pref,(order,y,base,k,_) in [('fold',proxy()),('alt',proxy(True)),('matched',champion())]:
+            margin=odds(base[:len(y)])[k]
+            delta=sums['fold' if pref=='matched' else pref][k]
+            assert np.isfinite(delta).all()
+            ok=(margin>=0)==y[k]
+            now=(margin+delta>=0)==y[k]
+            check[pref]=dict(rows=int(k.sum()),fixed=int((~ok&now).sum()),harmed=int((ok&~now).sum()))
+        print(check)
+        methods={b:'Local fare residuals, same home and similar total adjusted for number of positive items, downweighting different routes and decks.'+(' All price bands.' if name=='fare_uncut' else ' Exclude densely populated price bands.'),
+                 z:'Demographic and spatial neighbor residual logistic calibration for zero observed spend.',
+                 e:'TabICL, joint raw and risk-neighbor residual calibration for Earth.'}
+        return export(name,ids,p,np.full_like(p,.5),expit(sums['test']),1.,
+                      ' '.join(methods[k] for k in selected),paths,check)
+    if name in ('global_pair','global_reverse'):
+        path=A/'challenge_d13/global.npz'
+        source=A/'native_symmetry_d12/category_order/full_reversed_export.npz'
+        with np.load(path) as z,np.load(source) as q:
+            for r in (z,q):
+                np.testing.assert_array_equal(r['ids'],ids)
+            np.testing.assert_array_equal(replay(q),p)
+            members=expit(odds(q['members'])+float(q['weight'])*(odds(q['new'])-odds(q['old'])))
+            return export(name,ids,p,z['old'],z['p'],.5 if name=='global_pair' else 1.,
+                'Apply the scored negative sign and shifted ordinal encoding to the global 8693-row Causilo model. Preserve the updated regional arm, four terminal mean and partner odds.',
+                [path,source,ROOT/'experiments/challenge_d13/global_view.py'],
+                {'full_fit_only':True,'native_changes':int(np.sum((z['p']>=.5)!=(z['old']>=.5)))},members=members)
     raise ValueError(name)
 
 if __name__=='__main__':

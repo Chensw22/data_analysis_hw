@@ -1,0 +1,31 @@
+{
+  "version": "d13_fare",
+  "authorization": "reports/online_iteration_d13/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59755884",
+  "method": "Local fare residuals, same home and similar total adjusted for number of positive items, downweighting different routes and decks. Exclude densely populated price bands.",
+  "exploratory": true,
+  "validation": {
+    "fold": {
+      "rows": 8532,
+      "fixed": 17,
+      "harmed": 12
+    },
+    "alt": {
+      "rows": 8693,
+      "fixed": 51,
+      "harmed": 33
+    },
+    "matched": {
+      "rows": 1033,
+      "fixed": 2,
+      "harmed": 3
+    }
+  },
+  "sources": {
+    "experiments/bills_d13/prediction.npz": "6a6a457be78569be6a741950716c69a183b18e10b115270cf57d06e9b8da768c",
+    "experiments/bills_d13/run.py": "0f188a865e9015c2b397f5e97fbdadc3a3f1f9f7737d85e4e6652693c70ed470"
+  },
+  "independent_class_check": true
+}

@@ -1,0 +1,32 @@
+{
+  "version": "d13_neighborhood",
+  "authorization": "reports/online_iteration_d13/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59755884",
+  "method": "TabICL, joint raw and risk-neighbor residual calibration for Earth. Demographic and spatial neighbor residual logistic calibration for zero observed spend.",
+  "exploratory": true,
+  "validation": {
+    "fold": {
+      "rows": 8532,
+      "fixed": 19,
+      "harmed": 16
+    },
+    "alt": {
+      "rows": 8693,
+      "fixed": 109,
+      "harmed": 106
+    },
+    "matched": {
+      "rows": 1033,
+      "fixed": 1,
+      "harmed": 2
+    }
+  },
+  "sources": {
+    "experiments/support_d13/earth.npz": "5aa0dad94e7b61366d0c87d1019ade86f365c2b6fc3f2a4e00e3b811ba80e7c9",
+    "experiments/support_d13/run.py": "3281e9253ca995d7aa0e1a980198f6c69ceb7c0cad1c6223b301f687103004dd",
+    "experiments/support_d13/zero.npz": "9c811e51bf86b48b6a399834864dcd958eaeaa6ab88cd7d8163ffa963018b261"
+  },
+  "independent_class_check": true
+}
