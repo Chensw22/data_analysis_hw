@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 17:31（北京时间），本地保留小额消费半幅修正和火星 E 层休眠分组。混合分折 7,276 / 8,693（83.70%），统一四折 7,254（83.45%），达 98% 各差 1,244、1,266 人。两套验证共用 `artifacts/complete_d14/charges_sleep.csv` 全量测试输出，分数只用于开发。火星修正单独加到线上最佳为 `artifacts/complete_d14/mars_on_official.csv`，测试改判 18 人中新增 17 人，历史两套参照净 +1、0，暂不排入 12 月 14 日 09:05 的任务。依次运行 `experiments.local_d14.aligned_global`、`experiments.local_d14.aligned_eval`、`experiments.local_d14.cryosleep`。见 `reports/local_d14/{aligned,cryosleep}.json`。旧全局分折曾依赖历史预测能否恢复，新四折只按订单号产生，未见直接同单回流。全局训练第一遍单进程最大 9,148 MiB，第二遍把 Causilo 计算分块的内存比例改为 0.25 后最大 5,639 MiB。继续训练时优先采用小分块，逐折释放。
+
 - 2026-12-13 17:24（北京时间），全员开发验证保留小额消费半幅调整 `artifacts/complete_d14/charges_small_half.csv`，7,268 / 8,693（83.61%），较 7,263 人修对 9、误改 4。此调整加到公榜最佳不改测试判定，未安排提交。年龄周期筛选中单次最高 7,277（83.71%），对数似然下降，499 次随机重筛有 42 次不低于它，未采用。运行 `experiments.local_d14.small_charges`、`experiments.local_d14.age_check`，结果见 `reports/local_d14/` 下同名 JSON。
 
 - 2026-12-13 17:19（北京时间），地球无正消费组的五种预测在四折、五折均未增加正确数。四折与五折的预测平均后，对 439 个共同错例，五种方法至少一种能修对 44 人，同时五种都能修对的为 0 人。保留原判。运行 `experiments.earth_zero_d14.worker`、`experiments.earth_zero_d14.evaluate`，结果见 `reports/local_d14/earth_zero.json`。
