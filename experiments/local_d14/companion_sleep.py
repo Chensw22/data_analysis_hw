@@ -97,6 +97,11 @@ def randomize(data, z, g, y, refs, blocks, observed, repeats=1000, seed=20261228
     # Refit each of the coefficient estimates under every shuffled assignment.
     design = np.stack([feature(i, j, v, asleep, size)[ix] for v in values])
     np.testing.assert_array_equal(design[0], z[ix])
+    return shuffle_counts(ix, design, g, y, refs, blocks, observed, seed)
+
+
+def shuffle_counts(ix, design, g, y, refs, blocks, observed, seed):
+    repeats = len(design) - 1
     inv = np.full(len(g), -1)
     inv[ix] = np.arange(len(ix))
     restricted = []
@@ -122,13 +127,8 @@ def randomize(data, z, g, y, refs, blocks, observed, repeats=1000, seed=20261228
     )
 
 
-def run():
-    x, y, g, ids, refs, hard, blocks = baseline()
+def assess(z, g, y, refs, hard, blocks):
     n = len(y)
-    data = design(x, ids, g)
-    rows, i, j, names, sleep, size = data
-    z = feature(i, j, names, sleep, size)
-    complete = np.bincount(g, weights=names < 0)[g] == 0
     full = signals(z, blocks, n, PENALTY)
     validation = evaluate(y, g, refs, hard, full)
     for k, src in (("aligned", "fresh"), ("third", "third"), ("block", "block")):
@@ -146,6 +146,17 @@ def run():
     fit = {}
     for k, t, _, d, w in blocks:
         fit.setdefault(k, []).append(float((z[t] @ d) / (PENALTY + z[t] ** 2 @ w)))
+    return full, validation, remaining, fit
+
+
+def run():
+    x, y, g, ids, refs, hard, blocks = baseline()
+    n = len(y)
+    data = design(x, ids, g)
+    rows, i, j, names, sleep, size = data
+    z = feature(i, j, names, sleep, size)
+    complete = np.bincount(g, weights=names < 0)[g] == 0
+    full, validation, remaining, fit = assess(z, g, y, refs, hard, blocks)
     report = dict(
         method="Earth route without positive charges in a group. Exclude self and companions with the same observed last name. A counts other companions recorded asleep, B the rest. Use (A^2-B^2)/(booking size-1)^2. Estimate one coefficient on inner residuals of each training split with penalty 16.",
         limits="Development only. Selected after roughly 1700 exploratory comparisons. Shuffling known last names within bookings preserves missing positions and does not account for selection. Missing names cannot establish kinship. The historical replay covers 8532 rows. Alternate and all development panels cover 8693.",

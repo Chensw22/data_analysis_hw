@@ -1,0 +1,575 @@
+{
+  "method": "Earth payer with complete bill and age. Compare age bands up to 18, 19 to 25, and older, scoring the first two. Add half the positive service count to the total. At distances up to 1, 1.5 and 2, exclude the entire booking. Take the mean positive log odds excess of own age band with four prior observations at the roster rate. Fit inner residual coefficients with penalty 16.",
+  "limits": "Local development after comparing historical price shifts, demographic matching, service groups, age limits, amounts and distances. No external fares in this feature. The main result uses the unlabeled roster. The shuffle changes only neighbor ages within deck, 100-unit adjusted bill bin and number of positive charges. It does not adjust for model selection.",
+  "parent_sha256": "5e69110bb66a0f9e8f08b6820b3a320a397447ac063d3f7ee25e10ceef03b839",
+  "coefficients": {
+    "fresh": [
+      -0.2840105477425367,
+      -0.259641721641707,
+      -0.2745637264238529,
+      -0.26804539551712314
+    ],
+    "alt": [
+      -0.22031582999609758,
+      -0.29028105988391706,
+      -0.37468771572072657,
+      -0.2447708274610094,
+      -0.18548250702043473
+    ],
+    "fold": [
+      -0.26864501263417706,
+      -0.2593728298773431,
+      -0.08598094428153696,
+      -0.21573597154496682,
+      -0.2178655106962888
+    ],
+    "full": [
+      -0.2814724285626005
+    ],
+    "third": [
+      -0.1829934294003935,
+      -0.23001738538332933,
+      -0.2618093580780154
+    ],
+    "block": [
+      -0.27423177519242065,
+      -0.18937625901877678,
+      -0.22802343387099652,
+      -0.2602573919061044
+    ]
+  },
+  "rows": {
+    "eligible": 1295,
+    "nonzero": 854,
+    "test_nonzero": 453,
+    "prior_errors": 793,
+    "covered": 62,
+    "still_wrong": 792
+  },
+  "validation": {
+    "mixed": {
+      "fixed": 10,
+      "harmed": 5,
+      "net": 5,
+      "log_gain": 4.314,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 5,
+        "net_without_best": 4,
+        "interval": [
+          -2.0,
+          13.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -2.169
+      },
+      "correct": 7377,
+      "accuracy": 0.8486138272173013,
+      "shortfall": 1143,
+      "test_delta": 11
+    },
+    "aligned": {
+      "fixed": 8,
+      "harmed": 3,
+      "net": 5,
+      "log_gain": 4.782,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 8,
+        "orders_down": 3,
+        "net_without_best": 4,
+        "interval": [
+          -1.0,
+          12.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -1.847
+      },
+      "correct": 7375,
+      "accuracy": 0.848383757045899,
+      "shortfall": 1145,
+      "test_delta": 11,
+      "by_fold": [
+        0,
+        3,
+        2,
+        0
+      ]
+    },
+    "third": {
+      "fixed": 5,
+      "harmed": 3,
+      "net": 2,
+      "log_gain": 4.384,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 5,
+        "orders_down": 3,
+        "net_without_best": 1,
+        "interval": [
+          -3.0,
+          8.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -1.644
+      },
+      "correct": 7336,
+      "accuracy": 0.8438973887035546,
+      "shortfall": 1184,
+      "test_delta": 11,
+      "by_fold": [
+        3,
+        -1,
+        0
+      ]
+    },
+    "legacy": {
+      "fixed": 1,
+      "harmed": 2,
+      "net": -1,
+      "log_gain": -0.328,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 1,
+        "orders_down": 2,
+        "net_without_best": -2,
+        "interval": [
+          -5.0,
+          2.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -2.335
+      }
+    },
+    "alternate": {
+      "fixed": 7,
+      "harmed": 6,
+      "net": 1,
+      "log_gain": 1.184,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 5,
+        "net_without_best": 0,
+        "interval": [
+          -5.0,
+          8.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -2.753
+      }
+    },
+    "block": {
+      "fixed": 12,
+      "harmed": 7,
+      "net": 5,
+      "log_gain": 4.875,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 12,
+        "orders_down": 7,
+        "net_without_best": 4,
+        "interval": [
+          -3.0,
+          14.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -1.775
+      },
+      "correct": 7316,
+      "accuracy": 0.8415966869895318,
+      "shortfall": 1204,
+      "test_delta": 11,
+      "by_fold": [
+        2,
+        -1,
+        2,
+        2
+      ],
+      "block_interval": [
+        -3.0,
+        14.0
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "training_only": {
+    "mixed": [
+      0,
+      4.339
+    ],
+    "aligned": [
+      2,
+      4.279
+    ],
+    "third": [
+      0,
+      4.121
+    ],
+    "legacy": [
+      -2,
+      -0.217
+    ],
+    "alternate": [
+      0,
+      2.073
+    ],
+    "block": [
+      3,
+      4.647
+    ]
+  },
+  "controls": {
+    "target_only": {
+      "mixed": [
+        -3,
+        -3.166
+      ],
+      "aligned": [
+        -6,
+        -3.084
+      ],
+      "third": [
+        -13,
+        -2.659
+      ],
+      "legacy": [
+        -4,
+        1.926
+      ],
+      "alternate": [
+        -1,
+        -0.017
+      ],
+      "block": [
+        0,
+        -3.35
+      ]
+    },
+    "raw": {
+      "mixed": [
+        3,
+        3.304
+      ],
+      "aligned": [
+        -1,
+        3.845
+      ],
+      "third": [
+        2,
+        3.188
+      ],
+      "legacy": [
+        -1,
+        -0.689
+      ],
+      "alternate": [
+        -1,
+        0.372
+      ],
+      "block": [
+        3,
+        3.933
+      ]
+    },
+    "wider": {
+      "mixed": [
+        3,
+        3.62
+      ],
+      "aligned": [
+        4,
+        4.113
+      ],
+      "third": [
+        3,
+        3.706
+      ],
+      "legacy": [
+        -1,
+        -0.609
+      ],
+      "alternate": [
+        1,
+        0.67
+      ],
+      "block": [
+        5,
+        4.246
+      ]
+    },
+    "ages_17_25": {
+      "mixed": [
+        3,
+        2.615
+      ],
+      "aligned": [
+        -2,
+        2.812
+      ],
+      "third": [
+        0,
+        2.514
+      ],
+      "legacy": [
+        -1,
+        -1.416
+      ],
+      "alternate": [
+        1,
+        0.212
+      ],
+      "block": [
+        2,
+        2.813
+      ]
+    },
+    "ages_19_25": {
+      "mixed": [
+        1,
+        2.504
+      ],
+      "aligned": [
+        -4,
+        2.671
+      ],
+      "third": [
+        5,
+        2.34
+      ],
+      "legacy": [
+        -1,
+        -1.069
+      ],
+      "alternate": [
+        -1,
+        0.661
+      ],
+      "block": [
+        3,
+        2.472
+      ]
+    },
+    "ages_18_24": {
+      "mixed": [
+        8,
+        3.435
+      ],
+      "aligned": [
+        4,
+        3.806
+      ],
+      "third": [
+        1,
+        3.619
+      ],
+      "legacy": [
+        -1,
+        -0.976
+      ],
+      "alternate": [
+        0,
+        0.584
+      ],
+      "block": [
+        6,
+        3.878
+      ]
+    },
+    "ages_18_26": {
+      "mixed": [
+        7,
+        4.308
+      ],
+      "aligned": [
+        3,
+        4.899
+      ],
+      "third": [
+        2,
+        4.451
+      ],
+      "legacy": [
+        -1,
+        -0.31
+      ],
+      "alternate": [
+        -2,
+        1.305
+      ],
+      "block": [
+        7,
+        4.935
+      ]
+    }
+  },
+  "sensitivity": {
+    "8": {
+      "mixed": [
+        4,
+        4.683
+      ],
+      "aligned": [
+        3,
+        5.237
+      ],
+      "third": [
+        5,
+        4.913
+      ],
+      "legacy": [
+        -2,
+        -0.553
+      ],
+      "alternate": [
+        -3,
+        1.032
+      ],
+      "block": [
+        4,
+        5.382
+      ]
+    },
+    "12": {
+      "mixed": [
+        5,
+        4.494
+      ],
+      "aligned": [
+        4,
+        5.003
+      ],
+      "third": [
+        4,
+        4.636
+      ],
+      "legacy": [
+        -2,
+        -0.426
+      ],
+      "alternate": [
+        1,
+        1.124
+      ],
+      "block": [
+        5,
+        5.119
+      ]
+    },
+    "20": {
+      "mixed": [
+        6,
+        4.142
+      ],
+      "aligned": [
+        2,
+        4.576
+      ],
+      "third": [
+        3,
+        4.154
+      ],
+      "legacy": [
+        -1,
+        -0.253
+      ],
+      "alternate": [
+        1,
+        1.222
+      ],
+      "block": [
+        5,
+        4.65
+      ]
+    },
+    "32": {
+      "mixed": [
+        5,
+        3.684
+      ],
+      "aligned": [
+        2,
+        4.039
+      ],
+      "third": [
+        2,
+        3.581
+      ],
+      "legacy": [
+        -1,
+        -0.107
+      ],
+      "alternate": [
+        1,
+        1.256
+      ],
+      "block": [
+        4,
+        4.073
+      ]
+    }
+  },
+  "shuffle": {
+    "seed": 20261229,
+    "repeats": 999,
+    "fields": [
+      "net",
+      "log_gain"
+    ],
+    "at_least_observed": {
+      "mixed": [
+        10,
+        0
+      ],
+      "aligned": [
+        4,
+        0
+      ],
+      "third": [
+        206,
+        0
+      ],
+      "block": [
+        2,
+        0
+      ],
+      "joint": [
+        0,
+        0
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/fare_peers.csv",
+    "sha256": "d1b1508ef2d6ff77943064dcd5758973a081e74331bb5c4b4f5f11766b1a00fc",
+    "changes_from_official": 295
+  }
+}
