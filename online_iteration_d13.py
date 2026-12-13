@@ -17,7 +17,7 @@ def baseline():
     ids,y,p,_,_=champion()
     return ids[len(y):],p[len(y):]
 
-def export(name,ids,parent,old,new,weight,method,paths,validation,*,members=None):
+def export(name,ids,parent,old,new,weight,method,paths,validation,*,members=None,reference='59755884'):
     packet=dict(ids=ids,parent=parent,new=new,old=old,weight=weight,recipe='increment')
     if members is not None:
         packet.update(members=members,recipe='four_members')
@@ -43,7 +43,7 @@ def export(name,ids,parent,old,new,weight,method,paths,validation,*,members=None
     for rec in (ROOT/'reports').glob('*/online_attempts/*.json'):
         if json.loads(rec.read_text()).get('file_sha256')==key:
             raise SystemExit(f'Skipped {name}: duplicate {rec.parent.parent.name}')
-    meta=dict(reference='59755884' if np.array_equal(parent,baseline()[1]) else '59789584',method=method,exploratory=True,validation=validation,
+    meta=dict(reference=reference,method=method,exploratory=True,validation=validation,
               sources={str(path.relative_to(ROOT)):sha256(path) for path in paths},
               independent_class_check=True)
     return freeze(name,packet,meta,batch=BATCH)
@@ -137,7 +137,7 @@ def build(name):
         print(check)
         method='Fit within-outer-fold booking-held logistic corrections from independent donor banks. '+spec+'. The leaf family aggregates out-of-sample residuals in early and late CatBoost leaves. Geo and joint use distance kernels with inverse party-size weights.'
         return export(name,ids,p,np.full_like(p,.5),expit(shifts['fold'][-len(ids):]),1.,method,
-                      [ROOT/f'experiments/challenge_d13/{d}.py' for d in ('kernel','readout')]+sorted((A/'challenge_d13').glob('kernel_*.npz')),check)
+                      [ROOT/f'experiments/challenge_d13/{d}.py' for d in ('kernel','readout')]+sorted((A/'challenge_d13').glob('kernel_*.npz')),check,reference='59789584')
     if name in ('paired_zero','cap_earth','cap_both'):
         path=ROOT/'experiments/support_d13/second_teacher.npz'
         with np.load(path) as a:
@@ -146,7 +146,22 @@ def build(name):
             delta=a[name+'_test']
         check=json.loads(path.with_suffix('.json').read_text())[name]
         method='Random Fourier logistic second teacher alongside CatBoost. '+('Joint feature calibration for zero spend.' if name=='paired_zero' else 'Require agreement on correction direction, taking the smaller magnitude for '+name+'.')
-        return export(name,ids,p,np.full_like(p,.5),expit(delta),1.,method,[path,path.with_suffix('.py'),path.with_suffix('.json')],check)
+        return export(name,ids,p,np.full_like(p,.5),expit(delta),1.,method,[path,path.with_suffix('.py'),path.with_suffix('.json')],check,reference='59789584')
+    if name.startswith('context_') or name in ('adaptive_prior','prior_scaled','debiased','coherent_shift','global_trimmed'):
+        from experiments.challenge_d13.consensus import compose,compare
+        s=compose()
+        np.testing.assert_array_equal(s[0][-len(ids):],ids)
+        np.testing.assert_array_equal(s[2][-len(ids):],p)
+        delta=s[-1][name][-len(ids):]
+        report=compare(s,name)
+        print(name,report)
+        report['columns']=['fixed','harmed','correct']
+        files=[ROOT/'experiments/challenge_d13/consensus.py',A/'final_ten_d10/source.npz']
+        if name.startswith('context_'):
+            files.extend([ROOT/'experiments/challenge_d13/context.py',A/'challenge_d13/context_full.npz',A/'challenge_d13/context_fold4.npz'])
+        return export(name,ids,p,np.full_like(p,.5),expit(delta),1.,
+              'See consensus.compose, '+name+'. Compare the full Causilo, regional contexts, and risk-informed alternative where applicable. Only the matched fold is comparable to the scored incumbent.',
+              files,report,reference='59789584')
     raise ValueError(name)
 
 if __name__=='__main__':
