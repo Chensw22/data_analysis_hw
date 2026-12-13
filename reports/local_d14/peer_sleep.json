@@ -1,0 +1,290 @@
+{
+  "scope": "Non-Earth payer bookings with companions, grouped by Mars route vs remaining origins, then no known sleeper vs at least one known sleeper. Ordered cells 0,1,2,3. The exploratory shared coefficient uses cells 1 and 2.",
+  "method": "In each outer training set, train three inner group-disjoint CatBoost models. One penalized Newton step on their out-of-booking residuals with covariate 4p(1-p) and ridge 10. Apply the coefficient to the incumbent using its own 4p(1-p). No training on mixed predictions. Use fresh and alt coefficient mean on mixed, fresh only on aligned. Test uses the same full training fit.",
+  "caveat": "Exploratory selection. 999 permutations of the sleeper flag by whole booking within origin group, booking size and payer count. Family control maximizes over all six two-cell subsets in each permutation. Neither comparison accounts for prior model selection.",
+  "rows_by_group": [
+    202,
+    236,
+    279,
+    434
+  ],
+  "test_by_group": [
+    116,
+    123,
+    133,
+    201
+  ],
+  "bookings": 1070,
+  "active": 515,
+  "test_active": 256,
+  "subsets": {
+    "(0, 1)": {
+      "mixed": [
+        2.0,
+        0.105391
+      ],
+      "aligned": [
+        2.0,
+        0.236453
+      ]
+    },
+    "(0, 2)": {
+      "mixed": [
+        1.0,
+        0.348169
+      ],
+      "aligned": [
+        1.0,
+        0.246135
+      ]
+    },
+    "(0, 3)": {
+      "mixed": [
+        -3.0,
+        -0.151913
+      ],
+      "aligned": [
+        -1.0,
+        -0.360784
+      ]
+    },
+    "(1, 2)": {
+      "mixed": [
+        5.0,
+        1.102943
+      ],
+      "aligned": [
+        4.0,
+        1.292326
+      ]
+    },
+    "(1, 3)": {
+      "mixed": [
+        1.0,
+        -0.259979
+      ],
+      "aligned": [
+        -1.0,
+        -0.699238
+      ]
+    },
+    "(2, 3)": {
+      "mixed": [
+        -4.0,
+        -0.724141
+      ],
+      "aligned": [
+        -1.0,
+        -1.055448
+      ]
+    }
+  },
+  "coefficients": {
+    "fresh": [
+      -0.2070114735999263,
+      -0.21195731431206416,
+      -0.17530358256240505,
+      -0.12686218288487608
+    ],
+    "alt": [
+      -0.17832354375850074,
+      -0.3225153761607416,
+      -0.11727364967980614,
+      -0.2496197852349278,
+      -0.21342911391067756
+    ],
+    "full": -0.23161808287623334
+  },
+  "results": {
+    "mixed": {
+      "fixed": 6,
+      "harmed": 1,
+      "net": 5,
+      "log_gain": 1.103,
+      "correct": 7281,
+      "accuracy": 0.8375704589899919,
+      "shortfall": 1239,
+      "test_delta": 6,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 1,
+        "net_without_best": 4,
+        "interval": [
+          0.0,
+          11.0
+        ]
+      },
+      "fresh_by_fold": [
+        0,
+        1,
+        1,
+        3
+      ],
+      "placebo_net_and_log_gain": [
+        0.076,
+        0.249
+      ],
+      "any_pair_at_least_observed": [
+        0.076,
+        0.251
+      ]
+    },
+    "aligned": {
+      "fixed": 5,
+      "harmed": 1,
+      "net": 4,
+      "log_gain": 1.292,
+      "correct": 7258,
+      "accuracy": 0.8349246520188658,
+      "shortfall": 1262,
+      "test_delta": 6,
+      "orders": {
+        "orders_up": 5,
+        "orders_down": 1,
+        "net_without_best": 3,
+        "interval": [
+          0.0,
+          9.0
+        ]
+      },
+      "fresh_by_fold": [
+        2,
+        -1,
+        2,
+        1
+      ],
+      "placebo_net_and_log_gain": [
+        0.412,
+        0.209
+      ],
+      "any_pair_at_least_observed": [
+        0.416,
+        0.209
+      ]
+    },
+    "fresh_only": {
+      "fixed": 6,
+      "harmed": 2,
+      "net": 4,
+      "log_gain": 1.052,
+      "correct": 7280,
+      "accuracy": 0.8374554239042908,
+      "shortfall": 1240,
+      "test_delta": 6,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 2,
+        "net_without_best": 3,
+        "interval": [
+          -1.0,
+          10.0
+        ]
+      },
+      "fresh_by_fold": [
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "alt_only": {
+      "fixed": 6,
+      "harmed": 1,
+      "net": 5,
+      "log_gain": 1.116,
+      "correct": 7281,
+      "accuracy": 0.8375704589899919,
+      "shortfall": 1239,
+      "test_delta": 6,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 1,
+        "net_without_best": 4,
+        "interval": [
+          0.0,
+          11.0
+        ]
+      },
+      "fresh_by_fold": [
+        0,
+        1,
+        1,
+        3
+      ]
+    }
+  },
+  "historical": {
+    "fixed": 1,
+    "harmed": 0,
+    "net": 1,
+    "log_gain": -0.217,
+    "test_delta": 2
+  },
+  "opportunity_controls": {
+    "has_unbilled": {
+      "mixed": [
+        3.0,
+        0.993247
+      ],
+      "aligned": [
+        3.0,
+        1.202957
+      ]
+    },
+    "two_unbilled": {
+      "mixed": [
+        1.0,
+        -0.23192
+      ],
+      "aligned": [
+        0.0,
+        -0.545474
+      ]
+    },
+    "unbilled_share": {
+      "mixed": [
+        2.0,
+        0.145412
+      ],
+      "aligned": [
+        -2.0,
+        -0.092757
+      ]
+    },
+    "only_payer": {
+      "mixed": [
+        2.0,
+        -0.121256
+      ],
+      "aligned": [
+        -3.0,
+        -0.527244
+      ]
+    },
+    "mars_with_sleeper": {
+      "mixed": [
+        2.0,
+        0.150682
+      ],
+      "aligned": [
+        2.0,
+        0.401549
+      ]
+    },
+    "other_without_sleeper": {
+      "mixed": [
+        0.0,
+        -0.092793
+      ],
+      "aligned": [
+        0.0,
+        -0.583255
+      ]
+    }
+  },
+  "export": {
+    "file": "artifacts/complete_d14/peer_sleep.csv",
+    "sha256": "4209836f8364b2457548dc708acf8fb23eebe1a612c27ec69f56053c48fd3e01",
+    "changes_from_official": 245
+  }
+}
