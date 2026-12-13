@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 21:39（北京时间），对 `0095206` 的 33 个新增或回撤判定做 64 次订单抽样。沿用先前预测，只重估三项地球修正。要求至少 48 次支持会撤回 6 人，九组同折比较均净减 2 至 6 人。保留原首选、备选和提交安排。见 `reports/local_d14/earth_transfer.json` 的 support 字段。
+
 - 2026-12-13 21:35（北京时间），12 月 14 日 09:05 首选改为 `proposal_d14_earth_support`，确认持平或下降后才用 `proposal_d14_compact`，取代 20:43 的首选。首批至多两次，累计 232 至 242 次上限不变。相对 59789584 改判 166 人，相对 wide_services 改判 33 人。九组同折参照净增 5 至 25 人，第二套三折付费年龄参照净增 9 人，按订单重采样区间跨零。见 `reports/local_d14/earth_transfer.json` 和 `reports/online_iteration_d14/authorization.json`。
 - 地球分区三项修正后，混合、统一四折、第一套三折、连续分块、第二套三折判对 7,412、7,411、7,373、7,371、7,330 人。五列全错 1,038 人，其中历史各轮持续全错的子集从 757 人降至 743 人。后续从 `experiments.local_d14.earth_residuals.load()` 叠加 `artifacts/complete_d14/earth_residuals.npz` 的 chosen、aligned、third、block、repeat，同时更新持续全错掩码。全量本地模型改判 331 人，未加入提交计划。见 `reports/local_d14/earth_residuals.json`。
 

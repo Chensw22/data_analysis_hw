@@ -115,6 +115,52 @@ def evaluate(y, g, base, compact, prior, folds, old, new, masks, counts):
     )
 
 
+def subsamples(x, y, g, ids, cell, blocks, draws=64, seed=20270111):
+    from experiments.local_d14 import earth_residuals as model
+
+    rng = np.random.default_rng(seed)
+    masks, _, pool, paid = populations(x, g, cell)
+    n = len(y)
+    out = {k: [] for k in ("aligned", "block", "repeat", "test")}
+    for i in range(draws + 1):
+        use = np.ones(len(g), bool) if i == 0 else rng.random(g.max() + 1)[g] < 0.75
+        sub = []
+        for name, t, q, d, w in blocks:
+            active = use[t]
+            sub.append((name, t[active], q, d[active], w[active]))
+        res = model.recalibrate(x, g, ids, cell, y, sub)
+        pair = model.signals(masks[0], res, n, 16)
+        solo = model.alone(x, pool, masks[1], sub, n)
+        bills = model.spending(x, paid, masks[2], sub, n)
+        for k in ("aligned", "block", "repeat"):
+            out[k].append(pair[0][k] + solo[0][k] + bills[0][k].sum(0))
+        out["test"].append(pair[1] + solo[1] + bills[1].sum(0))
+    return {k: np.stack(v) for k, v in out.items()}
+
+
+def consistency(y, old, new, prior, masks, shifts):
+    target = expit(odds(old) + shifts)
+    np.testing.assert_allclose(target[0], new, rtol=0, atol=1e-10)
+    forecasts = select(old, target, prior, masks) >= 0.5
+    chosen = forecasts[0]
+    flip = chosen != (prior >= 0.5)
+    support = np.mean(forecasts[1:] == chosen, axis=0)
+    out = {}
+    for name, keep in [
+        ("majority", support > 0.5),
+        ("three_quarters", support >= 0.75),
+        ("unanimous", support == 1),
+    ]:
+        m = flip & ~keep
+        r = dict(removed=int(m.sum()))
+        if y is not None:
+            r["lost_correct"] = int((chosen[m] == y[m]).sum())
+            r["regained"] = r["removed"] - r["lost_correct"]
+            r["net"] = r["regained"] - r["lost_correct"]
+        out[name] = r
+    return out
+
+
 def run():
     x, y, g, ids, refs, _, blocks = load()
     n = len(y)
@@ -163,12 +209,16 @@ def run():
     )
     print(test, flush=True)
     validation = {}
+    draws = subsamples(x, y, g, ids, cell, blocks)
+    stability = {"test": consistency(None, old, target, prior, masks[:, n:], draws["test"])}
     previous = json.loads(services.DETAILS.read_text())["validation"]
     for tag, k, folds, a, c, p in references(ids, x, y, g, cell, blocks):
         if tag in previous:
             row = compare(y, a, odds(p) - odds(a), np.flatnonzero(np.isfinite(a)))
             assert all(previous[tag]["base"][key] == value for key, value in row.items())
         r = evaluate(y, g, a, c, p, folds, refs[k][:n], new[k][:n], masks[:, :n], counts)
+        if tag.startswith(("fresh_", "block_", "repeat_")):
+            stability[tag] = consistency(y, refs[k][:n], new[k][:n], p, masks[:, :n], draws[k])
         validation[tag] = r
         print(tag, r["wide_services"]["net"], r["mix"]["weighted"], flush=True)
     assert len(validation) == 21 and previous.keys() <= validation.keys()
@@ -201,6 +251,8 @@ def run():
         strata=[name + "_" + kind for name in NAMES for kind in ("new", "reversal")],
         mix="Multiply net per flip in each stratum by the test flip count. Some groups are small.",
         attribution="new_flip and reversal compare wide_services with the anchor. local_cross and existing_disagreement compare the two local models. These are separate decompositions of the same change.",
+        subsampling="Seed 20270111. Sample whole training bookings at 75% probability in 64 draws. Keep earlier models and inner tree predictions fixed. Refit three Earth terms and measure the effect of reverting flips below each support requirement to wide_services. Net relative to earth_support.",
+        support=stability,
         validation=validation,
     )
     DETAILS.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

@@ -32,6 +32,200 @@
   ],
   "mix": "Multiply net per flip in each stratum by the test flip count. Some groups are small.",
   "attribution": "new_flip and reversal compare wide_services with the anchor. local_cross and existing_disagreement compare the two local models. These are separate decompositions of the same change.",
+  "subsampling": "Seed 20270111. Sample whole training bookings at 75% probability in 64 draws. Keep earlier models and inner tree predictions fixed. Refit three Earth terms and measure the effect of reverting flips below each support requirement to wide_services. Net relative to earth_support.",
+  "support": {
+    "test": {
+      "majority": {
+        "removed": 3
+      },
+      "three_quarters": {
+        "removed": 6
+      },
+      "unanimous": {
+        "removed": 20
+      }
+    },
+    "fresh_global_pair": {
+      "majority": {
+        "removed": 2,
+        "lost_correct": 2,
+        "regained": 0,
+        "net": -2
+      },
+      "three_quarters": {
+        "removed": 12,
+        "lost_correct": 7,
+        "regained": 5,
+        "net": -2
+      },
+      "unanimous": {
+        "removed": 24,
+        "lost_correct": 16,
+        "regained": 8,
+        "net": -8
+      }
+    },
+    "fresh_blend": {
+      "majority": {
+        "removed": 2,
+        "lost_correct": 2,
+        "regained": 0,
+        "net": -2
+      },
+      "three_quarters": {
+        "removed": 12,
+        "lost_correct": 7,
+        "regained": 5,
+        "net": -2
+      },
+      "unanimous": {
+        "removed": 25,
+        "lost_correct": 17,
+        "regained": 8,
+        "net": -9
+      }
+    },
+    "fresh_payer_age": {
+      "majority": {
+        "removed": 2,
+        "lost_correct": 2,
+        "regained": 0,
+        "net": -2
+      },
+      "three_quarters": {
+        "removed": 13,
+        "lost_correct": 8,
+        "regained": 5,
+        "net": -3
+      },
+      "unanimous": {
+        "removed": 28,
+        "lost_correct": 17,
+        "regained": 11,
+        "net": -6
+      }
+    },
+    "block_global_pair": {
+      "majority": {
+        "removed": 4,
+        "lost_correct": 2,
+        "regained": 2,
+        "net": 0
+      },
+      "three_quarters": {
+        "removed": 11,
+        "lost_correct": 7,
+        "regained": 4,
+        "net": -3
+      },
+      "unanimous": {
+        "removed": 24,
+        "lost_correct": 16,
+        "regained": 8,
+        "net": -8
+      }
+    },
+    "block_blend": {
+      "majority": {
+        "removed": 3,
+        "lost_correct": 1,
+        "regained": 2,
+        "net": 1
+      },
+      "three_quarters": {
+        "removed": 10,
+        "lost_correct": 6,
+        "regained": 4,
+        "net": -2
+      },
+      "unanimous": {
+        "removed": 23,
+        "lost_correct": 15,
+        "regained": 8,
+        "net": -7
+      }
+    },
+    "block_payer_age": {
+      "majority": {
+        "removed": 4,
+        "lost_correct": 2,
+        "regained": 2,
+        "net": 0
+      },
+      "three_quarters": {
+        "removed": 11,
+        "lost_correct": 7,
+        "regained": 4,
+        "net": -3
+      },
+      "unanimous": {
+        "removed": 24,
+        "lost_correct": 17,
+        "regained": 7,
+        "net": -10
+      }
+    },
+    "repeat_global_pair": {
+      "majority": {
+        "removed": 6,
+        "lost_correct": 3,
+        "regained": 3,
+        "net": 0
+      },
+      "three_quarters": {
+        "removed": 13,
+        "lost_correct": 9,
+        "regained": 4,
+        "net": -5
+      },
+      "unanimous": {
+        "removed": 35,
+        "lost_correct": 20,
+        "regained": 15,
+        "net": -5
+      }
+    },
+    "repeat_blend": {
+      "majority": {
+        "removed": 6,
+        "lost_correct": 3,
+        "regained": 3,
+        "net": 0
+      },
+      "three_quarters": {
+        "removed": 13,
+        "lost_correct": 9,
+        "regained": 4,
+        "net": -5
+      },
+      "unanimous": {
+        "removed": 33,
+        "lost_correct": 20,
+        "regained": 13,
+        "net": -7
+      }
+    },
+    "repeat_payer_age": {
+      "majority": {
+        "removed": 6,
+        "lost_correct": 3,
+        "regained": 3,
+        "net": 0
+      },
+      "three_quarters": {
+        "removed": 14,
+        "lost_correct": 10,
+        "regained": 4,
+        "net": -6
+      },
+      "unanimous": {
+        "removed": 33,
+        "lost_correct": 21,
+        "regained": 12,
+        "net": -9
+      }
+    }
+  },
   "validation": {
     "fresh_global_pair": {
       "rows": 8693,
