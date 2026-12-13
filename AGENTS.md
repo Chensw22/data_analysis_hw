@@ -1,5 +1,8 @@
 # 项目约定
 
+- 2026-12-13 23:06（北京时间），`dcafbdf` 固定的连续 128 个订单号分段三折已完成。全员 trappist 判对 7,348 / 8,693（84.53%）。主要付费年龄参照下，候选 trappist 对 earth_support 净增 5（地球 +4，火星 +1），对 compact 净增 14。补充比较 compact_vote 对 compact 净减 4，分折 −6、−2、+4。保留 12 月 14 日 09:05 首试 trappist，确认持平或退步才试 compact。首批至多两次，累计 232 至 242 上限不变。结果见 `reports/local_d14/block128.json`。新划分已有评分，后续仅作开发验证。
+- 本地 `child_gap` 在混合、统一四折、第一三折、连续 64 号段、第二三折、连续 128 号段分别判对 7,426、7,428、7,391、7,383、7,353、7,348 人。最高 85.45%，达 98% 还差 1,092 人。新分块修对 8、误改 8。原五列全错 1,026，六列全错 988，多轮持续全错子集 718。仅保留本地。后续从 `experiments.local_d14.child_gap.load()` 再叠加 `artifacts/complete_d14/child_gap.npz` 的 chosen、aligned、third、block、repeat、macro，更新持续全错掩码。第六列的训练折、各阶段预测和内部残差来源在 `artifacts/complete_d14/block128/comparison.npz`。复现见 README 与 `reports/local_d14/child_gap.json`。
+
 - 2026-12-13 23:02（北京时间），连续 128 号段出分前另行固定 `experiments.local_d14.child_gap`，仅作补充本地比较，不改变 `dcafbdf` 的主比较及 `a4fa6b3` 的备选比较。旧五列相对 trappist 各净增 4、8、3、1、5 人。以 `--previous-only` 复算过旧五列。等 `block128` 全量结果生成后，不带参数运行即可核验并保存六列结果。历史参照对数似然退步，不入提交队列。
 
 - 2026-12-13 22:53（北京时间），在新分块尚未出分时加入独立补充比较 `proposal_d14_compact_vote`。基准、compact、本地 trappist 全员模型三者投票，保留 compact 的 25 处改判，其中 24 处与首选重合。原九组同折相对 compact 净增 6 至 38 人，十二组历史重放有 3 组下降。重点看新分块付费年龄版相对 compact 的净增、对数似然与分折方向。保留 `dcafbdf` 固定的主要比较和原始调度。见 `reports/local_d14/compact_vote.json`。复算第二套三折的最后五个阶段与原记录差异至多 1.12e−16，各判定、两次候选升级的修误及逐折净增一致。
