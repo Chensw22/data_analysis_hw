@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-13 20:52（北京时间），`experiments.local_d14.mars_tariff` 只用训练订单估计火星三档价格与舱层的关系，排除同单。本地混合 7,395（85.07%）、统一四折 7,386（84.96%）、三折 7,352（84.57%）、连续订单四折 7,354（84.60%）。共同错例仍有 771 人。历史持平，保留本地 `artifacts/complete_d14/mars_tariff.npz`，不加到首批。见 `reports/local_d14/mars_tariff.json`。新三折复验在出分前加入此项补充比较，主模型保持 `911dd10`。旧分块的四阶段预测重放误差小于 4e−16，三组参照下的候选净增、修误、对数增益及分折结果均一致。
+
 - 2026-12-13 20:45（北京时间），新增整单三折复验 `experiments.local_d14.booking3 --repeat`。在计分前固定种子 20270101、`911dd10` 的全员模型和三个候选规则、三组同折参照，主要看付费年龄版。结果放在 `artifacts/complete_d14/booking3_20270101`。旧三折和连续四折的训练及留出索引已逐项核对。未变更线上计划。
 
 - 2026-12-13 20:43（北京时间），12 月 14 日 09:05 改为 `proposal_d14_wide_services` 首试，仅在确认持平或退步时用 `proposal_d14_compact`。取代 20:24 顺序，首批至多两次，累计 232 到 242 上限不变。新版在 compact_wide 上加多人订单邻舱消费，保留此前已改判的付费组，未加入独行人数修正。相对 59789584 改判 147 人，相对 compact_wide 改判 35 人。18 项相关开发比较净增 8 到 19 人。限定外折训练订单查邻居时，分块三项均退步。证据见 `reports/local_d14/service_transfer.json` 和 `reports/online_iteration_d14/authorization.json`。
