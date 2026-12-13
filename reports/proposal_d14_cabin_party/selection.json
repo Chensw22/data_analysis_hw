@@ -1,0 +1,131 @@
+{
+  "version": "d14_cabin_party",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59789584",
+  "exploratory": true,
+  "method": "Use passenger-level Causilo with aggregate booking fields for observed Earth G passengers with no positive charges in bookings of size greater than one. Retain 59789584 for everyone else.",
+  "sources": {
+    "artifacts/cabin_party_d14/full_441.npz": "3d5e0c0a1cf1407a3386a0ad3ceacd3c59e507a2cf7020a5ccd17c4d6448f3b4"
+  },
+  "details": "reports/local_d14/cabin_party.json",
+  "validation": {
+    "fold": {
+      "fixed": 53,
+      "harmed": 43,
+      "net": 10,
+      "log_gain": 15.126,
+      "common_fixed": 21,
+      "by_fold": [
+        9,
+        -3,
+        0,
+        4,
+        0
+      ],
+      "orders": {
+        "orders_up": 39,
+        "orders_down": 31,
+        "net_without_best": 7,
+        "interval": [
+          -9.0,
+          29.0
+        ]
+      },
+      "passengers": 715,
+      "previously_uncorrected": 13,
+      "vs_05": 1,
+      "vs_07": 0,
+      "reassigned": [
+        11,
+        8,
+        9,
+        8
+      ]
+    },
+    "alt": {
+      "fixed": 53,
+      "harmed": 38,
+      "net": 15,
+      "log_gain": 7.04,
+      "common_fixed": 12,
+      "by_fold": [
+        3,
+        -8,
+        4,
+        7,
+        9
+      ],
+      "orders": {
+        "orders_up": 40,
+        "orders_down": 28,
+        "net_without_best": 12,
+        "interval": [
+          -5.0,
+          35.0
+        ]
+      },
+      "passengers": 783,
+      "previously_uncorrected": 9,
+      "vs_05": 2,
+      "vs_07": 4,
+      "reassigned": [
+        14,
+        11,
+        14,
+        7
+      ]
+    },
+    "fresh": {
+      "fixed": 62,
+      "harmed": 31,
+      "net": 31,
+      "log_gain": 8.601,
+      "common_fixed": 17,
+      "by_fold": [
+        9,
+        8,
+        9,
+        5
+      ],
+      "orders": {
+        "orders_up": 44,
+        "orders_down": 22,
+        "net_without_best": 28,
+        "interval": [
+          10.0,
+          53.0
+        ]
+      },
+      "passengers": 783,
+      "previously_uncorrected": 12,
+      "net_omitted": 0
+    },
+    "strong": {
+      "fixed": 46,
+      "harmed": 33,
+      "net": 13,
+      "log_gain": 3.263,
+      "common_fixed": 14,
+      "by_fold": [
+        2,
+        3,
+        9,
+        -1
+      ],
+      "orders": {
+        "orders_up": 35,
+        "orders_down": 24,
+        "net_without_best": 11,
+        "interval": [
+          -5.0,
+          31.0
+        ]
+      },
+      "passengers": 783,
+      "previously_uncorrected": 12,
+      "net_omitted": 3
+    }
+  }
+}

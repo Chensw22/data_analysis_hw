@@ -1,0 +1,221 @@
+{
+  "validation": {
+    "fold": {
+      "fixed": 53,
+      "harmed": 43,
+      "net": 10,
+      "log_gain": 15.126,
+      "common_fixed": 21,
+      "by_fold": [
+        9,
+        -3,
+        0,
+        4,
+        0
+      ],
+      "orders": {
+        "orders_up": 39,
+        "orders_down": 31,
+        "net_without_best": 7,
+        "interval": [
+          -9.0,
+          29.0
+        ]
+      },
+      "passengers": 715,
+      "previously_uncorrected": 13,
+      "vs_05": 1,
+      "vs_07": 0,
+      "reassigned": [
+        11,
+        8,
+        9,
+        8
+      ]
+    },
+    "alt": {
+      "fixed": 53,
+      "harmed": 38,
+      "net": 15,
+      "log_gain": 7.04,
+      "common_fixed": 12,
+      "by_fold": [
+        3,
+        -8,
+        4,
+        7,
+        9
+      ],
+      "orders": {
+        "orders_up": 40,
+        "orders_down": 28,
+        "net_without_best": 12,
+        "interval": [
+          -5.0,
+          35.0
+        ]
+      },
+      "passengers": 783,
+      "previously_uncorrected": 9,
+      "vs_05": 2,
+      "vs_07": 4,
+      "reassigned": [
+        14,
+        11,
+        14,
+        7
+      ]
+    },
+    "fresh": {
+      "fixed": 62,
+      "harmed": 31,
+      "net": 31,
+      "log_gain": 8.601,
+      "common_fixed": 17,
+      "by_fold": [
+        9,
+        8,
+        9,
+        5
+      ],
+      "orders": {
+        "orders_up": 44,
+        "orders_down": 22,
+        "net_without_best": 28,
+        "interval": [
+          10.0,
+          53.0
+        ]
+      },
+      "passengers": 783,
+      "previously_uncorrected": 12,
+      "net_omitted": 0
+    },
+    "strong": {
+      "fixed": 46,
+      "harmed": 33,
+      "net": 13,
+      "log_gain": 3.263,
+      "common_fixed": 14,
+      "by_fold": [
+        2,
+        3,
+        9,
+        -1
+      ],
+      "orders": {
+        "orders_up": 35,
+        "orders_down": 24,
+        "net_without_best": 11,
+        "interval": [
+          -5.0,
+          31.0
+        ]
+      },
+      "passengers": 783,
+      "previously_uncorrected": 12,
+      "net_omitted": 3
+    }
+  },
+  "test": {
+    "changed": 47,
+    "new": 28,
+    "single": 0,
+    "passengers": 388,
+    "retained": [
+      36,
+      42,
+      38,
+      33
+    ],
+    "retained_all": 28,
+    "retained_all_new": 13,
+    "votes": [
+      1,
+      6,
+      5,
+      7,
+      28
+    ]
+  },
+  "common_fixed_all_partitions": 11,
+  "reference": "59789584",
+  "design": "Historical selection on reused labels. After half-logit transfer to the whole cohort, compared full replacement only for multi-passenger bookings. Prefer the passenger head for primary, fresh and strong gains. Not scheduled.",
+  "control": "Single-member predictions were identical for 441 and 17771 on all eight repeated splits. For test sensitivity, omit each of the four fresh folds from the fit and record retained edits.",
+  "shared": "Historical primary, alternate and fresh all wrong. Previously uncorrected excludes all errors corrected on primary by 01 to 14. Candidate 15 targets payers only.",
+  "screen": {
+    "person": {
+      "fold": 1,
+      "alt": -1,
+      "fresh": 0,
+      "strong": 1,
+      "test": 6
+    },
+    "mixed": {
+      "fold": 1,
+      "alt": -3,
+      "fresh": 13,
+      "strong": 6,
+      "test": 5
+    },
+    "equal": {
+      "fold": -1,
+      "alt": -3,
+      "fresh": 6,
+      "strong": 5,
+      "test": 3
+    },
+    "consensus": {
+      "fold": 3,
+      "alt": -3,
+      "fresh": 7,
+      "strong": 3,
+      "test": 6
+    },
+    "order_effect": {
+      "fold": 3,
+      "alt": 4,
+      "fresh": 1,
+      "strong": 2,
+      "test": 0
+    },
+    "party_person": {
+      "fold": 10,
+      "alt": 15,
+      "fresh": 31,
+      "strong": 13,
+      "test": 47
+    },
+    "party_mixed": {
+      "fold": 6,
+      "alt": 19,
+      "fresh": 28,
+      "strong": 10,
+      "test": 51
+    },
+    "party_equal": {
+      "fold": -2,
+      "alt": 2,
+      "fresh": 12,
+      "strong": -6,
+      "test": 72
+    },
+    "party_consensus": {
+      "fold": 7,
+      "alt": 19,
+      "fresh": 28,
+      "strong": 10,
+      "test": 49
+    },
+    "party_agree": {
+      "fold": 8,
+      "alt": 17,
+      "fresh": 26,
+      "strong": 13,
+      "test": 42
+    }
+  },
+  "candidate": "proposal_d14_cabin_party",
+  "sha256": "7f325f08dca8045a3354ee9b75b3cc9f0f106776045c89e807c92942016a67fa",
+  "file": "artifacts/local_d14/shortlist/16_cabin_party.csv"
+}
