@@ -25,9 +25,31 @@
       "when": "first_improved"
     }
   ],
-  "rule": "Two scheduled submissions at most. First use bills. If it strictly improves the best, try bills plus zone. Otherwise try zone alone. Stop on rank 1, no allowance, changed best from another source, uncertain receipt or duplicate. Leave all other slots for separate model-level decisions.",
+  "rule": "At most three scheduled submissions. First try bills. If that strictly improves the best, try bills plus zone. Otherwise try zone. Third, add the paid E/G upward correction to the best model so far, keeping the earlier model on a tie. Stop on first place, no allowance, changed best from another source, uncertain receipt or duplicate. Remaining slots require separate model-level decisions.",
   "additional_evidence": [
     "reports/local_d14/zone.json",
-    "reports/local_d14/replication.json"
-  ]
+    "reports/local_d14/replication.json",
+    "reports/local_d14/paid.json",
+    "reports/local_d14/sequence.json",
+    "reports/local_d14/transfer.json"
+  ],
+  "baseline_proposal": "proposal_d13_neighborhood",
+  "third_after": {
+    "proposal_d13_neighborhood": {
+      "proposal": "proposal_d14_up",
+      "sha256": "0eb60aac595921851ca423749dced8fb4e702e9d09e6ea3da877c46dc24c88bd"
+    },
+    "proposal_d14_bills": {
+      "proposal": "proposal_d14_bills_up",
+      "sha256": "a41c3fe708944ab54d046426defe36df1f644e29c1690baa920ad4126b99b921"
+    },
+    "proposal_d14_zone": {
+      "proposal": "proposal_d14_zone_up",
+      "sha256": "63cf6464245651695b7bc048a2917bb9bf7ed05aaa9283506b5fac0a6ead0795"
+    },
+    "proposal_d14_bills_zone": {
+      "proposal": "proposal_d14_bills_zone_up",
+      "sha256": "5f822e4f0f81167d020dbae7710d1139b75bab35bdb6e6794536de1aa647f2ba"
+    }
+  }
 }

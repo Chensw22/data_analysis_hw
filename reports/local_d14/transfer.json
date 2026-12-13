@@ -1,0 +1,191 @@
+{
+  "reference": "59789584",
+  "method": "Refit six regions on the training portion of each of the four booking folds. Keep the incumbent and 05 fixed. Change only the regional term in 07, 09 and 12 and compare on the 4,277 unlabeled test rows. Mean uses log odds.",
+  "ranges": "Min/max in-region subgroup count among 2,048 support passengers, considering regions with at least one query in the subgroup. Outside compares against the envelope of all three validation ranges.",
+  "limitations": "Sensitivity only. The four pools overlap. Cluster assignments and sample size both change. No unseen test outcomes are used or estimated.",
+  "scopes": {
+    "party": {
+      "validation_range": {
+        "fold": [
+          217,
+          613
+        ],
+        "alt": [
+          215,
+          638
+        ],
+        "replication": [
+          247,
+          600
+        ]
+      },
+      "full_counts": [
+        5,
+        166,
+        458,
+        763
+      ],
+      "full_edits": 42,
+      "outside_edits": 25,
+      "retained_per_fit": [
+        36,
+        35,
+        33,
+        37
+      ],
+      "other_changes_per_fit": [
+        7,
+        5,
+        5,
+        8
+      ],
+      "retained_by_0_through_4_fits": [
+        3,
+        3,
+        3,
+        0,
+        33
+      ],
+      "retained_by_mean": 33,
+      "other_changes_by_mean": 4
+    },
+    "up": {
+      "validation_range": {
+        "fold": [
+          0,
+          824
+        ],
+        "alt": [
+          0,
+          847
+        ],
+        "replication": [
+          0,
+          798
+        ]
+      },
+      "full_counts": [
+        0,
+        37,
+        578,
+        675,
+        851
+      ],
+      "full_edits": 9,
+      "outside_edits": 3,
+      "retained_per_fit": [
+        3,
+        6,
+        5,
+        5
+      ],
+      "other_changes_per_fit": [
+        4,
+        5,
+        7,
+        7
+      ],
+      "retained_by_0_through_4_fits": [
+        1,
+        2,
+        1,
+        5,
+        0
+      ],
+      "retained_by_mean": 6,
+      "other_changes_by_mean": 5
+    },
+    "down": {
+      "validation_range": {
+        "fold": [
+          0,
+          447
+        ],
+        "alt": [
+          0,
+          402
+        ],
+        "replication": [
+          0,
+          380
+        ]
+      },
+      "full_counts": [
+        1,
+        11,
+        50,
+        473
+      ],
+      "full_edits": 15,
+      "outside_edits": 13,
+      "retained_per_fit": [
+        9,
+        10,
+        8,
+        3
+      ],
+      "other_changes_per_fit": [
+        2,
+        2,
+        1,
+        5
+      ],
+      "retained_by_0_through_4_fits": [
+        1,
+        6,
+        2,
+        4,
+        2
+      ],
+      "retained_by_mean": 8,
+      "other_changes_by_mean": 0
+    },
+    "up_after_bills": {
+      "validation_range": {
+        "fold": [
+          0,
+          824
+        ],
+        "alt": [
+          0,
+          847
+        ],
+        "replication": [
+          0,
+          798
+        ]
+      },
+      "full_counts": [
+        0,
+        37,
+        578,
+        675,
+        851
+      ],
+      "full_edits": 9,
+      "outside_edits": 3,
+      "retained_per_fit": [
+        3,
+        7,
+        5,
+        6
+      ],
+      "other_changes_per_fit": [
+        4,
+        6,
+        6,
+        8
+      ],
+      "retained_by_0_through_4_fits": [
+        1,
+        1,
+        2,
+        4,
+        1
+      ],
+      "retained_by_mean": 7,
+      "other_changes_by_mean": 5
+    }
+  },
+  "weights_sha256": "b378d856b0d4cf894426b5d2023db186c44b5e0d1b9261046ccb1f433bc99bf2"
+}

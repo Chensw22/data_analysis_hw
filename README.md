@@ -2,7 +2,14 @@
 
 ## 12 月 14 日备选方案
 
-**先试 01 账单修正。** 12 月 14 日北京时间 09:05 本机按[提交计划](reports/online_iteration_d14/authorization.json)运行。如果 01 刷新纪录，第二次试 06 组合版，否则试 05 舱位版。每次提交前核对官方额度和最高分，回执不明确时停止。02、03、04 及 07–14 暂作备选。
+**先试 01 账单修正。** 12 月 14 日北京时间 09:05 本机按[提交计划](reports/online_iteration_d14/authorization.json)运行。如果 01 刷新纪录，第二次试 06 组合版，否则试 05 舱位版。第三次只在当时最好的方案上增加 E、G 层上调，同分保留更早的版本。每次提交前核对官方额度和最高分，回执不明确时停止。早晨最多提交三份，其余次数留待后续选择。
+
+| 前两次结束时最高分来自 | 第三次只试这一份 |
+|---|---|
+| 原始基准 59789584 | 11 |
+| 01 账单 | 12 |
+| 05 舱位 | 13 |
+| 06 账单与舱位 | 14 |
 
 12 月 13 日 14:21 [官方查询](reports/rank_first/official.json)显示账号第 11 / 2,359 名，当天提交次数已用完。十四份候选均以 `59789584`（0.83797）为基准，各有 4,277 行。乘客顺序、布尔值、概率重载及去重已核验，均未评分。十四份合计只覆盖 89 个不同改判，单份最多改判 66 人。按榜首 0.96539 估算，追平需净增约 545 人，单靠这批候选无法达到。
 
@@ -42,6 +49,17 @@
 **为什么四折结果偏高**　09 在重训四折中净增 88 人，10 净增 110 人。该参照由四个基础模型组成，尚未使用分区 Causilo。事后将分区预测以 0%、20%、40%、60%、80% 的权重先混入参照的对数赔率，再用同一规则修正，09 的净增依次为 +88、+48、+13、+4、−3 人。这组权重仅用于检验敏感性。当前最高分模型已用过分区信息，不能将 88 人的改善外推到线上。舱层、方向和权重均经过历史数据筛选。
 
 **E、G 层上调与其他修正的顺序**　11–14 将同一项修正分别加在当前最高分、01、05、06 上，各自相对前一版多改 9 人。先应用账单和舱位修正，若 E、G 层付费乘客的分区预测仍高于修正后概率，取剩余对数赔率差的 75%。12 相比直接把两项修正相加，主验证净增从 12 提高到 14，另一划分从 46 降到 42。选择按顺序计算，以免在两项适用范围重叠时叠加同一差额。按四个校准分组和四个账单种子交叉复核，12 相对相应的 01 在主验证净增 7 至 12 人，另一划分净增 24 至 32 人。11–14 的判定变化都在前十份候选覆盖的 89 人以内。
+
+**减少训练订单后的[改判复核](reports/local_d14/transfer.json)**　每个分区固定参考 2,048 名乘客。正式预测时，09 的 15 个下调中有 13 个来自同类乘客数高于全部验证分区的区域，上调中则为 3 个。轮流留出四分之一的训练订单，重新分区和预测同一批测试乘客，保持其他模型不变。
+
+| 修正 | 原改判人数 | 四次各自保留的原改判 | 四次均保留 |
+|---|---:|---|---:|
+| 07 同行乘客 | 42 | 36、35、33、37 | 33 |
+| 09 的下调 | 15 | 9、10、8、3 | 2 |
+| 11 相对当前基准的上调 | 9 | 3、6、5、5 | 0 |
+| 12 相对 01 的上调 | 9 | 3、7、5、6 | 1 |
+
+11、12 的上调在验证划分中有整体收益，具体改判对象对训练样本敏感。13、14 与它们分别使用相同的上调对象，05 只作用于无已知正消费的人。第三步只试一个版本，使用全量训练预测。复核只比较未标注测试集上的判定，不估算其正确数。
 
 **F 层消费分散程度**　在地球出发、有正消费的 F 层乘客中，从账单金额中独立随机抽两次，计算两次属于同类不同服务的概率。餐饮、购物为一类，另三项为一类。将该概率乘以 1.5 后加到对数赔率，三套验证对数似然均改善，正确数净增 1、3、2 人。将它加到 12 后，16 种重拟合下主验证只有 12 次净增，另一划分只有 5 次。这个方案从 33 个变体中筛选，暂不使用。
 
@@ -88,7 +106,7 @@
 <details>
 <summary>用本机缓存复现</summary>
 
-在项目根目录运行 `.venv/bin/python -m experiments.local_d14.shortlist`，可从已保留的区域预测和分项修正重建 01–04。运行 `.venv/bin/python -m experiments.zone_d14.assess` 重建 05–06，再运行 `.venv/bin/python -m experiments.zone_d14.regional` 重建 07–08。运行 `.venv/bin/python -m experiments.zone_d14.paid` 重建 09–10。完整实验依赖本机已有的历史模型、预测及官方原始数据。按以下顺序重跑本次新增实验。
+在项目根目录运行 `.venv/bin/python -m experiments.local_d14.shortlist`，可从已保留的区域预测和分项修正重建 01–04。运行 `.venv/bin/python -m experiments.zone_d14.assess` 重建 05–06，再运行 `.venv/bin/python -m experiments.zone_d14.regional` 重建 07–08。运行 `.venv/bin/python -m experiments.zone_d14.paid` 重建 09–10。运行 `.venv/bin/python -m experiments.zone_d14.sequence` 重建 11–14。完整实验依赖本机已有的历史模型、预测及官方原始数据。按以下顺序重跑本次新增实验。
 
 ```sh
 .venv-mitra/bin/python -m experiments.local_d14.coverage
@@ -107,6 +125,7 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 .venv/bin/python -m experiments.zone_d14.paid
 .venv/bin/python -m experiments.bills_d14.concentration
 .venv/bin/python -m experiments.zone_d14.sequence
+.venv/bin/python -m experiments.zone_d14.transfer
 .venv/bin/python -m experiments.bills_d14.allocation
 .venv/bin/python -m experiments.solo_d14.run --scan
 .venv/bin/python -m experiments.farefront_d14.run

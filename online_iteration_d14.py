@@ -60,7 +60,8 @@ def scheduled(policy, now):
     ):
         return
     step = policy["steps"][0]
-    for index in range(2):
+    best = policy["baseline_proposal"]
+    for index in range(3):
         if status["goal_first_met"] or status["submissions_available"] < 1:
             break
         verify(step)
@@ -69,7 +70,7 @@ def scheduled(policy, now):
         result = json.loads((REPORT / "attempts" / f"{name}.json").read_text())
         previous = status
         status = refresh()
-        if index or result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
+        if index == 2 or result["state"] != "complete" or result["evaluation"]["Status"] != "COMPLETE":
             break
         score = float(result["evaluation"]["Public Score"])
         improved = score > previous["best_public_score"]
@@ -77,10 +78,20 @@ def scheduled(policy, now):
             break
         if status["best_public_score"] != max(previous["best_public_score"], score):
             break
-        if improved and status["best_ref"] != result["evaluation"]["Submission Ref"]:
-            break
-        branch = "first_improved" if improved else "first_did_not_improve"
-        (step,) = [s for s in policy["steps"][1:] if s["when"] == branch]
+        ref = result["evaluation"]["Submission Ref"]
+        if improved:
+            if status["best_ref"] != ref:
+                break
+            best = name
+        elif status["best_ref"] != previous["best_ref"]:
+            # A tie may be listed first in the official history. Keep the earlier model.
+            if score != previous["best_public_score"] or status["best_ref"] != ref:
+                break
+        if index == 0:
+            branch = "first_improved" if improved else "first_did_not_improve"
+            (step,) = [s for s in policy["steps"][1:] if s["when"] == branch]
+        else:
+            step = policy["third_after"][best]
 
 
 if __name__ == "__main__":
@@ -90,6 +101,6 @@ if __name__ == "__main__":
     if cli.parse_args().scheduled:
         scheduled(config, datetime.now(ZoneInfo("Asia/Shanghai")))
     else:
-        for step in config["steps"]:
+        for step in [*config["steps"], *config["third_after"].values()]:
             verify(step)
             print("Verified", step["proposal"])
