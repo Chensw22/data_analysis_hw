@@ -7,7 +7,7 @@ from threadpoolctl import threadpool_limits
 
 from experiments.local_d14 import age_band, cryosleep, payer_age, peer_sleep, small_charges
 from experiments.local_d14.booking3 import (
-    BLOCK_DIR,
+    output_dir,
     DIR,
     SEED,
     WEIGHT,
@@ -26,13 +26,13 @@ from experiments.zone_d14.paid import masks
 from experiments.causilo_cluster_context_d02.geometry import distances
 
 
-def predictions(x, y, g, ids, cell, blocked=False):
-    directory = BLOCK_DIR if blocked else DIR
+def predictions(x, y, g, ids, cell, blocked=False, *, repeat=False):
+    directory = output_dir(blocked, repeat)
     n = len(y)
     first, second, regional, ranked = np.full((4, n), np.nan)
     peaks = []
     for k in range(4 if blocked else 3):
-        t, q = split(g, n, k, blocked)
+        t, q = split(g, n, k, blocked, repeat=repeat)
         for seed, out in zip((*SEEDS, 0), (first, second, ranked), strict=True):
             ask = q if seed else q[cell[q] < 2]
             with np.load(directory / f"{k}_{seed}.npz") as z:

@@ -22,7 +22,7 @@ from experiments.local_d14.booking3 import (
 from experiments.cabin_party_d14.worker import eligible, design, forecast, SEED, FEES
 
 
-def party():
+def party(directory=BLOCK_DIR, splits=None):
     import torch
 
     torch.set_num_threads(3)
@@ -31,13 +31,14 @@ def party():
     x, y, g, ids = load_manifest()
     use = eligible(x)
     _, single = design(x, g, use)
-    for k in range(4):
-        t, q = split(g, len(y), k, True)
+    if splits is None:
+        splits = [split(g, len(y), k, True) for k in range(4)]
+    for k, (t, q) in enumerate(splits):
         t, q = t[use[t]], q[use[q]]
         p = forecast(single.iloc[t], y[t], single.iloc[q], SEED)[:, 1]
         peak = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
         np.savez_compressed(
-            BLOCK_DIR / f"party_{k}.npz",
+            directory / f"party_{k}.npz",
             t=t,
             q=q,
             ids=ids[q],
@@ -50,7 +51,7 @@ def party():
         print(k, len(t), len(q), peak, "MiB", flush=True)
 
 
-def refit(x, y, g, ids):
+def refit(x, y, g, ids, directory=BLOCK_DIR, splits=None):
     from experiments.bills_d14.run import table, combine, study
     from experiments.zone_d14.run import graph
     from experiments.zone_d14.paid import masks
@@ -66,10 +67,11 @@ def refit(x, y, g, ids):
     inputs = table(ids)
     bills, zone, personal = np.full((3, n), np.nan)
     peak = 0
-    for k in range(4):
-        t, q = split(g, n, k, True)
+    if splits is None:
+        splits = [split(g, n, k, True) for k in range(4)]
+    for k, (t, q) in enumerate(splits):
         a, b = t[use[t]], q[use[q]]
-        with np.load(BLOCK_DIR / f"party_{k}.npz") as z:
+        with np.load(directory / f"party_{k}.npz") as z:
             for key, v in dict(t=a, q=b, labels=y[a], ids=ids[b], weights=WEIGHT, seed=SEED).items():
                 np.testing.assert_array_equal(z[key], v)
             p = z["p"]

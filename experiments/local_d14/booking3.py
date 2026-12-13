@@ -22,22 +22,31 @@ from experiments.local_d14.aligned_global import (
 from experiments.roster_cells_d14.worker import profiles, forecast
 
 SEED = 20261217
+REPEAT_SEED = 20270101
 DIR = OUT / "booking3"
 BLOCK_DIR = OUT / "block64"
 BLOCK_SEED = 20261227
 WIDTH = 64
 
 
-def partition(g, n, blocked=False):
+def output_dir(blocked, repeat):
+    if blocked and repeat:
+        raise ValueError("Choose a single partition")
+    if repeat:
+        return OUT / f"booking3_{REPEAT_SEED}"
+    return BLOCK_DIR if blocked else DIR
+
+
+def partition(g, n, blocked=False, *, repeat=False):
     if blocked:
         groups, idx = np.unique((g[:n] - 1) // WIDTH, return_inverse=True)
         return (np.random.default_rng(BLOCK_SEED).permutation(len(groups)) % 4)[idx]
     orders, idx = np.unique(g[:n], return_inverse=True)
-    return (np.random.default_rng(SEED).permutation(len(orders)) % 3)[idx]
+    return (np.random.default_rng(REPEAT_SEED if repeat else SEED).permutation(len(orders)) % 3)[idx]
 
 
-def split(g, n, k, blocked=False):
-    fold = partition(g, n, blocked)
+def split(g, n, k, blocked=False, *, repeat=False):
+    fold = partition(g, n, blocked, repeat=repeat)
     t, q = np.flatnonzero(fold != k), np.flatnonzero(fold == k)
     assert not np.intersect1d(g[t], g[q]).size
     if blocked:
@@ -45,13 +54,13 @@ def split(g, n, k, blocked=False):
     return t, q
 
 
-def predict(k, blocked=False):
+def predict(k, blocked=False, *, repeat=False):
     import torch
 
     torch.set_num_threads(3)
     x, y, g, ids = load_manifest()
-    directory = BLOCK_DIR if blocked else DIR
-    t, q = split(g, len(y), k, blocked)
+    directory = output_dir(blocked, repeat)
+    t, q = split(g, len(y), k, blocked, repeat=repeat)
     cell, table = profiles(x, g)
     start = time.monotonic()
     sys.path.insert(0, str(SOURCE / "packages"))
@@ -85,10 +94,10 @@ def predict(k, blocked=False):
         print(k, seed, len(t), len(ask), peak, "MiB", round(time.monotonic() - start, 1), "s", flush=True)
 
 
-def run(blocked=False):
+def run(blocked=False, *, repeat=False):
     from experiments.zone_d14.regional import cluster
 
-    directory = BLOCK_DIR if blocked else DIR
+    directory = output_dir(blocked, repeat)
     directory.mkdir(exist_ok=True)
     x, y, g, ids = load_manifest()
     assert sha256(SOURCE / "model.safetensors") == WEIGHT
@@ -96,7 +105,7 @@ def run(blocked=False):
         os.environ, DYLD_LIBRARY_PATH=str(ROOT / ".venv-tabpfn/lib/python3.12/site-packages/torch/lib")
     )
     for k in range(4 if blocked else 3):
-        t, q = split(g, len(y), k, blocked)
+        t, q = split(g, len(y), k, blocked, repeat=repeat)
         if not all((directory / f"{k}_{s}.npz").exists() for s in (*SEEDS, 0)):
             subprocess.run(
                 [
@@ -106,6 +115,7 @@ def run(blocked=False):
                     "experiments.local_d14.booking3",
                     str(k),
                     *(["--blocks"] if blocked else []),
+                    *(["--repeat"] if repeat else []),
                 ],
                 cwd=ROOT,
                 env=env,
@@ -117,10 +127,12 @@ def run(blocked=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fold", type=int, nargs="?")
-    parser.add_argument("--blocks", action="store_true")
+    partition_args = parser.add_mutually_exclusive_group()
+    partition_args.add_argument("--blocks", action="store_true")
+    partition_args.add_argument("--repeat", action="store_true")
     args = parser.parse_args()
     with threadpool_limits(3 if args.fold is not None else 1):
         if args.fold is not None:
-            predict(args.fold, args.blocks)
+            predict(args.fold, args.blocks, repeat=args.repeat)
         else:
-            run(args.blocks)
+            run(args.blocks, repeat=args.repeat)
