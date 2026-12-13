@@ -43,7 +43,7 @@ def export(name,ids,parent,old,new,weight,method,paths,validation,*,members=None
     for rec in (ROOT/'reports').glob('*/online_attempts/*.json'):
         if json.loads(rec.read_text()).get('file_sha256')==key:
             raise SystemExit(f'Skipped {name}: duplicate {rec.parent.parent.name}')
-    meta=dict(reference='59755884',method=method,exploratory=True,validation=validation,
+    meta=dict(reference='59755884' if np.array_equal(parent,baseline()[1]) else '59789584',method=method,exploratory=True,validation=validation,
               sources={str(path.relative_to(ROOT)):sha256(path) for path in paths},
               independent_class_check=True)
     return freeze(name,packet,meta,batch=BATCH)
@@ -122,6 +122,31 @@ def build(name):
                 'Apply the scored negative sign and shifted ordinal encoding to the global 8693-row Causilo model. Preserve the updated regional arm, four terminal mean and partner odds.',
                 [path,source,ROOT/'experiments/challenge_d13/global_view.py'],
                 {'full_fit_only':True,'native_changes':int(np.sum((z['p']>=.5)!=(z['old']>=.5)))},members=members)
+    from scored_neighborhood_incumbent import load as upgraded
+    from experiments.challenge_d13.readout import setup,apply,stats
+    from threadpoolctl import threadpool_limits
+    p=upgraded()[2][-len(ids):]
+    if name.startswith('kernel_'):
+        spec=name.removeprefix('kernel_')
+        with threadpool_limits(1):
+            s=setup()
+            shifts=apply(spec,s)
+            check=stats(s,shifts)
+        check['columns']=['fixed','harmed','log_likelihood_gain']
+        check['selection']='After comparisons on reused labels. Only matched is the current reference.'
+        print(check)
+        method='Fit within-outer-fold booking-held logistic corrections from independent donor banks. '+spec+'. The leaf family aggregates out-of-sample residuals in early and late CatBoost leaves. Geo and joint use distance kernels with inverse party-size weights.'
+        return export(name,ids,p,np.full_like(p,.5),expit(shifts['fold'][-len(ids):]),1.,method,
+                      [ROOT/f'experiments/challenge_d13/{d}.py' for d in ('kernel','readout')]+sorted((A/'challenge_d13').glob('kernel_*.npz')),check)
+    if name in ('paired_zero','cap_earth','cap_both'):
+        path=ROOT/'experiments/support_d13/second_teacher.npz'
+        with np.load(path) as a:
+            np.testing.assert_array_equal(a['ids'],ids)
+            np.testing.assert_allclose(a['parent'],p,atol=1e-12,rtol=0)
+            delta=a[name+'_test']
+        check=json.loads(path.with_suffix('.json').read_text())[name]
+        method='Random Fourier logistic second teacher alongside CatBoost. '+('Joint feature calibration for zero spend.' if name=='paired_zero' else 'Require agreement on correction direction, taking the smaller magnitude for '+name+'.')
+        return export(name,ids,p,np.full_like(p,.5),expit(delta),1.,method,[path,path.with_suffix('.py'),path.with_suffix('.json')],check)
     raise ValueError(name)
 
 if __name__=='__main__':
