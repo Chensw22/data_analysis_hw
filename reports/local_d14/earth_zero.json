@@ -1,0 +1,1898 @@
+{
+  "design": "First three views fit on identical training orders. Compact keeps deck, side, cabin number, destination, age, booking size, sleep, and missing fee count. Roles adds 14 within-booking covariates. Starboard erases port numbers from roles. Average uses their mean probabilities.",
+  "pool": "Power likelihood over 128 subsets of seven observed attributes with Beta(2.5,1.5) cell priors and total weight one per active order. All 128 partitions include four levels of the separately cross-fitted deck exposure. No posterior weight fitting on held outcomes.",
+  "scope": "Development only. The Earth/no-positive-bill route includes imputed origins. Compare separately on the original booking partitions, and their fixed mean. Full refit common to both. The historical masked replay is secondary.",
+  "base_correct": 7263,
+  "active": 1777,
+  "test_active": 861,
+  "results": {
+    "fresh": {
+      "compact": {
+        "all": {
+          "half": {
+            "fixed": 31,
+            "harmed": 40,
+            "net": -9,
+            "log_gain": -0.222,
+            "orders": {
+              "orders_up": 30,
+              "orders_down": 38,
+              "net_without_best": -10,
+              "interval": [
+                -26.0,
+                7.0
+              ]
+            },
+            "correct": 7254
+          },
+          "direct": {
+            "fixed": 55,
+            "harmed": 78,
+            "net": -23,
+            "log_gain": -6.47,
+            "orders": {
+              "orders_up": 52,
+              "orders_down": 74,
+              "net_without_best": -24,
+              "interval": [
+                -45.0,
+                -1.0
+              ]
+            },
+            "correct": 7240
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 18,
+            "harmed": 20,
+            "net": -2,
+            "log_gain": -1.1
+          },
+          "direct": {
+            "fixed": 31,
+            "harmed": 42,
+            "net": -11,
+            "log_gain": -5.652
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 13,
+            "harmed": 20,
+            "net": -7,
+            "log_gain": 0.878
+          },
+          "direct": {
+            "fixed": 24,
+            "harmed": 36,
+            "net": -12,
+            "log_gain": -0.818
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 21,
+            "harmed": 26,
+            "net": -5,
+            "log_gain": -0.249
+          },
+          "direct": {
+            "fixed": 37,
+            "harmed": 51,
+            "net": -14,
+            "log_gain": -2.817
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 10,
+            "harmed": 14,
+            "net": -4,
+            "log_gain": 0.027
+          },
+          "direct": {
+            "fixed": 18,
+            "harmed": 27,
+            "net": -9,
+            "log_gain": -3.653
+          }
+        }
+      },
+      "roles": {
+        "all": {
+          "half": {
+            "fixed": 35,
+            "harmed": 46,
+            "net": -11,
+            "log_gain": 1.312,
+            "orders": {
+              "orders_up": 33,
+              "orders_down": 42,
+              "net_without_best": -12,
+              "interval": [
+                -29.024999999999977,
+                7.0
+              ]
+            },
+            "correct": 7252
+          },
+          "direct": {
+            "fixed": 65,
+            "harmed": 94,
+            "net": -29,
+            "log_gain": -6.545,
+            "orders": {
+              "orders_up": 59,
+              "orders_down": 83,
+              "net_without_best": -30,
+              "interval": [
+                -53.0,
+                -5.0
+              ]
+            },
+            "correct": 7234
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 20,
+            "harmed": 18,
+            "net": 2,
+            "log_gain": -0.922
+          },
+          "direct": {
+            "fixed": 41,
+            "harmed": 47,
+            "net": -6,
+            "log_gain": -5.799
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 15,
+            "harmed": 28,
+            "net": -13,
+            "log_gain": 2.234
+          },
+          "direct": {
+            "fixed": 24,
+            "harmed": 47,
+            "net": -23,
+            "log_gain": -0.745
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 24,
+            "harmed": 26,
+            "net": -2,
+            "log_gain": 1.354
+          },
+          "direct": {
+            "fixed": 48,
+            "harmed": 60,
+            "net": -12,
+            "log_gain": -0.543
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 11,
+            "harmed": 20,
+            "net": -9,
+            "log_gain": -0.042
+          },
+          "direct": {
+            "fixed": 17,
+            "harmed": 34,
+            "net": -17,
+            "log_gain": -6.002
+          }
+        }
+      },
+      "starboard": {
+        "all": {
+          "half": {
+            "fixed": 26,
+            "harmed": 47,
+            "net": -21,
+            "log_gain": 5.282,
+            "orders": {
+              "orders_up": 25,
+              "orders_down": 43,
+              "net_without_best": -22,
+              "interval": [
+                -39.0,
+                -4.0
+              ]
+            },
+            "correct": 7242
+          },
+          "direct": {
+            "fixed": 65,
+            "harmed": 93,
+            "net": -28,
+            "log_gain": 2.883,
+            "orders": {
+              "orders_up": 58,
+              "orders_down": 81,
+              "net_without_best": -30,
+              "interval": [
+                -54.0,
+                -3.0
+              ]
+            },
+            "correct": 7235
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 14,
+            "harmed": 21,
+            "net": -7,
+            "log_gain": -0.567
+          },
+          "direct": {
+            "fixed": 34,
+            "harmed": 42,
+            "net": -8,
+            "log_gain": -4.773
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 12,
+            "harmed": 26,
+            "net": -14,
+            "log_gain": 5.849
+          },
+          "direct": {
+            "fixed": 31,
+            "harmed": 51,
+            "net": -20,
+            "log_gain": 7.656
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 16,
+            "harmed": 24,
+            "net": -8,
+            "log_gain": 2.478
+          },
+          "direct": {
+            "fixed": 39,
+            "harmed": 49,
+            "net": -10,
+            "log_gain": 1.602
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 10,
+            "harmed": 23,
+            "net": -13,
+            "log_gain": 2.804
+          },
+          "direct": {
+            "fixed": 26,
+            "harmed": 44,
+            "net": -18,
+            "log_gain": 1.281
+          }
+        }
+      },
+      "pool": {
+        "all": {
+          "half": {
+            "fixed": 50,
+            "harmed": 88,
+            "net": -38,
+            "log_gain": -6.373,
+            "orders": {
+              "orders_up": 38,
+              "orders_down": 68,
+              "net_without_best": -40,
+              "interval": [
+                -62.0,
+                -15.0
+              ]
+            },
+            "correct": 7225
+          },
+          "direct": {
+            "fixed": 85,
+            "harmed": 147,
+            "net": -62,
+            "log_gain": -31.294,
+            "orders": {
+              "orders_up": 61,
+              "orders_down": 104,
+              "net_without_best": -64,
+              "interval": [
+                -93.0,
+                -31.0
+              ]
+            },
+            "correct": 7201
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 24,
+            "harmed": 22,
+            "net": 2,
+            "log_gain": -5.68
+          },
+          "direct": {
+            "fixed": 32,
+            "harmed": 37,
+            "net": -5,
+            "log_gain": -19.798
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 26,
+            "harmed": 66,
+            "net": -40,
+            "log_gain": -0.693
+          },
+          "direct": {
+            "fixed": 53,
+            "harmed": 110,
+            "net": -57,
+            "log_gain": -11.496
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 36,
+            "harmed": 59,
+            "net": -23,
+            "log_gain": -6.642
+          },
+          "direct": {
+            "fixed": 55,
+            "harmed": 97,
+            "net": -42,
+            "log_gain": -20.963
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 14,
+            "harmed": 29,
+            "net": -15,
+            "log_gain": 0.269
+          },
+          "direct": {
+            "fixed": 30,
+            "harmed": 50,
+            "net": -20,
+            "log_gain": -10.331
+          }
+        }
+      },
+      "average": {
+        "all": {
+          "half": {
+            "fixed": 27,
+            "harmed": 35,
+            "net": -8,
+            "log_gain": 2.443,
+            "orders": {
+              "orders_up": 25,
+              "orders_down": 31,
+              "net_without_best": -9,
+              "interval": [
+                -24.0,
+                7.0
+              ]
+            },
+            "correct": 7255
+          },
+          "direct": {
+            "fixed": 50,
+            "harmed": 71,
+            "net": -21,
+            "log_gain": -1.448,
+            "orders": {
+              "orders_up": 46,
+              "orders_down": 64,
+              "net_without_best": -22,
+              "interval": [
+                -43.0,
+                0.0
+              ]
+            },
+            "correct": 7242
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 13,
+            "harmed": 13,
+            "net": 0,
+            "log_gain": -0.749
+          },
+          "direct": {
+            "fixed": 27,
+            "harmed": 35,
+            "net": -8,
+            "log_gain": -4.838
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 14,
+            "harmed": 22,
+            "net": -8,
+            "log_gain": 3.192
+          },
+          "direct": {
+            "fixed": 23,
+            "harmed": 36,
+            "net": -13,
+            "log_gain": 3.39
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 18,
+            "harmed": 20,
+            "net": -2,
+            "log_gain": 1.383
+          },
+          "direct": {
+            "fixed": 33,
+            "harmed": 41,
+            "net": -8,
+            "log_gain": 0.239
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 9,
+            "harmed": 15,
+            "net": -6,
+            "log_gain": 1.06
+          },
+          "direct": {
+            "fixed": 17,
+            "harmed": 30,
+            "net": -13,
+            "log_gain": -1.687
+          }
+        }
+      }
+    },
+    "alt": {
+      "compact": {
+        "all": {
+          "half": {
+            "fixed": 31,
+            "harmed": 43,
+            "net": -12,
+            "log_gain": 2.234,
+            "orders": {
+              "orders_up": 28,
+              "orders_down": 39,
+              "net_without_best": -13,
+              "interval": [
+                -28.0,
+                4.0
+              ]
+            },
+            "correct": 7251
+          },
+          "direct": {
+            "fixed": 71,
+            "harmed": 104,
+            "net": -33,
+            "log_gain": -4.299,
+            "orders": {
+              "orders_up": 65,
+              "orders_down": 95,
+              "net_without_best": -34,
+              "interval": [
+                -59.0,
+                -7.0
+              ]
+            },
+            "correct": 7230
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 10,
+            "harmed": 25,
+            "net": -15,
+            "log_gain": -2.605
+          },
+          "direct": {
+            "fixed": 37,
+            "harmed": 63,
+            "net": -26,
+            "log_gain": -9.777
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 21,
+            "harmed": 18,
+            "net": 3,
+            "log_gain": 4.838
+          },
+          "direct": {
+            "fixed": 34,
+            "harmed": 41,
+            "net": -7,
+            "log_gain": 5.478
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 20,
+            "harmed": 29,
+            "net": -9,
+            "log_gain": -0.798
+          },
+          "direct": {
+            "fixed": 51,
+            "harmed": 69,
+            "net": -18,
+            "log_gain": -4.936
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 11,
+            "harmed": 14,
+            "net": -3,
+            "log_gain": 3.032
+          },
+          "direct": {
+            "fixed": 20,
+            "harmed": 35,
+            "net": -15,
+            "log_gain": 0.637
+          }
+        }
+      },
+      "roles": {
+        "all": {
+          "half": {
+            "fixed": 33,
+            "harmed": 46,
+            "net": -13,
+            "log_gain": 3.381,
+            "orders": {
+              "orders_up": 28,
+              "orders_down": 41,
+              "net_without_best": -15,
+              "interval": [
+                -30.0,
+                4.0
+              ]
+            },
+            "correct": 7250
+          },
+          "direct": {
+            "fixed": 75,
+            "harmed": 95,
+            "net": -20,
+            "log_gain": -3.742,
+            "orders": {
+              "orders_up": 64,
+              "orders_down": 86,
+              "net_without_best": -22,
+              "interval": [
+                -45.0,
+                5.0
+              ]
+            },
+            "correct": 7243
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 16,
+            "harmed": 25,
+            "net": -9,
+            "log_gain": -1.254
+          },
+          "direct": {
+            "fixed": 38,
+            "harmed": 54,
+            "net": -16,
+            "log_gain": -6.898
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 17,
+            "harmed": 21,
+            "net": -4,
+            "log_gain": 4.635
+          },
+          "direct": {
+            "fixed": 37,
+            "harmed": 41,
+            "net": -4,
+            "log_gain": 3.156
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 25,
+            "harmed": 33,
+            "net": -8,
+            "log_gain": 0.444
+          },
+          "direct": {
+            "fixed": 54,
+            "harmed": 68,
+            "net": -14,
+            "log_gain": -3.353
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 8,
+            "harmed": 13,
+            "net": -5,
+            "log_gain": 2.937
+          },
+          "direct": {
+            "fixed": 21,
+            "harmed": 27,
+            "net": -6,
+            "log_gain": -0.389
+          }
+        }
+      },
+      "starboard": {
+        "all": {
+          "half": {
+            "fixed": 26,
+            "harmed": 40,
+            "net": -14,
+            "log_gain": 8.257,
+            "orders": {
+              "orders_up": 22,
+              "orders_down": 33,
+              "net_without_best": -16,
+              "interval": [
+                -31.0,
+                2.0
+              ]
+            },
+            "correct": 7249
+          },
+          "direct": {
+            "fixed": 64,
+            "harmed": 71,
+            "net": -7,
+            "log_gain": 6.123,
+            "orders": {
+              "orders_up": 52,
+              "orders_down": 55,
+              "net_without_best": -9,
+              "interval": [
+                -31.0,
+                16.0
+              ]
+            },
+            "correct": 7256
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 9,
+            "harmed": 14,
+            "net": -5,
+            "log_gain": -0.472
+          },
+          "direct": {
+            "fixed": 28,
+            "harmed": 26,
+            "net": 2,
+            "log_gain": -4.946
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 17,
+            "harmed": 26,
+            "net": -9,
+            "log_gain": 8.729
+          },
+          "direct": {
+            "fixed": 36,
+            "harmed": 45,
+            "net": -9,
+            "log_gain": 11.069
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 17,
+            "harmed": 24,
+            "net": -7,
+            "log_gain": 3.296
+          },
+          "direct": {
+            "fixed": 41,
+            "harmed": 40,
+            "net": 1,
+            "log_gain": 2.363
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 9,
+            "harmed": 16,
+            "net": -7,
+            "log_gain": 4.962
+          },
+          "direct": {
+            "fixed": 23,
+            "harmed": 31,
+            "net": -8,
+            "log_gain": 3.76
+          }
+        }
+      },
+      "pool": {
+        "all": {
+          "half": {
+            "fixed": 46,
+            "harmed": 78,
+            "net": -32,
+            "log_gain": -7.656,
+            "orders": {
+              "orders_up": 35,
+              "orders_down": 64,
+              "net_without_best": -34,
+              "interval": [
+                -54.0,
+                -10.0
+              ]
+            },
+            "correct": 7231
+          },
+          "direct": {
+            "fixed": 87,
+            "harmed": 144,
+            "net": -57,
+            "log_gain": -34.62,
+            "orders": {
+              "orders_up": 61,
+              "orders_down": 102,
+              "net_without_best": -59,
+              "interval": [
+                -88.02499999999998,
+                -27.0
+              ]
+            },
+            "correct": 7206
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 21,
+            "harmed": 21,
+            "net": 0,
+            "log_gain": -6.434
+          },
+          "direct": {
+            "fixed": 27,
+            "harmed": 36,
+            "net": -9,
+            "log_gain": -21.827
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 25,
+            "harmed": 57,
+            "net": -32,
+            "log_gain": -1.222
+          },
+          "direct": {
+            "fixed": 60,
+            "harmed": 108,
+            "net": -48,
+            "log_gain": -12.793
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 35,
+            "harmed": 50,
+            "net": -15,
+            "log_gain": -5.668
+          },
+          "direct": {
+            "fixed": 57,
+            "harmed": 93,
+            "net": -36,
+            "log_gain": -19.614
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 11,
+            "harmed": 28,
+            "net": -17,
+            "log_gain": -1.987
+          },
+          "direct": {
+            "fixed": 30,
+            "harmed": 51,
+            "net": -21,
+            "log_gain": -15.006
+          }
+        }
+      },
+      "average": {
+        "all": {
+          "half": {
+            "fixed": 23,
+            "harmed": 42,
+            "net": -19,
+            "log_gain": 4.928,
+            "orders": {
+              "orders_up": 20,
+              "orders_down": 38,
+              "net_without_best": -20,
+              "interval": [
+                -34.0,
+                -4.0
+              ]
+            },
+            "correct": 7244
+          },
+          "direct": {
+            "fixed": 55,
+            "harmed": 83,
+            "net": -28,
+            "log_gain": 1.137,
+            "orders": {
+              "orders_up": 47,
+              "orders_down": 74,
+              "net_without_best": -30,
+              "interval": [
+                -51.0,
+                -5.0
+              ]
+            },
+            "correct": 7235
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 8,
+            "harmed": 22,
+            "net": -14,
+            "log_gain": -1.298
+          },
+          "direct": {
+            "fixed": 26,
+            "harmed": 44,
+            "net": -18,
+            "log_gain": -6.55
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 15,
+            "harmed": 20,
+            "net": -5,
+            "log_gain": 6.226
+          },
+          "direct": {
+            "fixed": 29,
+            "harmed": 39,
+            "net": -10,
+            "log_gain": 7.688
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 15,
+            "harmed": 27,
+            "net": -12,
+            "log_gain": 1.176
+          },
+          "direct": {
+            "fixed": 37,
+            "harmed": 56,
+            "net": -19,
+            "log_gain": -1.157
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 8,
+            "harmed": 15,
+            "net": -7,
+            "log_gain": 3.752
+          },
+          "direct": {
+            "fixed": 18,
+            "harmed": 27,
+            "net": -9,
+            "log_gain": 2.294
+          }
+        }
+      }
+    },
+    "mean": {
+      "compact": {
+        "all": {
+          "half": {
+            "fixed": 23,
+            "harmed": 39,
+            "net": -16,
+            "log_gain": 1.737,
+            "orders": {
+              "orders_up": 21,
+              "orders_down": 36,
+              "net_without_best": -17,
+              "interval": [
+                -31.0,
+                -1.0
+              ]
+            },
+            "correct": 7247
+          },
+          "direct": {
+            "fixed": 58,
+            "harmed": 78,
+            "net": -20,
+            "log_gain": -2.509,
+            "orders": {
+              "orders_up": 54,
+              "orders_down": 73,
+              "net_without_best": -21,
+              "interval": [
+                -42.0,
+                2.024999999999636
+              ]
+            },
+            "correct": 7243
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 8,
+            "harmed": 19,
+            "net": -11,
+            "log_gain": -1.515
+          },
+          "direct": {
+            "fixed": 31,
+            "harmed": 43,
+            "net": -12,
+            "log_gain": -6.35
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 15,
+            "harmed": 20,
+            "net": -5,
+            "log_gain": 3.253
+          },
+          "direct": {
+            "fixed": 27,
+            "harmed": 35,
+            "net": -8,
+            "log_gain": 3.842
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 15,
+            "harmed": 24,
+            "net": -9,
+            "log_gain": -0.224
+          },
+          "direct": {
+            "fixed": 39,
+            "harmed": 53,
+            "net": -14,
+            "log_gain": -2.748
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 8,
+            "harmed": 15,
+            "net": -7,
+            "log_gain": 1.961
+          },
+          "direct": {
+            "fixed": 19,
+            "harmed": 25,
+            "net": -6,
+            "log_gain": 0.239
+          }
+        }
+      },
+      "roles": {
+        "all": {
+          "half": {
+            "fixed": 28,
+            "harmed": 41,
+            "net": -13,
+            "log_gain": 2.92,
+            "orders": {
+              "orders_up": 23,
+              "orders_down": 34,
+              "net_without_best": -14,
+              "interval": [
+                -29.0,
+                2.0
+              ]
+            },
+            "correct": 7250
+          },
+          "direct": {
+            "fixed": 59,
+            "harmed": 89,
+            "net": -30,
+            "log_gain": -2.645,
+            "orders": {
+              "orders_up": 51,
+              "orders_down": 79,
+              "net_without_best": -32,
+              "interval": [
+                -53.0,
+                -6.0
+              ]
+            },
+            "correct": 7233
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 14,
+            "harmed": 18,
+            "net": -4,
+            "log_gain": -0.856
+          },
+          "direct": {
+            "fixed": 34,
+            "harmed": 49,
+            "net": -15,
+            "log_gain": -5.312
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 14,
+            "harmed": 23,
+            "net": -9,
+            "log_gain": 3.776
+          },
+          "direct": {
+            "fixed": 25,
+            "harmed": 40,
+            "net": -15,
+            "log_gain": 2.667
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 19,
+            "harmed": 26,
+            "net": -7,
+            "log_gain": 1.112
+          },
+          "direct": {
+            "fixed": 44,
+            "harmed": 61,
+            "net": -17,
+            "log_gain": -1.033
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 9,
+            "harmed": 15,
+            "net": -6,
+            "log_gain": 1.808
+          },
+          "direct": {
+            "fixed": 15,
+            "harmed": 28,
+            "net": -13,
+            "log_gain": -1.612
+          }
+        }
+      },
+      "starboard": {
+        "all": {
+          "half": {
+            "fixed": 27,
+            "harmed": 34,
+            "net": -7,
+            "log_gain": 7.357,
+            "orders": {
+              "orders_up": 23,
+              "orders_down": 28,
+              "net_without_best": -9,
+              "interval": [
+                -23.0,
+                9.0
+              ]
+            },
+            "correct": 7256
+          },
+          "direct": {
+            "fixed": 55,
+            "harmed": 74,
+            "net": -19,
+            "log_gain": 6.908,
+            "orders": {
+              "orders_up": 48,
+              "orders_down": 64,
+              "net_without_best": -21,
+              "interval": [
+                -42.0,
+                4.0
+              ]
+            },
+            "correct": 7244
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 12,
+            "harmed": 12,
+            "net": 0,
+            "log_gain": -0.343
+          },
+          "direct": {
+            "fixed": 29,
+            "harmed": 31,
+            "net": -2,
+            "log_gain": -4.05
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 15,
+            "harmed": 22,
+            "net": -7,
+            "log_gain": 7.7
+          },
+          "direct": {
+            "fixed": 26,
+            "harmed": 43,
+            "net": -17,
+            "log_gain": 10.958
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 16,
+            "harmed": 19,
+            "net": -3,
+            "log_gain": 3.106
+          },
+          "direct": {
+            "fixed": 34,
+            "harmed": 39,
+            "net": -5,
+            "log_gain": 2.882
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 11,
+            "harmed": 15,
+            "net": -4,
+            "log_gain": 4.251
+          },
+          "direct": {
+            "fixed": 21,
+            "harmed": 35,
+            "net": -14,
+            "log_gain": 4.026
+          }
+        }
+      },
+      "pool": {
+        "all": {
+          "half": {
+            "fixed": 48,
+            "harmed": 73,
+            "net": -25,
+            "log_gain": -6.404,
+            "orders": {
+              "orders_up": 37,
+              "orders_down": 59,
+              "net_without_best": -27,
+              "interval": [
+                -46.0,
+                -5.0
+              ]
+            },
+            "correct": 7238
+          },
+          "direct": {
+            "fixed": 88,
+            "harmed": 146,
+            "net": -58,
+            "log_gain": -30.729,
+            "orders": {
+              "orders_up": 63,
+              "orders_down": 100,
+              "net_without_best": -60,
+              "interval": [
+                -90.0,
+                -27.0
+              ]
+            },
+            "correct": 7205
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 23,
+            "harmed": 20,
+            "net": 3,
+            "log_gain": -5.854
+          },
+          "direct": {
+            "fixed": 32,
+            "harmed": 38,
+            "net": -6,
+            "log_gain": -19.943
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 25,
+            "harmed": 53,
+            "net": -28,
+            "log_gain": -0.55
+          },
+          "direct": {
+            "fixed": 56,
+            "harmed": 108,
+            "net": -52,
+            "log_gain": -10.786
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 34,
+            "harmed": 44,
+            "net": -10,
+            "log_gain": -6.061
+          },
+          "direct": {
+            "fixed": 59,
+            "harmed": 97,
+            "net": -38,
+            "log_gain": -19.911
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 14,
+            "harmed": 29,
+            "net": -15,
+            "log_gain": -0.343
+          },
+          "direct": {
+            "fixed": 29,
+            "harmed": 49,
+            "net": -20,
+            "log_gain": -10.818
+          }
+        }
+      },
+      "average": {
+        "all": {
+          "half": {
+            "fixed": 19,
+            "harmed": 35,
+            "net": -16,
+            "log_gain": 4.183,
+            "orders": {
+              "orders_up": 15,
+              "orders_down": 30,
+              "net_without_best": -17,
+              "interval": [
+                -30.0,
+                -3.0
+              ]
+            },
+            "correct": 7247
+          },
+          "direct": {
+            "fixed": 48,
+            "harmed": 72,
+            "net": -24,
+            "log_gain": 1.944,
+            "orders": {
+              "orders_up": 43,
+              "orders_down": 64,
+              "net_without_best": -25,
+              "interval": [
+                -45.0,
+                -3.0
+              ]
+            },
+            "correct": 7239
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 7,
+            "harmed": 16,
+            "net": -9,
+            "log_gain": -0.819
+          },
+          "direct": {
+            "fixed": 24,
+            "harmed": 38,
+            "net": -14,
+            "log_gain": -4.796
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 12,
+            "harmed": 19,
+            "net": -7,
+            "log_gain": 5.002
+          },
+          "direct": {
+            "fixed": 24,
+            "harmed": 34,
+            "net": -10,
+            "log_gain": 6.74
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 10,
+            "harmed": 21,
+            "net": -11,
+            "log_gain": 1.475
+          },
+          "direct": {
+            "fixed": 32,
+            "harmed": 48,
+            "net": -16,
+            "log_gain": 0.33
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 9,
+            "harmed": 14,
+            "net": -5,
+            "log_gain": 2.708
+          },
+          "direct": {
+            "fixed": 16,
+            "harmed": 24,
+            "net": -8,
+            "log_gain": 1.614
+          }
+        }
+      }
+    },
+    "historical": {
+      "compact": {
+        "all": {
+          "half": {
+            "fixed": 16,
+            "harmed": 19,
+            "net": -3,
+            "log_gain": 41.038,
+            "orders": {
+              "orders_up": 16,
+              "orders_down": 19,
+              "net_without_best": -4,
+              "interval": [
+                -15.0,
+                9.0
+              ]
+            }
+          },
+          "direct": {
+            "fixed": 86,
+            "harmed": 107,
+            "net": -21,
+            "log_gain": 38.923,
+            "orders": {
+              "orders_up": 73,
+              "orders_down": 96,
+              "net_without_best": -23,
+              "interval": [
+                -48.0,
+                6.0
+              ]
+            }
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1,
+            "log_gain": 13.99
+          },
+          "direct": {
+            "fixed": 34,
+            "harmed": 61,
+            "net": -27,
+            "log_gain": 7.189
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 10,
+            "harmed": 12,
+            "net": -2,
+            "log_gain": 27.048
+          },
+          "direct": {
+            "fixed": 52,
+            "harmed": 46,
+            "net": 6,
+            "log_gain": 31.734
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 5,
+            "harmed": 11,
+            "net": -6,
+            "log_gain": 15.15
+          },
+          "direct": {
+            "fixed": 35,
+            "harmed": 63,
+            "net": -28,
+            "log_gain": 8.814
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 11,
+            "harmed": 8,
+            "net": 3,
+            "log_gain": 25.888
+          },
+          "direct": {
+            "fixed": 51,
+            "harmed": 44,
+            "net": 7,
+            "log_gain": 30.109
+          }
+        }
+      },
+      "roles": {
+        "all": {
+          "half": {
+            "fixed": 17,
+            "harmed": 19,
+            "net": -2,
+            "log_gain": 39.444,
+            "orders": {
+              "orders_up": 17,
+              "orders_down": 19,
+              "net_without_best": -3,
+              "interval": [
+                -14.0,
+                10.0
+              ]
+            }
+          },
+          "direct": {
+            "fixed": 85,
+            "harmed": 120,
+            "net": -35,
+            "log_gain": 31.393,
+            "orders": {
+              "orders_up": 67,
+              "orders_down": 104,
+              "net_without_best": -38,
+              "interval": [
+                -63.0,
+                -7.0
+              ]
+            }
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1,
+            "log_gain": 13.868
+          },
+          "direct": {
+            "fixed": 30,
+            "harmed": 62,
+            "net": -32,
+            "log_gain": 6.746
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 11,
+            "harmed": 12,
+            "net": -1,
+            "log_gain": 25.576
+          },
+          "direct": {
+            "fixed": 55,
+            "harmed": 58,
+            "net": -3,
+            "log_gain": 24.647
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 7,
+            "harmed": 11,
+            "net": -4,
+            "log_gain": 15.656
+          },
+          "direct": {
+            "fixed": 35,
+            "harmed": 72,
+            "net": -37,
+            "log_gain": 8.163
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 10,
+            "harmed": 8,
+            "net": 2,
+            "log_gain": 23.788
+          },
+          "direct": {
+            "fixed": 50,
+            "harmed": 48,
+            "net": 2,
+            "log_gain": 23.23
+          }
+        }
+      },
+      "starboard": {
+        "all": {
+          "half": {
+            "fixed": 15,
+            "harmed": 18,
+            "net": -3,
+            "log_gain": 39.493,
+            "orders": {
+              "orders_up": 15,
+              "orders_down": 18,
+              "net_without_best": -4,
+              "interval": [
+                -14.0,
+                8.0
+              ]
+            }
+          },
+          "direct": {
+            "fixed": 85,
+            "harmed": 116,
+            "net": -31,
+            "log_gain": 35.409,
+            "orders": {
+              "orders_up": 68,
+              "orders_down": 100,
+              "net_without_best": -34,
+              "interval": [
+                -59.0,
+                -3.0
+              ]
+            }
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1,
+            "log_gain": 12.987
+          },
+          "direct": {
+            "fixed": 30,
+            "harmed": 55,
+            "net": -25,
+            "log_gain": 5.327
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 9,
+            "harmed": 11,
+            "net": -2,
+            "log_gain": 26.505
+          },
+          "direct": {
+            "fixed": 55,
+            "harmed": 61,
+            "net": -6,
+            "log_gain": 30.082
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 6,
+            "harmed": 9,
+            "net": -3,
+            "log_gain": 15.916
+          },
+          "direct": {
+            "fixed": 38,
+            "harmed": 70,
+            "net": -32,
+            "log_gain": 9.005
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 9,
+            "harmed": 9,
+            "net": 0,
+            "log_gain": 23.576
+          },
+          "direct": {
+            "fixed": 47,
+            "harmed": 46,
+            "net": 1,
+            "log_gain": 26.404
+          }
+        }
+      },
+      "pool": {
+        "all": {
+          "half": {
+            "fixed": 16,
+            "harmed": 22,
+            "net": -6,
+            "log_gain": 33.388,
+            "orders": {
+              "orders_up": 16,
+              "orders_down": 21,
+              "net_without_best": -7,
+              "interval": [
+                -19.0,
+                6.0
+              ]
+            }
+          },
+          "direct": {
+            "fixed": 110,
+            "harmed": 169,
+            "net": -59,
+            "log_gain": -0.427,
+            "orders": {
+              "orders_up": 75,
+              "orders_down": 125,
+              "net_without_best": -61,
+              "interval": [
+                -92.02499999999998,
+                -26.0
+              ]
+            }
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 8,
+            "harmed": 12,
+            "net": -4,
+            "log_gain": 8.632
+          },
+          "direct": {
+            "fixed": 33,
+            "harmed": 62,
+            "net": -29,
+            "log_gain": -13.611
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 8,
+            "harmed": 10,
+            "net": -2,
+            "log_gain": 24.756
+          },
+          "direct": {
+            "fixed": 77,
+            "harmed": 107,
+            "net": -30,
+            "log_gain": 13.185
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 7,
+            "harmed": 13,
+            "net": -6,
+            "log_gain": 13.335
+          },
+          "direct": {
+            "fixed": 62,
+            "harmed": 109,
+            "net": -47,
+            "log_gain": -9.34
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 9,
+            "harmed": 9,
+            "net": 0,
+            "log_gain": 20.053
+          },
+          "direct": {
+            "fixed": 48,
+            "harmed": 60,
+            "net": -12,
+            "log_gain": 8.914
+          }
+        }
+      },
+      "average": {
+        "all": {
+          "half": {
+            "fixed": 15,
+            "harmed": 19,
+            "net": -4,
+            "log_gain": 40.339,
+            "orders": {
+              "orders_up": 15,
+              "orders_down": 19,
+              "net_without_best": -5,
+              "interval": [
+                -15.0,
+                8.0
+              ]
+            }
+          },
+          "direct": {
+            "fixed": 86,
+            "harmed": 112,
+            "net": -26,
+            "log_gain": 36.875,
+            "orders": {
+              "orders_up": 70,
+              "orders_down": 99,
+              "net_without_best": -29,
+              "interval": [
+                -55.0,
+                2.0
+              ]
+            }
+          }
+        },
+        "solo": {
+          "half": {
+            "fixed": 6,
+            "harmed": 7,
+            "net": -1,
+            "log_gain": 13.677
+          },
+          "direct": {
+            "fixed": 30,
+            "harmed": 58,
+            "net": -28,
+            "log_gain": 6.818
+          }
+        },
+        "party": {
+          "half": {
+            "fixed": 9,
+            "harmed": 12,
+            "net": -3,
+            "log_gain": 26.662
+          },
+          "direct": {
+            "fixed": 56,
+            "harmed": 54,
+            "net": 2,
+            "log_gain": 30.058
+          }
+        },
+        "port": {
+          "half": {
+            "fixed": 6,
+            "harmed": 10,
+            "net": -4,
+            "log_gain": 15.715
+          },
+          "direct": {
+            "fixed": 39,
+            "harmed": 67,
+            "net": -28,
+            "log_gain": 9.251
+          }
+        },
+        "other_side": {
+          "half": {
+            "fixed": 9,
+            "harmed": 9,
+            "net": 0,
+            "log_gain": 24.624
+          },
+          "direct": {
+            "fixed": 47,
+            "harmed": 45,
+            "net": 2,
+            "log_gain": 27.625
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "compact": {
+      "half": 32,
+      "direct": 67
+    },
+    "roles": {
+      "half": 33,
+      "direct": 75
+    },
+    "starboard": {
+      "half": 40,
+      "direct": 75
+    },
+    "pool": {
+      "half": 61,
+      "direct": 124
+    },
+    "average": {
+      "half": 31,
+      "direct": 59
+    }
+  },
+  "previous_common": 439,
+  "new_coverage": {
+    "fresh": {
+      "any_of_three_fixed": 20,
+      "all_three_fixed": 0,
+      "all_three_harmed": 46,
+      "any_fixed": 53,
+      "unanimous_fixed": 0,
+      "unanimous_harmed": 18
+    },
+    "alt": {
+      "any_of_three_fixed": 21,
+      "all_three_fixed": 0,
+      "all_three_harmed": 32,
+      "any_fixed": 62,
+      "unanimous_fixed": 0,
+      "unanimous_harmed": 11
+    },
+    "mean": {
+      "any_of_three_fixed": 5,
+      "all_three_fixed": 0,
+      "all_three_harmed": 37,
+      "any_fixed": 44,
+      "unanimous_fixed": 0,
+      "unanimous_harmed": 14
+    }
+  },
+  "decision": "Keep the incumbent. In neither full-coverage partition did any direct or half-strength change increase the number correct across all 1777 active rows."
+}
