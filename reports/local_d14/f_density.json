@@ -1,0 +1,604 @@
+{
+  "method": "Count other F passengers on the same side within each of 1 to 15 cabin numbers. Standardize within the full unlabeled set of solo Earth payers on F and clip to +/-2. Per training split select the largest squared inner residual gradient over penalized curvature with penalty 16.",
+  "limits": "Exploratory choice of population, occupancy measure and maximum radius after comparing several. Counts include all unlabeled passengers. Restricted controls retain normalization over the same targets. Rotations by side refit radius and slope but do not cover the earlier feature search. Same labels across comparisons. Historical comparison misses 161 rows.",
+  "parent_sha256": "50f09201a4643d8bba44bdd6907c18acc203db810ab0a464acfc4e3e232b9152",
+  "selected_radii": {
+    "fresh": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "alt": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "fold": [
+      5,
+      5,
+      3,
+      3,
+      3
+    ],
+    "full": [
+      3
+    ],
+    "third": [
+      5,
+      3,
+      3
+    ],
+    "block": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "restricted_radii": {
+    "fresh": [
+      3,
+      11,
+      8,
+      3
+    ],
+    "alt": [
+      7,
+      4,
+      12,
+      15,
+      4
+    ],
+    "fold": [
+      1,
+      14,
+      6,
+      2,
+      5
+    ],
+    "full": [
+      12
+    ],
+    "third": [
+      11,
+      2,
+      9
+    ],
+    "block": [
+      12,
+      1,
+      11,
+      12
+    ]
+  },
+  "rows": {
+    "train": 1267,
+    "test": 636,
+    "prior_common": 792,
+    "covered": 126,
+    "still_wrong": 787
+  },
+  "validation": {
+    "mixed": {
+      "fixed": 22,
+      "harmed": 13,
+      "net": 9,
+      "log_gain": 2.601,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 22,
+        "orders_down": 13,
+        "net_without_best": 8,
+        "interval": [
+          -2.0,
+          21.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": 1.649
+      },
+      "correct": 7386,
+      "accuracy": 0.8496491429886115,
+      "shortfall": 1134,
+      "test_delta": 21
+    },
+    "aligned": {
+      "fixed": 18,
+      "harmed": 14,
+      "net": 4,
+      "log_gain": 1.09,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 18,
+        "orders_down": 14,
+        "net_without_best": 3,
+        "interval": [
+          -7.0,
+          15.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 0.539
+      },
+      "correct": 7379,
+      "accuracy": 0.8488438973887036,
+      "shortfall": 1141,
+      "test_delta": 21,
+      "by_fold": [
+        2,
+        1,
+        -3,
+        4
+      ]
+    },
+    "third": {
+      "fixed": 18,
+      "harmed": 12,
+      "net": 6,
+      "log_gain": 4.005,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 18,
+        "orders_down": 12,
+        "net_without_best": 5,
+        "interval": [
+          -5.0,
+          17.0
+        ]
+      },
+      "common": {
+        "fixed": 3,
+        "harmed": 0,
+        "net": 3,
+        "log_gain": 1.009
+      },
+      "correct": 7342,
+      "accuracy": 0.8445875992177614,
+      "shortfall": 1178,
+      "test_delta": 21,
+      "by_fold": [
+        -2,
+        6,
+        2
+      ]
+    },
+    "legacy": {
+      "fixed": 2,
+      "harmed": 6,
+      "net": -4,
+      "log_gain": 5.295,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 2,
+        "orders_down": 6,
+        "net_without_best": -5,
+        "interval": [
+          -10.0,
+          1.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": 2.611
+      }
+    },
+    "alternate": {
+      "fixed": 24,
+      "harmed": 12,
+      "net": 12,
+      "log_gain": 3.38,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 24,
+        "orders_down": 12,
+        "net_without_best": 11,
+        "interval": [
+          1.0,
+          24.0
+        ]
+      },
+      "common": {
+        "fixed": 4,
+        "harmed": 0,
+        "net": 4,
+        "log_gain": 2.723
+      }
+    },
+    "block": {
+      "fixed": 29,
+      "harmed": 11,
+      "net": 18,
+      "log_gain": 5.051,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 29,
+        "orders_down": 11,
+        "net_without_best": 17,
+        "interval": [
+          6.0,
+          31.0
+        ]
+      },
+      "common": {
+        "fixed": 4,
+        "harmed": 0,
+        "net": 4,
+        "log_gain": 2.605
+      },
+      "correct": 7334,
+      "accuracy": 0.8436673185321523,
+      "shortfall": 1186,
+      "test_delta": 21,
+      "by_fold": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "block_interval": [
+        5.0,
+        31.0
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "controls": {
+    "training_only": {
+      "mixed": [
+        -5,
+        -0.937
+      ],
+      "aligned": [
+        -2,
+        -1.586
+      ],
+      "third": [
+        4,
+        -1.592
+      ],
+      "legacy": [
+        -2,
+        -1.515
+      ],
+      "alternate": [
+        3,
+        -1.391
+      ],
+      "block": [
+        1,
+        -2.11
+      ]
+    },
+    "labeled_only": {
+      "mixed": [
+        -1,
+        -1.132
+      ],
+      "aligned": [
+        -3,
+        -1.268
+      ],
+      "third": [
+        1,
+        -1.336
+      ],
+      "legacy": [
+        -1,
+        0.316
+      ],
+      "alternate": [
+        -3,
+        -1.784
+      ],
+      "block": [
+        5,
+        -0.332
+      ]
+    },
+    "extended": {
+      "mixed": [
+        4,
+        1.128
+      ],
+      "aligned": [
+        4,
+        -0.085
+      ],
+      "third": [
+        6,
+        4.005
+      ],
+      "legacy": [
+        -4,
+        5.295
+      ],
+      "alternate": [
+        11,
+        1.114
+      ],
+      "block": [
+        18,
+        5.051
+      ]
+    },
+    "fixed_1": {
+      "mixed": [
+        2,
+        -1.424
+      ],
+      "aligned": [
+        -8,
+        -1.939
+      ],
+      "third": [
+        7,
+        -0.63
+      ],
+      "legacy": [
+        -2,
+        0.027
+      ],
+      "alternate": [
+        1,
+        -1.212
+      ],
+      "block": [
+        4,
+        0.19
+      ]
+    },
+    "fixed_2": {
+      "mixed": [
+        -2,
+        1.012
+      ],
+      "aligned": [
+        -3,
+        0.262
+      ],
+      "third": [
+        -2,
+        2.58
+      ],
+      "legacy": [
+        -1,
+        3.911
+      ],
+      "alternate": [
+        5,
+        1.78
+      ],
+      "block": [
+        10,
+        2.311
+      ]
+    },
+    "fixed_3": {
+      "mixed": [
+        9,
+        2.601
+      ],
+      "aligned": [
+        4,
+        1.09
+      ],
+      "third": [
+        5,
+        5.948
+      ],
+      "legacy": [
+        -4,
+        6.097
+      ],
+      "alternate": [
+        12,
+        3.38
+      ],
+      "block": [
+        18,
+        5.051
+      ]
+    },
+    "fixed_4": {
+      "mixed": [
+        5,
+        1.772
+      ],
+      "aligned": [
+        2,
+        1.198
+      ],
+      "third": [
+        5,
+        3.599
+      ],
+      "legacy": [
+        -1,
+        4.675
+      ],
+      "alternate": [
+        3,
+        2.06
+      ],
+      "block": [
+        18,
+        2.594
+      ]
+    },
+    "fixed_5": {
+      "mixed": [
+        2,
+        1.789
+      ],
+      "aligned": [
+        1,
+        1.464
+      ],
+      "third": [
+        2,
+        3.37
+      ],
+      "legacy": [
+        -2,
+        4.97
+      ],
+      "alternate": [
+        3,
+        2.192
+      ],
+      "block": [
+        19,
+        2.224
+      ]
+    },
+    "fixed_6": {
+      "mixed": [
+        3,
+        0.143
+      ],
+      "aligned": [
+        0,
+        -0.101
+      ],
+      "third": [
+        2,
+        1.359
+      ],
+      "legacy": [
+        -1,
+        1.499
+      ],
+      "alternate": [
+        2,
+        0.082
+      ],
+      "block": [
+        14,
+        0.717
+      ]
+    },
+    "penalty_8": {
+      "mixed": [
+        8,
+        2.527
+      ],
+      "aligned": [
+        4,
+        0.896
+      ],
+      "third": [
+        7,
+        4.037
+      ],
+      "legacy": [
+        -3,
+        5.563
+      ],
+      "alternate": [
+        10,
+        3.34
+      ],
+      "block": [
+        20,
+        5.178
+      ]
+    },
+    "penalty_24": {
+      "mixed": [
+        8,
+        2.64
+      ],
+      "aligned": [
+        -1,
+        1.232
+      ],
+      "third": [
+        6,
+        3.943
+      ],
+      "legacy": [
+        -4,
+        5.044
+      ],
+      "alternate": [
+        12,
+        3.387
+      ],
+      "block": [
+        19,
+        4.914
+      ]
+    },
+    "penalty_32": {
+      "mixed": [
+        6,
+        2.653
+      ],
+      "aligned": [
+        -1,
+        1.334
+      ],
+      "third": [
+        6,
+        3.865
+      ],
+      "legacy": [
+        -3,
+        4.81
+      ],
+      "alternate": [
+        11,
+        3.372
+      ],
+      "block": [
+        19,
+        4.774
+      ]
+    }
+  },
+  "rotation": {
+    "seed": 20261230,
+    "repeats": 999,
+    "at_least_observed": {
+      "mixed": [
+        0,
+        8
+      ],
+      "aligned": [
+        8,
+        70
+      ],
+      "third": [
+        11,
+        0
+      ],
+      "block": [
+        1,
+        1
+      ],
+      "all_four": [
+        0,
+        0
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/f_density.csv",
+    "sha256": "7b1737a91d4f2d9f950fd6181fd5373fd0179ff0b7527fe2f1eb969191d45a9a",
+    "changes_from_official": 302
+  }
+}
