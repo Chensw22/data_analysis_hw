@@ -80,7 +80,8 @@ def shifts(x, y, g, ids, cell, inner, training_index=False):
         neighborhood, r = choose(zone[None], t, q, grad, w, 16)
         radii.append(int(r[0]))
         delta[:, q] = np.vstack([np.maximum(hi, one), order, both, price, neighborhood[0], other, mars])
-    assert np.isfinite(delta).all()
+    covered = inner[0][1] if len(inner) == 1 else slice(None)
+    assert np.isfinite(delta[:, covered]).all()
     return dict(zip(NAMES, delta, strict=True)), radii
 
 

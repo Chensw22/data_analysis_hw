@@ -48,7 +48,8 @@ def extra(x, y, g, ids, cell, inner):
         group, s = nearby_services.choose(services, t, q, d, w, nearby_services.PENALTY)
         output[:, q] = np.vstack([fixed[:, q] * b[:, None], single, group.sum(0)])
         selected.append(dict(single=int(r[0]), party=s.tolist()))
-    assert np.isfinite(output).all()
+    covered = inner[0][1] if len(inner) == 1 else slice(None)
+    assert np.isfinite(output[:, covered]).all()
     return dict(zip(NAMES, output, strict=True)), selected
 
 

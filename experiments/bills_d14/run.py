@@ -26,9 +26,11 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "artifacts" / "bills_d14"
 
 
-def table(ids):
-    df, _, _, check = load_manifest()
-    np.testing.assert_array_equal(ids, check)
+def table(ids, *, frame=None):
+    df = frame
+    if df is None:
+        df, _, _, check = load_manifest()
+        np.testing.assert_array_equal(ids, check)
     bills = df[FEES].to_numpy()
     demo = pd.get_dummies(df.drop(columns=FEES + ["TotalPaid"]), dummy_na=True, dtype=float)
     return np.c_[bills, bills.sum(1), demo.to_numpy(dtype=float)]

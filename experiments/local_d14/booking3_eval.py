@@ -26,18 +26,18 @@ from experiments.zone_d14.paid import masks
 from experiments.causilo_cluster_context_d02.geometry import distances
 
 
-def predictions(x, y, g, ids, cell, blocked=False, *, repeat=False, macro=False):
-    directory = output_dir(blocked, repeat, macro)
+def predictions(x, y, g, ids, cell, blocked=False, *, repeat=False, macro=False, seed=None):
+    directory = output_dir(blocked, repeat, macro, seed)
     n = len(y)
     first, second, regional, ranked = np.full((4, n), np.nan)
     peaks = []
     for k in range(4 if blocked else 3):
-        t, q = split(g, n, k, blocked, repeat=repeat, macro=macro)
-        for seed, out in zip((*SEEDS, 0), (first, second, ranked), strict=True):
-            ask = q if seed else q[cell[q] < 2]
-            with np.load(directory / f"{k}_{seed}.npz") as z:
+        t, q = split(g, n, k, blocked, repeat=repeat, macro=macro, seed=seed)
+        for model_seed, out in zip((*SEEDS, 0), (first, second, ranked), strict=True):
+            ask = q if model_seed else q[cell[q] < 2]
+            with np.load(directory / f"{k}_{model_seed}.npz") as z:
                 for field, value in dict(
-                    ids=ids[ask], q=ask, t=t, labels=y[t], seed=seed, weights=WEIGHT
+                    ids=ids[ask], q=ask, t=t, labels=y[t], seed=model_seed, weights=WEIGHT
                 ).items():
                     np.testing.assert_array_equal(z[field], value)
                 out[ask] = z["p"]
@@ -57,14 +57,14 @@ def predictions(x, y, g, ids, cell, blocked=False, *, repeat=False, macro=False)
     return (first + second) / 2, regional, ranked, max(peaks)
 
 
-def stages(x, y, g, ids, fold, global_pair, regional, ranked, *, inner=None):
+def stages(x, y, g, ids, fold, global_pair, regional, ranked, *, inner=None, split_rows=None):
     n = len(y)
     cell = profiles(x, g)[0]
     base = (global_pair + regional) / 2
     paid = np.where(cell[:n] < 2, (ranked + base) / 2, base)
     results = dict(global_pair=global_pair, blend=base, ranked=paid)
     teacher_x = np.c_[inputs(x, g)[0], x.CabinNumber.to_numpy(), x.Side.eq("S").fillna(False).to_numpy(float)]
-    bills, changed, small, _ = small_charges.transform(ids, cell)
+    bills, changed, small, _ = small_charges.transform(ids, cell, frame=x)
     mars = cryosleep.groups(x, g)
     rows, _, _, fields = peer_sleep.design(x, g)
     sleep = np.zeros(len(ids), bool)
@@ -73,8 +73,11 @@ def stages(x, y, g, ids, fold, global_pair, regional, ranked, *, inner=None):
     age = age_band.age_codes(x, g)
     targets = payer_age.populations(x, cell)[0]
     coefficients = []
-    for k in range(fold.max() + 1):
-        t, q = np.flatnonzero(fold != k), np.flatnonzero(fold == k)
+    if split_rows is None:
+        splits = [(np.flatnonzero(fold != k), np.flatnonzero(fold == k)) for k in range(fold.max() + 1)]
+    else:
+        splits = [split_rows]
+    for t, q in splits:
         assert not np.intersect1d(g[t], g[q]).size
 
         def record(name, p):
@@ -129,7 +132,8 @@ def stages(x, y, g, ids, fold, global_pair, regional, ranked, *, inner=None):
                 young=b,
             )
         )
-    assert all(np.all((v > 0) & (v < 1)) for v in results.values())
+    use = slice(None) if split_rows is None else split_rows[1]
+    assert all(np.all((v[use] > 0) & (v[use] < 1)) for v in results.values())
     return results, coefficients
 
 

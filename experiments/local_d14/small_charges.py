@@ -17,8 +17,8 @@ SEED_BANK = (1401,) + SEEDS
 PATH = CACHE / "small_charges.npz"
 
 
-def transform(ids, cell):
-    x = table(ids)
+def transform(ids, cell, *, frame=None):
+    x = table(ids, frame=frame)
     shop = x[:, 1] + x[:, 2]
     personal = x[:, 0] + x[:, 3] + x[:, 4]
     total = x[:, 5]

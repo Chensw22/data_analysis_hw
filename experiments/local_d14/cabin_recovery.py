@@ -54,6 +54,9 @@ def align(deltas, n):
     def get(key):
         return deltas[key][..., :n]
 
+    if deltas.keys() == {"full"}:
+        # A single fit, with query rows at their original roster positions.
+        return {"full": get("full")}
     aligned = dict(
         mixed=(get("fresh") + get("alt")) / 2,
         aligned=get("fresh"),
