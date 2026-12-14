@@ -1,0 +1,35 @@
+{
+  "version": "d14_fare_posterior",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59849904",
+  "protocols": [
+    "b2477f8",
+    "576454f",
+    "f583523"
+  ],
+  "method": "Joint Earth price posterior residual update. Preserve the previous 24 decisions and require agreement with food_density. No additional refit threshold.",
+  "exploratory": true,
+  "limits": "All splits reuse training labels. The 11 local references are proxies. Four of the ten test changes have at least four refit votes.",
+  "price_digest": "ca24193e8ec13533e713f234c9a4315f1d05fc957924926b8be419e13d895f50",
+  "test": {
+    "changes": 10,
+    "up": 4,
+    "raw_already_agrees": 7,
+    "common_train": 9,
+    "overlaps": [
+      0,
+      3,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "sources": {
+    "reports/local_d14/fare_posterior.json": "30479d4d90e918aaeea3a05de0dde3cec3c7b40d7d96ac97e3b01be3f408bf76",
+    "reports/local_d14/fare_stability.json": "6e200f982b7dd53f95514ed5967f7611244b15a04eed8a1fdfc846a12cbf4f64",
+    "reports/local_d14/fare_placebo.json": "a5a3724c8db1525b7a1390b6b19c3a9353f648b77a748151d764635e09b25c67"
+  }
+}

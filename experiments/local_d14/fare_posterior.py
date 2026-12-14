@@ -252,13 +252,166 @@ def run():
     (REPORT / "fare_posterior.json").write_text(json.dumps(results, indent=2) + "\n")
 
 
+def displacements():
+    from experiments.local_d14.evaluate import compare
+    from experiments.local_d14.roster_contrasts import ART
+
+    x, y, g, ids = booking3.load_manifest()
+    n = len(y)
+    full = json.loads((REPORT / "fare_posterior.json").read_text())
+    panels = {}
+    for key in extra_transfer.KEYS:
+        f, final, pairs, _ = baselines(key, x, y, g, ids)
+        bank = list(signed_tariff.teachers(key, x, y, g, ids, f))
+        panels[key] = bank, final, pairs["ranked"]
+    rng = np.random.default_rng(20270121)
+    shifts = rng.integers(3, 33, (63, 132)) * rng.choice([-1, 1], (63, 132))
+    observed = features(evidence(x, 0))
+
+    def score(z, check=False):
+        sums = []
+        for key, (bank, final, pair) in panels.items():
+            base = pair[0]
+            d = np.full(n, np.nan)
+            for t, q, p in bank:
+                d[q] = estimate(z, t, y[t], p, q)
+            assert np.isfinite(d).all()
+            row = []
+            for name in ("unrestricted", "main"):
+                pred = propose(*pair, final, d, name == "main")
+                delta = odds(pred) - odds(base)
+                a = compare(y, base, delta, np.arange(n))
+                if check:
+                    b = full["panels"][key]["ranked"][name]
+                    assert all(a[k] == b[k] for k in a)
+                row.extend([a["log_gain"], a["net"]])
+            sums.append(row)
+        return np.sum(sums, axis=0).round(3)
+
+    actual = score(observed, True)
+    controls = []
+    for j, shift in enumerate(shifts):
+        controls.append(score(features(evidence(x, shift))))
+        if (j + 1) % 10 == 0:
+            print(j + 1, flush=True)
+    details = {}
+    for j, name in enumerate(
+        ("no_agreement_log_gain", "no_agreement_net", "agreement_log_gain", "agreement_net")
+    ):
+        values = np.array(controls)[:, j]
+        details[name] = dict(
+            observed=float(actual[j]),
+            equal_or_higher=int((values >= actual[j]).sum()),
+            range=np.quantile(values, [0, 0.5, 0.95, 1]).round(3).tolist(),
+        )
+    f, raw, stages, refs = extra_transfer.source("test", x, y, g, ids)
+    ranked = np.where(np.isfinite(raw[2]), 0.5 * raw[2] + 0.25 * (raw[0] + raw[1]), 0.5 * (raw[0] + raw[1]))
+    f, final, pairs, _ = baselines("full", x, y, g, ids)
+    pair = pairs["official"]
+    t, q, p = next(signed_tariff.teachers("full", x, y, g, ids, f))
+    trial = propose(*pair, final, estimate(observed, t, y, p, q))
+    alt = propose(*pair, final, estimate(features(evidence(x, 0), t), t, y, p, q))
+    changes = (trial >= 0.5) != (pair[0] >= 0.5)
+    prior = pd.read_csv(ART / "proposal_d14_extra_relaxed/submission.csv")
+    np.testing.assert_array_equal(prior.PassengerId, ids[n:])
+    test = dict(
+        changes=int(changes.sum()),
+        up=int(np.sum(changes & (trial >= 0.5))),
+        raw_already_agrees=int(np.sum(changes & ((ranked >= 0.5) == (trial >= 0.5)))),
+        common_train=int(np.sum(changes & ((alt >= 0.5) == (trial >= 0.5)))),
+        overlaps=full["test"]["overlap_first_four"]
+        + [
+            int(np.sum(changes & pair[1])),
+            int(np.sum(changes & (prior.Transported.to_numpy() == (trial >= 0.5)))),
+        ],
+    )
+    assert (
+        test["changes"] == full["test"]["changed"]["main"]
+        and test["common_train"] == full["test"]["retained_with_train_prior"]
+    )
+    results = dict(
+        protocol="f583523",
+        seed=20270121,
+        count=len(shifts),
+        limits="Each measure sums six panels on the same rows. The range lists min, median, 95th percentile, maximum. No price changes from these placebos enter predictions.",
+        results=details,
+        test=test,
+    )
+    print(results, flush=True)
+    (REPORT / "fare_placebo.json").write_text(json.dumps(results, indent=2) + "\n")
+
+
+def export():
+    """Rebuild full-training predictions before freezing the agreed fare change."""
+    from experiments.local_d14.roster_contrasts import ROOT, sha256
+    from online_iteration_d11 import freeze
+
+    x, y, g, ids = booking3.load_manifest()
+    n = len(y)
+    assert "Transported" not in x and not np.intersect1d(g[:n], g[n:]).size
+    f, final, pairs, _ = baselines("full", x, y, g, ids)
+    best, locked = pairs["official"]
+    t, q, teacher = next(signed_tariff.teachers("full", x, y, g, ids, f))
+    design = np.c_[
+        booking3_eval.inputs(x, g)[0], x.CabinNumber.to_numpy(), x.Side.eq("S").fillna(False).to_numpy(float)
+    ]
+    fresh = booking3_eval.inner_teacher(design[t], g[t], y[t], np.arange(len(t)))
+    np.testing.assert_allclose(fresh, teacher, atol=1e-12, rtol=0)
+    _, raw, _, _ = extra_transfer.source("test", x, y, g, ids)
+    stages = submit_replay.predict(x, g, ids, t, y[t], q, raw)
+    np.testing.assert_allclose(stages["food_density"], final, atol=1e-11, rtol=0)
+    z = features(evidence(x, 0))
+    delta = estimate(z, t, y[t], fresh, q)
+    pred = propose(best, locked, final, delta)
+    changed = (pred >= 0.5) != (best >= 0.5)
+    np.testing.assert_array_equal(pred[locked], best[locked])
+    np.testing.assert_array_equal(pred[changed] >= 0.5, final[changed] >= 0.5)
+    reports = [REPORT / f"fare_{k}.json" for k in ("posterior", "stability", "placebo")]
+    original, stability, control = [json.loads(path.read_text()) for path in reports]
+    stats = [row["main"] for panel in original["panels"].values() for row in panel.values()]
+    assert len(stats) == 11 and all(r["net"] > 0 and r["log_gain"] > 0 for r in stats)
+    assert all(v["equal_or_higher"] == 0 for v in control["results"].values())
+    assert locked.sum() == 24 and changed.sum() == control["test"]["changes"] == 10
+    assert np.sum(changed & (pred >= 0.5)) == control["test"]["up"] == 4
+    packet = dict(
+        ids=ids[q],
+        parent=best,
+        old=best,
+        new=pred,
+        weight=1.0,
+        recipe="increment",
+        locked=locked,
+        final=final,
+        delta=delta,
+    )
+    selection = dict(
+        reference="59849904",
+        protocols=[original["protocol"], stability["protocol"], control["protocol"]],
+        method="Joint Earth price posterior residual update. Preserve the previous 24 decisions and require agreement with food_density. No additional refit threshold.",
+        exploratory=True,
+        limits="All splits reuse training labels. The 11 local references are proxies. Four of the ten test changes have at least four refit votes.",
+        price_digest=DIGEST,
+        test=control["test"],
+        sources={str(path.relative_to(ROOT)): sha256(path) for path in reports},
+    )
+    return freeze("fare_posterior", packet, selection, batch="d14")
+
+
 if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stability", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stability", action="store_true")
+    mode.add_argument("--controls", action="store_true")
+    mode.add_argument("--export", action="store_true")
+    opt = parser.parse_args()
     with threadpool_limits(1):
-        if parser.parse_args().stability:
+        if opt.export:
+            export()
+        elif opt.controls:
+            displacements()
+        elif opt.stability:
             stability()
         else:
             run()
