@@ -73,7 +73,8 @@ def test(graphs, ids, n):
     equal(names, ids[n:])
     with np.load(CACHE / "aligned.npz") as z:
         equal(z["ids"], ids)
-        raw = [z[k][n:] for k in ("ranked", "global_pair", "regional")]
+        # The complete ranked stage is named paid in the aligned cache.
+        raw = [z[k][n:] for k in ("paid", "global_pair", "regional")]
     with np.load(CACHE / "late_stable.npz") as z:
         equal(z["ids"], names)
         full = z["after"]
