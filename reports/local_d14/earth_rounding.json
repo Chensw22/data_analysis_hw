@@ -1,0 +1,735 @@
+{
+  "design": "c11c866",
+  "source": "af932759928686e64f4d6f836bd9373a0ad5c934fcf11b79e2da0a0c1fc7f1b2",
+  "method": "Logistic regression C=0.25. Compare raw expenses and passenger characteristics against added Gaussian cross-order peer densities with per-pair rounding variance. Test whole booking folds and four held-out tariff groups.",
+  "limits": "Exploratory feature family and population chosen from used labels. Only the independent classifier holds out whole price groups. The historical reference and payer_gap keep their earlier splits. Training-only restricts only the new density features. Rerouting removes a known calibration path, not all possible legacy dependence.",
+  "mean_density": {
+    "observed": {
+      "full": 10.9955,
+      "training": 7.5584,
+      "other_bands": 0.6769
+    },
+    "shifted": {
+      "full": 7.2011,
+      "training": 4.9776,
+      "other_bands": 1.735
+    }
+  },
+  "validation": {
+    "mixed": {
+      "full": {
+        "fixed": 42,
+        "harmed": 34,
+        "net": 8,
+        "log_gain": 88.938,
+        "rows": 1599,
+        "correct": 1360,
+        "orders": {
+          "orders_up": 42,
+          "orders_down": 34,
+          "net_without_best": 7,
+          "interval": [
+            -9.0,
+            25.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 36,
+        "harmed": 28,
+        "net": 8,
+        "log_gain": 78.642,
+        "rows": 1599,
+        "correct": 1360,
+        "orders": {
+          "orders_up": 36,
+          "orders_down": 28,
+          "net_without_best": 7,
+          "interval": [
+            -8.0,
+            24.0
+          ]
+        }
+      },
+      "versus_local": {
+        "fixed": 23,
+        "harmed": 139,
+        "net": -116,
+        "log_gain": -212.349,
+        "rows": 1599,
+        "correct": 1360,
+        "orders": {
+          "orders_up": 23,
+          "orders_down": 137,
+          "net_without_best": -117,
+          "interval": [
+            -141.0,
+            -91.0
+          ]
+        }
+      }
+    },
+    "aligned": {
+      "full": {
+        "fixed": 44,
+        "harmed": 37,
+        "net": 7,
+        "log_gain": 86.074,
+        "rows": 1599,
+        "correct": 1360,
+        "orders": {
+          "orders_up": 44,
+          "orders_down": 37,
+          "net_without_best": 6,
+          "interval": [
+            -11.0,
+            24.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 38,
+        "harmed": 31,
+        "net": 7,
+        "log_gain": 72.52,
+        "rows": 1599,
+        "correct": 1360,
+        "orders": {
+          "orders_up": 38,
+          "orders_down": 31,
+          "net_without_best": 6,
+          "interval": [
+            -9.0,
+            23.0
+          ]
+        }
+      },
+      "versus_local": {
+        "fixed": 25,
+        "harmed": 141,
+        "net": -116,
+        "log_gain": -215.806,
+        "rows": 1599,
+        "correct": 1360,
+        "orders": {
+          "orders_up": 25,
+          "orders_down": 141,
+          "net_without_best": -117,
+          "interval": [
+            -141.0,
+            -91.97500000000036
+          ]
+        }
+      }
+    },
+    "third": {
+      "full": {
+        "fixed": 45,
+        "harmed": 33,
+        "net": 12,
+        "log_gain": 95.947,
+        "rows": 1599,
+        "correct": 1364,
+        "orders": {
+          "orders_up": 45,
+          "orders_down": 33,
+          "net_without_best": 11,
+          "interval": [
+            -5.0,
+            29.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 40,
+        "harmed": 25,
+        "net": 15,
+        "log_gain": 78.308,
+        "rows": 1599,
+        "correct": 1367,
+        "orders": {
+          "orders_up": 40,
+          "orders_down": 25,
+          "net_without_best": 14,
+          "interval": [
+            -1.0,
+            31.0
+          ]
+        }
+      },
+      "versus_local": {
+        "fixed": 31,
+        "harmed": 133,
+        "net": -102,
+        "log_gain": -209.321,
+        "rows": 1599,
+        "correct": 1364,
+        "orders": {
+          "orders_up": 30,
+          "orders_down": 131,
+          "net_without_best": -103,
+          "interval": [
+            -127.0,
+            -78.0
+          ]
+        }
+      }
+    },
+    "legacy": {
+      "full": {
+        "fixed": 49,
+        "harmed": 35,
+        "net": 14,
+        "log_gain": 93.176,
+        "rows": 1599,
+        "correct": 1366,
+        "orders": {
+          "orders_up": 49,
+          "orders_down": 35,
+          "net_without_best": 13,
+          "interval": [
+            -4.0,
+            32.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 41,
+        "harmed": 35,
+        "net": 6,
+        "log_gain": 71.244,
+        "rows": 1599,
+        "correct": 1358,
+        "orders": {
+          "orders_up": 41,
+          "orders_down": 35,
+          "net_without_best": 5,
+          "interval": [
+            -11.0,
+            23.0
+          ]
+        }
+      }
+    },
+    "alternate": {
+      "full": {
+        "fixed": 43,
+        "harmed": 34,
+        "net": 9,
+        "log_gain": 90.157,
+        "rows": 1599,
+        "correct": 1361,
+        "orders": {
+          "orders_up": 43,
+          "orders_down": 34,
+          "net_without_best": 8,
+          "interval": [
+            -8.0,
+            26.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 33,
+        "harmed": 23,
+        "net": 10,
+        "log_gain": 79.962,
+        "rows": 1599,
+        "correct": 1362,
+        "orders": {
+          "orders_up": 33,
+          "orders_down": 23,
+          "net_without_best": 9,
+          "interval": [
+            -4.0,
+            25.0
+          ]
+        }
+      }
+    },
+    "block": {
+      "full": {
+        "fixed": 46,
+        "harmed": 29,
+        "net": 17,
+        "log_gain": 98.459,
+        "rows": 1599,
+        "correct": 1369,
+        "orders": {
+          "orders_up": 46,
+          "orders_down": 29,
+          "net_without_best": 16,
+          "interval": [
+            0.0,
+            34.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 35,
+        "harmed": 26,
+        "net": 9,
+        "log_gain": 80.679,
+        "rows": 1599,
+        "correct": 1361,
+        "orders": {
+          "orders_up": 35,
+          "orders_down": 26,
+          "net_without_best": 8,
+          "interval": [
+            -6.0,
+            24.0
+          ]
+        }
+      },
+      "versus_local": {
+        "fixed": 28,
+        "harmed": 134,
+        "net": -106,
+        "log_gain": -204.236,
+        "rows": 1599,
+        "correct": 1369,
+        "orders": {
+          "orders_up": 27,
+          "orders_down": 131,
+          "net_without_best": -107,
+          "interval": [
+            -130.0,
+            -82.0
+          ]
+        }
+      }
+    },
+    "repeat": {
+      "full": {
+        "fixed": 49,
+        "harmed": 36,
+        "net": 13,
+        "log_gain": 89.744,
+        "rows": 1599,
+        "correct": 1365,
+        "orders": {
+          "orders_up": 49,
+          "orders_down": 36,
+          "net_without_best": 12,
+          "interval": [
+            -5.0,
+            31.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 41,
+        "harmed": 28,
+        "net": 13,
+        "log_gain": 64.961,
+        "rows": 1599,
+        "correct": 1365,
+        "orders": {
+          "orders_up": 41,
+          "orders_down": 28,
+          "net_without_best": 12,
+          "interval": [
+            -3.0,
+            29.0
+          ]
+        }
+      },
+      "versus_local": {
+        "fixed": 29,
+        "harmed": 127,
+        "net": -98,
+        "log_gain": -196.07,
+        "rows": 1599,
+        "correct": 1365,
+        "orders": {
+          "orders_up": 29,
+          "orders_down": 125,
+          "net_without_best": -99,
+          "interval": [
+            -122.0,
+            -74.0
+          ]
+        }
+      }
+    },
+    "macro": {
+      "full": {
+        "fixed": 39,
+        "harmed": 35,
+        "net": 4,
+        "log_gain": 87.342,
+        "rows": 1599,
+        "correct": 1356,
+        "orders": {
+          "orders_up": 39,
+          "orders_down": 35,
+          "net_without_best": 3,
+          "interval": [
+            -13.0,
+            21.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 38,
+        "harmed": 31,
+        "net": 7,
+        "log_gain": 71.539,
+        "rows": 1599,
+        "correct": 1359,
+        "orders": {
+          "orders_up": 38,
+          "orders_down": 31,
+          "net_without_best": 6,
+          "interval": [
+            -9.0,
+            23.0
+          ]
+        }
+      },
+      "versus_local": {
+        "fixed": 26,
+        "harmed": 135,
+        "net": -109,
+        "log_gain": -210.695,
+        "rows": 1599,
+        "correct": 1356,
+        "orders": {
+          "orders_up": 26,
+          "orders_down": 135,
+          "net_without_best": -110,
+          "interval": [
+            -133.0,
+            -85.0
+          ]
+        }
+      }
+    },
+    "price": {
+      "full": {
+        "fixed": 38,
+        "harmed": 32,
+        "net": 6,
+        "log_gain": 93.935,
+        "rows": 1599,
+        "correct": 1358,
+        "orders": {
+          "orders_up": 38,
+          "orders_down": 32,
+          "net_without_best": 5,
+          "interval": [
+            -11.0,
+            23.0
+          ]
+        }
+      },
+      "restricted": {
+        "fixed": 30,
+        "harmed": 80,
+        "net": -50,
+        "log_gain": -19.652,
+        "rows": 1599,
+        "correct": 1302,
+        "orders": {
+          "orders_up": 30,
+          "orders_down": 80,
+          "net_without_best": -51,
+          "interval": [
+            -70.0,
+            -30.0
+          ]
+        }
+      }
+    }
+  },
+  "by_price": {
+    "805": {
+      "fixed": 10,
+      "harmed": 7,
+      "net": 3,
+      "log_gain": 15.282,
+      "rows": 164,
+      "correct": 135,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 7,
+        "net_without_best": 2,
+        "interval": [
+          -5.0,
+          11.0
+        ]
+      }
+    },
+    "775": {
+      "fixed": 5,
+      "harmed": 10,
+      "net": -5,
+      "log_gain": -2.169,
+      "rows": 221,
+      "correct": 182,
+      "orders": {
+        "orders_up": 5,
+        "orders_down": 10,
+        "net_without_best": -6,
+        "interval": [
+          -13.0,
+          2.0
+        ]
+      }
+    },
+    "789.58": {
+      "fixed": 2,
+      "harmed": 0,
+      "net": 2,
+      "log_gain": 14.996,
+      "rows": 129,
+      "correct": 108,
+      "orders": {
+        "orders_up": 2,
+        "orders_down": 0,
+        "net_without_best": 1,
+        "interval": [
+          0.0,
+          5.0
+        ]
+      }
+    },
+    "other": {
+      "fixed": 21,
+      "harmed": 15,
+      "net": 6,
+      "log_gain": 65.826,
+      "rows": 1085,
+      "correct": 933,
+      "orders": {
+        "orders_up": 21,
+        "orders_down": 15,
+        "net_without_best": 5,
+        "interval": [
+          -6.0,
+          18.0
+        ]
+      }
+    }
+  },
+  "agreement": {
+    "original": {
+      "mixed": {
+        "fixed": 7,
+        "harmed": 2,
+        "net": 5,
+        "log_gain": 11.512,
+        "rows": 1599,
+        "correct": 1458,
+        "orders": {
+          "orders_up": 7,
+          "orders_down": 2,
+          "net_without_best": 4,
+          "interval": [
+            -1.0,
+            11.0
+          ]
+        }
+      },
+      "aligned": {
+        "fixed": 7,
+        "harmed": 2,
+        "net": 5,
+        "log_gain": 12.125,
+        "rows": 1599,
+        "correct": 1458,
+        "orders": {
+          "orders_up": 7,
+          "orders_down": 2,
+          "net_without_best": 4,
+          "interval": [
+            -1.0,
+            11.0
+          ]
+        }
+      },
+      "third": {
+        "fixed": 9,
+        "harmed": 2,
+        "net": 7,
+        "log_gain": 14.101,
+        "rows": 1599,
+        "correct": 1460,
+        "orders": {
+          "orders_up": 9,
+          "orders_down": 2,
+          "net_without_best": 6,
+          "interval": [
+            1.0,
+            14.0
+          ]
+        }
+      },
+      "block": {
+        "fixed": 9,
+        "harmed": 2,
+        "net": 7,
+        "log_gain": 14.868,
+        "rows": 1599,
+        "correct": 1460,
+        "orders": {
+          "orders_up": 9,
+          "orders_down": 2,
+          "net_without_best": 6,
+          "interval": [
+            1.0,
+            14.0
+          ]
+        }
+      },
+      "repeat": {
+        "fixed": 8,
+        "harmed": 4,
+        "net": 4,
+        "log_gain": 11.303,
+        "rows": 1599,
+        "correct": 1457,
+        "orders": {
+          "orders_up": 8,
+          "orders_down": 4,
+          "net_without_best": 3,
+          "interval": [
+            -3.0,
+            11.0
+          ]
+        }
+      },
+      "macro": {
+        "fixed": 3,
+        "harmed": 6,
+        "net": -3,
+        "log_gain": -0.432,
+        "rows": 1599,
+        "correct": 1450,
+        "orders": {
+          "orders_up": 3,
+          "orders_down": 6,
+          "net_without_best": -4,
+          "interval": [
+            -9.0,
+            3.0
+          ]
+        }
+      }
+    },
+    "rerouted": {
+      "mixed": {
+        "fixed": 8,
+        "harmed": 2,
+        "net": 6,
+        "log_gain": 12.403,
+        "rows": 1599,
+        "correct": 1457,
+        "orders": {
+          "orders_up": 8,
+          "orders_down": 2,
+          "net_without_best": 5,
+          "interval": [
+            0.0,
+            12.0
+          ]
+        }
+      },
+      "aligned": {
+        "fixed": 8,
+        "harmed": 2,
+        "net": 6,
+        "log_gain": 13.041,
+        "rows": 1599,
+        "correct": 1457,
+        "orders": {
+          "orders_up": 8,
+          "orders_down": 2,
+          "net_without_best": 5,
+          "interval": [
+            0.0,
+            12.0
+          ]
+        }
+      },
+      "third": {
+        "fixed": 10,
+        "harmed": 2,
+        "net": 8,
+        "log_gain": 14.933,
+        "rows": 1599,
+        "correct": 1459,
+        "orders": {
+          "orders_up": 10,
+          "orders_down": 2,
+          "net_without_best": 7,
+          "interval": [
+            2.0,
+            15.0
+          ]
+        }
+      },
+      "block": {
+        "fixed": 10,
+        "harmed": 2,
+        "net": 8,
+        "log_gain": 15.739,
+        "rows": 1599,
+        "correct": 1459,
+        "orders": {
+          "orders_up": 10,
+          "orders_down": 2,
+          "net_without_best": 7,
+          "interval": [
+            2.0,
+            15.0
+          ]
+        }
+      },
+      "repeat": {
+        "fixed": 9,
+        "harmed": 4,
+        "net": 5,
+        "log_gain": 12.125,
+        "rows": 1599,
+        "correct": 1456,
+        "orders": {
+          "orders_up": 9,
+          "orders_down": 4,
+          "net_without_best": 4,
+          "interval": [
+            -2.0,
+            12.0
+          ]
+        }
+      },
+      "macro": {
+        "fixed": 4,
+        "harmed": 6,
+        "net": -2,
+        "log_gain": 0.288,
+        "rows": 1599,
+        "correct": 1449,
+        "orders": {
+          "orders_up": 4,
+          "orders_down": 6,
+          "net_without_best": -3,
+          "interval": [
+            -8.0,
+            4.0
+          ]
+        }
+      }
+    }
+  },
+  "test": {
+    "restricted_total": 2,
+    "changes": 2,
+    "already_tested": 0,
+    "new": 2,
+    "confirmed_training_only": 2,
+    "independent_changes": 89,
+    "local_changes": 33
+  }
+}
