@@ -75,21 +75,76 @@ def test(x, y, g, ids, digest, rows, arrays):
         regional=reg[1, picks].round(6).tolist(),
         food=inputs[-1][picks].round(6).tolist(),
     )
-    return check, summary, inputs[0], out[0]
+    return check, summary, inputs[0], local(inputs, reg, score)
 
 
 def selected(mask, y):
     return dict(fixed=int((mask & (y == 1)).sum()), harmed=int((mask & (y == 0)).sum()))
 
 
-def run():
+def local(inputs, reg, score):
+    _, _, raw, paid, food = inputs
+    # Apply exactly the same rule on either side of the official split.
+    controls = changes(food, paid, raw, paid, food, reg, score)
+    return food, controls[:1]
+
+
+def local_report(ids, g, y, parts, official, best):
+    prior = json.loads((REPORT / "upward_prices.json").read_text())
+    gain, _ = sleep_propensity.assess(y, g, parts, ("up",))
+    delta = gain["up"]
+    for k in ("net", "fixed", "harmed"):
+        assert delta[k] == prior["metrics"]["all"]["up"][k]
+    n = len(y)
+    ref, out = official[0], official[1][0]
+    with np.load(CACHE / "food_density.npz") as z:
+        equal(ids, z["ids"])
+        equal(g, z["group"])
+        np.testing.assert_allclose(ref, z["chosen"][n:], atol=1e-12, rtol=0)
+    flip = (ref >= 0.5) != (out >= 0.5)
+    assert not (ref[flip] >= 0.5).any()
+    before = [int(((p >= 0.5) == y).sum()) for p, _ in parts]
+    after = [int(((p[0] >= 0.5) == y).sum()) for _, p in parts]
+    parts_np = {key: np.r_[a[0], out] for key, (_, a) in zip(PANELS, parts, strict=True)}
+    dest = CACHE / "upward_prices.npz"
+    np.savez_compressed(dest, ids=ids, group=g, **parts_np)
+    with np.load(dest) as z:
+        for key, v in parts_np.items():
+            equal(z[key], v)
+    extracted = ids[n:][flip & (best < 0.5)]
+    equal(extracted, prior["test"]["ids"])
+    d = dict(
+        protocol="eacde293",
+        panels=PANELS,
+        train=n,
+        correct_before=before,
+        correct_after=after,
+        accuracy_pct=np.round(100 * np.array(after) / n, 5).tolist(),
+        order=["mean", "lower", "upper"],
+        increment=delta,
+        test=dict(
+            rows=len(ref),
+            local_up=int(flip.sum()),
+            already_positive=int((flip & (best >= 0.5)).sum()),
+            old_disagreement=int(((ref >= 0.5) != (best >= 0.5)).sum()),
+            new_disagreement=int(((out >= 0.5) != (best >= 0.5)).sum()),
+        ),
+        cache=dest.name,
+        sha256=ar.sha256(dest),
+        limits="Adaptive development. Every validation order is held out of its label fits. The changes are relative to food_density.",
+    )
+    print(d)
+    (REPORT / "upward_local.json").write_text(json.dumps(d, indent=2) + "\n")
+
+
+def run(full_local=False):
     x, y, g, ids = booking3.load_manifest()
     n = len(y)
     cell = profiles(x, g)[0]
     digest = ar.tables(x, g)[1]
     rows, arrays = pooled_states.design(x, g)
     i = rows[rows < n]
-    check, summary, _, _ = test(x, y, g, ids, digest, rows, arrays)
+    check, summary, best, official = test(x, y, g, ids, digest, rows, arrays)
     previous = json.loads((REPORT / "opposed_prices.json").read_text())
     pooled = json.loads((REPORT / "pooled_states.json").read_text())
     parts = []
@@ -115,7 +170,9 @@ def run():
             score[i[h]] = v[: len(h)]
             stability.append(v[len(h) :])
         assert int(((score[i] >= 0.5) == y[i]).sum()) == pooled["correct"][late_transfer.PANELS.index(key)][0]
-        parts.append((inputs[0], changes(*inputs, reg, score)))
+        parts.append(local(inputs, reg, score) if full_local else (inputs[0], changes(*inputs, reg, score)))
+    if full_local:
+        return local_report(ids, g, y, parts, official, best)
     results = {}
     for name, part in zip(("first", "additional", "all"), (parts[:3], parts[3:], parts), strict=True):
         print(name, flush=True)
@@ -154,5 +211,7 @@ def run():
 
 
 if __name__ == "__main__":
+    import sys
+
     with threadpool_limits(1):
-        run()
+        run("--local" in sys.argv)
