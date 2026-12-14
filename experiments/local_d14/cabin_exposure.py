@@ -3,7 +3,8 @@
 import json
 import numpy as np
 from scipy.optimize import minimize
-from scipy.special import expit
+from scipy.special import expit, ndtri, ndtr, log_ndtr
+from catboost import CatBoostClassifier
 from threadpoolctl import threadpool_limits
 
 from experiments.local_d14 import binary_vote, booking3, booking3_eval, extra_transfer, late_stable, same_vote
@@ -24,10 +25,15 @@ def design(x):
     return result
 
 
-def evaluate(theta, b, Z, independent):
+def evaluate(theta, b, Z, model):
     location = Z @ theta[2:]
     eta = b * theta[1] + theta[0]
-    if independent:
+    if model == "probit":
+        r = ndtri(np.clip(expit(b), 1e-12, 1 - 1e-12))
+        score = r * theta[1] + theta[0] + 0.625 * location
+        d = np.exp(-0.5 * score**2 - log_ndtr(-score)) / np.sqrt(2 * np.pi)
+        return ndtr(score), d, 0.625 * d
+    if model == "independent":
         # 1-p = (1-sigmoid(eta))*exp(-location/2)
         total = np.logaddexp(0, eta) + 0.5 * location
         p = -np.expm1(-total)
@@ -36,26 +42,26 @@ def evaluate(theta, b, Z, independent):
     return p, p, p
 
 
-def loss(theta, b, Z, target, independent):
-    p, db, dz = evaluate(theta, b, Z, independent)
+def loss(theta, b, Z, target, model):
+    p, db, dz = evaluate(theta, b, Z, model)
     p = np.clip(p, 1e-14, 1 - 1e-14)
     scale = (p - target) / p
     penalty = theta.copy()
     penalty[1] -= 1
     value = -np.where(target, np.log(p), np.log1p(-p)).sum() + 0.5 * penalty @ penalty
     score = scale * db
-    gradient = np.r_[score.sum(), b @ score, Z.T @ (scale * dz)]
+    column = ndtri(np.clip(expit(b), 1e-12, 1 - 1e-12)) if model == "probit" else b
+    gradient = np.r_[score.sum(), column @ score, Z.T @ (scale * dz)]
     return value, gradient + penalty
 
 
 def fit(b, Z, target, model):
     if model == "flat":
         Z = Z[:, :0]
-    independent = model == "independent"
     opt = minimize(
         loss,
         np.r_[0.0, 1.0, np.zeros(Z.shape[1])],
-        args=(b, Z, target, independent),
+        args=(b, Z, target, model),
         bounds=[(None, None)] * 2 + [(0.0, None)] * Z.shape[1],
         method="L-BFGS-B",
         jac=True,
@@ -65,19 +71,34 @@ def fit(b, Z, target, model):
     return opt.x
 
 
-def predict(features, g, t, labels, q, geo):
+def predict(features, g, t, labels, q, geo, spatial=None):
     assert not np.intersect1d(g[t], g[q]).size and len(t) == len(labels)
     idx = np.r_[t, q]
     r = np.arange(len(t))
     base = fit_offsets(features[idx], g[idx], labels, r, np.arange(len(t), len(idx)))
     train, query = base[: len(t)], base[len(t) :]
     result = np.full((3, len(q)), np.nan)
+    if spatial is not None:
+        tree = CatBoostClassifier(
+            iterations=160,
+            depth=5,
+            learning_rate=0.07,
+            thread_count=1,
+            random_seed=441,
+            verbose=False,
+            allow_writing_files=False,
+        )
+        tree.fit(spatial[t], labels)
+        direct = tree.predict_proba(spatial[q], thread_count=1)[:, 1]
     for mask, z in geo.values():
         a = mask[t]
         b = mask[q]
-        for j, name in enumerate(NAMES):
+        for j, name in enumerate(NAMES if spatial is None else ("direct", "odds", "probit")):
+            if name == "direct":
+                result[0, b] = direct[b]
+                continue
             coef = fit(train[a], z[t[a]], labels[a], name)
-            result[j, b] = evaluate(coef, query[b], z[q[b], : len(coef) - 2], name == "independent")[0]
+            result[j, b] = evaluate(coef, query[b], z[q[b], : len(coef) - 2], name)[0]
     assert np.all(np.isfinite(result[:, geo["F"][0][q] | geo["G"][0][q]]))
     return result
 
@@ -110,13 +131,18 @@ def sources(key, x, y, g, ids):
         yield t, (q + n if key == "test" else q), dict(main=base[q]), s[:, q], h[:, :, q]
 
 
-def run():
+def run(contrast=False):
     x, y, g, ids = booking3.load_manifest()
     assert "Transported" not in x
     geo = design(x)
     features = inputs(x, g)[0]
+    spatial = (
+        np.c_[features, x.CabinNumber.to_numpy(), x.Side.eq("S").fillna(False).to_numpy(float)]
+        if contrast
+        else None
+    )
     result = dict(
-        protocol="5260efef",
+        protocol="8aad06e1" if contrast else "5260efef",
         panels={},
         limits="Previously inspected spatial patterns and repeated training outcomes. Historical proxies use only 8532 passengers.",
     )
@@ -126,17 +152,26 @@ def run():
         values = []
         bank = {}
         for j, (t, q, parents, stages, inner) in enumerate(sources(key, x, y, g, ids)):
-            p = predict(features, g, t, y[t], q, geo)
+            p = predict(features, g, t, y[t], q, geo, spatial)
             used = np.isfinite(p[0])
             rows.append(q[used])
             fold.append(np.full(used.sum(), j))
             values.append(p[:, used])
+            if contrast:
+                delta = 0.5 * (odds(p[1, used]) - odds(p[0, used]))
+                alt = 0.5 * (odds(p[2, used]) - odds(p[0, used]))
+                held = stages[-1, used]
+                bank.setdefault("local", []).append(np.stack((held, expit(odds(held) + delta))))
             for name, parent in parents.items():
                 best = extra_transfer.decisions(np.zeros(len(q), int), stages, inner, parent)[0]
                 if key == "test":
                     np.testing.assert_allclose(best, late_stable.scored()[1], rtol=0, atol=1e-12)
                 lock = (best >= 0.5) != (parent >= 0.5)
-                delta = 0.5 * (odds(p[2, used]) - odds(p[1, used]))
+                if contrast:
+                    trial = np.where(lock[used], best[used], expit(odds(best[used]) + alt))
+                    bank.setdefault(name + "_probit", []).append(np.stack((best[used], trial)))
+                else:
+                    delta = 0.5 * (odds(p[2, used]) - odds(p[1, used]))
                 trial = np.where(lock[used], best[used], expit(odds(best[used]) + delta))
                 bank.setdefault(name, []).append(np.stack((best[used], trial)))
             print(key, j, len(t), used.sum(), flush=True)
@@ -154,23 +189,35 @@ def run():
                 up=int(np.sum(changed & (v >= 0.5))),
                 by_deck={k: int(sum(m[i] & changed)) for k, (m, z) in geo.items()},
             )
+            if contrast:
+                for tag, (src, dst) in primary.items():
+                    result["test"][tag + "_changes"] = int(np.sum((src >= 0.5) != (dst >= 0.5)))
             print(result["test"])
             continue
         r = result["panels"][key] = {}
         for label, m in dict(all=np.ones(len(i), bool), F=geo["F"][0][i], G=geo["G"][0][i]).items():
             info = r[label] = dict(rows=int(m.sum()))
-            for k, (a, b) in dict(
-                location=(flat, logistic), mechanism=(logistic, independent), **primary
-            ).items():
+            comparisons = (
+                dict(smooth=(flat, logistic), probit=(flat, independent))
+                if contrast
+                else dict(location=(flat, logistic), mechanism=(logistic, independent))
+            )
+            for k, (a, b) in (comparisons | primary).items():
                 stats = booking3_eval.summary(y[i[m]], g[i[m]], f[m], a[m], b[m])
                 info[k] = {field: stats[field] for field in ("fixed", "harmed", "net", "by_fold", "log_gain")}
                 info[k]["interval"] = stats["orders"]["interval"]
             print(
                 key, label, [(k, v["net"], v["log_gain"]) for k, v in info.items() if k != "rows"], flush=True
             )
-    (REPORT / "cabin_exposure.json").write_text(json.dumps(result, indent=2) + "\n")
+    (REPORT / ("cabin_contrast.json" if contrast else "cabin_exposure.json")).write_text(
+        json.dumps(result, indent=2) + "\n"
+    )
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--contrast", action="store_true")
     with threadpool_limits(1):
-        run()
+        run(parser.parse_args().contrast)
