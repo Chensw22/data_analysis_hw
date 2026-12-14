@@ -97,5 +97,18 @@
       "reports/local_d14/late_stable.json"
     ],
     "decision": "Under c0df671 all twelve proxy comparisons improved by 13 to 24 classifications. Repeated proxy counts give 71.22% correct among retained changes and 66.84% among dropped changes. Only 24 test changes remain. No historical calibration replay used to select passengers."
+  },
+  "sixth": {
+    "attempt": 6,
+    "required_total": 237,
+    "proposal": "proposal_d14_extra_relaxed",
+    "sha256": "764367cfaef727e5889b3bb5ddd394da5f45c1d844d30b2e8973ec23559750e3",
+    "reference": "59849904",
+    "scope": "One standalone trial within the original ten-candidate limit. No fallback or automatic retry.",
+    "evidence": [
+      "reports/local_d14/extra_transfer.json",
+      "reports/local_d14/late_stable.json"
+    ],
+    "decision": "d858769 and 5c7c3a0. Incremental test of the late stage with no confidence-rank condition. Six main proxy panels gained 21 to 33. Full control checks gained 21 to 42. Test median baseline confidence rank 0.213 against main panel range 0.169-0.210. Keep 40 changes including the pre-specified downside check."
   }
 }
