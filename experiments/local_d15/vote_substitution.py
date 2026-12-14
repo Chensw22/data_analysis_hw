@@ -29,7 +29,7 @@ def panel(eta, stages, inner, shift, votes, target):
     return p, eligible, proxy != (p >= 0.5), branches
 
 
-def held_out(x, y, g, ids, cell, extra_vote=None):
+def held_inputs(x, y, g, ids, cell):
     registered = x.Deck.notna().to_numpy(bool)
     fixed, _ = fr.rn.recover(x, ids)
     pairs = list(zip(*(fr.rn.material(frame, g, cell, registered) for frame in (x, fixed)), strict=True))
@@ -38,7 +38,6 @@ def held_out(x, y, g, ids, cell, extra_vote=None):
         x.CabinNumber.to_numpy(),
         x.Side.eq("S").fillna(False).to_numpy(float),
     ]
-    rows = []
     for k in range(5):
         tag = f"fold{k}"
         t, q = sv.get_rows(tag)
@@ -52,9 +51,15 @@ def held_out(x, y, g, ids, cell, extra_vote=None):
             for name, val in dict(t=t, q=q, ids=ids[q], labels=y[t], raw=raw).items():
                 equal(z[name], val)
             votes = np.vstack([z["tree"], tab, raw[:2]])
-            if extra_vote is not None:
-                votes = np.vstack([votes, extra_vote(k, ids, t, q, y[t])])
-            p, mask, change, _ = panel(eta, z["stages"], z["inner"], shift, votes, cell[q] == 4)
+            yield t, q, eta, z["stages"], z["inner"], shift, votes
+
+
+def held_out(x, y, g, ids, cell, extra_vote=None):
+    rows = []
+    for k, (t, q, eta, stages, inner, shift, votes) in enumerate(held_inputs(x, y, g, ids, cell)):
+        if extra_vote is not None:
+            votes = np.vstack([votes, extra_vote(k, ids, t, q, y[t])])
+        p, mask, change, _ = panel(eta, stages, inner, shift, votes, cell[q] == 4)
         rows.append((q, np.full(len(q), k), p >= 0.5, mask, change))
     idx, folds, pred, mask, change = (np.concatenate(a, axis=-1) for a in zip(*rows, strict=True))
     assert len(np.unique(idx)) == len(idx) == 8532
