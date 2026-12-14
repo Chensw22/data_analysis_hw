@@ -1,6 +1,6 @@
 # Spaceship Titanic 课程项目
 
-**公榜新高 0.83937，第 9 / 2,379 名，与第 8 名同分。** 北京时间 2026 年 12 月 15 日 01:06，[第十次回执](reports/proposal_d14_four_vote/online_attempts/20261214T170605886871Z.json)和[官方复核](reports/rank_first/official.json)都确认最佳为 59879182。比上次最高 0.83843 提高 0.094 个百分点，比本轮起点 0.83797 提高 0.140 个百分点。距第三名 0.85854 差 1.917 个百分点，距第一名 0.96539 差 12.602 个百分点。[本轮十次](reports/online_iteration_d14/after.json)均已完成，其中两次刷新最高分。Kaggle 当日剩余 0，累计 242 次，本轮已结束，日额度恢复后不再自动上传。
+**公榜最佳 0.83937，第 9 / 2,389 名，与第 8 名同分。** 北京时间 2026 年 12 月 15 日 03:46，[官方复核](reports/rank_first/official.json)确认排名和分数。最佳提交为 01:06 完成的[第十次提交 59879182](reports/proposal_d14_four_vote/online_attempts/20261214T170605886871Z.json)。比上次最高 0.83843 提高 0.094 个百分点，比本轮起点 0.83797 提高 0.140 个百分点。距第三名 0.85854 差 1.917 个百分点，距第一名 0.96539 差 12.602 个百分点。[本轮十次](reports/online_iteration_d14/after.json)均已完成，其中两次刷新最高分。Kaggle 当日剩余 0，累计 242 次，本轮已结束，日额度恢复后不再自动上传。
 
 最佳方案保留上一版的 24 处改判。在原有五项判定都为否的地球、火星付费乘客中，仅当两个分区模型、联合舱层模型与共用消费曲线均给出至少 60% 的传送概率，才采用四者均值。共上调 10 人。预测只使用提交时可见字段和训练订单标签，未将榜单反馈转换成训练标签。用 `.venv/bin/python -B -c 'from experiments.local_d14.four_choice import scored; print(len(scored()[0]))'` 可核对 4,277 行，见[最佳版本和校验值](reports/current_best_submission.json)。
 
