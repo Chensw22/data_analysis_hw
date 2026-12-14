@@ -123,8 +123,10 @@ def predict(params, arrays, held, design, ask, fallback):
     gate = expit(V[held] + Z[held] @ e)
     known = (1 - gate) * ndtr(lo) + gate * ndtr(lo + 3 * gap[0])
     lower = paid @ b + space @ d
-    lookup = V + Z[:, -2:] @ e[-2:]
-    query = context @ e[:-2]
+    # Only the lookup columns describe the candidate total, including any new tariff terms.
+    split = context.shape[1]
+    lookup = V + Z[:, split:] @ e[split:]
+    query = context @ e[:split]
     out = np.full((3, len(ask)), np.nan)
     for donor, q, w, m, cost in donors:
         sel = ask[q]
