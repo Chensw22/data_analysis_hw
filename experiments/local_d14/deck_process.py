@@ -35,16 +35,28 @@ def scan(emit, keep, prior):
     joint = np.outer(prior, prior)
     lo = prior.copy()
     hi = prior.copy()
-    for i, s in enumerate(keep):
-        reset = 1 - s
+    # A vector ties the two persistence rates. A two-column array keeps them distinct.
+    for i in range(len(keep)):
+        if keep.ndim == 1:
+            s = t = keep[i]
+        else:
+            s, t = keep[i, 0], keep[i, 1]
         total = 0.0
         for a in range(3):
             for b in range(3):
-                p = (
-                    s * s * joint[a, b]
-                    + reset * reset * prior[a] * prior[b]
-                    + s * reset * (lo[a] * prior[b] + prior[a] * hi[b])
-                )
+                if keep.ndim == 1:
+                    p = (
+                        s * s * joint[a, b]
+                        + (1 - s) * (1 - s) * prior[a] * prior[b]
+                        + s * (1 - s) * (lo[a] * prior[b] + prior[a] * hi[b])
+                    )
+                else:
+                    p = (
+                        s * t * joint[a, b]
+                        + (1 - s) * (1 - t) * prior[a] * prior[b]
+                        + s * (1 - t) * lo[a] * prior[b]
+                        + t * (1 - s) * prior[a] * hi[b]
+                    )
                 msg[i, a, b] = p
                 joint[a, b] = p * emit[i, a, b]
                 total += joint[a, b]
@@ -266,24 +278,28 @@ def objective(beta, arrays, ctx, t, labels, conditional, predict=None):
     return 0.5 * beta @ beta - ll, grad + beta
 
 
+def train_track(augmented, layout, t, q, labels, b0, cond=False):
+    args = (augmented, layout, t, labels, cond)
+    result = ps.minimize(
+        objective,
+        b0,
+        args=args,
+        jac=True,
+        method="L-BFGS-B",
+        bounds=[(None, None)] * (len(b0) - 1) + [(0, None)],
+        options=dict(ftol=1.0e-10, maxiter=1300, maxcor=25),
+    )
+    assert result.success, result.message
+    return objective(result.x, *args, predict=q)
+
+
 def compare_fits(data, ctx, fixed, arrays, plain, seq, t, q, labels):
     X, Z, U, Q = plain
     augmented = X, np.c_[Z, 0.5 * Z[:, :3] * Q[:, None]], U, Q
     b0 = ps.coefficients(augmented, t, labels, "conditional")[0]
     main = []
     for layout, cond in [(ctx, False), (ctx, True), (fixed, False)]:
-        args = (augmented, layout, t, labels, cond)
-        result = ps.minimize(
-            objective,
-            b0,
-            args=args,
-            jac=True,
-            method="L-BFGS-B",
-            bounds=[(None, None)] * (len(b0) - 1) + [(0, None)],
-            options=dict(ftol=1.0e-10, maxiter=1300, maxcor=25),
-        )
-        assert result.success, result.message
-        main.append(objective(result.x, *args, predict=q))
+        main.append(train_track(augmented, layout, t, q, labels, b0, cond))
     main.append(objective(b0, augmented, ctx, t, labels, False, q))
     previous = estimates(data, plain, t, q, labels)[0]
     initial = ps.coefficients(arrays, t, labels, "conditional")[0]
