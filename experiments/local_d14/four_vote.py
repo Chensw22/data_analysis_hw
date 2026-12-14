@@ -76,7 +76,7 @@ def sensitivity(eta, raw, stages, inner, pair, joint, pooled, cell, j):
     return np.stack(runs)
 
 
-def history(x, y, g, ids, predict, valid):
+def history_parts(x, y, g, ids, predict, valid, measure):
     meta, _, cell, jobs = u.signature(x, y, g, ids)
     changes = []
     people = []
@@ -101,11 +101,17 @@ def history(x, y, g, ids, predict, valid):
             with np.load(CACHE / f"same_vote_{tag}.npz") as record:
                 for key, val in dict(t=t, q=q, ids=ids[q], labels=y[t], raw=raw).items():
                     up.equal(record[key], val)
-                runs = sensitivity(eta, raw, record["stages"], record["inner"], pair, s, b, cell[q], j)
+                runs = measure(eta, raw, record["stages"], record["inner"], pair, s, b, cell[q], j)
             changes.append(runs)
             people.append(i)
     i = np.concatenate(people)
     assert len(i) == 3191 and len(np.unique(i)) == len(i)
+    return changes, people, peak
+
+
+def history(x, y, g, ids, predict, valid):
+    changes, people, peak = history_parts(x, y, g, ids, predict, valid, sensitivity)
+    i = np.concatenate(people)
     choice = np.hstack(changes)
 
     def bound(z, target):
