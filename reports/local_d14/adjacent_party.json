@@ -1,0 +1,733 @@
+{
+  "method": "Earth G party passengers aged 13+ with no positive spending. At each neighboring cabin on the same side, count recorded G occupants from multi-passenger orders. Code 2+ as 1, one as -1, otherwise zero. Sum at distance two minus sum at one. Fit one slope on inner residuals with penalty 16.",
+  "limits": "Exploratory. Roughly 300 related neighbor features screened with the same labels. Full unlabeled manifest used. Last two splits reuse passengers. Intervals do not cover feature selection.",
+  "source": "05c0bc06f30fb1ad154b850cfd3c442d0beb6fbaf2ac42584436241a7caa5167",
+  "net_by_cabin_range_start": {
+    "0": {
+      "mixed": 6,
+      "aligned": 8,
+      "third": 9,
+      "block": 6,
+      "repeat": 7,
+      "macro": 7
+    },
+    "400": {
+      "mixed": 2,
+      "aligned": 4,
+      "third": 4,
+      "block": 3,
+      "repeat": 4,
+      "macro": 0
+    },
+    "800": {
+      "mixed": -2,
+      "aligned": -2,
+      "third": -2,
+      "block": -2,
+      "repeat": -2,
+      "macro": -1
+    },
+    "1200": {
+      "mixed": -1,
+      "aligned": -2,
+      "third": -1,
+      "block": 1,
+      "repeat": 0,
+      "macro": 1
+    }
+  },
+  "rows": 168,
+  "orders": 137,
+  "test_rows": 90,
+  "test_orders": 75,
+  "full_slope": 0.44397567041149893,
+  "legacy_test_changes": 10,
+  "before": 946,
+  "after": 940,
+  "recovered": 16,
+  "introduced": 10,
+  "persistent_before": 665,
+  "persistent_after": 660,
+  "validation": {
+    "mixed": {
+      "fixed": 18,
+      "harmed": 13,
+      "net": 5,
+      "log_gain": 8.413,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 17,
+        "orders_down": 11,
+        "net_without_best": 4,
+        "interval": [
+          -6.0,
+          16.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": 0.196
+      },
+      "correct": 7478,
+      "accuracy": 0.8602323708731163,
+      "shortfall": 1042,
+      "test_delta": 17
+    },
+    "aligned": {
+      "fixed": 20,
+      "harmed": 12,
+      "net": 8,
+      "log_gain": 8.046,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 17,
+        "orders_down": 10,
+        "net_without_best": 6,
+        "interval": [
+          -4.0,
+          20.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": 0.138
+      },
+      "correct": 7483,
+      "accuracy": 0.860807546301622,
+      "shortfall": 1037,
+      "test_delta": 17,
+      "by_fold": [
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    "third": {
+      "fixed": 17,
+      "harmed": 7,
+      "net": 10,
+      "log_gain": 8.502,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 16,
+        "orders_down": 6,
+        "net_without_best": 9,
+        "interval": [
+          1.0,
+          19.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": 0.558
+      },
+      "correct": 7455,
+      "accuracy": 0.8575865639019901,
+      "shortfall": 1065,
+      "test_delta": 17,
+      "by_fold": [
+        3,
+        3,
+        4
+      ]
+    },
+    "legacy": {
+      "fixed": 7,
+      "harmed": 4,
+      "net": 3,
+      "log_gain": 6.471,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 7,
+        "orders_down": 4,
+        "net_without_best": 2,
+        "interval": [
+          -3.0,
+          10.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": 0.237
+      }
+    },
+    "alternate": {
+      "fixed": 26,
+      "harmed": 10,
+      "net": 16,
+      "log_gain": 9.847,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 22,
+        "orders_down": 9,
+        "net_without_best": 13,
+        "interval": [
+          4.0,
+          30.0
+        ]
+      },
+      "common": {
+        "fixed": 5,
+        "harmed": 0,
+        "net": 5,
+        "log_gain": 0.097
+      }
+    },
+    "block": {
+      "fixed": 20,
+      "harmed": 12,
+      "net": 8,
+      "log_gain": 7.415,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 18,
+        "orders_down": 9,
+        "net_without_best": 7,
+        "interval": [
+          -3.0,
+          19.0
+        ]
+      },
+      "common": {
+        "fixed": 3,
+        "harmed": 0,
+        "net": 3,
+        "log_gain": 0.227
+      },
+      "correct": 7449,
+      "accuracy": 0.8568963533877832,
+      "shortfall": 1071,
+      "test_delta": 17,
+      "by_fold": [
+        5,
+        -2,
+        2,
+        3
+      ]
+    },
+    "repeat": {
+      "fixed": 19,
+      "harmed": 10,
+      "net": 9,
+      "log_gain": 8.812,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 17,
+        "orders_down": 8,
+        "net_without_best": 8,
+        "interval": [
+          -1.0,
+          19.0
+        ]
+      },
+      "common": {
+        "fixed": 3,
+        "harmed": 0,
+        "net": 3,
+        "log_gain": 0.392
+      },
+      "correct": 7413,
+      "accuracy": 0.8527550903025423,
+      "shortfall": 1107,
+      "test_delta": 17,
+      "by_fold": [
+        4,
+        2,
+        3
+      ]
+    },
+    "macro": {
+      "fixed": 18,
+      "harmed": 11,
+      "net": 7,
+      "log_gain": 6.205,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 16,
+        "orders_down": 9,
+        "net_without_best": 5,
+        "interval": [
+          -4.0,
+          18.0
+        ]
+      },
+      "common": {
+        "fixed": 2,
+        "harmed": 0,
+        "net": 2,
+        "log_gain": -0.859
+      },
+      "correct": 7416,
+      "accuracy": 0.8531001955596457,
+      "shortfall": 1104,
+      "test_delta": 17,
+      "by_fold": [
+        6,
+        3,
+        -2
+      ]
+    }
+  },
+  "controls": {
+    "all_ages": {
+      "mixed": [
+        -5,
+        1.29
+      ],
+      "aligned": [
+        -7,
+        1.7
+      ],
+      "third": [
+        0,
+        1.635
+      ],
+      "legacy": [
+        -1,
+        2.225
+      ],
+      "alternate": [
+        1,
+        1.625
+      ],
+      "block": [
+        -1,
+        1.533
+      ],
+      "repeat": [
+        1,
+        2.309
+      ],
+      "macro": [
+        1,
+        2.873
+      ]
+    },
+    "age18": {
+      "mixed": [
+        6,
+        6.159
+      ],
+      "aligned": [
+        6,
+        5.732
+      ],
+      "third": [
+        10,
+        6.39
+      ],
+      "legacy": [
+        0,
+        4.627
+      ],
+      "alternate": [
+        16,
+        7.361
+      ],
+      "block": [
+        9,
+        5.046
+      ],
+      "repeat": [
+        10,
+        6.466
+      ],
+      "macro": [
+        6,
+        4.405
+      ]
+    },
+    "without_test": {
+      "mixed": [
+        2,
+        5.155
+      ],
+      "aligned": [
+        2,
+        4.447
+      ],
+      "third": [
+        4,
+        5.349
+      ],
+      "legacy": [
+        2,
+        5.216
+      ],
+      "alternate": [
+        8,
+        6.539
+      ],
+      "block": [
+        5,
+        5.023
+      ],
+      "repeat": [
+        1,
+        5.796
+      ],
+      "macro": [
+        3,
+        4.544
+      ]
+    },
+    "training_only": {
+      "mixed": [
+        2,
+        3.683
+      ],
+      "aligned": [
+        1,
+        2.753
+      ],
+      "third": [
+        3,
+        1.745
+      ],
+      "legacy": [
+        -1,
+        2.106
+      ],
+      "alternate": [
+        7,
+        4.764
+      ],
+      "block": [
+        3,
+        0.463
+      ],
+      "repeat": [
+        -3,
+        2.885
+      ],
+      "macro": [
+        1,
+        0.194
+      ]
+    },
+    "near_2": {
+      "mixed": [
+        -3,
+        0.853
+      ],
+      "aligned": [
+        0,
+        1.089
+      ],
+      "third": [
+        -4,
+        0.827
+      ],
+      "legacy": [
+        -3,
+        0.754
+      ],
+      "alternate": [
+        3,
+        0.829
+      ],
+      "block": [
+        -7,
+        -0.936
+      ],
+      "repeat": [
+        -4,
+        1.397
+      ],
+      "macro": [
+        -2,
+        0.832
+      ]
+    },
+    "near_3": {
+      "mixed": [
+        -4,
+        0.131
+      ],
+      "aligned": [
+        -1,
+        0.239
+      ],
+      "third": [
+        -4,
+        0.11
+      ],
+      "legacy": [
+        0,
+        -0.381
+      ],
+      "alternate": [
+        2,
+        0.002
+      ],
+      "block": [
+        -2,
+        -0.337
+      ],
+      "repeat": [
+        -4,
+        -1.317
+      ],
+      "macro": [
+        1,
+        0.457
+      ]
+    },
+    "near_4": {
+      "mixed": [
+        -10,
+        1.2
+      ],
+      "aligned": [
+        -6,
+        1.255
+      ],
+      "third": [
+        -3,
+        1.215
+      ],
+      "legacy": [
+        0,
+        0.796
+      ],
+      "alternate": [
+        1,
+        1.256
+      ],
+      "block": [
+        -5,
+        -0.528
+      ],
+      "repeat": [
+        -3,
+        0.422
+      ],
+      "macro": [
+        -1,
+        0.701
+      ]
+    },
+    "near_5": {
+      "mixed": [
+        -2,
+        -0.696
+      ],
+      "aligned": [
+        0,
+        -0.712
+      ],
+      "third": [
+        -3,
+        -0.486
+      ],
+      "legacy": [
+        0,
+        -0.214
+      ],
+      "alternate": [
+        -1,
+        -0.841
+      ],
+      "block": [
+        -1,
+        -1.98
+      ],
+      "repeat": [
+        -1,
+        -0.196
+      ],
+      "macro": [
+        -1,
+        -0.084
+      ]
+    },
+    "near_6": {
+      "mixed": [
+        -1,
+        -0.464
+      ],
+      "aligned": [
+        3,
+        -0.407
+      ],
+      "third": [
+        0,
+        -0.11
+      ],
+      "legacy": [
+        0,
+        -0.242
+      ],
+      "alternate": [
+        -3,
+        -0.613
+      ],
+      "block": [
+        0,
+        -0.503
+      ],
+      "repeat": [
+        3,
+        -0.216
+      ],
+      "macro": [
+        -2,
+        -0.068
+      ]
+    },
+    "near_7": {
+      "mixed": [
+        0,
+        0.552
+      ],
+      "aligned": [
+        5,
+        0.416
+      ],
+      "third": [
+        1,
+        0.425
+      ],
+      "legacy": [
+        1,
+        0.507
+      ],
+      "alternate": [
+        2,
+        0.802
+      ],
+      "block": [
+        3,
+        -0.288
+      ],
+      "repeat": [
+        -1,
+        -2.153
+      ],
+      "macro": [
+        0,
+        0.175
+      ]
+    },
+    "near_8": {
+      "mixed": [
+        -2,
+        0.794
+      ],
+      "aligned": [
+        0,
+        0.616
+      ],
+      "third": [
+        -6,
+        -2.434
+      ],
+      "legacy": [
+        0,
+        0.039
+      ],
+      "alternate": [
+        0,
+        0.679
+      ],
+      "block": [
+        2,
+        -0.085
+      ],
+      "repeat": [
+        -1,
+        -0.067
+      ],
+      "macro": [
+        0,
+        0.52
+      ]
+    },
+    "penalty_8": {
+      "mixed": [
+        6,
+        8.854
+      ],
+      "aligned": [
+        9,
+        8.515
+      ],
+      "third": [
+        13,
+        9.128
+      ],
+      "legacy": [
+        4,
+        6.776
+      ],
+      "alternate": [
+        16,
+        10.364
+      ],
+      "block": [
+        7,
+        7.707
+      ],
+      "repeat": [
+        8,
+        9.344
+      ],
+      "macro": [
+        7,
+        6.001
+      ]
+    },
+    "penalty_32": {
+      "mixed": [
+        4,
+        7.511
+      ],
+      "aligned": [
+        5,
+        7.125
+      ],
+      "third": [
+        11,
+        7.362
+      ],
+      "legacy": [
+        0,
+        5.803
+      ],
+      "alternate": [
+        14,
+        8.805
+      ],
+      "block": [
+        9,
+        6.719
+      ],
+      "repeat": [
+        9,
+        7.741
+      ],
+      "macro": [
+        7,
+        5.978
+      ]
+    }
+  },
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "test": {
+    "file": "artifacts/complete_d14/adjacent_party.csv",
+    "sha256": "2cdd8962b36b2f5b1ea9e346bcf8e953ec8d46cb2576ac5881c41338122f452d",
+    "changes_from_official": 362
+  }
+}
