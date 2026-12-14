@@ -6,14 +6,14 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.special import expit
 from threadpoolctl import threadpool_limits
-from experiments.local_d14 import bill_ratios, booking3, europa_position, narrow_amount
-from experiments.local_d14.roster_contrasts import FEES, REPORT
+from experiments.local_d14 import bill_ratios, booking3, child_gap, europa_position, narrow_amount
+from experiments.local_d14.roster_contrasts import FEES, REPORT, profiles
 
 STEPS = {"Earth": (0.0221, 0.11495), "Mars": (0.0939, 0.0078), "Europa": (0.125, 0.22759)}
 WEIGHTS = {"main": 0.5, "linear": 0.5, "no_peaks": 0.5, "direct": 1.0, "linear_direct": 1.0}
 
 
-def design(x, g):
+def design(x, g, ref=None, shift=0.0):
     _, _, group, position, amount = europa_position.design(x, g)
     fees = x[FEES].to_numpy(float)
     total = fees.sum(1)
@@ -37,8 +37,9 @@ def design(x, g):
             np.log1p(x0[:, :2] * 10),
             x0[:, :2] * scale / d[:, None],
         ]
+        peak += shift
         offsets = [p + u for p in (-peak, 0.0, peak) for u in (0.0, -side, side)]
-        counts = bill_ratios.counts(g, rounded, ok, offsets)[:, ok].reshape(3, 3, -1)
+        counts = bill_ratios.counts(g, rounded, ok, offsets, ref=ref)[:, ok].reshape(3, 3, -1)
 
         def evidence(raw):
             lo, same, hi = np.log1p(raw)
@@ -68,18 +69,23 @@ def loss(theta, u, v, labels, dual):
     return f, np.r_[u.T @ (da * resid), v.T @ (db * resid)] + theta
 
 
-def predict(fields, t, q, labels):
-    result = np.zeros((3, len(q)))
+def predict(fields, t, q, labels, alternatives=None):
+    result = np.zeros((3 if alternatives is None else 4, len(q)))
     intercepts = []
-    for ok, base, basket, ratios in fields.values():
+    for home, (ok, base, basket, ratios) in fields.items():
         i = np.flatnonzero(ok)
         dest = ok[q]
         train = ok[t]
         a = np.searchsorted(i, t[train])
         b = np.searchsorted(i, q[dest])
         y = labels[train].astype(float)
-        for row, (peaks, dual) in enumerate(((True, True), (True, False), (False, True))):
-            u = np.c_[base, ratios] if peaks else base
+        full = np.c_[base, ratios]
+        models = [(full, True), (full, False), (base, True)]
+        if alternatives is not None:
+            models = [(base, True), (full, True)] + [
+                (np.c_[base, other[home][-1]], True) for other in alternatives
+            ]
+        for row, (u, dual) in enumerate(models):
             opt = minimize(
                 loss,
                 np.zeros(u.shape[1] + basket.shape[1]),
@@ -92,9 +98,45 @@ def predict(fields, t, q, labels):
             result[row, dest] = logits(opt.x, u[b], basket[b], dual)[0]
             if row == 0:
                 intercepts.extend([-2 + 1.5 * opt.x[0], 1.5 * opt.x[u.shape[1]]])
+    if alternatives is not None:
+        main, limited, shifted = result[1:] - result[0]
+        return [(v, np.array([])) for v in (main / 2, main, limited / 2, shifted / 2)]
     return [
         (result[j], np.array(intercepts) if k == 0 else np.array([])) for k, j in enumerate((0, 1, 2, 0, 1))
     ]
+
+
+def transfer(x, y, g, ids, active, groups, fields):
+    # The intervening child adjustment has zero support on these adult/teen payer rows.
+    child = child_gap.fields(x, g, profiles(x, g)[0])[0]
+    assert not child[active].any()
+    shifted = design(x, g, shift=0.01)[1]
+
+    def score(t, q, labels, _):
+        ref = np.zeros(len(g), bool)
+        ref[t] = True
+        limited = design(x, g, ref=ref)[1]
+        return predict(fields, t, q, labels, (limited, shifted))
+
+    panels = narrow_amount.evaluate(
+        x,
+        y,
+        g,
+        ids,
+        active,
+        ("main", "full", "training_only", "shifted"),
+        score,
+        groups=groups,
+        teacher_required=False,
+        earlier=True,
+    )
+    for panel in panels.values():
+        del panel["coefficients"]
+    return dict(
+        protocol="7244caa8",
+        before="trappist is identical to child_gap on every eligible row. Whole-panel correct counts for this comparison refer to trappist.",
+        panels=panels,
+    )
 
 
 def run():
@@ -111,6 +153,7 @@ def run():
         WEIGHTS,
         lambda t, q, labels, _: predict(fields, t, q, labels),
         logit_weights=WEIGHTS,
+        teacher_required=False,
         groups=groups,
     )
     for panel in panels.values():
@@ -123,6 +166,7 @@ def run():
         intercept_order=list(groups),
         panels=panels,
     )
+    result["transfer"] = transfer(x, y, g, ids, active, groups, fields)
     (REPORT / "bill_response.json").write_text(json.dumps(result, indent=2) + "\n")
 
 

@@ -93,9 +93,22 @@ def run():
     (REPORT / "narrow_amount.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
-def evaluate(x, y, g, ids, eligible, arms, predict, *, logit_weights=None, groups=None):
+def evaluate(
+    x,
+    y,
+    g,
+    ids,
+    eligible,
+    arms,
+    predict,
+    *,
+    logit_weights=None,
+    groups=None,
+    teacher_required=True,
+    earlier=False,
+):
     panels = {}
-    if logit_weights is None:
+    if teacher_required:
         design = np.c_[
             booking3_eval.inputs(x, g)[0],
             x.CabinNumber.to_numpy(),
@@ -111,7 +124,7 @@ def evaluate(x, y, g, ids, eligible, arms, predict, *, logit_weights=None, group
             assert not np.intersect1d(g[t], g[q]).size
             labels = y[t]
             teacher = None
-            if logit_weights is None:
+            if teacher_required:
                 teacher = booking3_eval.inner_teacher(design[t], g[t], labels, np.arange(len(t)))
             values = predict(t, q, labels, teacher)
             adjustments.append(np.stack([v[0] for v in values]))
@@ -119,6 +132,8 @@ def evaluate(x, y, g, ids, eligible, arms, predict, *, logit_weights=None, group
             rows.append(q)
             folds.append(np.full(len(q), j))
             parents.setdefault("local", []).append(np.stack((stages[-1], np.zeros(len(q), bool))))
+            if earlier and key in extra_transfer.KEYS:
+                parents.setdefault("trappist", []).append(np.stack((stages[1], np.zeros(len(q), bool))))
             if key in ("matched", "test"):
                 for name, parent in prev.items():
                     b = extra_transfer.decisions(np.zeros(len(q), int), stages, inner, parent)[0]
