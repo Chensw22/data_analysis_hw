@@ -93,7 +93,7 @@ def loss(theta, cuts, train, y, u, mode):
     return 0.5 * theta @ theta - value.sum() - lp.sum(), theta - g
 
 
-def fit(t, q, v, arrays, labels, other, mode):
+def components(t, q, v, arrays, labels, other, mode):
     A, B, R, S, Z, V = arrays
     if mode == "separate":
         v = v[:0]
@@ -123,8 +123,13 @@ def fit(t, q, v, arrays, labels, other, mode):
     s = A[q] @ b + R[q] @ d
     w = expit(V[q] + Z[q] @ e)
     link = (lambda z: expit(1.65 * z)) if mode == "logistic" else ndtr
-    out = (1 - w) * link(s) + w * link(s + 3 * h[0])
     coeff = np.r_[3 * b[-5:], 3 * h[0], d]
+    return link(s), link(s + 3 * h[0]), w, coeff
+
+
+def fit(t, q, v, arrays, labels, other, mode):
+    a, b, w, coeff = components(t, q, v, arrays, labels, other, mode)
+    out = (1 - w) * a + w * b
     return out.clip(1e-9, 1 - 1e-9), coeff
 
 
