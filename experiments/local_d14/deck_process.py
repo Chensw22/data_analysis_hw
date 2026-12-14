@@ -148,6 +148,210 @@ def run():
     (REPORT / "deck_process.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
+FITTED = ("joint", "conditional", "fixed", "posthoc")
+
+
+def config(bank, width, eps):
+    k, prior, measured, seqs = bank
+    order, gap = seqs[0]
+    deck = measured.argmax(1)[order]
+    obs = (1 - eps) * np.eye(3)[deck] + eps * prior[deck, None]
+    return k[order], prior, obs, np.exp(-gap / width)
+
+
+@njit
+def track(prior, obs, keep, u, v):
+    n = len(u)
+    emit = np.empty((n, 3, 3))
+    for idx in range(n):
+        for a in range(3):
+            for b in range(3):
+                emit[idx, a, b] = u[idx] * obs[idx, a] + v[idx] * obs[idx, b]
+    left = scan(emit, keep, prior)
+    rev = np.zeros_like(keep)
+    rev[1:] = keep[:0:-1]
+    right = scan(emit[::-1], rev, prior)[::-1]
+    loglik = 0.0
+    post = np.zeros_like(u)
+    for idx in range(n):
+        mass = den = num = 0.0
+        for a in range(3):
+            for b in range(3):
+                p = left[idx, a, b]
+                mass += p * emit[idx, a, b]
+                factor = p * right[idx, a, b] / (prior[a] * prior[b])
+                den += factor * emit[idx, a, b]
+                num += factor * v[idx] * obs[idx, b]
+        post[idx] = num / den
+        loglik += np.log(mass)
+    return loglik, post
+
+
+def calibrate(data, arrays):
+    from scipy.optimize import minimize
+    from scipy.special import expit
+
+    _, _, U, Q = arrays
+    specs = []
+    for bank in data:
+
+        def loss(x):
+            k, prior, obs, keep = config(bank, np.exp(x[3]), expit(x[2]))
+            w = expit(x[0] + U[k] + x[1] * Q[k])
+            return -track(prior, obs, keep, 1 - w, w)[0]
+
+        model = minimize(
+            loss,
+            [0.0, 1.0, -3.0, np.log(25)],
+            method="L-BFGS-B",
+            bounds=[(-4, 4), (-3, 3), (-12, -0.1), (-3, 7.0)],
+        )
+        assert model.success
+        a, b, c, d = model.x
+        specs.append(
+            dict(
+                bias=float(a),
+                scale=float(b),
+                error=float(expit(c)),
+                width=float(np.exp(d)),
+                ll=-float(model.fun),
+            )
+        )
+    return specs
+
+
+def context(banks, total, specs):
+    active = [config(bank, s["width"], s["error"]) for bank, s in zip(banks, specs, strict=True)]
+    rest = np.setdiff1d(np.arange(total), np.concatenate([c[0] for c in active]))
+    return rest, active
+
+
+def partition(ctx, u, v):
+    rest, active = ctx
+    z = u[rest] + v[rest]
+    ll = np.log(z).sum()
+    post = np.empty(len(u))
+    post[rest] = v[rest] / z
+    for i, p, obs, s in active:
+        score, post[i] = track(p, obs, s, u[i], v[i])
+        ll += score
+    return ll, post
+
+
+def objective(beta, arrays, ctx, t, labels, conditional, predict=None):
+    from scipy.special import expit
+
+    X, Z, U, Q = arrays
+    d = X.shape[1]
+    score = X @ beta[:d]
+    w = expit(U + Q + Z @ beta[d:-1])
+    gap = 3 * beta[-1]
+    sign = 2.0 * labels - 1
+    u = 1 - w
+    v = w.copy()
+    u[t] *= expit(sign * score[t])
+    v[t] *= expit(sign * (score[t] + gap))
+    ll, h = partition(ctx, u, v)
+    if predict is not None:
+        q = predict
+        assert not np.intersect1d(q, t).size
+        return (1 - h[q]) * expit(score[q]) + h[q] * expit(score[q] + gap)
+    center = w
+    if conditional:
+        marginal, center = partition(ctx, 1 - w, w)
+        ll -= marginal
+    above = h[t] * (expit(score[t] + gap) - labels)
+    ds = above + (1 - h[t]) * (expit(score[t]) - labels)
+    grad = np.r_[X[t].T @ ds, Z.T @ (center - h), 3 * above.sum()]
+    return 0.5 * beta @ beta - ll, grad + beta
+
+
+def compare_fits(data, ctx, fixed, arrays, plain, seq, t, q, labels):
+    X, Z, U, Q = plain
+    augmented = X, np.c_[Z, 0.5 * Z[:, :3] * Q[:, None]], U, Q
+    b0 = ps.coefficients(augmented, t, labels, "conditional")[0]
+    main = []
+    for layout, cond in [(ctx, False), (ctx, True), (fixed, False)]:
+        args = (augmented, layout, t, labels, cond)
+        result = ps.minimize(
+            objective,
+            b0,
+            args=args,
+            jac=True,
+            method="L-BFGS-B",
+            bounds=[(None, None)] * (len(b0) - 1) + [(0, None)],
+            options=dict(ftol=1.0e-10, maxiter=1300, maxcor=25),
+        )
+        assert result.success, result.message
+        main.append(objective(result.x, *args, predict=q))
+    main.append(objective(b0, augmented, ctx, t, labels, False, q))
+    previous = estimates(data, plain, t, q, labels)[0]
+    initial = ps.coefficients(arrays, t, labels, "conditional")[0]
+    beta = j.fit(initial, j.fitdata(arrays, seq, t, labels))
+    base = j.forecast(beta, arrays, seq, t, q, labels)
+    return np.stack([previous, base, *main])
+
+
+def fitted():
+    x, y, g, ids, base = sq.age_transfer.inputs()
+    rows, _, arrays, seq = j.design(x, g)
+    X, Z, U, Q = arrays
+    plain = X, Z[:, :31], U, Q
+    data = list(layouts(x, g, rows))
+    settings = calibrate(data, arrays)
+    print(settings, flush=True)
+    ctx = context(data, len(rows), settings)
+    fixed = context(data, len(rows), [dict(width=50.0, error=0.03)] * 2)
+    i = rows[rows < len(y)]
+    pos = np.setdiff1d(np.arange(len(i)), ctx[0])
+    take = i[pos]
+    old = json.loads((REPORT / "deck_process.json").read_text())
+    parts, prev, joint, counts = [], [], [], []
+    for index, (key, p) in enumerate(zip(up.PANELS, base, strict=True)):
+        f = ps.late_transfer.inputs(key, ids, g, len(y))[0][i]
+        out = np.full((2 + len(FITTED), len(i)), np.nan)
+        for fold in np.unique(f):
+            t, q = np.where(f != fold)[0], np.where(f == fold)[0]
+            assert not np.intersect1d(g[i[t]], g[i[q]]).size
+            out[:, q] = compare_fits(data, ctx, fixed, arrays, plain, seq, t, q, y[i[t]])
+        assert np.isfinite(out).all()
+        scores = out[:, pos]
+        correct = ((scores >= 0.5) == y[take]).sum(1)
+        up.equal(correct[[1, 0]], old["correct"][index][:2])
+        prev.append((scores[0], scores[2:]))
+        joint.append((scores[1], scores[2:]))
+        blend = np.tile(p, (len(FITTED), 1))
+        blend[:, take] = 0.75 * p[take] + 0.25 * scores[2:]
+        parts.append((p, blend))
+        counts.append(correct.tolist())
+        print(key, correct, flush=True)
+    assess = ps.sleep_propensity.assess
+    simple, _ = assess(y[take], g[take], prev, FITTED)
+    other, _ = assess(y[take], g[take], joint, FITTED)
+    full, ok = assess(y, g, parts, FITTED)
+    ok = ok and all(m["joint"][k][0] > 0 for m in (simple, other) for k in ("net", "log_gain"))
+    out = dict(
+        protocol="e74aa2d2",
+        panels=up.PANELS,
+        arms=["coupled", "price_sequence", *FITTED],
+        n=len(take),
+        correct=counts,
+        settings=settings,
+        order=["mean", "lower", "upper"],
+        vs_coupled=simple,
+        vs_price_sequence=other,
+        full=full,
+        advance=bool(ok),
+        limits="Widths estimated on visible decks. Labels reused for design. Fixed control uses the earlier width 50.",
+    )
+    (REPORT / "deck_fit.json").write_text(json.dumps(out, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    import sys
+
     with threadpool_limits(1):
-        run()
+        if "--fit" in sys.argv:
+            fitted()
+        else:
+            run()
