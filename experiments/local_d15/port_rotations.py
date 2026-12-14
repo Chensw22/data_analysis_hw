@@ -100,10 +100,7 @@ def generate(count):
             )
 
 
-def analyze(count):
-    from experiments.local_d15.inner_size import paired
-
-    x, y, g, ids = b.load_manifest()
+def rotations(count, x, y, g, ids):
     n = len(y)
     fold, table, _, hashes = sc.inputs(y, g, ids)
     f = fold % count
@@ -140,9 +137,21 @@ def analyze(count):
                 errors.append(float(abs(old - a["p"][0]).max()))
     cv.equal(np.isfinite(recalculated).all((0, 1)), active)
     p = recalculated.mean(0)
-    delta = p.mean(0) - p[0]
     np.testing.assert_allclose(p[0, active], original[active], atol=1e-4, rtol=0)
     assert max(errors) < 1e-4
+    return final, ranked, f, left, right, recalculated, hashes, peak, max(errors)
+
+
+def analyze(count):
+    from experiments.local_d15.inner_size import paired
+
+    x, y, g, ids = b.load_manifest()
+    n = len(y)
+    eligible, _ = roster(x, g)
+    port = x.Side.eq("P").fillna(False).to_numpy(bool)
+    final, ranked, _, left, right, recalculated, hashes, peak, discrepancy = rotations(count, x, y, g, ids)
+    p = recalculated.mean(0)
+    delta = p.mean(0) - p[0]
     # Only the global half of the blend changes. Preserve the actual regional and downstream corrections.
     pred = np.tile(final, (len(NAMES), 1))
     for j, i in enumerate((left, left, left, right)):
@@ -171,7 +180,7 @@ def analyze(count):
         seed=cv.SEED,
         sources=hashes,
         seeds=b.SEEDS,
-        max_native_discrepancy=max(errors),
+        max_native_discrepancy=discrepancy,
         peak_mib=peak,
         diagnostics=diagnostics,
         reference=int(np.sum((final >= 0.5) == y)),
