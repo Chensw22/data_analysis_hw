@@ -25,11 +25,11 @@ def panel(eta, stages, inner, shift, votes, target):
     margin = abs(p - 0.5) >= 0.10
     eligible = np.stack([stable & margin, stable, margin, np.ones(len(p), bool)]) & target
     proxy = np.where(votes >= 0.5, branches[1], branches[0])
-    assert proxy.shape == (5, len(p))
+    assert proxy.shape == votes.shape and votes.shape[1] == len(p)
     return p, eligible, proxy != (p >= 0.5), branches
 
 
-def held_out(x, y, g, ids, cell):
+def held_out(x, y, g, ids, cell, extra_vote=None):
     registered = x.Deck.notna().to_numpy(bool)
     fixed, _ = fr.rn.recover(x, ids)
     pairs = list(zip(*(fr.rn.material(frame, g, cell, registered) for frame in (x, fixed)), strict=True))
@@ -52,6 +52,8 @@ def held_out(x, y, g, ids, cell):
             for name, val in dict(t=t, q=q, ids=ids[q], labels=y[t], raw=raw).items():
                 equal(z[name], val)
             votes = np.vstack([z["tree"], tab, raw[:2]])
+            if extra_vote is not None:
+                votes = np.vstack([votes, extra_vote(k, ids, t, q, y[t])])
             p, mask, change, _ = panel(eta, z["stages"], z["inner"], shift, votes, cell[q] == 4)
         rows.append((q, np.full(len(q), k), p >= 0.5, mask, change))
     idx, folds, pred, mask, change = (np.concatenate(a, axis=-1) for a in zip(*rows, strict=True))
@@ -59,7 +61,7 @@ def held_out(x, y, g, ids, cell):
     return folds, pred == y[idx], g[idx], mask, change
 
 
-def full(x, y, g, ids, cell):
+def full(x, y, g, ids, cell, extra_vote=None):
     t, q = sv.get_rows("full")
     equal(t, np.arange(len(y)))
     equal(q, np.arange(len(y), len(ids)))
@@ -72,9 +74,10 @@ def full(x, y, g, ids, cell):
         equal(z["ids"], ids[q])
         equal(z["cell"], cell[q])
         stages = np.stack([z[k] for k in et.STAGES])
-        p, mask, change, branches = panel(
-            eta, stages, inner, z["shift"], np.vstack([tree, tab, raw[:2]]), target
-        )
+        votes = np.vstack([tree, tab, raw[:2]])
+        if extra_vote is not None:
+            votes = np.vstack([votes, extra_vote(ids[q])])
+        p, mask, change, branches = panel(eta, stages, inner, z["shift"], votes, target)
         np.testing.assert_allclose(p[target], z["combined"][target], atol=1e-12, rtol=0)
     names, reference = fr.four_choice.scored()
     equal(names, ids[q])

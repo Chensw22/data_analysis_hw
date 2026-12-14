@@ -1,0 +1,101 @@
+{
+  "protocol": "4bdac644",
+  "train_sha256": "5ffab0e2cf52f61c5b7c7eb1e8542996736d1023a0212190cc09abc2119a1e09",
+  "fold_cache_sha256": [
+    "1c7f5a7edeaaf4176352561410037517744d9fd9fe47e74a3a38d45f484861e5",
+    "dd97d376cbe435a09d36cb7b79f388af406f10877760edd14a3000dcff287dec",
+    "45269fd3d4c4b2d064618f9ce3728877824d28ee443210c15a6c3fb14145c0c2",
+    "578d8bffb6b7e903c03bf43cc4125b0b99ae9c2eff9356aa88921326ecf18fe5",
+    "33635b546bb5ac8d860ea5843305cd38f053675af99316e4482520f5eca5444a"
+  ],
+  "coverage": 8532,
+  "bootstrap_orders": 10000,
+  "local_review": false,
+  "results": {
+    "main": {
+      "fixed": 47,
+      "harmed": 18,
+      "net": 29,
+      "by_fold": [
+        9,
+        8,
+        2,
+        8,
+        2
+      ],
+      "interval": [
+        13.0,
+        45.024999999999636
+      ],
+      "test_proxy": 40,
+      "overlap": 28,
+      "jaccard": 0.6829268292682927,
+      "test_before_filter": 29,
+      "test_bookings": 28,
+      "sensitivity": {
+        "fraction": 0.7,
+        "wilson_lower": 0.5456998118185507,
+        "lower_at_fraction": 9.5,
+        "lower_at_wilson": -0.5295122317942074
+      },
+      "development_bookings": 63
+    },
+    "without_three_votes": {
+      "fixed": 64,
+      "harmed": 28,
+      "net": 36,
+      "by_fold": [
+        16,
+        6,
+        4,
+        7,
+        3
+      ],
+      "interval": [
+        16.0,
+        56.0
+      ],
+      "test_proxy": 51,
+      "overlap": 32,
+      "jaccard": 0.5333333333333333,
+      "test_before_filter": 41,
+      "test_bookings": 32,
+      "sensitivity": {
+        "fraction": 0.6274509803921569,
+        "wilson_lower": 0.4902521346885088,
+        "lower_at_fraction": 1.7254901960784323,
+        "lower_at_wilson": -10.896803608657187
+      },
+      "development_bookings": 87
+    },
+    "mitra_only": {
+      "fixed": 174,
+      "harmed": 86,
+      "net": 88,
+      "by_fold": [
+        26,
+        19,
+        18,
+        19,
+        6
+      ],
+      "interval": [
+        56.0,
+        120.0
+      ],
+      "test_proxy": 143,
+      "overlap": 111,
+      "jaccard": 0.6416184971098265,
+      "test_before_filter": 141,
+      "test_bookings": 101,
+      "sensitivity": {
+        "fraction": 0.7762237762237763,
+        "wilson_lower": 0.7012014143300711,
+        "lower_at_fraction": 29.818181818181813,
+        "lower_at_wilson": 10.31236772581849
+      },
+      "development_bookings": 222
+    }
+  },
+  "limits": "Exploratory. The same development orders informed earlier work. v96 is the original base, not the full historical vote. Wilson limit is a stress scenario for the survival of proposed flips. It is not a confidence bound on test accuracy. No leaderboard scores or test outcomes used."
+}
