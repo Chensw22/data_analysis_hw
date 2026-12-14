@@ -86,8 +86,7 @@ def offsets(pairs, t, q, labels, teacher):
     return shift, np.array(selected)
 
 
-def run():
-    x, y, g, ids, base = cv.at.inputs()
+def forecasts(x, y, g, ids, base):
     n = len(y)
     cell = cv.at.profiles(x, g)[0]
     registered = x.Deck.notna().to_numpy(bool)
@@ -130,12 +129,7 @@ def run():
             common_eligibility=int((abs(delta[0]) > 1e-8).sum()),
         )
         print(name, summary[name], flush=True)
-    score = cv.up.sleep_propensity.assess
-    earlier, ok = score(y, g, parts[:-1], NAMES)
-    last, _ = score(y, g, parts[-1:], NAMES)
-    advance = ok and all(last["donors"][m][0] > 0 for m in ("net", "log_gain"))
-    before, after = [np.stack([v[j] if j == 0 else v[j][0] for v in parts]) for j in (0, 1)]
-    report = dict(
+    return parts, dict(
         protocol="eafbdd6a",
         filled=int(exact.sum()),
         decks=fixed.Deck[exact].value_counts().to_dict(),
@@ -145,6 +139,19 @@ def run():
         outer_folds=len(changes),
         methods=NAMES,
         totals=summary,
+    )
+
+
+def run():
+    x, y, g, ids, base = cv.at.inputs()
+    parts, details = forecasts(x, y, g, ids, base)
+    score = cv.up.sleep_propensity.assess
+    earlier, ok = score(y, g, parts[:-1], NAMES)
+    last, _ = score(y, g, parts[-1:], NAMES)
+    advance = ok and all(last["donors"][m][0] > 0 for m in ("net", "log_gain"))
+    before, after = [np.stack([v[j] if j == 0 else v[j][0] for v in parts]) for j in (0, 1)]
+    report = dict(
+        **details,
         previous=earlier,
         sixfold=last,
         common_wrong=[int(((v >= 0.5) != y).all(0).sum()) for v in (before, after)],
