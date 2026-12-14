@@ -291,6 +291,14 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 这是对已有本地方案的迁移检查。只有历史下界和按整单重采样的下界都为正，且测试确有新增改判时才值得继续研究。原先缺项及完整账单各自的筛选结论保留。
 
+**两人满足重训条件，历史检验未通过。** 测试名单中，完整账单与缺项分别使本地预测改变 35 和 5 人，正式最佳已分别采用其中 28 和 4 人的新方向。直接从正式最佳混合会改 9 和 1 人，两边同向改判只有 2 人，均为完整账单下调。两人各获 6、5 次重训支持。按两起点中较高的概率独立核对了这两个下调边界。
+
+历史五折中，统一设旧票为负时，该规则改 2 人、净增 0，统一设为正时改 8 人、净增 2。允许每人的票不同，净得失范围为 −4 到 +6。对下界按订单重采样的 95% 区间为 −8 至 −1。这个区间描述最保守情形，不是两名测试乘客的预期得分。保留正式最佳。见[迁移复核](reports/local_d15/bill_transfer.json)，使用原有环境重放。
+
+```sh
+.venv/bin/python -B -c 'import sys, runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.bill_transfer",run_name="__main__")'
+```
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
