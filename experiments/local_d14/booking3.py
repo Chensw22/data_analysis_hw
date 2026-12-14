@@ -71,12 +71,17 @@ def predict(k, blocked=False, *, repeat=False, macro=False, seed=None):
     x, y, g, ids = load_manifest()
     directory = output_dir(blocked, repeat, macro, seed)
     t, q = split(g, len(y), k, blocked, repeat=repeat, macro=macro, seed=seed)
+    predict_rows(x, y, g, ids, t, q, directory, k, 0.12 if macro or seed is not None else 0.2)
+
+
+def predict_rows(x, y, g, ids, t, q, directory, k, memory_fraction):
+    assert not np.intersect1d(g[t], g[q]).size
     cell, table = profiles(x, g)
     start = time.monotonic()
     sys.path.insert(0, str(SOURCE / "packages"))
     from causilo.v1_5.execution import memory
 
-    memory.EXECUTION_MEMORY_FRACTION = 0.12 if macro or seed is not None else 0.2
+    memory.EXECUTION_MEMORY_FRACTION = memory_fraction
     factory = model_factory("causilo_full")
     y = y.copy()
     y[q] = -1
