@@ -163,6 +163,135 @@ def run():
     (REPORT / "pooled_states.json").write_text(json.dumps(d, indent=2) + "\n")
 
 
+def replay():
+    from experiments.local_d14 import aligned_agreement as aa, late_stable
+    from experiments.local_d14.roster_contrasts import CACHE, profiles
+
+    x, y, g, ids = booking3.load_manifest()
+    n = len(y)
+    cell = profiles(x, g)[0]
+    rows, arrays = design(x, g)
+    i = rows[rows < n]
+    test = np.arange(len(i), len(rows))
+    fields = dict(pa.inputs(x, g))
+    digest = aa.ar.tables(x, g)[1]
+    record = json.loads((REPORT / "aligned_agreement_test.json").read_text())
+    old = json.loads((REPORT / "aligned_agreement.json").read_text())
+    pooled = json.loads((REPORT / "pooled_states.json").read_text())
+    names, best = late_stable.scored()
+    aa.equal(names, ids[n:])
+    change = np.where(np.isin(names, record["ids"]))[0]
+    aa.equal(names[change], record["ids"])
+    yes = np.asarray(record["up"], bool)
+    aa.equal(yes, best[change] < 0.5)
+    pos = np.searchsorted(rows, n + change)
+    aa.equal(rows[pos], n + change)
+    arms = ("pooled", "old", "both", "no_regional", "no_food")
+    parts = []
+    support = []
+    for key in (*aa.ar.PANELS, *(k for k in late_transfer.PANELS if k not in aa.ar.PANELS), "test"):
+        full = key == "test"
+        check = key in aa.ar.PANELS
+        if not (check or full):
+            fold = late_transfer.inputs(key, ids, g, n)[0]
+            for k in np.unique(fold):
+                a = np.flatnonzero(fold[i] != k)
+                support.append(fit(arrays, a, pos, y[i[a]], "joint")[0])
+            continue
+        fold, raw, stages, refs = aa.extra.source(key, x, y, g, ids)
+        inner = aa.extra.refits(None, key, x, y, g, ids, fold, raw)
+        root = refs["official" if full else "ranked"]
+        base, _ = aa.extra.decisions(fold, stages, inner, root)
+        lock = (base >= 0.5) != (root >= 0.5)
+        paid = root
+        if full:
+            aa.equal(base >= 0.5, best >= 0.5)
+            base = best
+            with np.load(CACHE / "aligned.npz") as z:
+                aa.equal(z["ids"], ids)
+                paid = z["paid"][n:]
+            with np.load(aa.ar.OUT / "test.npz") as z:
+                for name, value in dict(
+                    ids=ids, labels=y, digest=digest, checkpoint=booking3.WEIGHT, seed=441
+                ).items():
+                    aa.equal(z[name], value)
+                reg = z["scores"][1]
+            score = np.full(len(base), np.nan)
+            score[rows[test] - n] = fit(arrays, np.arange(len(i)), test, y[i], "joint")[0]
+            anchor = aa.prices(fields, g, np.arange(n), np.arange(n, len(g)), y, len(g))[0, n:]
+        else:
+            reg, score, anchor = np.full((3, n), np.nan)
+            for k in np.unique(fold):
+                t, q = np.where(fold != k)[0], np.where(fold == k)[0]
+                a, h = np.where(fold[i] != k)[0], np.where(fold[i] == k)[0]
+                with np.load(aa.ar.OUT / f"{key}{k}.npz") as z:
+                    for name, value in aa.ar.specs(key, k, y, g, ids, cell, digest).items():
+                        aa.equal(z[name], value)
+                    aa.equal(z["q"], q[cell[q] < 4])
+                    reg[z["q"]] = z["scores"][1]
+                v, _ = fit(arrays, a, np.r_[h, pos], y[i[a]], "joint")
+                score[i[h]] = v[: len(h)]
+                support.append(v[len(h) :])
+                anchor[q] = aa.prices(fields, g, t, q, y[t], n)[0, q]
+            assert (
+                int(((score[i] >= 0.5) == y[i]).sum())
+                == pooled["correct"][late_transfer.PANELS.index(key)][0]
+            )
+        aa.equal(np.isfinite(score), np.isfinite(anchor))
+        food = stages[-1]
+        target = base < 0.5
+        ok = ~lock & np.isfinite(score) & ((np.array([raw[0], raw[1], paid]) >= 0.5) != target).all(0)
+
+        def use(*columns):
+            v = np.array(columns)
+            flip = ok & ((v >= 0.5) == target).all(0)
+            return np.where(flip, v.mean(0), base)
+
+        out = np.stack(
+            [
+                use(food, reg, score),
+                use(food, reg, anchor),
+                use(food, reg, anchor, score),
+                use(food, score),
+                use(reg, score),
+            ]
+        )
+        if not full:
+            parts.append((base, out))
+    flips = (out >= 0.5) != (best >= 0.5)
+    aa.equal(np.where(flips[1])[0], change)
+    main, ok = sleep_propensity.assess(y, g, parts, arms)
+    assert main["old"] == old["main"]["main"]
+    delta, ok2 = sleep_propensity.assess(y, g, [(v[1], v[[0]]) for _, v in parts], ("pooled",))
+    counts = np.sum([(v >= 0.5) != (b >= 0.5) for b, v in parts], axis=0)
+    T = np.array(support)
+    assert T.shape == (20, len(change))
+    check = dict(
+        previous=record["ids"],
+        proposed_class=record["up"],
+        probability=score[change].round(5).tolist(),
+        refit_agreement=((T >= 0.5) == yes).sum(0).tolist(),
+        flips=flips.sum(1).tolist(),
+    )
+    print(check)
+    d = dict(
+        protocol="d83a9052",
+        panels=aa.ar.PANELS,
+        arms=arms,
+        order=["mean", "lower", "upper"],
+        relative_base=main,
+        relative_old=delta,
+        unique_selected=(counts > 0).sum(1).tolist(),
+        in_all_three=(counts == 3).sum(1).tolist(),
+        test=check,
+        advance=bool(ok and ok2),
+        limits="The training sets overlap. The historical incumbent cannot be reconstructed exactly on training orders.",
+    )
+    (REPORT / "pooled_replay.json").write_text(json.dumps(d, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    import sys
+
     with threadpool_limits(1):
-        run()
+        replay() if "--replay" in sys.argv else run()
