@@ -1,0 +1,675 @@
+{
+  "method": "Mars, complete bills with a personal-service majority. Compare log1p counts from different bookings around 0 and -0.09390 on the log scale. Center and/or flanks at \u00b10.0078, radius 1. Seven ways to compare same-destination counts with all or other counts. Unknown destination is its own category. Fit the earlier -0.09360 split correction on inner residuals first. Select one of 21 terms by approximate marginal log likelihood in each training fold with penalty 16.",
+  "limits": "Exploratory. Over 900 related price, destination and deck contrasts screened with reused labels before defining this family. The selection step covers only the final 21 rules. Intervals do not cover prior screening. Controls restricting the reference bank change the new feature only. The historical base lacks the preceding Mars correction.",
+  "source": "fd99ea56da70be63891a4b120adaad34e6697aea7f8f883d691c10eebcb797fd",
+  "selection": [
+    {
+      "panel": "fresh",
+      "rule": "sum_opposite",
+      "slope": 0.276821
+    },
+    {
+      "panel": "fresh",
+      "rule": "sum_opposite",
+      "slope": 0.268907
+    },
+    {
+      "panel": "fresh",
+      "rule": "sum_opposite",
+      "slope": 0.278647
+    },
+    {
+      "panel": "fresh",
+      "rule": "sum_match",
+      "slope": 0.343827
+    },
+    {
+      "panel": "alt",
+      "rule": "sum_opposite",
+      "slope": 0.284437
+    },
+    {
+      "panel": "alt",
+      "rule": "sum_match",
+      "slope": 0.297462
+    },
+    {
+      "panel": "alt",
+      "rule": "sum_match",
+      "slope": 0.302193
+    },
+    {
+      "panel": "alt",
+      "rule": "sum_opposite",
+      "slope": 0.318578
+    },
+    {
+      "panel": "alt",
+      "rule": "sum_match",
+      "slope": 0.292104
+    },
+    {
+      "panel": "fold",
+      "rule": "sum_match",
+      "slope": 0.29007
+    },
+    {
+      "panel": "fold",
+      "rule": "sum_opposite",
+      "slope": 0.336812
+    },
+    {
+      "panel": "fold",
+      "rule": "center_opposite",
+      "slope": 0.340861
+    },
+    {
+      "panel": "fold",
+      "rule": "center_opposite",
+      "slope": 0.301627
+    },
+    {
+      "panel": "fold",
+      "rule": "sum_opposite",
+      "slope": 0.291304
+    },
+    {
+      "panel": "full",
+      "rule": "sum_opposite",
+      "slope": 0.294553
+    },
+    {
+      "panel": "third",
+      "rule": "sum_match",
+      "slope": 0.396262
+    },
+    {
+      "panel": "third",
+      "rule": "sum_match",
+      "slope": 0.265703
+    },
+    {
+      "panel": "third",
+      "rule": "sum_opposite",
+      "slope": 0.282639
+    },
+    {
+      "panel": "block",
+      "rule": "sum_opposite",
+      "slope": 0.292477
+    },
+    {
+      "panel": "block",
+      "rule": "sum_match",
+      "slope": 0.303749
+    },
+    {
+      "panel": "block",
+      "rule": "sum_match",
+      "slope": 0.265841
+    },
+    {
+      "panel": "block",
+      "rule": "sum_match",
+      "slope": 0.325295
+    },
+    {
+      "panel": "repeat",
+      "rule": "sum_opposite",
+      "slope": 0.334386
+    },
+    {
+      "panel": "repeat",
+      "rule": "sum_opposite",
+      "slope": 0.284929
+    },
+    {
+      "panel": "repeat",
+      "rule": "sum_match",
+      "slope": 0.276666
+    },
+    {
+      "panel": "macro",
+      "rule": "sum_match",
+      "slope": 0.320699
+    },
+    {
+      "panel": "macro",
+      "rule": "sum_opposite",
+      "slope": 0.344433
+    },
+    {
+      "panel": "macro",
+      "rule": "sum_opposite",
+      "slope": 0.263288
+    }
+  ],
+  "score_fields": [
+    "net",
+    "log_gain"
+  ],
+  "before": 940,
+  "after": 937,
+  "recovered": 3,
+  "introduced": 0,
+  "persistent_before": 660,
+  "persistent_after": 658,
+  "eligible_train": 608,
+  "eligible_test": 318,
+  "test_changes": 4,
+  "historical": {
+    "new_only": {
+      "scores": {
+        "legacy": [
+          0,
+          11.53
+        ],
+        "alternate": [
+          0,
+          17.612
+        ]
+      },
+      "changes": 1
+    },
+    "previous": {
+      "scores": {
+        "legacy": [
+          11,
+          51.89
+        ],
+        "alternate": [
+          16,
+          50.475
+        ]
+      },
+      "changes": 5
+    },
+    "both": {
+      "scores": {
+        "legacy": [
+          13,
+          55.035
+        ],
+        "alternate": [
+          15,
+          53.87
+        ]
+      },
+      "changes": 6
+    }
+  },
+  "controls": {
+    "training_only": {
+      "mixed": [
+        -1,
+        2.433
+      ],
+      "aligned": [
+        2,
+        2.679
+      ],
+      "third": [
+        1,
+        1.661
+      ],
+      "legacy": [
+        0,
+        11.397
+      ],
+      "alternate": [
+        0,
+        11.989
+      ],
+      "block": [
+        2,
+        1.796
+      ],
+      "repeat": [
+        2,
+        2.877
+      ],
+      "macro": [
+        0,
+        3.211
+      ]
+    },
+    "without_test": {
+      "mixed": [
+        1,
+        1.871
+      ],
+      "aligned": [
+        3,
+        1.61
+      ],
+      "third": [
+        2,
+        0.766
+      ],
+      "legacy": [
+        -1,
+        8.539
+      ],
+      "alternate": [
+        0,
+        11.894
+      ],
+      "block": [
+        1,
+        2.271
+      ],
+      "repeat": [
+        2,
+        2.48
+      ],
+      "macro": [
+        2,
+        2.146
+      ]
+    },
+    "raw_residual": {
+      "mixed": [
+        -3,
+        -2.529
+      ],
+      "aligned": [
+        0,
+        -1.941
+      ],
+      "third": [
+        0,
+        -1.172
+      ],
+      "legacy": [
+        0,
+        25.376
+      ],
+      "alternate": [
+        6,
+        33.441
+      ],
+      "block": [
+        5,
+        -0.812
+      ],
+      "repeat": [
+        -1,
+        -4.506
+      ],
+      "macro": [
+        -1,
+        -4.527
+      ]
+    },
+    "narrow": {
+      "mixed": [
+        4,
+        2.9
+      ],
+      "aligned": [
+        7,
+        2.738
+      ],
+      "third": [
+        3,
+        1.557
+      ],
+      "legacy": [
+        0,
+        10.736
+      ],
+      "alternate": [
+        0,
+        16.63
+      ],
+      "block": [
+        3,
+        3.291
+      ],
+      "repeat": [
+        2,
+        3.964
+      ],
+      "macro": [
+        6,
+        3.442
+      ]
+    },
+    "wide": {
+      "mixed": [
+        1,
+        2.767
+      ],
+      "aligned": [
+        5,
+        2.536
+      ],
+      "third": [
+        1,
+        1.334
+      ],
+      "legacy": [
+        0,
+        10.814
+      ],
+      "alternate": [
+        0,
+        16.154
+      ],
+      "block": [
+        3,
+        3.321
+      ],
+      "repeat": [
+        3,
+        3.273
+      ],
+      "macro": [
+        2,
+        3.378
+      ]
+    },
+    "step_low": {
+      "mixed": [
+        1,
+        2.568
+      ],
+      "aligned": [
+        5,
+        2.304
+      ],
+      "third": [
+        0,
+        1.099
+      ],
+      "legacy": [
+        0,
+        9.82
+      ],
+      "alternate": [
+        0,
+        16.519
+      ],
+      "block": [
+        3,
+        1.73
+      ],
+      "repeat": [
+        2,
+        2.971
+      ],
+      "macro": [
+        3,
+        2.969
+      ]
+    },
+    "step_high": {
+      "mixed": [
+        1,
+        2.522
+      ],
+      "aligned": [
+        6,
+        2.182
+      ],
+      "third": [
+        1,
+        2.317
+      ],
+      "legacy": [
+        0,
+        11.556
+      ],
+      "alternate": [
+        0,
+        17.936
+      ],
+      "block": [
+        4,
+        2.994
+      ],
+      "repeat": [
+        2,
+        3.418
+      ],
+      "macro": [
+        1,
+        3.473
+      ]
+    }
+  },
+  "validation": {
+    "mixed": {
+      "fixed": 4,
+      "harmed": 0,
+      "net": 4,
+      "log_gain": 3.169,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 4,
+        "orders_down": 0,
+        "net_without_best": 3,
+        "interval": [
+          1.0,
+          8.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -1.485
+      },
+      "correct": 7482,
+      "accuracy": 0.8606925112159208,
+      "shortfall": 1038,
+      "test_delta": 4
+    },
+    "aligned": {
+      "fixed": 6,
+      "harmed": 1,
+      "net": 5,
+      "log_gain": 3.281,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 1,
+        "net_without_best": 4,
+        "interval": [
+          0.0,
+          11.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -0.887
+      },
+      "correct": 7488,
+      "accuracy": 0.8613827217301276,
+      "shortfall": 1032,
+      "test_delta": 4,
+      "by_fold": [
+        1,
+        2,
+        2,
+        0
+      ]
+    },
+    "third": {
+      "fixed": 2,
+      "harmed": 0,
+      "net": 2,
+      "log_gain": 2.464,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 2,
+        "orders_down": 0,
+        "net_without_best": 1,
+        "interval": [
+          0.0,
+          5.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -2.951
+      },
+      "correct": 7457,
+      "accuracy": 0.8578166340733924,
+      "shortfall": 1063,
+      "test_delta": 4,
+      "by_fold": [
+        1,
+        0,
+        1
+      ]
+    },
+    "legacy": {
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "log_gain": 11.53,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 0,
+        "orders_down": 0,
+        "net_without_best": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -2.635
+      }
+    },
+    "alternate": {
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "log_gain": 17.612,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 0,
+        "orders_down": 0,
+        "net_without_best": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -2.067
+      }
+    },
+    "block": {
+      "fixed": 3,
+      "harmed": 0,
+      "net": 3,
+      "log_gain": 3.103,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 3,
+        "orders_down": 0,
+        "net_without_best": 2,
+        "interval": [
+          0.0,
+          7.0
+        ]
+      },
+      "common": {
+        "fixed": 1,
+        "harmed": 0,
+        "net": 1,
+        "log_gain": -1.765
+      },
+      "correct": 7452,
+      "accuracy": 0.8572414586448867,
+      "shortfall": 1068,
+      "test_delta": 4,
+      "by_fold": [
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "repeat": {
+      "fixed": 4,
+      "harmed": 2,
+      "net": 2,
+      "log_gain": 3.483,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 4,
+        "orders_down": 2,
+        "net_without_best": 1,
+        "interval": [
+          -3.0,
+          7.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -1.727
+      },
+      "correct": 7415,
+      "accuracy": 0.8529851604739446,
+      "shortfall": 1105,
+      "test_delta": 4,
+      "by_fold": [
+        1,
+        1,
+        0
+      ]
+    },
+    "macro": {
+      "fixed": 5,
+      "harmed": 2,
+      "net": 3,
+      "log_gain": 3.626,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 5,
+        "orders_down": 2,
+        "net_without_best": 2,
+        "interval": [
+          -2.0,
+          8.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -1.341
+      },
+      "correct": 7419,
+      "accuracy": 0.8534453008167491,
+      "shortfall": 1101,
+      "test_delta": 4,
+      "by_fold": [
+        4,
+        -1,
+        0
+      ]
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/mars_destination.csv",
+    "sha256": "7f41997a0fe56f61932e8c9169819b23bf00e92bbf317df271f88cf712eaf9f1",
+    "changes_from_official": 362
+  }
+}

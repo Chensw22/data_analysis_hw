@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 11:13（北京时间），本地起点更新为 experiments.local_d14.mars_destination.load() 再叠加 artifacts/complete_d14/mars_destination.npz 的 chosen、aligned、third、block、repeat、macro。按目的地比较火星账单，六套判对 7,482、7,488、7,457、7,452、7,415、7,419 人。最高 86.14%，共同错例 937，持续全错 658。单项在公榜最佳的历史回放中两列净增均为 0，不单独上传。见 reports/local_d14/mars_destination.json。地球消费占比和同单分摊在训练折重选时分类收益不一致，家庭订单登记批次在连续 128 号段退步，均未合入。
+
 - 2026-12-14 10:59（北京时间），补充核查付费乘客的邻舱规则，事后挑选净增 6 至 10 人，实际折内选择在五套完整验证中均退步，历史五折也净减 4 人。淘汰这个扩展，不生成预测包。原 G 层无消费组完整结果复算一致。见 reports/local_d14/adjacent_selection.json 的 payers。
 
 - 2026-12-14 10:57（北京时间），84a83d9 的折内选择复核完成，结果见 reports/local_d14/adjacent_selection.json。五套 payer_age 参照中固定两规则净增 37 至 40 人，训练折各自重选后只多判对 20 至 26 人，其中多人订单为 0 至 6 人且两套连续分段的对数损失均变差。历史五折重选净增 6 人，按订单重采样区间 −4 至 +16。该实验只评估选型偏差，不生成候选。
