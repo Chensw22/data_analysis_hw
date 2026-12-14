@@ -34,8 +34,13 @@ def fit(pair, prior, age, assignment, train, fixed):
             prob = count / count.sum(axis=1, keepdims=True)
     np.testing.assert_allclose(theta.sum(), 1, atol=1e-11, rtol=0)
     np.testing.assert_allclose(prob.sum(axis=1), 1, atol=1e-11, rtol=0)
-    tab = np.stack([((m @ theta).reshape(-1, n) * prob[age].T).sum(0) for m in pair])
-    return tab, rate, prob
+    joint = np.stack([(m @ theta).reshape(-1, n) * prob[age].T for m in pair])
+    weighted = (1 - rate) * joint[0] + rate * joint[1]
+    posterior = weighted / weighted.sum(axis=0)
+    match = assignment[age].T
+    # Change in the probability that a different offset explains this bill.
+    evidence = ((prob[age].T - posterior) * match).sum(axis=0)
+    return joint.sum(axis=1), rate, prob, evidence
 
 
 def planet(h, group, z, sd, age, f, table):
@@ -55,6 +60,7 @@ def planet(h, group, z, sd, age, f, table):
     ratios = np.full((2, len(z)), np.nan)
     ll = np.zeros((len(METHODS), 4))
     params = []
+    evidence = np.full_like(ratios, np.nan)
     for k in range(4):
         q = f == k
         assert not np.intersect1d(group[q], group[~q]).size
@@ -65,14 +71,16 @@ def planet(h, group, z, sd, age, f, table):
                 cat, rate = ref, ref_rate
             else:
                 pair = reflected if method == "reflected" else new
-                cat, rate, prob = fit(pair, prior, age, assignment, ~q, method == "fixed")
+                cat, rate, prob, change = fit(pair, prior, age, assignment, ~q, method == "fixed")
+                if method in ("estimated", "reflected"):
+                    evidence[int(method == "reflected"), q] = change[q]
                 if method == "estimated":
                     params.append(dict(rate=float(rate), probabilities=prob.round(10).tolist()))
             m = pp.densities(group, z, peak, bank, cat, rate, ~q, 0.5)[:, q]
             ll[j, k] = np.log((1 - rate) * m[0] + rate * m[1]).sum()
             if j < 2:
                 ratios[j, q] = np.log(m[1] / m[0])
-    return ratios, ll, dict(offsets=offsets.tolist(), fits=params)
+    return ratios, ll, dict(offsets=offsets.tolist(), fits=params), evidence
 
 
 def study():
@@ -87,7 +95,7 @@ def study():
     for h, i, L, sd, a, r, _ in ap.inputs(x, g):
         z = L - ap.AGE[h, a] - ap.ROUTE[h, r]
         home = ap.HOME[h]
-        ratios[:, i], ll, diag = planet(h, g[i], z, sd, a, fold[i], table)
+        ratios[:, i], ll, diag, _ = planet(h, g[i], z, sd, a, fold[i], table)
         np.testing.assert_allclose(ll[0], previous[home]["combined"], rtol=0, atol=0.000051)
         gain = ll - ll[0]
         total += gain
