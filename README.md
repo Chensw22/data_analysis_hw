@@ -572,6 +572,14 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 先用 `.venv/bin/python -B -m experiments.local_d15.fare_shares` 复算[无标签内层估权](reports/local_d15/fare_shares.json)，再运行 `.venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.fare_transfer",run_name="__main__")'` 复算[全员传送验证](reports/local_d15/fare_transfer.json)。
 
+## 一张账单是否可能采用另一年龄段的价格
+
+只看可见字段时发现，火星三种常见参考金额 1050、1300、2600 在减去年龄和航线影响后，对数金额再减小 15.56 个千分点、误差在 1.4 个千分点以内的 29 人全部年满 25 岁。但把未满 18 岁者整体移开，和其他年龄段的匹配会变差。检验同一年龄段能否混用不同的价格调整值。
+
+沿用 peer_prices 的整单四折。在每个母星内将相同调整值合并。按登记年龄三组分行、可能使用的调整值分列估计混用概率。各格先加 1，登记值对应格再加 30。沿用票价表的原先验、两档价差和 80 轮迭代，同时更新混用概率、票价权重和档位比例。相邻乘客的核仍按原登记值计算。对照为原方法、固定一成改为均匀分配、将同样的替换反向移动。主项在留出订单的合计账单对数密度高于三个对照，并在至少三折胜过原方法才复验传送。
+
+复验沿用 fare_transfer，同步替换价格校正和账单模型的档位似然比。两项分别替换只作对照。六折和十二折的正确人数和对数似然均增加，且联合订单重采样两项均值的 95% 区间下界大于零才保留。已查看过可见字段分布，所有结果限开发。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
