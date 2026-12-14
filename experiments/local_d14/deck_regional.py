@@ -202,10 +202,136 @@ def evaluate():
     (REPORT / "deck_regional.json").write_text(json.dumps(out, indent=2) + "\n")
 
 
+SWAPS = ("swap", "aligned", "keep_offsets", "remove_only", "half_offsets", "all_weight", "recompute_peer")
+
+
+def adjustments(x, g):
+    from experiments.local_d14 import bill_ratios, ratio_extension as ratio, mars_ratio, food_density
+
+    data = bill_ratios.inputs(x, g)
+    fn, keys, _ = food_density.design(x, g)
+    return np.vstack(
+        [
+            mars_ratio.fields(data, peak=ratio.PEAK),
+            bill_ratios.design(data)[1],
+            ratio.food(x, data),
+            0.5 * (ratio.outer_peak(data, 0.5) + ratio.outer_peak(data, 1)),
+            fn(np.ones(len(g)))[keys.index("amount_100")],
+        ]
+    )
+
+
+def strip(key, x, y, g, ids, z):
+    from experiments.local_d14 import age_transfer as at, peer_sleep
+
+    rows, _, _, f = peer_sleep.design(x, g)
+    mask = np.zeros(len(g))
+    mask[rows] = np.isin(2 * (f[rows, 0] - 2) + f[rows, 3], peer_sleep.PAIR)
+    n = len(y)
+    delta, scale = np.full((2, len(ids)), np.nan)
+    it = (
+        at.signed_tariff.latent_price.inner(g, n, ids, "full")
+        if key == "test"
+        else at.blocks(x, y, g, ids, key)
+    )
+    for t, q, tr in it:
+        assert not np.intersect1d(g[t], g[q]).size
+        a = z[:, t]
+        beta = a @ (y[t] - tr) / (np.array([8, 8, 16, 16, 16, 16]) + a**2 @ (tr * (1 - tr)))
+        delta[q] = beta @ z[:, q]
+        w = tr * (1 - tr)
+        reg = 4 * w * mask[t]
+        scale[q] = mask[q] * (reg @ (y[t] - tr)) / (10 + (reg**2) @ w)
+    return np.stack([delta, scale])
+
+
+def replace(base, inputs, valid, cell, regional, effect):
+    _, _, raw, paid, food = inputs
+    i = np.flatnonzero(valid)
+    original, now = regional[:, i]
+    assert np.isfinite(now).all() and np.isfinite(effect[:, i]).all()
+
+    def combine(region):
+        mixture = (raw[0][i] + region) * 0.5
+        return np.where(cell[i] < 2, (mixture + raw[2][i]) * 0.5, mixture)
+
+    np.testing.assert_allclose(combine(raw[1][i]), paid[i], rtol=0, atol=1.0e-12)
+    other = logit(food[i]) - logit(paid[i])
+    change, scale = effect[:, i]
+    orig = paid[i]
+    alt = combine(now)
+    peer_delta = 4 * scale * (alt * (1 - alt) - orig * (1 - orig))
+    logits = logit(alt) + other
+    updated = np.stack(
+        [
+            logits - change,
+            logit(combine(original)) + other - change,
+            logits,
+            logit(food[i]) - change,
+            logits - 0.5 * change,
+            logit(now) + other - change,
+            logits - change + peer_delta,
+        ]
+    )
+    out = np.tile(base, (len(SWAPS), 1))
+    out[:, i] = expit(updated)
+    return out
+
+
+def substitute():
+    from experiments.local_d14 import age_transfer as at, upward_prices as up
+
+    x, y, g, ids, base = at.inputs()
+    n = len(y)
+    old = json.loads((REPORT / "deck_regional.json").read_text())
+    assert old["sha256"] == sha256(PATH)
+    results, eligible, _ = scores(x, y, g, ids)
+    cell = profiles(x, g)[0]
+    z = adjustments(x, g)
+    parts = []
+    counts = []
+    for key, p in zip(PANELS, base, strict=True):
+        inputs = up.source(key, x, y, g, ids)[1]
+        correction = strip(key, x, y, g, ids, z)
+        out = replace(p, inputs, eligible[:n], cell[:n], results[key][:, :n], correction[:, :n])
+        parts.append((p, out))
+        counts.append(((out >= 0.5) == y).sum(1).tolist())
+    score = up.sleep_propensity.assess
+    full, ok = score(y, g, parts, SWAPS)
+    improvement, _ = score(y, g, [(v[1], v[:1]) for _, v in parts], ("vs_aligned",))
+    with np.load(CACHE / "upward_prices.npz") as f:
+        ar.equal(f["ids"], ids)
+        p = f["aligned"][n:]
+    inputs = up.source("test", x, y, g, ids)[1]
+    correction = strip("test", x, y, g, ids, z)
+    test = replace(p, inputs, eligible[n:], cell[n:], results["test"][:, n:], correction[:, n:])
+    best = inputs[0]
+    info = dict(
+        vs_local=((test >= 0.5) != (p >= 0.5)).sum(1).tolist(),
+        vs_best=((test >= 0.5) != (best >= 0.5)).sum(1).tolist(),
+    )
+    summary = dict(
+        protocol="01d56a90",
+        panels=PANELS,
+        arms=SWAPS,
+        order=["mean", "lower", "upper"],
+        correct=counts,
+        full=full,
+        test=info,
+        **improvement,
+        advance=bool(ok and all(improvement["vs_aligned"][k][0] > 0 for k in ("net", "log_gain"))),
+        limits="Exploratory decision after examining simple transfer. Price calibrations share inputs. Panels reuse the same labelled passengers.",
+    )
+    print(counts, info)
+    (REPORT / "deck_substitution.json").write_text(json.dumps(summary, indent=2) + "\n")
+
+
 if __name__ == "__main__":
     with threadpool_limits(1):
         if "--fit" in sys.argv:
             fit()
+        elif "--swap" in sys.argv:
+            substitute()
         elif "--prepare" in sys.argv:
             prepare()
         else:
