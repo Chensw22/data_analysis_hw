@@ -1,8 +1,10 @@
 # Spaceship Titanic 课程项目
 
-**公榜新高 0.83843，第 10 / 2,386 名。** 2026 年 12 月 14 日 14:20（北京时间），[59849904 的回执](reports/proposal_d14_late_stable/online_attempts/20261214T062014743348Z.json)和[官方查询](reports/rank_first/official.json)一致。前一版 0.83797，本次提高 0.046 个百分点。距第一名 0.96539 仍差 12.696 个百分点。本轮已用 7 次，剩 3 次，累计上限 242 次。
+**公榜新高 0.83843，第 10 / 2,386 名。** 2026 年 12 月 14 日 14:20（北京时间），[59849904 的回执](reports/proposal_d14_late_stable/online_attempts/20261214T062014743348Z.json)和[官方查询](reports/rank_first/official.json)一致。前一版 0.83797，本次提高 0.046 个百分点。距第一名 0.96539 仍差 12.696 个百分点。本轮已用 8 次，剩 2 次，累计上限 242 次。
 
 本次从上一版出发，只有在本地模型改判且相对置信度提高、六次重新拟合校正项至少四次支持同一变化时，才替换旧判定。共改判 24 人。运行 `.venv/bin/python -B -c 'from experiments.local_d14.late_stable import scored; print(len(scored()[0]))'` 可从固定预测包核对全部 4,277 人。当前最佳的路径和哈希见[版本记录](reports/current_best_submission.json)。以下 85.33% 仅对应参与筛选的本地模型，线上最佳的完整历史组合没有可比的全员验证分数。
+
+**后续结果**　[第八次核对](reports/online_iteration_d14/after.json)时仍为第 10 / 2,383 名，维持 59849904。
 
 ## 保留旧版分类对赔率的影响
 
@@ -442,7 +444,7 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 ## 12 月 14 日备选方案
 
-**本轮十次已用七次，剩三次。** 首两次使用预设的自动任务，其余分别验证。公榜累计从 232 次到 239 次，上限为 242 次，跨日不补。[官方记录](reports/online_iteration_d14/after.json)
+**本轮十次已用八次，剩两次。** 首两次使用预设的自动任务，其余分别验证。公榜累计从 232 次到 240 次，上限为 242 次，跨日不补。[官方记录](reports/online_iteration_d14/after.json)
 
 | 次序 | 方案 | 相对当时最高分改判人数 | 提交编号 | 公榜分数 |
 |---|---|---:|---:|---:|
@@ -453,6 +455,9 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 | 5 | **late_stable** | 24 | **59849904** | **0.83843** |
 | 6 | extra_relaxed | 40 | [59850628](reports/online_iteration_d14/attempts/proposal_d14_extra_relaxed.json) | 0.83750 |
 | 7 | fare_posterior | 10 | [59855690](reports/online_iteration_d14/attempts/proposal_d14_fare_posterior.json) | 0.83750 |
+| 8 | binary_vote | 13 | [59856604](reports/online_iteration_d14/attempts/proposal_d14_binary_vote.json) | 0.83633 |
+
+第八次公榜低 0.210 个百分点。尽管逐折检验在三种替代投票下均为正，真实旧票与当前提交组合上仍失败。停止将同一系列的校正迁移到公榜最佳，不将这些改判反转、删减后再提交。后续应区分底模新增信息与反复筛选的后处理。
 
 第七次保留第五次的全部改判，另改 10 人。公榜比第五次低 0.093 个百分点。原价表通过了 63 项扰动对照，但 10 处改判中有 7 处来自已有模型分歧。后续需优先复现线上组合处理分歧的方式。维持 59849904，不追加倍率筛选版。
 
