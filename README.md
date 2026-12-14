@@ -269,7 +269,14 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 ## 12 月 14 日备选方案
 
-**本轮共十次机会，首批最多两次。** 北京时间 12 月 13 日 19:29 的[官方记录](reports/rank_first/official.json)显示，账号第 11 / 2,374，最佳 0.83797，累计提交 232 次。本轮到官方累计 242 次时停止，跨日不补。导出程序和实际上传前的 `kaggle_workflow.py` 都核对官方累计和当日剩余次数。12 月 14 日 09:05 先用 mars_ratio，只有确认其持平或退步，才用 trappist。compact 留作后续对照。出现新高、第一名、回执不明、总次数与回执不符或没有可用次数时停止。未加入首批的机会留给后续证据更好的方案。[实际调度](reports/online_iteration_d14/authorization.json)
+**首批已完成，本轮十次已用两次。** 12 月 14 日北京时间 09:57 至 09:58，[自动任务](reports/online_iteration_d14/authorization.json)依次提交两份。账号最高仍为 59789584 的 0.83797，排名 11 / 2,379。公榜累计从 232 次到 234 次，上限为 242 次，跨日不补。[官方记录](reports/online_iteration_d14/after.json)
+
+| 次序 | 方案 | 相对最高分改判人数 | 提交编号 | 公榜分数 |
+|---|---|---:|---:|---:|
+| 1 | mars_ratio | 5 | 59840008 | 0.83773 |
+| 2 | trappist | 195 | 59840019 | 0.82698 |
+
+**第三次选择**　单独验证 [missing_position](reports/proposal_d14_missing_position/manifest.json)。以 59789584 为基准，只改判 6 人，与 mars_ratio 无重合，与 trappist 重合 4 人。原修正乘以 0.8 或 0.9 时判定不变。取 [receipt_union](experiments/local_d14/receipt_union.py) 中 adjusted 的第二项单独核验，两套历史回放净增 8、11 人，六套 payer_age 参照依次净增 4、7、7、9、5、9 人，种子 20270115 整单六折两套树模型净增 15、63 人。六套 payer_age 参照中只有连续 64 号段的订单重采样区间下界大于零。它们共享标签，前两份本地增益也没有在公榜复现。
 
 **首选 [mars_ratio](reports/proposal_d14_mars_ratio/manifest.json)**　相对公榜最佳 59789584，只把 5 名乘客从未传送改为传送。这个版本单独使用火星账单比值，按计数对数差的正负分别估计系数，取 1.767 和 0.458。两个系数都由训练订单内部的残差拟合，惩罚为 8。使它排在前面的主要依据是历史回放中修对 11 人、误改 2 人，六套开发验证和新增的两种树模型也都得到正收益。
 
@@ -282,7 +289,7 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 在 `b404b96` 固定两种树模型和种子 20270114，再按整单分六折重训。账单树模型的第五折少判对 2 人。主版本的对数金额差为 0.09390，改用 0.09360 或 0.09420 后仍各改判 5 人，具体名单分别与主版本相差 2 人。限制为只在各折训练订单中找邻居，六套仍然净增 5 至 15 人，对历史回放净增 3 人。以上比较共用标签，5 人的改判可能无法带来公榜提升。[验证与参数对照](reports/local_d14/mars_ratio.json)及导出可运行 `.venv/bin/python -B -m experiments.local_d14.mars_ratio` 复现。
 
-**本地候补，未排入首批**　在 59789584 的对数赔率上叠加 mars_ratio、missing_position 和 receipt_mix 三项改动。保留 5 人版作为首选。将修正整体乘以 0.8 至 1.2 的四个对照系数时，5 人的改判完全相同。两套组合更依赖修正幅度，而且都包含这 5 人。若首选刷新，再优先复核 16 人版。
+**本地候补，未排入首批**　在 59789584 的对数赔率上叠加 mars_ratio、missing_position 和 receipt_mix 三项改动。将修正整体乘以 0.8 至 1.2 的四个对照系数时，5 人的改判完全相同。两套组合更依赖修正幅度，而且都包含这 5 人。首选未刷新，暂缓这两份组合。
 
 | 比较项 | [三项相加](reports/local_d14/receipt_union.json) | [按人群分开](reports/local_d14/receipt_split.json) |
 |---|---:|---:|

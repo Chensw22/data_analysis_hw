@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 10:02（北京时间），首批两份已评分，59840008（mars_ratio）0.83773、59840019（trappist）0.82698，均低于 59789584。官方累计 234，首批不会重跑。用户要求提交试验，另选已冻结的 missing_position 原包作为第 3 次，单独核验，不连投。具体条件及额外六折结果见 reports/online_iteration_d14/authorization.json 的 manual_after_queue。仍受整批累计 242 次的上限约束。
+
 - 2026-12-14 00:18（北京时间），`3de2fc3` 的 20 人组合版 receipt_union 和事后按人群分开的 16 人版 receipt_split 均已本地导出。两份都保留 mars_ratio 的全部 5 处改判。16 人版只给地球组应用 receipt_mix，避免完整火星账单叠加两项调整，相对 mars_ratio 在六套 payer_age 参照下净增 32、23、27、18、18、26 人，在两套历史回放净增 14、23 人。两份对修正幅度较敏感，未加入首批。若 mars_ratio 刷新，优先复核 receipt_split。保持 09:05 原调度不变，未消耗机会。详见 `reports/local_d14/receipt_{union,split}.json` 与 README。
 
 - 2026-12-14 00:13（北京时间），在新增六折前固定 `experiments.local_d14.receipt_union`。把 mars_ratio、missing_position、receipt_mix 相对 59789584 的三项对数赔率变化相加，与原首选比较，覆盖 20 处改判。已有六套 payer_age 参照相对 mars_ratio 多判对 14 至 29 人，历史两套多 17、29 人。补充比较固定 20270115 整单随机六折，重训 cat、budget 和训练折内三折残差，分别核对整套、相对原首选、按四组实际改判数量重加权。此步只导出新包，不修改调度。
