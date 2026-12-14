@@ -65,7 +65,7 @@ def read_bases(x, y, g, ids, fold, cell, digest):
     return [(first + second) / 2, region, earth], aligned, round(max(peaks)), retained
 
 
-def upgrade(y, g, f, old, raw, aligned, joint):
+def price_signal(y, g, f, aligned, joint):
     rows, arrays = joint
     n = len(y)
     score = np.full(n, np.nan)
@@ -76,9 +76,12 @@ def upgrade(y, g, f, old, raw, aligned, joint):
         assert not np.intersect1d(g[r[t]], g[r[q]]).size
         score[r[q]] = up.pooled_states.fit(arrays, t, q, y[r[t]], "joint")[0]
     assert np.isfinite(aligned[r]).all()
+    return np.where(np.minimum(aligned, score) >= 0.60, (score + aligned) / 2, np.nan)
+
+
+def upgrade(old, raw, price):
     origin = np.max(np.stack([raw[0], raw[1], old["ranked"], old["food_density"]]), axis=0)
-    support = np.minimum(aligned, score)
-    return np.where((origin < 0.5) & (support >= 0.60), (score + aligned) / 2, old["food_density"])
+    return np.where((origin < 0.5) & np.isfinite(price), price, old["food_density"])
 
 
 def reference(x, y, g, ids, base, f, cell, digest, joint):
@@ -96,12 +99,13 @@ def reference(x, y, g, ids, base, f, cell, digest, joint):
             aligned[spec["q"]] = z["scores"][1]
     equal(raw[0], old["global_pair"])
     np.testing.assert_allclose(old["blend"], (raw[0] + raw[1]) / 2, atol=1.0e-12, rtol=0)
-    old["upward_prices"] = upgrade(y, g, f, old, raw, aligned, joint)
+    price = price_signal(y, g, f, aligned, joint)
+    old["upward_prices"] = upgrade(old, raw, price)
     known = base[up.PANELS.index("new")]
     np.testing.assert_allclose(old["upward_prices"], known, atol=1.0e-10, rtol=0)
     equal(old["upward_prices"] >= 0.5, known >= 0.5)
     print("confirmed 3-fold", int(((known >= 0.5) == y).sum()), flush=True)
-    return old
+    return old, raw, price
 
 
 def summarize(y, g, fold, cell, base, old, new, peak):
@@ -171,13 +175,14 @@ def run(check=False):
     f = folds(g, n)
     digest = up.ar.tables(x, g)[1]
     joint = up.pooled_states.design(x, g)
-    old = reference(x, y, g, ids, base, f % 3, cell, digest, joint)
+    old, old_raw, old_price = reference(x, y, g, ids, base, f % 3, cell, digest, joint)
     if check:
         print(summarize(y, g, f, cell, base, old, old, 0)["net"])
         return
     raw, aligned, peak, retained = read_bases(x, y, g, ids, f, cell, digest)
     new = replay.crossfit(x, y, g, ids, f, raw)
-    new["upward_prices"] = upgrade(y, g, f, new, raw, aligned, joint)
+    price = price_signal(y, g, f, aligned, joint)
+    new["upward_prices"] = upgrade(new, raw, price)
     report = summarize(y, g, f, cell, base, old, new, peak)
     report["regional_support"] = dict(
         fixed_size=2048,
@@ -188,7 +193,15 @@ def run(check=False):
         max=int(retained.max()),
     )
     dest = OUT / "replay.npz"
-    np.savez_compressed(dest, ids=ids[:n], fold=f, retained=retained, **new)
+    np.savez_compressed(
+        dest,
+        ids=ids[:n],
+        fold=f,
+        retained=retained,
+        bases=np.stack([old_raw, raw]),
+        price=np.stack([old_price, price]),
+        **new,
+    )
     report.update(cache=str(dest.relative_to(b.ROOT)), sha256=b.sha256(dest))
     print(report, flush=True)
     (REPORT / "sixfold.json").write_text(json.dumps(report, indent=2) + "\n")
