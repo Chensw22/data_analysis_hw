@@ -566,6 +566,12 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 若外层合计对数密度超过原版，并高于两个对照，则重拟合六折和十二折的两条路径。第一条替换双模型同时支持上调所用的共用消费曲线，保留 19 列对齐模型。第二条重算两档舱层轨迹和双档账单，包含缺一项的完整边际化。主方案同时替换两条路径，对照各只换一条。先逐人复现原组合，保留恢复邻舱、账单四分之一混合比例及全部阈值。两套均须增加判对数与对数似然，且联合按订单重采样两项下界大于零才继续。此项已看过分母星结果，所有数字均为开发检验。
 
+**四份留出账单都更符合新分布，乘客分类没有提高。** 每折从另外三份名单估计的联合模型权重，地球为 46.7% 至 59.6%，火星为 59.6% 至 63.0%，木卫二为 0.8% 至 1.0%。合计 6,456 张完整登记账单的对数密度提高 188.53，共用比例和各半对照分别提高 59.53 和 50.05。直接最小化负对数似然复算 12 个权重，得到的条件对数密度比与导数求根结果最大相差 1.75×10⁻⁷。
+
+地球和火星 4,798 名乘客中，88 人的高档概率变化超过 0.10。重放六折和十二折的原始完整预测后，同时替换两条路径时，六折修对 3 人、误改 5 人，十二折修对 1 人、误改 4 人。在原来两套都错的人中，均未修对一人。只换价格上调分别净减 2、1 人。只换双档账单则持平、净减 3 人，平均总对数似然提高 1.829。保留旧预测。
+
+先用 `.venv/bin/python -B -m experiments.local_d15.fare_shares` 复算[无标签内层估权](reports/local_d15/fare_shares.json)，再运行 `.venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.fare_transfer",run_name="__main__")'` 复算[全员传送验证](reports/local_d15/fare_transfer.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
