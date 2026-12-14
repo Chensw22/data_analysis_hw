@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 10:03（北京时间），第 3 次按 d251b0d 单独提交 missing_position，59840185 已评分 0.83750。三份回执、CSV、预测包和官方成绩历史已核对。累计 235 次，第 11 / 2,379，59789584 的 0.83797 仍最高。本批余 7 次，跨日不补。原调度条件已结束，后续从 59789584 另行择优。详见 reports/online_iteration_d14/after.json。
+
 - 2026-12-14 10:02（北京时间），首批两份已评分，59840008（mars_ratio）0.83773、59840019（trappist）0.82698，均低于 59789584。官方累计 234，首批不会重跑。用户要求提交试验，另选已冻结的 missing_position 原包作为第 3 次，单独核验，不连投。具体条件及额外六折结果见 reports/online_iteration_d14/authorization.json 的 manual_after_queue。仍受整批累计 242 次的上限约束。
 
 - 2026-12-14 00:18（北京时间），`3de2fc3` 的 20 人组合版 receipt_union 和事后按人群分开的 16 人版 receipt_split 均已本地导出。两份都保留 mars_ratio 的全部 5 处改判。16 人版只给地球组应用 receipt_mix，避免完整火星账单叠加两项调整，相对 mars_ratio 在六套 payer_age 参照下净增 32、23、27、18、18、26 人，在两套历史回放净增 14、23 人。两份对修正幅度较敏感，未加入首批。若 mars_ratio 刷新，优先复核 receipt_split。保持 09:05 原调度不变，未消耗机会。详见 `reports/local_d14/receipt_{union,split}.json` 与 README。

@@ -110,7 +110,7 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 表中四列和第二套三折分别净增 4、4、2、3、5 人。只按缺失项目类别修正则分别为 −1、−2、−8、−3、0。五列按订单重采样的净增区间都包含零。原 758 个共同错例仍有 757 人在五列全部判错。另取 1,500 名有完整账单的乘客，每人随机遮住一项，排除对应整单后只从训练集找参照。估算金额相对补零的平均绝对误差在地球组由 231 降到 111，火星组由 434 降到 289，木卫二组由 1,415 降到 1,094。该遮盖实验只衡量金额估计。
 
-**组合备选**　`proposal_d14_missing_position` 在公榜最佳上同时应用缺失占比修正和木卫二完整账单回归。适用人群互斥。历史回放修对 12 人、误改 4 人，另一五折修对 20 人、误改 9 人。全量改判 6 人，其中 4 人被 wide_services 和 compact 同时覆盖。若改为叠加至 wide_services，九组同折参照中六组净增、一组持平、两组退步，第二套三折的付费年龄参照修对 7 人、误改 7 人。只作独立备选，未加入定时队列。运行 `.venv/bin/python -B -m experiments.local_d14.missing_share` 可复现[训练、对照及组合验证](reports/local_d14/missing_share.json)和[备选摘要](reports/proposal_d14_missing_position/selection.json)。
+**组合备选**　`proposal_d14_missing_position` 在公榜最佳上同时应用缺失占比修正和木卫二完整账单回归。适用人群互斥。历史回放修对 12 人、误改 4 人，另一五折修对 20 人、误改 9 人。全量改判 6 人，其中 4 人被 wide_services 和 compact 同时覆盖。若改为叠加至 wide_services，九组同折参照中六组净增、一组持平、两组退步，第二套三折的付费年龄参照修对 7 人、误改 7 人。未加入定时队列，后续单独用于本轮第 3 次提交。运行 `.venv/bin/python -B -m experiments.local_d14.missing_share` 可复现[训练、对照及组合验证](reports/local_d14/missing_share.json)和[备选摘要](reports/proposal_d14_missing_position/selection.json)。
 
 **木卫二组的服务金额与舱位**　以分区模型第 3 组的 1,031 名完整账单乘客为训练样本。每个训练折用带 L2 正则的 Probit 回归拟合五项金额、两类服务合计和乘客信息。按舱层分别估计右舷传送概率随舱号的变化，舱号除以该层该侧最大舱号，在四分之一、二分之一和四分之三位置使用高斯基函数。只替换客房、Spa 与 VR 合计高于餐饮和购物的预测，共 543 名训练乘客和 263 名测试乘客。分组沿用母星缺失时的既有处理，不能据此确认每个人都来自木卫二。
 
@@ -269,14 +269,15 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 ## 12 月 14 日备选方案
 
-**首批已完成，本轮十次已用两次。** 12 月 14 日北京时间 09:57 至 09:58，[自动任务](reports/online_iteration_d14/authorization.json)依次提交两份。账号最高仍为 59789584 的 0.83797，排名 11 / 2,379。公榜累计从 232 次到 234 次，上限为 242 次，跨日不补。[官方记录](reports/online_iteration_d14/after.json)
+**本轮十次已用三次，剩七次。** 12 月 14 日北京时间 09:57 至 09:58，[自动任务](reports/online_iteration_d14/authorization.json)依次提交两份。10:03 另行提交一次。账号最高仍为 59789584 的 0.83797，排名 11 / 2,379。公榜累计从 232 次到 235 次，上限为 242 次，跨日不补。[官方记录](reports/online_iteration_d14/after.json)
 
 | 次序 | 方案 | 相对最高分改判人数 | 提交编号 | 公榜分数 |
 |---|---|---:|---:|---:|
 | 1 | mars_ratio | 5 | 59840008 | 0.83773 |
 | 2 | trappist | 195 | 59840019 | 0.82698 |
+| 3 | missing_position | 6 | 59840185 | 0.83750 |
 
-**第三次选择**　单独验证 [missing_position](reports/proposal_d14_missing_position/manifest.json)。以 59789584 为基准，只改判 6 人，与 mars_ratio 无重合，与 trappist 重合 4 人。原修正乘以 0.8 或 0.9 时判定不变。取 [receipt_union](experiments/local_d14/receipt_union.py) 中 adjusted 的第二项单独核验，两套历史回放净增 8、11 人，六套 payer_age 参照依次净增 4、7、7、9、5、9 人，种子 20270115 整单六折两套树模型净增 15、63 人。六套 payer_age 参照中只有连续 64 号段的订单重采样区间下界大于零。它们共享标签，前两份本地增益也没有在公榜复现。
+**第三次选择**　单独验证 [missing_position](reports/proposal_d14_missing_position/manifest.json)。以 59789584 为基准，只改判 6 人，与 mars_ratio 无重合，与 trappist 重合 4 人。原修正乘以 0.8 或 0.9 时判定不变。取 [receipt_union](experiments/local_d14/receipt_union.py) 中 adjusted 的第二项单独核验，两套历史回放净增 8、11 人，六套 payer_age 参照依次净增 4、7、7、9、5、9 人，种子 20270115 整单六折两套树模型净增 15、63 人。六套 payer_age 参照中只有连续 64 号段的订单重采样区间下界大于零。它们共享标签，三份本地增益均未在公榜复现。后续继续从 59789584 出发。
 
 **首选 [mars_ratio](reports/proposal_d14_mars_ratio/manifest.json)**　相对公榜最佳 59789584，只把 5 名乘客从未传送改为传送。这个版本单独使用火星账单比值，按计数对数差的正负分别估计系数，取 1.767 和 0.458。两个系数都由训练订单内部的残差拟合，惩罚为 8。使它排在前面的主要依据是历史回放中修对 11 人、误改 2 人，六套开发验证和新增的两种树模型也都得到正收益。
 
