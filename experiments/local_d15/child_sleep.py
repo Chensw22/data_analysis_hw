@@ -31,7 +31,7 @@ def design(x, g, n):
     return i, np.vstack([z, null]).astype(float), int(ok[n:].sum())
 
 
-def evaluate(x, y, g, ids, base, i, z):
+def evaluate(x, y, g, ids, base, i, z, names=NAMES):
     target = y[i]
     parts = []
     slopes = []
@@ -46,16 +46,16 @@ def evaluate(x, y, g, ids, base, i, z):
             u = z[:, a]
             ref = teacher[tr]
             coeff = (u @ (target[a] - ref)) / (16 + u**2 @ (ref * (1 - ref)))
-            slopes.append(coeff[: len(NAMES)].round(5).tolist())
+            slopes.append(coeff[: len(names)].round(5).tolist())
             shift = coeff[:, None] * z[:, b]
             assert np.isnan(out[:, b]).all()
             out[:, b] = np.where(shift == 0, p[b], expit(logit(p[b]) + shift))
         assert np.isfinite(out).all()
         totals[:, 0] += ((out >= 0.5) == target).sum(1) - ((p >= 0.5) == target).sum()
         totals[:, 1] += np.log(np.where(target, out / p, (1 - out) / (1 - p))).sum(1)
-        parts.append((p, out[: len(NAMES)]))
-    metrics, positive = at.up.sleep_propensity.assess(target, g[i], parts, NAMES)
-    tail = (1 + (totals[len(NAMES) :] >= totals[0] - 1.0e-8).sum(0)) / 1000
+        parts.append((p, out[: len(names)]))
+    metrics, positive = at.up.sleep_propensity.assess(target, g[i], parts, names)
+    tail = (1 + (totals[len(names) :] >= totals[0] - 1.0e-8).sum(0)) / 1000
     actual = np.stack([v[0] for _, v in parts]) >= 0.5
     original = base[:, i] >= 0.5
     hit = target == actual
@@ -67,19 +67,20 @@ def evaluate(x, y, g, ids, base, i, z):
         orders_changed=int(len(np.unique(g[i[(actual != original).any(0)]]))),
     )
     print("tails", tail, "impact", impact, flush=True)
-    return dict(
+    result = dict(
         metrics=metrics,
         slopes=slopes,
         impact=impact,
         permutation=dict(controls=999, order=["net", "log_gain"], tail=tail.tolist()),
         advance=bool(positive and (tail <= 0.05).all()),
     )
+    return result, parts
 
 
 def run():
     x, y, g, ids, base = at.inputs()
     i, z, test = design(x, g, len(y))
-    result = evaluate(x, y, g, ids, base, i, z)
+    result, _ = evaluate(x, y, g, ids, base, i, z)
     meta = dict(
         protocol="79d24f7a",
         panels=at.up.PANELS,
