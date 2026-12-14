@@ -169,7 +169,7 @@ def run(check):
         price=price,
         retained=retained,
         shift=extra[0],
-        bills=extra[1],
+        bill_estimate=extra[1],
         previous=refs,
         **newst,
         **dict(zip(cn.NAMES, new, strict=True)),
