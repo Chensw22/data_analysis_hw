@@ -727,6 +727,12 @@ PY
 DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs" .venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.receipt_votes",run_name="__main__")'
 ```
 
+## 保留正式旧票，直接换入新概率的名单检验
+
+已知用测试集留存的 59199611 硬票分别加入原连续概率和新组合、各自执行 late_stable，再要求原模拟判定等于当前最佳时，两者有 19 处分歧。固定保留 59789584 到 59879182 原有的 34 处改判。主项按这一条件采用新方向，对照要求六次内部校准加相同邻舱修正后也支持新方向，另列不要求保留硬票的完整组合。所有规则仅限无正消费地球组。
+
+同折开发侧用 f42b9501 的五种模拟参照，分别记录改判和净增。先在每一人上取五种模拟下净得失的最小值，再按订单重采样。另给出任意硬票下的最小和最大净变化，不当作五种模拟的区间。检验测试名单中主参照模拟出的改判与真实改判同向重合度。预先要求五种模拟的最差逐人合计的 95% 整单区间下限为正，主参照下每折净增不负，真实改判与主参照模拟改判的交并比至少 0.7，才将主项列作本地备查。核对正式 4,277 人的独立分类、原 34 人保持及历史文件去重，不上传。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
