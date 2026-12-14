@@ -132,7 +132,7 @@ def fit(init, args):
     return opt.x
 
 
-def forecast(beta, arrays, seq, t, q, labels):
+def forecast(beta, arrays, seq, t, q, labels, components=False):
     X, Z, U, Q = arrays
     score = X @ beta[: X.shape[1]]
     gate = U + Q + Z @ beta[X.shape[1] : -1]
@@ -143,6 +143,9 @@ def forecast(beta, arrays, seq, t, q, labels):
     likelihood = np.ones_like(pred)
     likelihood[t] = np.where(labels[:, None], pred[t], 1 - pred[t])
     assert (likelihood[q] == 1).all()
+    if components:
+        post = np.mean([sq.posterior(seq, likelihood, w, r)[q] for r in (5.0, 50.0)], axis=0)
+        return np.stack([a[q], b[q], post])
     return np.mean([sq.posterior(seq, likelihood, pred, r)[q] for r in (5.0, 50.0)], axis=0)
 
 
@@ -243,20 +246,61 @@ def overlap(y, parts):
     return ans
 
 
-def confidence():
+CONTRASTS = ("both", "retail", "personal", "half", "exchanged", "flattened")
+
+
+def tilt(p, fields, retail):
+    from scipy.special import logit
+
+    a, b, w = fields
+    center = np.where(retail, 0.3, 0.7)
+
+    def odds(z):
+        return logit(np.clip(z, 1e-12, 1 - 1e-12))
+
+    def adjust(c, slope):
+        v = expit(slope * odds(w) + (1 - slope) * odds(c))
+        return expit(logit(p) + odds(a + (b - a) * v) - odds(a + (b - a) * w))
+
+    main = adjust(center, 1.5)
+    return np.stack(
+        [
+            main,
+            np.where(retail, main, p),
+            np.where(retail, p, main),
+            adjust(0.5, 1.5),
+            adjust(1 - center, 1.5),
+            adjust(center, 0.5),
+        ]
+    )
+
+
+def confidence(contrast=False):
+    from experiments.local_d14.roster_contrasts import FEES
+
+    gates = CONTRASTS if contrast else GATES
     x, y, g, ids, base = sq.age_transfer.inputs()
     n = len(y)
-    rows, old, arrays, seq = design(x, g)
+    rows, _, arrays, seq = design(x, g)
     i = rows[rows < n]
     test = np.flatnonzero(rows >= n)
     assert not np.intersect1d(g[:n], g[n:]).size
     ref = json.loads((REPORT / "joint_sequence.json").read_text())
+    fees = x[FEES].to_numpy(float)[rows]
+    retail = fees[:, 1:3].sum(1) >= fees[:, [0, 3, 4]].sum(1)
 
     def predictions(t, q):
         labels = y[i[t]]
         init = ps.coefficients(arrays, t, labels, "conditional")[0]
         beta = fit(init, fitdata(arrays, seq, t, labels))
-        return forecast(beta, arrays, seq, t, q, labels)
+        return forecast(beta, arrays, seq, t, q, labels, components=True)
+
+    def apply(p, fields, r):
+        a, b, w = fields
+        raw = a + (b - a) * w
+        if contrast:
+            return raw, tilt(p, fields, retail[r])
+        return raw, select(p, raw)
 
     with np.load(up.CACHE / "upward_prices.npz") as z:
         p0 = z["aligned"][n:]
@@ -265,8 +309,9 @@ def confidence():
     names, best = up.late_stable.scored()
     up.equal(names, ids[n:])
     score = p0.copy()
-    score[rows[test] - n] = predictions(np.arange(len(i)), test)
-    offer = select(p0, score)
+    offer = np.tile(p0, (len(gates), 1))
+    dst = rows[test] - n
+    score[dst], offer[:, dst] = apply(p0[dst], predictions(np.arange(len(i)), test), test)
     merged = impose(p0, best, offer)
     selected = (merged >= 0.5) != (best >= 0.5)
     k = np.flatnonzero(selected[0])
@@ -278,32 +323,35 @@ def confidence():
         fold, inputs = up.source(key, x, y, g, ids)
         f = fold[i]
         v = p.copy()
+        proposal = np.tile(p, (len(gates), 1))
         for h in np.unique(f):
             t, q = np.where(f != h)[0], np.where(f == h)[0]
             assert not np.intersect1d(g[i[t]], g[i[q]]).size
-            pred = predictions(t, np.r_[q, picks])
-            v[i[q]] = pred[: len(q)]
-            u = pred[len(q) :]
-            support.append(np.where(score[k] >= 0.8, u >= 0.8, u <= 0.2))
+            fields = predictions(t, np.r_[q, picks])
+            v[i[q]], proposal[:, i[q]] = apply(p[i[q]], fields[:, : len(q)], q)
+            u, change = apply(p0[k], fields[:, len(q) :], picks)
+            if contrast:
+                support.append((change[0] >= 0.5) == (offer[0, k] >= 0.5))
+            else:
+                support.append(np.where(score[k] >= 0.8, u >= 0.8, u <= 0.2))
         assert int(((v[i] >= 0.5) == y[i]).sum()) == ref["correct"][index][1]
-        proposal = select(p, v)
         parts.append((p, proposal))
         matched.append((inputs[0], impose(p, inputs[0], proposal)))
-    local, ok = ps.sleep_propensity.assess(y, g, parts, GATES)
-    proxy, _ = ps.sleep_propensity.assess(y, g, matched, GATES)
+    local, ok = ps.sleep_propensity.assess(y, g, parts, gates)
+    proxy, _ = ps.sleep_propensity.assess(y, g, matched, gates)
     info = dict(
         changed_local=((offer >= 0.5) != (p0 >= 0.5)).sum(1).tolist(),
         changed_best=selected.sum(1).tolist(),
-        up=int((score[k] >= 0.8).sum()),
-        down=int((score[k] <= 0.2).sum()),
+        up=int((offer[0, k] >= 0.5).sum()),
+        down=int((offer[0, k] < 0.5).sum()),
         support=np.sum(support, axis=0).tolist(),
         ids=names[k].tolist(),
     )
     print(info)
     d = dict(
-        protocol="44bc5f02",
+        protocol="9fb96a30" if contrast else "44bc5f02",
         panels=up.PANELS,
-        arms=GATES,
+        arms=gates,
         order=["mean", "lower", "upper"],
         local=local,
         proxy=proxy,
@@ -313,14 +361,17 @@ def confidence():
         advance=bool(ok and all(proxy["both"][m][0] > 0 for m in ("net", "log_gain"))),
         limits="Threshold informed by prior inspection. The historical-rule proxy starts from ranked. Only test uses the actual scored predictions.",
     )
-    (REPORT / "sequence_confidence.json").write_text(json.dumps(d, indent=2) + "\n")
+    filename = "sequence_contrast.json" if contrast else "sequence_confidence.json"
+    (REPORT / filename).write_text(json.dumps(d, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     import sys
 
     with threadpool_limits(1):
-        if "--confidence" in sys.argv:
+        if "--contrast" in sys.argv:
+            confidence(contrast=True)
+        elif "--confidence" in sys.argv:
             confidence()
         else:
             run()
