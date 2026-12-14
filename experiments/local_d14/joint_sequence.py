@@ -203,6 +203,124 @@ def run():
     (REPORT / "joint_sequence.json").write_text(json.dumps(d, indent=2) + "\n")
 
 
+GATES = ("both", "unrestricted", "up", "down", "override")
+
+
+def select(p, score):
+    from scipy.special import logit
+
+    eligible = (score >= 0.8) | (score <= 0.2)
+    flip = (p >= 0.5) != (score >= 0.5)
+    avg = expit(0.5 * (logit(p) + logit(np.clip(score, 1e-10, 1 - 1e-10))))
+    return np.array(
+        [
+            np.where(flip & eligible, avg, p),
+            np.where(flip, avg, p),
+            np.where(flip & (score >= 0.8), avg, p),
+            np.where(flip & (score <= 0.2), avg, p),
+            np.where(flip & eligible, score, p),
+        ]
+    )
+
+
+def impose(p, base, out):
+    use = ((base >= 0.5) == (p >= 0.5)) & ((out >= 0.5) != (p >= 0.5))
+    return np.where(use, out, base)
+
+
+def overlap(y, parts):
+    sel = np.array([(p >= 0.5) != (out[0] >= 0.5) for p, out in parts])
+    hit = np.array([(out[0] >= 0.5) == y for p, out in parts]) & sel
+    count = sel.sum(0)
+    ans = {}
+    for low in (1, 3, 6):
+        chosen = count >= low
+        ans[str(low)] = dict(
+            rows=int(chosen.sum()),
+            fixed_each_time=int((chosen & (hit.sum(0) == count)).sum()),
+            harmed_each_time=int((chosen & (hit.sum(0) == 0)).sum()),
+        )
+    return ans
+
+
+def confidence():
+    x, y, g, ids, base = sq.age_transfer.inputs()
+    n = len(y)
+    rows, old, arrays, seq = design(x, g)
+    i = rows[rows < n]
+    test = np.flatnonzero(rows >= n)
+    assert not np.intersect1d(g[:n], g[n:]).size
+    ref = json.loads((REPORT / "joint_sequence.json").read_text())
+
+    def predictions(t, q):
+        labels = y[i[t]]
+        init = ps.coefficients(arrays, t, labels, "conditional")[0]
+        beta = fit(init, fitdata(arrays, seq, t, labels))
+        return forecast(beta, arrays, seq, t, q, labels)
+
+    with np.load(up.CACHE / "upward_prices.npz") as z:
+        p0 = z["aligned"][n:]
+        for key in up.PANELS:
+            up.equal(z[key][n:], p0)
+    names, best = up.late_stable.scored()
+    up.equal(names, ids[n:])
+    score = p0.copy()
+    score[rows[test] - n] = predictions(np.arange(len(i)), test)
+    offer = select(p0, score)
+    merged = impose(p0, best, offer)
+    selected = (merged >= 0.5) != (best >= 0.5)
+    k = np.flatnonzero(selected[0])
+    picks = np.searchsorted(rows, k + n)
+    up.equal(rows[picks], k + n)
+    support = []
+    parts, matched = [], []
+    for index, (key, p) in enumerate(zip(up.PANELS, base, strict=True)):
+        fold, inputs = up.source(key, x, y, g, ids)
+        f = fold[i]
+        v = p.copy()
+        for h in np.unique(f):
+            t, q = np.where(f != h)[0], np.where(f == h)[0]
+            assert not np.intersect1d(g[i[t]], g[i[q]]).size
+            pred = predictions(t, np.r_[q, picks])
+            v[i[q]] = pred[: len(q)]
+            u = pred[len(q) :]
+            support.append(np.where(score[k] >= 0.8, u >= 0.8, u <= 0.2))
+        assert int(((v[i] >= 0.5) == y[i]).sum()) == ref["correct"][index][1]
+        proposal = select(p, v)
+        parts.append((p, proposal))
+        matched.append((inputs[0], impose(p, inputs[0], proposal)))
+    local, ok = ps.sleep_propensity.assess(y, g, parts, GATES)
+    proxy, _ = ps.sleep_propensity.assess(y, g, matched, GATES)
+    info = dict(
+        changed_local=((offer >= 0.5) != (p0 >= 0.5)).sum(1).tolist(),
+        changed_best=selected.sum(1).tolist(),
+        up=int((score[k] >= 0.8).sum()),
+        down=int((score[k] <= 0.2).sum()),
+        support=np.sum(support, axis=0).tolist(),
+        ids=names[k].tolist(),
+    )
+    print(info)
+    d = dict(
+        protocol="44bc5f02",
+        panels=up.PANELS,
+        arms=GATES,
+        order=["mean", "lower", "upper"],
+        local=local,
+        proxy=proxy,
+        overlap=overlap(y, parts),
+        proxy_overlap=overlap(y, matched),
+        test=info,
+        advance=bool(ok and all(proxy["both"][m][0] > 0 for m in ("net", "log_gain"))),
+        limits="Threshold informed by prior inspection. The historical-rule proxy starts from ranked. Only test uses the actual scored predictions.",
+    )
+    (REPORT / "sequence_confidence.json").write_text(json.dumps(d, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    import sys
+
     with threadpool_limits(1):
-        run()
+        if "--confidence" in sys.argv:
+            confidence()
+        else:
+            run()
