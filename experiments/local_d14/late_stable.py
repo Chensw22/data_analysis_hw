@@ -183,6 +183,30 @@ def export():
     return freeze("late_stable", packet, evidence, batch="d14")
 
 
+def scored():
+    """Reconstruct the 59849904 test probabilities. No surrogate scores for training passengers."""
+    from online_iteration_d11 import replay
+    from scored_context_incumbent import verified_packet
+
+    path, official = verified_packet(
+        "proposal_d14_late_stable", "prediction_packet.npz", "59849904", "0.83843"
+    )
+    with np.load(path) as z:
+        ids = z["ids"]
+        parent = late_transfer.official(ids)
+        np.testing.assert_array_equal(z["parent"], parent)
+        before, after = z["before"], z["after"]
+        changed, counts = kept(before, after, z["votes"])
+        selected = changed & ((parent >= 0.5) == (before >= 0.5)) & (counts >= THRESHOLD)
+        expected = np.where(selected, after, parent)
+        p = replay(z)
+    np.testing.assert_allclose(p, expected, rtol=0, atol=1e-12)
+    np.testing.assert_array_equal(ids, official.PassengerId)
+    np.testing.assert_array_equal(p >= 0.5, official.Transported)
+    assert selected.sum() == 24 and np.sum(selected & (p >= 0.5)) == 11
+    return ids, p
+
+
 if __name__ == "__main__":
     with threadpool_limits(1):
         run()
