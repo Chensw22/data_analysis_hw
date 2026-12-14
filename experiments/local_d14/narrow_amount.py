@@ -74,15 +74,30 @@ def run():
     eligible = data[2] & data[4]
     base = background(x, g)
     whole = fields(data, base)
-    design = np.c_[
-        booking3_eval.inputs(x, g)[0], x.CabinNumber.to_numpy(), x.Side.eq("S").fillna(False).to_numpy(float)
-    ]
     result = dict(
         protocol="a9755c2c",
         reference="59849904",
         limits="Preliminary associations on new folds had been inspected. Other panels reuse the same labeled orders.",
-        panels={},
     )
+
+    def predict(t, q, labels, teacher):
+        ref = np.zeros(len(ids), bool)
+        ref[t] = True
+        restricted = fields(data, base, ref)
+        return [
+            fit(a, eligible, t, labels, teacher, q, project)
+            for a, project in ((whole, True), (restricted, True), (whole, False))
+        ]
+
+    result["panels"] = evaluate(x, y, g, ids, eligible, ARMS, predict)
+    (REPORT / "narrow_amount.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
+def evaluate(x, y, g, ids, eligible, arms, predict):
+    panels = {}
+    design = np.c_[
+        booking3_eval.inputs(x, g)[0], x.CabinNumber.to_numpy(), x.Side.eq("S").fillna(False).to_numpy(float)
+    ]
     for key in (*extra_transfer.KEYS, "matched", "test"):
         rows = []
         folds = []
@@ -93,13 +108,7 @@ def run():
             assert not np.intersect1d(g[t], g[q]).size
             labels = y[t]
             teacher = booking3_eval.inner_teacher(design[t], g[t], labels, np.arange(len(t)))
-            ref = np.zeros(len(ids), bool)
-            ref[t] = True
-            restricted = fields(data, base, ref)
-            values = [
-                fit(a, eligible, t, labels, teacher, q, project)
-                for a, project in ((whole, True), (restricted, True), (whole, False))
-            ]
+            values = predict(t, q, labels, teacher)
             adjustments.append(np.stack([v[0] for v in values]))
             slopes.append([v[1].round(5).tolist() for v in values])
             rows.append(q)
@@ -120,11 +129,11 @@ def run():
         assert len(np.unique(idx)) == len(idx) == {"matched": 8532, "test": 4277}.get(key, len(y))
         delta = np.column_stack(adjustments)
         assert np.isfinite(delta).all() and not delta[:, ~eligible[idx]].any()
-        rec = result["panels"][key] = dict(eligible=int(eligible[idx].sum()), coefficients=slopes)
+        rec = panels[key] = dict(eligible=int(eligible[idx].sum()), coefficients=slopes)
         for k, values in parents.items():
             b, lock = np.column_stack(values)
             table = rec[k] = {}
-            for arm, d in zip(ARMS, delta, strict=True):
+            for arm, d in zip(arms, delta, strict=True):
                 p = np.where(lock.astype(bool) | (d == 0), b, expit(odds(b) + d))
                 diff = (b >= 0.5) != (p >= 0.5)
                 if key == "test":
@@ -145,7 +154,7 @@ def run():
                     table["main"]["by_fold"],
                     flush=True,
                 )
-    (REPORT / "narrow_amount.json").write_text(json.dumps(result, indent=2) + "\n")
+    return panels
 
 
 if __name__ == "__main__":

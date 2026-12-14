@@ -61,7 +61,7 @@ def evidence(x, shift):
     return i, likelihood, design, len(x)
 
 
-def features(data, train=None):
+def features(data, train=None, *, with_log_density=False):
     i, likelihood, design, size = data
     keep = np.ones(len(i), bool) if train is None else np.isin(i, train)
     a, r = design[keep], likelihood[keep]
@@ -83,6 +83,8 @@ def features(data, train=None):
     z = np.zeros((size, prior.shape[1]))
     z[i] = joint / joint.sum(1, keepdims=True) - prior
     np.testing.assert_allclose(z.sum(1), 0, atol=1e-12)
+    if with_log_density:
+        return z, np.log(joint.sum(1))
     return z
 
 
