@@ -546,6 +546,10 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 沿用低额账单检验的两条舱层轨迹和 1 的惩罚，使用可见舱层似然单独估计新特征的一个系数。整单五折及每连续 128 个订单号成块的五折各遮住舱层，比较两颗母星合计的正确人数和对数似然。两种划分均提高两项指标、主项似然增量都超过两个错位对照才进入传送检验。通过后按同一套新先验重算双档模型，保持四分之一混合比例，比较整单六折与十二折的完整预测。
 
+**成倍金额未能改善舱层推断。** 4,798 名乘客中，整单随机划分由 4,455 人判对降至 4,448 人，连续区组划分由 4,465 人升至 4,467 人。两套对数似然分别降低 2.60、4.86，两个错位对照及三倍金额也没有同时改善。终止该项，不进入传送验证。
+
+按两颗母星各抽 64 人，对其他订单逐人枚举两种档位并直接求核密度，四项对数比与按对数金额排序查找的结果一致，绝对误差小于 10⁻⁷。用 `.venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.price_multiples",run_name="__main__")'` 复算[成倍金额检验](reports/local_d15/price_multiples.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
