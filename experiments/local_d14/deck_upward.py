@@ -9,6 +9,7 @@ from experiments.local_d14 import deck_regional as dr, same_vote, upward_prices 
 from experiments.local_d14.roster_contrasts import CACHE, REPORT, profiles, sha256
 
 PATH = CACHE / "matched_deck_4378d4dc.npz"
+PLAIN = CACHE / "matched_raw_4f32ddbb.npz"
 ARMS = ("both", "both70", "regional", "joint", "old")
 PROTOCOL = "4378d4dc"
 
@@ -35,7 +36,7 @@ def signature(x, y, g, ids):
     return meta, tab, cell, jobs
 
 
-def fit():
+def fit(plain=False):
     import torch
 
     sys.path.insert(0, str(up.booking3.SOURCE / "packages"))
@@ -47,8 +48,13 @@ def fit():
     x, y, g, ids = up.booking3.load_manifest()
     meta, tab, cell, jobs = signature(x, y, g, ids)
     assert tab.shape == (len(ids), 21)
-    if PATH.exists():
-        with np.load(PATH) as f:
+    path = PLAIN if plain else PATH
+    if plain:
+        tab = tab.drop(columns=["price_prior", "price_posterior"])
+        assert tab.shape[1] == 19
+        meta["cols"] = 19
+    if path.exists():
+        with np.load(path) as f:
             for name, value in meta.items():
                 up.equal(value, f[name])
             meta = dict(f)
@@ -65,9 +71,9 @@ def fit():
         assert ((p > 0) & (p < 1)).all()
         meta[key] = p
         meta["peak"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
-        dest = PATH.with_suffix(".tmp.npz")
+        dest = path.with_suffix(".tmp.npz")
         np.savez_compressed(dest, **meta)
-        dest.replace(PATH)
+        dest.replace(path)
 
 
 def vote(base, root, raw, paid, food, reg, joint, old=None):
@@ -268,7 +274,9 @@ def run():
 
 
 if __name__ == "__main__":
-    if "--fit" in sys.argv:
+    if "--plain" in sys.argv:
+        fit(plain=True)
+    elif "--fit" in sys.argv:
         fit()
     else:
         with threadpool_limits(1):
