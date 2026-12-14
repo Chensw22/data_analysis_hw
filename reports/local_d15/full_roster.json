@@ -1,0 +1,391 @@
+{
+  "protocol": "71184157",
+  "sha256": "dd548838fec08aa6dec145b339c6ae6dfd40bd252f8d517e765412630a22bbfe",
+  "cache": "artifacts/local_d15/71184157/full.npz",
+  "base_max_error": {
+    "payer_age": 2.220446049250313e-16,
+    "trappist": 4.440892098500626e-16,
+    "payer_gap": 4.440892098500626e-16,
+    "food_density": 4.440892098500626e-16,
+    "prices": 0.0
+  },
+  "groups": [
+    "earth_f",
+    "earth_other",
+    "mars_paid",
+    "other_paid",
+    "earth_unpaid",
+    "other_unpaid"
+  ],
+  "order": [
+    "estimate",
+    "lower",
+    "upper"
+  ],
+  "bin_cuts": [
+    0.1,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.9
+  ],
+  "bootstrap_orders": 3000,
+  "test": {
+    "all": {
+      "n": 4277,
+      "positive": 2174,
+      "uncertain": 544,
+      "confidence": 0.844448
+    },
+    "earth_f": {
+      "n": 825,
+      "positive": 199,
+      "uncertain": 118,
+      "confidence": 0.812011
+    },
+    "earth_other": {
+      "n": 619,
+      "positive": 185,
+      "uncertain": 80,
+      "confidence": 0.840907
+    },
+    "mars_paid": {
+      "n": 520,
+      "positive": 98,
+      "uncertain": 40,
+      "confidence": 0.868217
+    },
+    "other_paid": {
+      "n": 509,
+      "positive": 153,
+      "uncertain": 22,
+      "confidence": 0.917086
+    },
+    "earth_unpaid": {
+      "n": 861,
+      "positive": 652,
+      "uncertain": 262,
+      "confidence": 0.696867
+    },
+    "other_unpaid": {
+      "n": 943,
+      "positive": 887,
+      "uncertain": 22,
+      "confidence": 0.957582
+    }
+  },
+  "development": {
+    "6": {
+      "mix": {
+        "correct": 7497,
+        "accuracy_pct": 86.241804,
+        "groups_only_pp": [
+          0.061667,
+          -0.369398,
+          0.476973
+        ],
+        "groups_and_bins_pp": [
+          -0.173737,
+          -0.824486,
+          0.487316
+        ],
+        "test_fallback": 0
+      },
+      "profile": {
+        "all": {
+          "n": 8693,
+          "positive": 4420,
+          "uncertain": 1059,
+          "confidence": 0.845804,
+          "correct": 7497
+        },
+        "earth_f": {
+          "n": 1638,
+          "positive": 401,
+          "uncertain": 227,
+          "confidence": 0.816633,
+          "correct": 1401
+        },
+        "earth_other": {
+          "n": 1304,
+          "positive": 378,
+          "uncertain": 133,
+          "confidence": 0.854412,
+          "correct": 1140
+        },
+        "mars_paid": {
+          "n": 970,
+          "positive": 186,
+          "uncertain": 70,
+          "confidence": 0.872474,
+          "correct": 861
+        },
+        "other_paid": {
+          "n": 1128,
+          "positive": 384,
+          "uncertain": 55,
+          "confidence": 0.910853,
+          "correct": 1020
+        },
+        "earth_unpaid": {
+          "n": 1777,
+          "positive": 1311,
+          "uncertain": 527,
+          "confidence": 0.694738,
+          "correct": 1274
+        },
+        "other_unpaid": {
+          "n": 1876,
+          "positive": 1760,
+          "uncertain": 47,
+          "confidence": 0.955483,
+          "correct": 1801
+        }
+      }
+    },
+    "12": {
+      "mix": {
+        "correct": 7496,
+        "accuracy_pct": 86.2303,
+        "groups_only_pp": [
+          0.053419,
+          -0.38353,
+          0.483866
+        ],
+        "groups_and_bins_pp": [
+          -0.182228,
+          -0.868394,
+          0.489439
+        ],
+        "test_fallback": 0
+      },
+      "profile": {
+        "all": {
+          "n": 8693,
+          "positive": 4437,
+          "uncertain": 1074,
+          "confidence": 0.846644,
+          "correct": 7496
+        },
+        "earth_f": {
+          "n": 1638,
+          "positive": 411,
+          "uncertain": 222,
+          "confidence": 0.818214,
+          "correct": 1393
+        },
+        "earth_other": {
+          "n": 1304,
+          "positive": 382,
+          "uncertain": 132,
+          "confidence": 0.856165,
+          "correct": 1146
+        },
+        "mars_paid": {
+          "n": 970,
+          "positive": 189,
+          "uncertain": 75,
+          "confidence": 0.871596,
+          "correct": 862
+        },
+        "other_paid": {
+          "n": 1128,
+          "positive": 382,
+          "uncertain": 57,
+          "confidence": 0.910563,
+          "correct": 1026
+        },
+        "earth_unpaid": {
+          "n": 1777,
+          "positive": 1313,
+          "uncertain": 528,
+          "confidence": 0.696507,
+          "correct": 1268
+        },
+        "other_unpaid": {
+          "n": 1876,
+          "positive": 1760,
+          "uncertain": 60,
+          "confidence": 0.955729,
+          "correct": 1801
+        }
+      }
+    }
+  },
+  "reference": "59879182",
+  "compared_to_reference": {
+    "global_pair": {
+      "positive": 2223,
+      "different": 232,
+      "up": 109,
+      "down": 123,
+      "by_group": [
+        61,
+        45,
+        18,
+        11,
+        85,
+        12
+      ],
+      "margin_over_20": 15
+    },
+    "blend": {
+      "positive": 2237,
+      "different": 236,
+      "up": 118,
+      "down": 118,
+      "by_group": [
+        64,
+        44,
+        19,
+        15,
+        85,
+        9
+      ],
+      "margin_over_20": 15
+    },
+    "ranked": {
+      "positive": 2232,
+      "different": 253,
+      "up": 124,
+      "down": 129,
+      "by_group": [
+        75,
+        50,
+        19,
+        15,
+        85,
+        9
+      ],
+      "margin_over_20": 16
+    },
+    "payer_age": {
+      "positive": 2201,
+      "different": 302,
+      "up": 133,
+      "down": 169,
+      "by_group": [
+        71,
+        56,
+        22,
+        16,
+        118,
+        19
+      ],
+      "margin_over_20": 19
+    },
+    "trappist": {
+      "positive": 2162,
+      "different": 377,
+      "up": 151,
+      "down": 226,
+      "by_group": [
+        88,
+        49,
+        34,
+        17,
+        175,
+        14
+      ],
+      "margin_over_20": 30
+    },
+    "payer_gap": {
+      "positive": 2175,
+      "different": 342,
+      "up": 140,
+      "down": 202,
+      "by_group": [
+        85,
+        46,
+        41,
+        17,
+        139,
+        14
+      ],
+      "margin_over_20": 51
+    },
+    "food_density": {
+      "positive": 2173,
+      "different": 342,
+      "up": 139,
+      "down": 203,
+      "by_group": [
+        84,
+        47,
+        41,
+        17,
+        139,
+        14
+      ],
+      "margin_over_20": 51
+    },
+    "prices": {
+      "positive": 2187,
+      "different": 338,
+      "up": 144,
+      "down": 194,
+      "by_group": [
+        80,
+        48,
+        39,
+        18,
+        139,
+        14
+      ],
+      "margin_over_20": 52
+    },
+    "bills": {
+      "positive": 2177,
+      "different": 314,
+      "up": 127,
+      "down": 187,
+      "by_group": [
+        68,
+        45,
+        30,
+        18,
+        139,
+        14
+      ],
+      "margin_over_20": 33
+    },
+    "neighbors": {
+      "positive": 2187,
+      "different": 346,
+      "up": 148,
+      "down": 198,
+      "by_group": [
+        86,
+        48,
+        39,
+        18,
+        141,
+        14
+      ],
+      "margin_over_20": 52
+    },
+    "combined": {
+      "positive": 2174,
+      "different": 317,
+      "up": 127,
+      "down": 190,
+      "by_group": [
+        69,
+        45,
+        30,
+        18,
+        141,
+        14
+      ],
+      "margin_over_20": 32
+    }
+  },
+  "prices_to_combined": {
+    "changed": 47,
+    "now_agree": 34,
+    "now_disagree": 13
+  },
+  "limits": "Reused development orders. Standardization describes mix effects at fixed predictions, not test accuracy. Only the aggregate comparison uses the incumbent. No public scores or test outcomes entered fitting."
+}
