@@ -68,6 +68,19 @@ def adjust(p, initial, f, code, coarse, side):
     return out
 
 
+def panels(y, g, ids, base):
+    for name, f, p in lin.panels(y, g, ids, base):
+        if name == "sixfold":
+            with np.load(cv.OUT / "replay.npz") as data:
+                cv.equal(f, data["fold"])
+                r = data["ranked"]
+        else:
+            check, _, refs = cv.up.late_transfer.inputs(name, ids, g, len(y))
+            cv.equal(check, f)
+            r = refs["ranked"]
+        yield name, f, p, r
+
+
 def run():
     x, y, g, ids, base = cv.at.inputs()
     n = len(y)
@@ -84,15 +97,7 @@ def run():
     rows = np.flatnonzero(region)
     folds, ranked, final, parts = [], [], [], []
     touched = []
-    for name, f, p in lin.panels(y, g, ids, base):
-        if name == "sixfold":
-            with np.load(cv.OUT / "replay.npz") as data:
-                cv.equal(f, data["fold"])
-                r = data["ranked"]
-        else:
-            check, _, refs = cv.up.late_transfer.inputs(name, ids, g, n)
-            cv.equal(check, f)
-            r = refs["ranked"]
+    for name, f, p, r in panels(y, g, ids, base):
         out = adjust(p, r, f, code, coarse, side)
         folds.append(f)
         ranked.append(r)
