@@ -107,7 +107,7 @@ def objective(data, train, joint):
     return fun, fields, np.zeros(params)
 
 
-def fit(data, t, joint):
+def fit(data, t, joint, *, posterior=False):
     X, A, W, c, m, r, j, k, b = data
     cost, fields, theta = objective(data, t, joint)
     opt = minimize(
@@ -121,7 +121,10 @@ def fit(data, t, joint):
     prior = np.c_[prior, np.ones(len(c))]
     post = np.c_[sharp, b]
     ll = np.log(post.sum(1) / prior.sum(1))
-    effect = post / post.sum(1)[:, None] - prior / prior.sum(1)[:, None]
+    fractions = post / post.sum(1)[:, None]
+    if posterior:
+        return fractions[~t], ll[~t]
+    effect = fractions - prior / prior.sum(1)[:, None]
     assert abs(effect.sum(1)).max() < 1e-10
     return effect[~t], ll[~t]
 
