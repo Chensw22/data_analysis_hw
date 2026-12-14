@@ -236,6 +236,14 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 儿童、同行账单、独行邻舱和多人邻舱四项的旧规则分别只在 5、1、2、13 次重选中胜出。按原惩罚重放与七套既有概率的最大差为 4.45×10⁻¹⁶ 以内。改用单项求和、以惩罚表示的公式复算，所有选择和净增相符。运行 `.venv/bin/python -B -m experiments.local_d15.nonpayer_shrinkage` 查看[重选与强度结果](reports/local_d15/nonpayer_shrinkage.json)。
 
+## 左舷的相邻独行者效应能否用于右舷
+
+26 个训练折重选独行者的邻舱规则时，有 13 次选中两舷合并的相邻人数。旧模型在 G 层左舷对地球无正消费的成年独行者使用过这条线索。早期直接在右舷拟合的对照有过小幅分类增益。现在检验相反一侧的训练订单能否提供有用的系数。
+
+在每个外折内，沿用原内层训练订单和树模型，惩罚固定 16。对 G 层地球无正消费的成年独行者，1 减去同侧前后两个舱号中地球无正消费独行乘客的人数，邻居不限年龄。只用左舷训练订单估计系数。只校正右舷查询者，乘以 1−exp(−0.5 × ((舱号−950)/150)²)，在右舷传送概率很高的区域减小作用。对照为不减弱、由右舷训练订单估计、相隔两个舱号、按订单顺序查同层同侧的前后两个已登记舱位。
+
+另对右舷独行乘客占用的舱号序列做所有非零循环位移，系数仍来自左舷，检验真实舱号的增益。主方案在前六套相对 upward_prices 的净增和对数似然按订单重采样下界均为正，两项均高于至少 95% 的平移，且新增六折两项均为正才考虑迁移。位移只对右舷重做，不能覆盖左舷和早期规则的筛选。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
@@ -1461,7 +1469,7 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 ## 12 月 14 日备选方案
 
-**本轮十次已用九次，剩一次。** 首两次使用预设的自动任务，其余分别验证。公榜累计从 232 次到 241 次，上限为 242 次，跨日不补。[官方记录](reports/online_iteration_d14/after.json)
+**本轮十次已全部完成，剩余 0 次。** 首两次使用预设的自动任务，其余分别验证。公榜累计从 232 次到 242 次，跨日不补。[官方记录](reports/online_iteration_d14/after.json)
 
 | 次序 | 方案 | 相对当时最高分改判人数 | 提交编号 | 公榜分数 |
 |---|---|---:|---:|---:|
@@ -1474,8 +1482,11 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 | 7 | fare_posterior | 10 | [59855690](reports/online_iteration_d14/attempts/proposal_d14_fare_posterior.json) | 0.83750 |
 | 8 | binary_vote | 13 | [59856604](reports/online_iteration_d14/attempts/proposal_d14_binary_vote.json) | 0.83633 |
 | 9 | bill_response | 17 | [59859130](reports/online_iteration_d14/attempts/proposal_d14_bill_response.json) | 0.83680 |
+| 10 | **four_vote** | 10 | [59879182](reports/online_iteration_d14/attempts/proposal_d14_four_vote.json) | **0.83937** |
 
-第九次保留 59849904 的改判，再变动 17 人，低了 0.163 个百分点。旧票参照上的 11 项正向结果没有迁移。三种同折参照都使用了替代票，和实际旧票的差异仍未消除。停止从这一系列的赔率调整中选择，未安排第十次提交。
+第十次保留 59849904 的 24 处改判，在四个模型同时支持时再上调 10 人，公榜提高 0.094 个百分点，成为本轮最佳。
+
+第九次保留 59849904 的改判，再变动 17 人，低了 0.163 个百分点。旧票参照上的 11 项正向结果没有迁移。三种同折参照都使用了替代票，和实际旧票的差异仍未消除。此后停止从这一系列的赔率调整中选择。
 
 第八次公榜低 0.210 个百分点。尽管逐折检验在三种替代投票下均为正，真实旧票与当前提交组合上仍失败。停止将同一系列的校正迁移到公榜最佳，不将这些改判反转、删减后再提交。后续应区分底模新增信息与反复筛选的后处理。
 
