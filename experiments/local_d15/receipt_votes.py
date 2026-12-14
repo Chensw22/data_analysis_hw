@@ -65,7 +65,7 @@ def verify(ids, scores, values):
     return dict(max_error=gaps, changes=[int(edits.sum()), int((b != a).sum())])
 
 
-def panel(eta, stages, inner, shift, active, mitra, tab, global_p, scores, values):
+def ballots(active, mitra, tab, global_p, scores, values):
     start = mitra >= 0.5
     votes = [start]
     for p in (mitra, np.median([mitra, tab, global_p], axis=0)):
@@ -74,6 +74,11 @@ def panel(eta, stages, inner, shift, active, mitra, tab, global_p, scores, value
         first = start ^ zero.apply(scores, margin, start, active, np.ones_like(active))
         second = first ^ (active & joint.policies(values, first, confidence)[joint.RULE])
         votes.extend([first, second])
+    return votes
+
+
+def panel(eta, stages, inner, shift, active, mitra, tab, global_p, scores, values):
+    votes = ballots(active, mitra, tab, global_p, scores, values)
     results = np.stack([ve.replay(eta, stages, inner, shift, active, v) for v in votes]) >= 0.5
     equal(results[:, 7], np.tile(results[0, 7], (len(votes), 1)))
     return results[:, [0, 2, 7], :][:, :, active], results[0, 1, active]
