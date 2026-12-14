@@ -82,18 +82,18 @@ def posterior(seq, likelihood, prob, width):
     return result
 
 
-def response(arrays, t, labels):
+def response(arrays, t, labels, mode="joint"):
     _, _, prior, ratio = arrays
-    b, X, Z = ps.coefficients(arrays, t, labels, "joint")
+    b, X, Z = ps.coefficients(arrays, t, labels, mode)
     score = X @ b[: X.shape[1]]
     gate = prior + ratio + Z @ b[X.shape[1] : -1]
     return expit(score), expit(score + 3 * b[-1]), expit(gate)
 
 
-def predict(table, arrays, t, q, labels):
+def predict(table, arrays, t, q, labels, mode="joint"):
     k, seq = table
     assert len(t) == len(labels) and not np.intersect1d(t, q).size
-    a, b, w = response(arrays, t, labels)
+    a, b, w = response(arrays, t, labels, mode)
     grid = marginal(w)
     prob = (1 - grid) * a[:, None] + grid * b[:, None]
     likelihood = np.ones_like(prob)
@@ -156,6 +156,103 @@ def run():
     (REPORT / "state_sequence.json").write_text(json.dumps(d, indent=2) + "\n")
 
 
+DECK_ARMS = ("both", "original", "conditional", "direct", "one_price", "aligned", "placebo")
+
+
+def counts(group, deck, z, w, shift):
+    i, j, k = ps.ap.neighbors(group, z, w, shift)
+    within = deck[i] == deck[j]
+    same = np.bincount(i, weights=k * within, minlength=len(group))
+    other = np.bincount(i, weights=k * ~within, minlength=len(group))
+    return np.c_[np.log(0.5 + same), np.log(0.5 + other), np.log1p(same + other)]
+
+
+def contrasts(x, g, rows):
+    deck = x.Deck.fillna("?").to_numpy()
+    features = np.zeros((3, len(rows), 4, 9))
+    for h, i, L, w, a, r, _ in ps.ap.inputs(x, g):
+        known = (deck[i] != "?") & np.isin(i, rows)
+        index = np.searchsorted(rows, i[known])
+        up.equal(rows[index], i[known])
+        delta = ps.ap.PEAK[h]
+        normalized = L - ps.ap.AGE[h, a] - ps.ap.ROUTE[h, r]
+        for j, (z, d) in enumerate(((L, 0), (normalized, 0), (L, 10))):
+            args = (g[i[known]], deck[i[known]], z[known], w[known])
+            mat = np.hstack([counts(*args, v + d) for v in (0.0, -delta, delta)])
+            features[j, index, 0] = mat
+            features[j, index, 1 + h] = 0.5 * mat
+    return features
+
+
+def expand(arrays, mat):
+    X, Z, U, Q = arrays
+    return X, np.column_stack((Z, mat.reshape(len(X), -1))), U, Q
+
+
+def trial(variants, table, t, q, labels):
+    controls = (table[0], table[1][:1])
+    parent = predict(controls, variants[0], t, q, labels)
+    conditional = predict(controls, variants[0], t, q, labels, "conditional")
+    main = predict(controls, variants[1], t, q, labels, "conditional")
+    out = [parent[1], main[1], parent[0], conditional[1], main[0]]
+    for arrays in variants[2:]:
+        lo, hi, w = response(arrays, t, labels, "conditional")
+        out.append((lo * (1 - w) + hi * w)[q])
+    return np.stack(out)
+
+
+def deck_run():
+    x, y, g, ids, base = age_transfer.inputs()
+    rows, raw = ps.design(x, g)
+    arrays = list(state_position.designs(x, rows, raw))[1]
+    original, aligned, wrong = contrasts(x, g, rows)
+    variants = [arrays] + [expand(arrays, z) for z in (original, original[:, :, :3], aligned, wrong)]
+    i = rows[rows < len(y)]
+    table = tables(x, g, rows)
+    old = json.loads((REPORT / "state_sequence.json").read_text())
+    native, parts, totals, comparison = [], [], [], []
+    for key, p in zip(up.PANELS, base, strict=True):
+        f = ps.late_transfer.inputs(key, ids, g, len(y))[0][i]
+        out = np.full((1 + len(DECK_ARMS), len(i)), np.nan)
+        for fold in np.unique(f):
+            t, q = np.flatnonzero(f != fold), np.flatnonzero(f == fold)
+            assert not np.intersect1d(g[i[t]], g[i[q]]).size
+            out[:, q] = trial(variants, table, t, q, y[i[t]])
+        assert np.isfinite(out).all()
+        correct = ((out >= 0.5) == y[i]).sum(1)
+        expected = old["correct"][old["panels"].index(key)]
+        up.equal(correct[[0, 2]], [expected[1], expected[0]])
+        totals.append(correct.tolist())
+        native.append((out[0], out[1:]))
+        pred = np.tile(p, (len(DECK_ARMS), 1))
+        pred[:, i] = 0.75 * p[i] + 0.25 * out[1:]
+        parts.append((p, pred))
+        comparison.append((out[3], out[[1]]))
+        print(key, correct, flush=True)
+    standalone, _ = ps.sleep_propensity.assess(y[i], g[i], native, DECK_ARMS)
+    matched, _ = ps.sleep_propensity.assess(y[i], g[i], comparison, ("extra_counts",))
+    full, ok = ps.sleep_propensity.assess(y, g, parts, DECK_ARMS)
+    ok = ok and all(standalone["both"][metric][0] > 0 for metric in ("net", "log_gain"))
+    d = dict(
+        protocol="d894d514",
+        panels=up.PANELS,
+        order=["mean", "lower", "upper"],
+        native=standalone,
+        matched=matched,
+        correct_order=["sequence", *DECK_ARMS],
+        correct=totals,
+        full=full,
+        advance=bool(ok),
+        limits="Development labels have affected design. Full comparison includes the existing local one-way adjustments.",
+    )
+    (REPORT / "state_decks.json").write_text(json.dumps(d, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    import sys
+
     with threadpool_limits(1):
-        run()
+        if "--decks" in sys.argv:
+            deck_run()
+        else:
+            run()
