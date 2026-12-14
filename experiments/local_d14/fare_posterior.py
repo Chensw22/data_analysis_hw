@@ -304,8 +304,9 @@ def displacements():
             equal_or_higher=int((values >= actual[j]).sum()),
             range=np.quantile(values, [0, 0.5, 0.95, 1]).round(3).tolist(),
         )
-    f, raw, stages, refs = extra_transfer.source("test", x, y, g, ids)
-    ranked = np.where(np.isfinite(raw[2]), 0.5 * raw[2] + 0.25 * (raw[0] + raw[1]), 0.5 * (raw[0] + raw[1]))
+    with np.load(CACHE / "aligned.npz") as data:
+        np.testing.assert_array_equal(data["ids"], ids)
+        ranked = data["paid"][n:]
     f, final, pairs, _ = baselines("full", x, y, g, ids)
     pair = pairs["official"]
     t, q, p = next(signed_tariff.teachers("full", x, y, g, ids, f))
