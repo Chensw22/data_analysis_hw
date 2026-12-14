@@ -70,7 +70,7 @@ def response(s, logistic):
     return ll, np.exp(-0.5 * s * s - 0.5 * np.log(2 * np.pi) - ll)
 
 
-def loss(theta, cuts, train, y, u, mode):
+def loss(theta, cuts, train, y, u, mode, grouped=None):
     A, B, R, S, Z, v = train
     b, c, d, e, h = np.split(theta, cuts)
     sigmoid = mode == "logistic"
@@ -92,6 +92,18 @@ def loss(theta, cuts, train, y, u, mode):
         high = sign * w * G
         slope = sign * (1 - w) * D + high
         delta = w - expit(gate)
+    if grouped is not None:
+        # Last rows correspond to equally weighted possible bills for each person.
+        start, points = grouped
+        ll = value[start:].reshape(-1, points)
+        peak = ll.max(1)
+        weights = np.exp(ll - peak[:, None])
+        sums = weights.sum(1)
+        value = np.r_[value[:start], peak + np.log(sums / points)]
+        # Derivative of log(mean(exp(ll))) w.r.t. each scenario's log probability.
+        scale = (weights / sums[:, None]).ravel()
+        for vector in (slope, high, delta):
+            vector[start:] *= scale
     other = 2.0 * u - 1.0
     lp, grad = response(other * (B @ c + S @ d), sigmoid)
     turn = grad * other
@@ -99,7 +111,7 @@ def loss(theta, cuts, train, y, u, mode):
     return 0.5 * theta @ theta - value.sum() - lp.sum(), theta - g
 
 
-def coefficients(t, v, arrays, labels, other, mode):
+def coefficients(t, v, arrays, labels, other, mode, *, initial=None, grouped=None):
     A, B, R, S, Z, V = arrays
     if mode == "separate":
         v = v[:0]
@@ -115,10 +127,14 @@ def coefficients(t, v, arrays, labels, other, mode):
     bounds[-1] = (0, None)
     if mode != "one_state":
         init[-1] = 1.0
+    if initial is not None:
+        assert mode == "separate"
+        b, d, e, h = initial
+        init = np.r_[b, np.zeros(B.shape[1]), d, e, h]
     opt = minimize(
         loss,
         init,
-        args=(cuts, D, labels, other, mode),
+        args=(cuts, D, labels, other, mode, grouped),
         jac=True,
         bounds=bounds,
         method="L-BFGS-B",
