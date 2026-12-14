@@ -70,13 +70,15 @@ def response(s, logistic):
     return ll, np.exp(-0.5 * s * s - 0.5 * np.log(2 * np.pi) - ll)
 
 
-def loss(theta, cuts, train, y, u, mode, grouped=None):
+def loss(theta, cuts, train, y, u, mode, grouped=None, variance=None):
     A, B, R, S, Z, v = train
     b, c, d, e, h = np.split(theta, cuts)
     sigmoid = mode == "logistic"
     eta = A @ b + R @ d
     gate = v + Z @ e
     sign = 2.0 * y - 1.0
+    if variance is not None:
+        sign /= np.sqrt(1 + h[1] * variance)
     L, D = response(sign * eta, sigmoid)
     if mode == "one_state":
         value = L
@@ -108,10 +110,13 @@ def loss(theta, cuts, train, y, u, mode, grouped=None):
     lp, grad = response(other * (B @ c + S @ d), sigmoid)
     turn = grad * other
     g = np.r_[A.T @ slope, B.T @ turn, R.T @ slope + S.T @ turn, Z.T @ delta, 3 * high.sum()]
+    if variance is not None:
+        scale = -0.5 * variance / (1 + h[1] * variance)
+        g = np.r_[g, scale @ (slope * eta + 3 * h[0] * high)]
     return 0.5 * theta @ theta - value.sum() - lp.sum(), theta - g
 
 
-def coefficients(t, v, arrays, labels, other, mode, *, initial=None, grouped=None):
+def coefficients(t, v, arrays, labels, other, mode, *, initial=None, grouped=None, variance=None):
     A, B, R, S, Z, V = arrays
     if mode == "separate":
         v = v[:0]
@@ -131,10 +136,15 @@ def coefficients(t, v, arrays, labels, other, mode, *, initial=None, grouped=Non
         assert mode == "separate"
         b, d, e, h = initial
         init = np.r_[b, np.zeros(B.shape[1]), d, e, h]
+    if variance is not None:
+        assert mode == "separate"
+        init = np.r_[init, 0.0]
+        bounds.append((0, None))
+        variance = variance[t]
     opt = minimize(
         loss,
         init,
-        args=(cuts, D, labels, other, mode, grouped),
+        args=(cuts, D, labels, other, mode, grouped, variance),
         jac=True,
         bounds=bounds,
         method="L-BFGS-B",
