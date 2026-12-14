@@ -4,7 +4,7 @@ import json
 import numpy as np
 from scipy.special import expit
 from threadpoolctl import threadpool_limits
-from experiments.local_d14 import booking3, booking3_eval, extra_transfer, late_transfer
+from experiments.local_d14 import booking3, booking3_eval, extra_transfer, late_transfer, europa_position
 from experiments.local_d14.roster_contrasts import CACHE, REPORT, odds
 
 ARMS = ("half", "only", "late", "random", "blocked")
@@ -69,13 +69,13 @@ def uncertainty(g, y, base, arms):
     return np.column_stack([matrix.sum(0), bounds.T]).reshape(len(arms), 2, 3).round(3)
 
 
-def crossed(ids, y, g):
+def crossed(ids, y, g, overridden=None):
     before = []
     actual = []
     sizes = []
     for key in late_transfer.PANELS:
         f, p, r = late_transfer.inputs(key, ids, g, len(y))
-        before.append(r["before"])
+        before.append(r["before"] if overridden is None else np.where(overridden, 0.5, r["payer_age"]))
         actual.append(p)
         sizes.append(len(np.unique(f)))
     base = np.stack(actual)
@@ -108,7 +108,8 @@ def crossed(ids, y, g):
 
 
 def run():
-    _, y, g, ids = booking3.load_manifest()
+    x, y, g, ids = booking3.load_manifest()
+    overridden = europa_position.design(x, g)[1][: len(y)]
     panels = {}
     probs = []
     values = []
@@ -129,6 +130,9 @@ def run():
         protocol="79dd3ebb",
         diagnostic_protocol="97cea320",
         crossed=crossed(ids, y, g),
+        earlier_protocol="ebd215a0",
+        overridden=int(overridden.sum()),
+        payer_age=crossed(ids, y, g, overridden),
         panels=panels,
         mean_single=float(((base >= 0.5) == y).sum(1).mean()),
         average_full=int(((all_models >= 0.5) == y).sum()),
