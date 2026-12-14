@@ -6,7 +6,7 @@ from scipy.special import softmax
 from threadpoolctl import threadpool_limits
 
 from experiments.local_d14 import adjacent_party, adjacent_solo, receipt_union
-from experiments.local_d14.roster_contrasts import FEES, REPORT, compare, odds, paired, profiles
+from experiments.local_d14.roster_contrasts import CACHE, FEES, REPORT, compare, odds, paired, profiles
 
 SCOPES = ("solo", "party")
 TAGS = {
@@ -20,22 +20,23 @@ TAGS = {
 PENALTY = 16
 
 
-def library(x, g):
-    deck = x.Deck.eq("G").fillna(False).to_numpy(bool)
+def library(x, g, *, payer_check=False):
+    deck = x.Deck.notna().to_numpy() if payer_check else x.Deck.eq("G").fillna(False).to_numpy(bool)
     side = x.Side.fillna("?").to_numpy()
     single = np.bincount(g)[g] == 1
     age = x.Age.to_numpy(float)
-    target = deck & (profiles(x, g)[0] == 4)
     paid = x[FEES].fillna(0).to_numpy().sum(1) > 0
+    target = deck & (paid if payer_check else profiles(x, g)[0] == 4)
     pos = x.CabinNumber.to_numpy(float)
     assert np.isin(side[deck], ["P", "S"]).all()
     width = int(pos[deck].max()) + 16
     slot = np.full(len(g), -1)
-    slot[deck] = 7 + pos[deck].astype(int) + width * (side[deck] == "S")
+    lanes, code = np.unique(x.Deck.to_numpy()[deck] + side[deck], return_inverse=True)
+    slot[deck] = 7 + pos[deck].astype(int) + width * code
     assert len(np.unique(slot[deck])) == len(np.unique(np.c_[slot[deck], g[deck]], axis=0))
 
     def counts(rows):
-        return np.bincount(slot[deck & rows], minlength=2 * width)
+        return np.bincount(slot[deck & rows], minlength=len(lanes) * width)
 
     party = counts(~single)
     banks = {
@@ -68,6 +69,9 @@ def library(x, g):
     names = list(features)
     design = np.stack(list(features.values())).astype(float)
     assert len(design) == 648
+    if payer_check:
+        # Only the newly selected rules and hindsight are reported for payers.
+        return {"paid": (rows, design, 0)}, names
     result = {}
     for scope, mask, chosen, z in (
         ("solo", single, "zero_1_level_P_18", -adjacent_solo.field(x, g)[0]),
@@ -143,11 +147,19 @@ def run():
     x, y, g, ids, refs, _, blocks = adjacent_solo.load()
     base = receipt_union.references(ids, y, g, refs)
     groups, names = library(x, g)
+    payers, labels = library(x, g, payer_check=True)
+    assert names == labels
+    with np.load(CACHE / "adjacent_party.npz") as cached:
+        np.testing.assert_array_equal(cached["ids"], ids)
+        payer_base = {k: cached[k][: len(y)] for k in TAGS if k != "legacy"}
+    payer_base["legacy"] = base["legacy"]
     out = dict(
         method="Two independent 648-rule grids specified at 84a83d9. Fixed replays previously selected rules. Winner maximizes approximate log marginal likelihood on inner OOF residuals. Average assigns half the prior mass to no correction. Hindsight picks maximum outer-fold net after pooling, for bias assessment only.",
         limits="Existing labeled passengers were reused to choose the grid and the earlier fixed pair. Transductive features use all unlabeled cabins. The historical reference misses 161 labels and has calibration dependencies. No model selected for deployment.",
         penalty=PENALTY,
         validation={},
+        extension="Post hoc check on all paying passengers with known cabins. Single 648-rule grid across decks. Adjacent_party reference except historical legacy. No fixed rule.",
+        payers={},
     )
     for key, tag in TAGS.items():
         b = base[key]
@@ -163,6 +175,9 @@ def run():
         for k, v in joint.items():
             assert v["net"] == sum(evidence[s]["validation"][k]["net"] for s in SCOPES)
         out["validation"][key] = dict(**evidence, joint=joint)
+        p = payer_base[key]
+        extra, _ = select(g, y, p, folds, payers["paid"], names)
+        out["payers"][key] = {k: summarize(y, g, p, d, folds) for k, d in extra.items() if k != "fixed"}
         print(
             key,
             {k: (v["net"], v["log_gain"]) for k, v in joint.items()},
