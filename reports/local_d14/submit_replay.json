@@ -1,0 +1,244 @@
+{
+  "protocol": "2ee4a90",
+  "seed": 20270119,
+  "orders": 6217,
+  "sizes": [
+    2895,
+    2884,
+    2914
+  ],
+  "rows": 8693,
+  "peak_worker_mib": 6786,
+  "audit": {
+    "max_abs_error": {
+      "payer_age": 2.220446049250313e-16,
+      "trappist": 4.440892098500626e-16,
+      "payer_gap": 4.440892098500626e-16,
+      "food_density": 4.440892098500626e-16
+    },
+    "classification_changes": 0,
+    "test_rows": 4277,
+    "test_csv_sha256": "ba6a02808429abf4dbb111dc5942d1b6a0d5cb36b556fa2b3cee0f0ba18438ca"
+  },
+  "stages": {
+    "global_pair": {
+      "fixed": 0,
+      "harmed": 0,
+      "net": 0,
+      "log_gain": 0.0,
+      "orders": {
+        "orders_up": 0,
+        "orders_down": 0,
+        "net_without_best": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "by_fold": [
+        0,
+        0,
+        0
+      ],
+      "correct": 7208,
+      "accuracy": 0.8291728977338089,
+      "compared_to": "global_pair",
+      "fold_correct": [
+        2403,
+        2394,
+        2411
+      ]
+    },
+    "blend": {
+      "fixed": 115,
+      "harmed": 76,
+      "net": 39,
+      "log_gain": 31.859,
+      "orders": {
+        "orders_up": 108,
+        "orders_down": 71,
+        "net_without_best": 37,
+        "interval": [
+          11.0,
+          67.0
+        ]
+      },
+      "by_fold": [
+        18,
+        10,
+        11
+      ],
+      "correct": 7247,
+      "accuracy": 0.8336592660761533,
+      "compared_to": "global_pair",
+      "fold_correct": [
+        2421,
+        2404,
+        2422
+      ]
+    },
+    "ranked": {
+      "fixed": 62,
+      "harmed": 54,
+      "net": 8,
+      "log_gain": 25.013,
+      "orders": {
+        "orders_up": 62,
+        "orders_down": 54,
+        "net_without_best": 7,
+        "interval": [
+          -13.0,
+          29.0
+        ]
+      },
+      "by_fold": [
+        -5,
+        1,
+        12
+      ],
+      "correct": 7255,
+      "accuracy": 0.8345795467617624,
+      "compared_to": "blend",
+      "fold_correct": [
+        2416,
+        2405,
+        2434
+      ]
+    },
+    "payer_age": {
+      "fixed": 108,
+      "harmed": 95,
+      "net": 13,
+      "log_gain": 16.32,
+      "orders": {
+        "orders_up": 92,
+        "orders_down": 73,
+        "net_without_best": 10,
+        "interval": [
+          -16.0,
+          43.0
+        ]
+      },
+      "by_fold": [
+        8,
+        0,
+        5
+      ],
+      "correct": 7268,
+      "accuracy": 0.8360750028758771,
+      "compared_to": "ranked",
+      "fold_correct": [
+        2424,
+        2405,
+        2439
+      ]
+    },
+    "trappist": {
+      "fixed": 253,
+      "harmed": 170,
+      "net": 83,
+      "log_gain": 88.331,
+      "orders": {
+        "orders_up": 235,
+        "orders_down": 156,
+        "net_without_best": 81,
+        "interval": [
+          42.0,
+          123.0
+        ]
+      },
+      "by_fold": [
+        25,
+        18,
+        40
+      ],
+      "correct": 7351,
+      "accuracy": 0.8456229149890717,
+      "compared_to": "payer_age",
+      "fold_correct": [
+        2449,
+        2423,
+        2479
+      ]
+    },
+    "payer_gap": {
+      "fixed": 153,
+      "harmed": 87,
+      "net": 66,
+      "log_gain": 84.212,
+      "orders": {
+        "orders_up": 141,
+        "orders_down": 78,
+        "net_without_best": 63,
+        "interval": [
+          35.97500000000002,
+          97.0
+        ]
+      },
+      "by_fold": [
+        25,
+        21,
+        20
+      ],
+      "correct": 7417,
+      "accuracy": 0.8532152306453469,
+      "compared_to": "trappist",
+      "fold_correct": [
+        2474,
+        2444,
+        2499
+      ]
+    },
+    "food_density": {
+      "fixed": 6,
+      "harmed": 5,
+      "net": 1,
+      "log_gain": 0.431,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 5,
+        "net_without_best": 0,
+        "interval": [
+          -5.0,
+          8.0
+        ]
+      },
+      "by_fold": [
+        0,
+        3,
+        -2
+      ],
+      "correct": 7418,
+      "accuracy": 0.853330265731048,
+      "compared_to": "payer_gap",
+      "fold_correct": [
+        2474,
+        2447,
+        2497
+      ]
+    }
+  },
+  "total_over_blend": {
+    "fixed": 410,
+    "harmed": 239,
+    "net": 171,
+    "log_gain": 214.308,
+    "orders": {
+      "orders_up": 377,
+      "orders_down": 210,
+      "net_without_best": 169,
+      "interval": [
+        120.0,
+        221.0
+      ]
+    },
+    "by_fold": [
+      53,
+      43,
+      75
+    ],
+    "correct": 7418,
+    "accuracy": 0.853330265731048
+  },
+  "limits": "Held-out labels excluded during fitting. Feature choice was informed by prior partitions of these same labels. The full unlabeled roster is visible at prediction time. Intervals resample bookings at fixed predictions."
+}
