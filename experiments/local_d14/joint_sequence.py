@@ -275,7 +275,75 @@ def tilt(p, fields, retail):
     )
 
 
-def confidence(contrast=False):
+def agreement(p, proposed, base):
+    from scipy.special import logit
+
+    moved = expit(logit(base) + (logit(proposed) - logit(p)))
+    keep = (
+        ((p >= 0.5) == (base >= 0.5))
+        & ((proposed >= 0.5) == (moved >= 0.5))
+        & ((moved >= 0.5) != (base >= 0.5))
+    )
+    return np.where(keep, moved, base), moved
+
+
+def direct_report(parts, arms, names, official, g, y, support):
+    import pandas as pd
+
+    current = json.loads((REPORT / "sequence_contrast.json").read_text())
+    local, _ = ps.sleep_propensity.assess(y, g, parts, CONTRASTS)
+    assert local == current["local"]
+    metrics = {}
+    ok = True
+    for name, scores in arms.items():
+        both, raw = [], []
+        for (p, v), base in zip(parts, scores, strict=True):
+            combined, shifted = agreement(p, v, base)
+            both.append((base, combined))
+            raw.append((base, shifted))
+        a, passed = ps.sleep_propensity.assess(y, g, both, CONTRASTS)
+        b, _ = ps.sleep_propensity.assess(y, g, raw, CONTRASTS)
+        metrics[name] = dict(consistent=a, direct=b, selected=overlap(y, both))
+        if name == "proxy":
+            ok = ok and passed
+        else:
+            ok = ok and min(a["both"][m][0] for m in ("net", "log_gain")) > 0
+    p0, offer, best = official
+    out, u = agreement(p0, offer, best)
+    chosen = (out >= 0.5) != (best >= 0.5)
+    assert np.all(~chosen | ((offer >= 0.5) != (p0 >= 0.5)))
+    k = chosen[0]
+    path = up.CACHE / "sequence_agreement.csv"
+    frame = pd.DataFrame(dict(PassengerId=names, Transported=out[0] >= 0.5))
+    assert len(frame) == 4277 and frame.PassengerId.is_unique
+    frame.to_csv(path, index=False)
+    pd.testing.assert_frame_equal(pd.read_csv(path), frame)
+    info = dict(
+        changed=chosen.sum(1).tolist(),
+        unrestricted=((u >= 0.5) != (best >= 0.5)).sum(1).tolist(),
+        ids=names[k].tolist(),
+        support=np.sum(support, axis=0)[k].tolist(),
+        fits=len(support),
+        local_only=path.name,
+        sha256=up.ar.sha256(path),
+        before=best[k].round(6).tolist(),
+        after=out[0, k].round(6).tolist(),
+    )
+    print(info)
+    d = dict(
+        protocol="ede6d6e9",
+        panels=up.PANELS,
+        arms=CONTRASTS,
+        order=["mean", "lower", "upper"],
+        metrics=metrics,
+        test=info,
+        advance=bool(ok and k.any()),
+        limits="Diagnostic after observing transfer from upward_prices. Proxy uses ranked. Only the test comparison uses actual scored probabilities.",
+    )
+    (REPORT / "sequence_agreement.json").write_text(json.dumps(d, indent=2) + "\n")
+
+
+def confidence(contrast=False, direct=False):
     from experiments.local_d14.roster_contrasts import FEES
 
     gates = CONTRASTS if contrast else GATES
@@ -319,8 +387,13 @@ def confidence(contrast=False):
     up.equal(rows[picks], k + n)
     support = []
     parts, matched = [], []
+    others = {key: [] for key in ("proxy", "global_pair", "regional", "paid", "food_density")}
     for index, (key, p) in enumerate(zip(up.PANELS, base, strict=True)):
         fold, inputs = up.source(key, x, y, g, ids)
+        if direct:
+            guardian, _, raw, paid, food = inputs
+            for dest, v0 in zip(others.values(), (guardian, raw[0], raw[1], paid, food), strict=True):
+                dest.append(v0)
         f = fold[i]
         v = p.copy()
         proposal = np.tile(p, (len(gates), 1))
@@ -330,13 +403,20 @@ def confidence(contrast=False):
             fields = predictions(t, np.r_[q, picks])
             v[i[q]], proposal[:, i[q]] = apply(p[i[q]], fields[:, : len(q)], q)
             u, change = apply(p0[k], fields[:, len(q) :], picks)
-            if contrast:
+            if direct:
+                accepted = np.zeros_like(selected[0])
+                adjusted = agreement(p0[k], change[0], best[k])[0]
+                accepted[k] = (adjusted >= 0.5) != (best[k] >= 0.5)
+                support.append(accepted)
+            elif contrast:
                 support.append((change[0] >= 0.5) == (offer[0, k] >= 0.5))
             else:
                 support.append(np.where(score[k] >= 0.8, u >= 0.8, u <= 0.2))
         assert int(((v[i] >= 0.5) == y[i]).sum()) == ref["correct"][index][1]
         parts.append((p, proposal))
         matched.append((inputs[0], impose(p, inputs[0], proposal)))
+    if direct:
+        return direct_report(parts, others, names, (p0, offer, best), g, y, support)
     local, ok = ps.sleep_propensity.assess(y, g, parts, gates)
     proxy, _ = ps.sleep_propensity.assess(y, g, matched, gates)
     info = dict(
@@ -369,7 +449,9 @@ if __name__ == "__main__":
     import sys
 
     with threadpool_limits(1):
-        if "--contrast" in sys.argv:
+        if "--agreement" in sys.argv:
+            confidence(contrast=True, direct=True)
+        elif "--contrast" in sys.argv:
             confidence(contrast=True)
         elif "--confidence" in sys.argv:
             confidence()
