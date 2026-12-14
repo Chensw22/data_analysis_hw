@@ -12,18 +12,20 @@ from experiments.local_d15.child_sleep import REPORT
 up = at.up
 
 
-def read_bases(x, y, g, ids, fold, cell, digest):
+def read_bases(x, y, g, ids, fold, cell, digest, *, out=OUT, source=None):
     first, second, earth, region, aligned = np.full((5, len(y)), np.nan)
     peaks = []
     retained = np.full(len(y), -1, int)
-    source = b.output_dir(False, False, seed=SEED)
+    if source is None:
+        source = b.output_dir(False, False, seed=SEED)
+    parent_count = len(np.unique(fold)) // 2
     assert b.sha256(b.SOURCE / "model.safetensors") == b.WEIGHT
-    for k in range(6):
+    for k in np.unique(fold):
         t, q = np.flatnonzero(fold != k), np.flatnonzero(fold == k)
         assert not np.intersect1d(g[t], g[q]).size
         for tag, dest in zip((*b.SEEDS, 0, "aligned"), (first, second, earth, aligned), strict=True):
             ask = q[cell[q] < 2] if tag == 0 else q
-            with np.load(OUT / f"{k}_{tag}.npz") as z:
+            with np.load(out / f"{k}_{tag}.npz") as z:
                 for key, val in dict(
                     t=t,
                     q=ask,
@@ -41,16 +43,18 @@ def read_bases(x, y, g, ids, fold, cell, digest):
         for j in range(6):
             train = np.sort(t[np.argsort(distance[:, j], kind="stable")[:2048]])
             ask = q[route == j]
-            with np.load(OUT / f"regional_{k}_{j}.npz") as z:
+            with np.load(out / f"regional_{k}_{j}.npz") as z:
                 equal(z["train"], train)
                 equal(z["query"], ask)
                 assert np.isnan(region[ask]).all()
                 region[ask] = z["p"]
                 peaks.append(float(z["max_rss_mib"]))
             for h in range(6):
-                with np.load(source / f"regional_{k % 3}_{h}.npz") as old:
+                with np.load(source / f"regional_{k % parent_count}_{h}.npz") as old:
                     rows = np.intersect1d(ask, old["query"])
-                    assert (retained[rows] == -1).all() and np.all(fold[old["train"]] % 3 != k % 3)
+                    assert (retained[rows] == -1).all() and np.all(
+                        fold[old["train"]] % parent_count != k % parent_count
+                    )
                     retained[rows] = len(np.intersect1d(train, old["train"]))
     assert np.all((retained >= 0) & (retained <= 2048))
     for score, mask in [

@@ -25,14 +25,14 @@ def folds(g, n):
     return index
 
 
-def worker(k):
+def worker(k, partition=folds, out=OUT):
     import torch
 
     torch.set_num_threads(3)
     x, y, g, ids = b.load_manifest()
-    f = folds(g, len(y))
+    f = partition(g, len(y))
     t, q = np.flatnonzero(f != k), np.flatnonzero(f == k)
-    b.predict_rows(x, y, g, ids, t, q, OUT, k, 0.12)
+    b.predict_rows(x, y, g, ids, t, q, out, k, 0.12)
     from experiments.local_d14.aligned_regional import tables
 
     cell = b.profiles(x, g)[0]
@@ -45,7 +45,7 @@ def worker(k):
     assert np.array_equal(np.isfinite(p), cell[q] < 4)
     peak = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
     np.savez_compressed(
-        OUT / f"{k}_aligned.npz",
+        out / f"{k}_aligned.npz",
         t=t,
         q=q,
         ids=ids[q],
@@ -59,25 +59,25 @@ def worker(k):
     print("aligned", k, len(t), len(q), peak, "MiB", flush=True)
 
 
-def fit():
+def fit(partition=folds, out=OUT, module="experiments.local_d15.sixfold"):
     from experiments.zone_d14.regional import cluster
 
-    OUT.mkdir(exist_ok=True, parents=True)
+    out.mkdir(exist_ok=True, parents=True)
     x, y, g, ids = b.load_manifest()
-    f = folds(g, len(y))
+    f = partition(g, len(y))
     assert b.sha256(b.SOURCE / "model.safetensors") == b.WEIGHT
     print("held counts", np.bincount(f), np.bincount(f % 3), flush=True)
     env = dict(
         os.environ, DYLD_LIBRARY_PATH=str(b.ROOT / ".venv-tabpfn/lib/python3.12/site-packages/torch/lib")
     )
-    for k in range(6):
-        if not all((OUT / f"{k}_{tag}.npz").exists() for tag in (*b.SEEDS, 0, "aligned")):
+    for k in np.unique(f):
+        if not all((out / f"{k}_{tag}.npz").exists() for tag in (*b.SEEDS, 0, "aligned")):
             subprocess.run(
                 [
                     str(b.ROOT / ".venv-tabpfn/bin/python"),
                     "-Bu",
                     "-m",
-                    "experiments.local_d15.sixfold",
+                    module,
                     str(k),
                 ],
                 cwd=b.ROOT,
@@ -85,7 +85,7 @@ def fit():
                 check=True,
             )
         t, q = np.flatnonzero(f != k), np.flatnonzero(f == k)
-        cluster(x, g, t, q, k, out=OUT)
+        cluster(x, g, t, q, k, out=out)
         print("finished", k, len(t), len(q), flush=True)
 
 

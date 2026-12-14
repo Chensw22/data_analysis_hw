@@ -474,6 +474,14 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 先回放六折并核对原组合的 8,693 个概率。主比较为十二折对六折完整组合的净正确人数和对数似然增量，按整张订单配对重采样 10,000 次。另列按六折原分组、乘客类型、七套旧组合全错和全对人数的得失，以及价格、邻舱、账单各阶段。分开检验仅增加后处理训练订单和仅更新底模的变化，另列两规模等权均值作对照。区间均按固定预测计算。这里只判断训练量的影响，沿用已经参与开发的乘客，分折变化本身不会改变正式全量训练方案。
 
+六折回放四阶段判对人数为 7,474、7,489、7,481、7,497，分类与原代码逐人相符，概率最大绝对差 2.23×10⁻¹⁶ 以内。两组对照中，底模指全局双种子、六个区域和地球付费模型，其余部分含价格模型。每次将其中一组更新至十二折，另一组沿用六折，每个查询者的两组预测都排除了整张订单。
+
+```sh
+.venv/bin/python -B -m experiments.local_d15.support_scale --check
+.venv/bin/python -B -m experiments.local_d15.twelvefold
+.venv/bin/python -B -m experiments.local_d15.support_scale
+```
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
