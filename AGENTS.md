@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-15 07:22（北京时间），按 1ca2d306，火星多人付费订单中的跨层构成差异对该人群六折、十二折加权准确率影响分别为 +0.003、+0.089 个百分点。共用校正净增 0、1 人，对数似然略降，淘汰。用原 CSV 和组合数独立复算分布。
+
 - 2026-12-15 07:20（北京时间），从无标签名单比较识别出火星多人付费订单跨舱层比例不同。预设按订单人数和本人舱层核查构成影响及增量校准，主项为一个共用跨层系数。
 
 - 2026-12-15 07:20（北京时间），清理 16 份 nov25_certified_bill_margins 分折缓存及 6 份已淘汰的 mitra_hidden_nystrom_probe 读出模型，合计 31,362,050 字节。64 个 CatBoost 序列化结果逐一匹配保留的 proposal_n25_certified_bill_margins/models.joblib，按种子重建的训练、查询和标签相同。复核正式包与 Nyström 折外预测的哈希。前者可由 certified_bill_margins_n25.fit_train 重建，后者可把 mitra_hidden_nystrom_probe 的 OUT、REPORT 指向两个新目录复算。保留 v108_exact_oof 与 full_challenger_margin 的重放依赖。
