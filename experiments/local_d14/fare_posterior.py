@@ -61,8 +61,8 @@ def evidence(x, shift):
     return i, likelihood, design, len(x)
 
 
-def features(data, train=None, *, with_log_density=False):
-    i, likelihood, design, size = data
+def fit_prior(data, train=None):
+    i, likelihood, design, _ = data
     keep = np.ones(len(i), bool) if train is None else np.isin(i, train)
     a, r = design[keep], likelihood[keep]
 
@@ -78,10 +78,16 @@ def features(data, train=None, *, with_log_density=False):
         cost, np.zeros(a.shape[1] * r.shape[1]), method="L-BFGS-B", jac=True, options=dict(maxiter=800)
     )
     assert result.success, result.message
-    prior = softmax(design @ result.x.reshape(a.shape[1], -1), axis=1)
+    return softmax(design @ result.x.reshape(a.shape[1], -1), axis=1)
+
+
+def features(data, train=None, *, with_log_density=False):
+    i, likelihood, _, size = data
+    prior = fit_prior(data, train)
     joint = prior * likelihood
+    posterior = joint / joint.sum(1, keepdims=True)
     z = np.zeros((size, prior.shape[1]))
-    z[i] = joint / joint.sum(1, keepdims=True) - prior
+    z[i] = posterior - prior
     np.testing.assert_allclose(z.sum(1), 0, atol=1e-12)
     if with_log_density:
         return z, np.log(joint.sum(1))

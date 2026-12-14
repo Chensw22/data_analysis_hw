@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 from itertools import permutations
+from scipy.optimize import brentq
 import json
 import numpy as np
 import pandas as pd
@@ -109,6 +110,73 @@ def crossfit(x, g):
     return eligible, np.column_stack(all_pool), np.column_stack(all_cond), scores
 
 
+def shared(x, g):
+    orders, lookup = np.unique(g, return_inverse=True)
+    fold = (np.random.default_rng(SEED).permutation(len(orders)) % 4)[lookup]
+    scores = {}
+    gain = np.zeros((len(g), 2))
+    fixed = np.zeros_like(gain)
+    changes = []
+    table = counts()
+    for col, planet in enumerate(("Earth", "Mars")):
+        i, mass, a, route = likelihood(x, table, planet)
+        pool = mass[:, 3]
+        # Remove the initial ten percent of pooled frequencies.
+        change = (mass[np.arange(len(i)), route] - pool) / 0.9
+        z = np.zeros((len(g), pool.shape[1]))
+        rows = scores[planet] = []
+        for k in range(4):
+            train = fold[i] != k
+            prior = fare_posterior.fit_prior((i, pool, a, len(g)), i[train])
+            joint_pool = prior * pool
+            density = joint_pool.sum(1)
+            slope = (prior * change).sum(1) / density
+            weights = []
+            for j in range(3):
+                d = slope[train & (route == j)]
+
+                def score(lam):
+                    return np.sum(d / (1 + lam * d))
+
+                w = 0 if score(0) <= 0 else 1 if score(1) >= 0 else brentq(score, 0, 1)
+                weights.append(w)
+            b = np.array([*weights, 0])[route]
+            q = i[~train]
+            fixed[q, col] = np.log1p(0.9 * slope[~train])
+            gain[q, col] = np.log1p((b * slope)[~train])
+            joint = prior * (pool + change * b[:, None])
+            posterior = joint_pool / density[:, None]
+            z[q] = (joint / joint.sum(1, keepdims=True) - posterior)[~train]
+            rows.append(
+                dict(weights=weights, gain=float(gain[q, col].sum()), fixed=float(fixed[q, col].sum()))
+            )
+        changes.append(z)
+        print(
+            planet,
+            "common prior",
+            round(sum(r["gain"] for r in rows), 3),
+            round(sum(r["fixed"] for r in rows), 3),
+            flush=True,
+        )
+    return (gain, np.column_stack(changes), fixed), scores
+
+
+def confirm(x, y, g, ids, eligible):
+    fields, info = shared(x, g)
+    ok = eligible & x.Destination.isin(ROUTES).to_numpy()
+    assert all(np.isfinite(z).all() and not z[~ok].any() for z in fields)
+    arms = ("main", "posterior", "fixed")
+
+    def predict(t, q, labels, teacher):
+        return [narrow_amount.fit((z, None), ok, t, labels, teacher, q, False) for z in fields]
+
+    panels = narrow_amount.evaluate(x, y, g, ids, ok, arms, predict)
+    for key, panel in panels.items():
+        if key != "test":
+            del panel["coefficients"]
+    return dict(protocol="963b5e95", amount=info, arms=arms, panels=panels)
+
+
 def run():
     x, y, g, ids = booking3.load_manifest()
     assert "Transported" not in x
@@ -131,6 +199,7 @@ def run():
         arms=ARMS,
         panels=narrow_amount.evaluate(x, y, g, ids, eligible, ARMS, predict),
     )
+    result["shared"] = confirm(x, y, g, ids, eligible)
     (REPORT / "port_lattice.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
