@@ -69,6 +69,44 @@ def uncertainty(g, y, base, arms):
     return np.column_stack([matrix.sum(0), bounds.T]).reshape(len(arms), 2, 3).round(3)
 
 
+def crossed(ids, y, g):
+    before = []
+    actual = []
+    sizes = []
+    for key in late_transfer.PANELS:
+        f, p, r = late_transfer.inputs(key, ids, g, len(y))
+        before.append(r["before"])
+        actual.append(p)
+        sizes.append(len(np.unique(f)))
+    base = np.stack(actual)
+    a = odds(np.stack(before))
+    d = odds(base) - a
+    candidates = expit(a[:, None] + d[None, :])
+    index = np.arange(len(actual))
+    np.testing.assert_allclose(candidates[index, index], base, atol=1.0e-12, rtol=0)
+    out = {}
+    for k, mask in [
+        ("all", np.ones(len(index), bool)),
+        ("four", np.array(sizes) == 4),
+        ("three", np.array(sizes) == 3),
+    ]:
+        scores = base[mask]
+        mix = candidates[mask][:, mask]
+        opts = dict(
+            fixed_early=mix.mean(1),
+            fixed_late=mix.mean(0),
+            all_pairs=np.broadcast_to(mix.mean((0, 1)), scores.shape),
+            original_pairs=np.broadcast_to(scores.mean(0), scores.shape),
+        )
+        stats = uncertainty(g[: len(y)], y, scores, list(opts.values()))
+        out[k] = {
+            name: dict(net=hit.tolist(), log_gain=gain.tolist(), correct=((pred >= 0.5) == y).sum(1).tolist())
+            for (name, pred), (hit, gain) in zip(opts.items(), stats, strict=True)
+        }
+        print(k, [(n, v["net"], v["log_gain"]) for n, v in out[k].items()], flush=True)
+    return out
+
+
 def run():
     _, y, g, ids = booking3.load_manifest()
     panels = {}
@@ -89,6 +127,8 @@ def run():
     summary = uncertainty(g[: len(y)], y, base, np.stack(values, axis=1))
     report = dict(
         protocol="79dd3ebb",
+        diagnostic_protocol="97cea320",
+        crossed=crossed(ids, y, g),
         panels=panels,
         mean_single=float(((base >= 0.5) == y).sum(1).mean()),
         average_full=int(((all_models >= 0.5) == y).sum()),
