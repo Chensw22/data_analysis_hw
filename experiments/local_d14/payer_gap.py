@@ -107,7 +107,7 @@ def resample(z, g, block, shift, bases):
     return dict(winners=dict(selections.most_common()), predictions=details)
 
 
-def additional(x, y, g, ids, z):
+def additional(x, y, g, ids, z, *, seed=SEED, estimator=estimate):
     n = len(y)
     df = pd.read_csv(ROOT / "data/official/train.csv").drop(columns=["Transported", "Name"])
     np.testing.assert_array_equal(df.PassengerId, ids[:n])
@@ -117,16 +117,16 @@ def additional(x, y, g, ids, z):
     delta = np.full(n, np.nan)
     selected = []
     folds = []
-    for i, (t, q) in enumerate(GroupKFold(6, shuffle=True, random_state=SEED).split(y, groups=g[:n])):
+    for i, (t, q) in enumerate(GroupKFold(6, shuffle=True, random_state=seed).split(y, groups=g[:n])):
         assert not np.intersect1d(g[t], g[q]).size and np.isnan(delta[q]).all()
         p = inner_teacher(design, g, y, t)[t]
-        delta[q], rule = estimate(z, t, q, y[t] - p, p * (1 - p))
+        delta[q], rule = estimator(z, t, q, y[t] - p, p * (1 - p))
         selected.append(rule)
         for k, model in models.items():
             pred[k][q] = model(t, q, i)
         folds.append(q)
     assert np.isfinite(delta).all() and all(np.isfinite(p).all() for p in pred.values())
-    out = dict(seed=SEED, selection=selected)
+    out = dict(seed=seed, selection=selected)
     for k, base in pred.items():
         row = compare(y, base, delta, np.arange(n))
         row["by_fold"] = [compare(y, base, delta, q)["net"] for q in folds]
