@@ -104,8 +104,7 @@ def score(features, g, y, fold, local, bases, pair):
     return result
 
 
-def panel(key, features, ids, g, y):
-    n = len(y)
+def inputs(key, ids, g, n):
     if key == "new":
         path = booking3.output_dir(False, False, seed=SEED) / "replay.npz"
         with np.load(path) as z:
@@ -143,7 +142,11 @@ def panel(key, features, ids, g, y):
                 np.testing.assert_array_equal(f, booking3.partition(g, n, **opts))
                 bases = {k: z[k] for k in BASES}
                 pair = z["global_pair"]
-    result = score(features, g, y, f, local, bases, pair)
+    return f, local, bases, pair
+
+
+def panel(key, features, ids, g, y):
+    result = score(features, g, y, *inputs(key, ids, g, len(y)))
     r = result["ranked"]["consensus"]
     print(
         key,
