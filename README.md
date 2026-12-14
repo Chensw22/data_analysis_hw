@@ -396,6 +396,12 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 主参照下，17 点积分使前六套平均对数似然增加 3.071，95% 整单重采样区间为 +1.468 至 +4.684。平均多判对 0.33 人，区间为 −2 至 +2.67。六折对数似然增加 2.961，改对 2 人又误改 2 人，仍判对 7,497 人。33 点和中位误差对照都判对 7,498 人，净增 1 人的区间为 −2 至 +5。去掉邻舱补全时，17 点在前六套平均和六折各少判对 1 人。不按对照结果重新选模型。用 `.venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.integrated_deck",run_name="__main__")'` 重建[比较](reports/local_d15/integrated_deck.json)。
 
+## 组合方案是否改变线上最佳尚未覆盖的乘客
+
+在 4,277 名测试乘客上重放本地价格校正。固定原底模、原价格上调条件和单独校验的最佳版本 59879182。分别按原半径与系数补邻舱、对完整或缺一项账单混入四分之一双档模型，以及依次做这两项。只比较每次变化后与最佳版本的重合，不估计公榜得分。
+
+另在固定测试底模及上调条件的前提下，仅用原七套的 26 份训练订单重估邻舱半径和斜率、重新拟合双档模型，逐人统计相对本地基线的新判断得到多少次支持。此项仅检查变化的覆盖范围和稳定性。训练子集之间相互重叠，线上的历史组合包含另一套判断条件，不能据此认定改判正确。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
