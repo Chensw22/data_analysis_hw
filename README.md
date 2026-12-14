@@ -22,6 +22,16 @@
 
 沿用同批原始输出，比较两种价格模型独立于 food_density 共同反对底模的全部人群，以及仅限 food_density 同意的部分，记录不同乘客数、方向和重复支持。主方案不调门槛、不换人。另在 20 个原有外层训练阵容中重估双项账单模型，比较其对正式 7 人版的支持，仅由各阵容训练订单提供标记账单。将前面每套主规则的分类按条件逐人重算，并核对导出文件。
 
+**候选已生成，保留最后一次机会。** 已在 4,277 人上导出[七人候选](reports/proposal_d14_aligned_agreement/manifest.json)。在 20 套训练阵容里，双项账单模型对各人的支持次数为 20、20、18、14、20、20、20。使用直接移动参照价格、将两个逻辑概率按未传送概率相乘的方式重新拟合，独立重算 4,277 处分类均一致。重载概率差为零。未新增模型权重。
+
+两种价格模型都反对原判、但 food_density 不同意改判时，三套分别净增 −1、−7、+12 人。主方案的提升很大程度取决于后续校正。三套规则共选过 64 名不同乘客，只有 4 人每套都被选中。线上原有历史组合缺少全员独立评估，七人版覆盖也不足以追上领先者，先作为本地候选保留。详细结果见[筛选与模型来源](reports/proposal_d14_aligned_agreement/selection.json)。
+
+```sh
+.venv/bin/python -B -m experiments.local_d14.aligned_agreement
+DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .venv-tabpfn/bin/python -Bu -m experiments.local_d14.aligned_agreement --fit-test
+.venv/bin/python -B -m experiments.local_d14.aligned_agreement --export
+```
+
 ## 高倍率账单能否直接纠正原判
 
 已在地球和火星的个人服务占多数乘客上按对齐后的对数密度比分组。超过 2 的两组各有 28、39 名训练乘客，实际传送率分别约 64% 和 59%。还查看过测试上高比值与现有模型的分歧。这些数字影响了下面的方案，不作为独立检验。

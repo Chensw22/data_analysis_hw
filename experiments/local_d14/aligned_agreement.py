@@ -211,15 +211,131 @@ def fit_test():
     print(peak, "MiB")
 
 
+def export():
+    import pandas as pd
+    from scipy.stats import rankdata
+    from experiments.local_d14.roster_contrasts import ART, CACHE, ROOT
+    from online_iteration_d11 import freeze
+
+    names, parent, chosen = check_test()
+    x, y, g, ids = booking3.load_manifest()
+    n = len(y)
+    flipped = np.flatnonzero((chosen >= 0.5) != (parent >= 0.5))
+    expected = json.loads((REPORT / "aligned_agreement.json").read_text())
+    assert len(flipped) == 7 and expected["advance"]
+    fields = dict(pa.inputs(x, g))
+    support = []
+    all_masks = []
+    panels = (*ar.PANELS, *(key for key in pa.late_transfer.PANELS if key not in ar.PANELS))
+    for key in panels:
+        fold, food, refs = pa.late_transfer.inputs(key, ids, g, n)
+        regional = np.full(n, np.nan)
+        aligned = np.full(n, np.nan)
+        accepted = np.zeros(n, bool)
+        check = key in ar.PANELS
+        if check:
+            with np.load(extra.ROOT / (key + ".npz")) as z:
+                equal(z["ids"], ids[:n])
+                equal(z["fold"], fold)
+                pre, post = z["pred"][:, 1], z["pred"][:, 2]
+        for k in np.unique(fold):
+            t, q = np.flatnonzero(fold != k), np.flatnonzero(fold == k)
+            assert not np.intersect1d(g[t], g[q]).size
+            test = n + flipped
+            vote = prices(fields, g, t, np.r_[q, test], y[t], len(g))[0]
+            assert np.isfinite(vote[test]).all()
+            support.append((vote[test] >= 0.5) == (chosen[flipped] >= 0.5))
+            if not check:
+                continue
+            aligned[q] = vote[q]
+            with np.load(ar.OUT / f"{key}{k}.npz") as z:
+                regional[z["q"]] = z["scores"][1]
+            u = np.vstack([refs["before"][q], pre[:, q]])
+            v = np.vstack([food[q], post[:, q]])
+            majority = refs["ranked"][q] >= 0.5
+            confident = rankdata(abs(v - 0.5), axis=1) > rankdata(abs(u - 0.5), axis=1)
+            switch = (u >= 0.5) == majority
+            switch &= (v >= 0.5) != majority
+            switch &= confident
+            accepted[q] = switch[0] & (switch[1:].sum(0) >= 4)
+        if not check:
+            continue
+        # Recompute the complete paid stage and test each decision against the frozen result.
+        _, raw, _, _ = extra.source(key, x, y, g, ids)
+        blend = 0.5 * (raw[0] + raw[1])
+        paid = np.where(profiles(x, g)[0][:n] < 2, (blend + raw[2]) / 2, blend)
+        np.testing.assert_allclose(paid, refs["ranked"], atol=1e-12, rtol=0)
+        below = (paid < 0.5) & (raw[0] < 0.5) & (raw[1] < 0.5)
+        above = (paid >= 0.5) & (raw[0] >= 0.5) & (raw[1] >= 0.5)
+        rise = below & (aligned >= 0.5) & (regional >= 0.5) & ~accepted
+        fall = above & (aligned < 0.5) & (regional < 0.5) & ~accepted
+        main = (rise & (food >= 0.5)) | (fall & (food < 0.5))
+        use = ar.PANELS.index(key)
+        for idx, mask in (("main", main), ("up", main & rise), ("down", main & fall)):
+            stat = expected["main"]["main"] if idx == "main" else expected["subsets"][idx]
+            equal(
+                [int((mask & (y != (paid >= 0.5))).sum()), int((mask & (y == (paid >= 0.5))).sum())],
+                [stat[k][use] for k in ("fixed", "harmed")],
+            )
+        all_masks.append([rise, fall, main & rise, main & fall])
+    rise, fall, up, down = np.stack(all_masks, axis=1)
+    compare = {}
+    for key, a, b in [("both", rise, fall), ("selected", up, down), ("rejected", rise & ~up, fall & ~down)]:
+        cases = a | b
+        compare[key] = dict(
+            unique=int(cases.any(0).sum()),
+            counts=np.bincount(cases.sum(0), minlength=4)[1:].tolist(),
+            fixed=((a & (y == 1)) | (b & (y == 0))).sum(1).tolist(),
+            harmed=((a & (y == 0)) | (b & (y == 1))).sum(1).tolist(),
+            up=a.sum(1).tolist(),
+            down=b.sum(1).tolist(),
+        )
+    assert len(support) == 20
+    stability = np.sum(support, 0).tolist()
+    print(compare, stability, flush=True)
+    packet = dict(ids=names, parent=parent, old=parent, new=chosen, recipe="increment", weight=1.0)
+    items = [
+        ar.OUT / "test.npz",
+        CACHE / "aligned.npz",
+        CACHE / "late_stable.npz",
+        REPORT / "aligned_agreement.json",
+        REPORT / "aligned_agreement_test.json",
+    ]
+    evidence = dict(
+        reference="59849904",
+        protocol="9f26f749",
+        exploratory=True,
+        method="Preserve the incumbent unless all three base probabilities agree with it and both aligned payment models and food_density vote for the opposite class. Retain all 24 earlier changes.",
+        caution="The mixed base probability reuses both other probabilities. The original ensemble has no exact out-of-fold replication. Previously explored outcomes are reused.",
+        panels=ar.PANELS,
+        base_comparison=compare,
+        anchor_support_over_20=stability,
+        sources={str(path.relative_to(ROOT)): ar.sha256(path) for path in items},
+    )
+    name = freeze("aligned_agreement", packet, evidence, batch="d14")
+    file = ART / name / "submission.csv"
+    frame = pd.read_csv(file)
+    equal(frame.PassengerId, names)
+    equal(frame.Transported, chosen >= 0.5)
+    digest = ar.sha256(file)
+    assert all(
+        json.loads(path.read_text()).get("file_sha256") != digest
+        for path in REPORT.parent.glob("*/online_attempts/*.json")
+    )
+
+
 if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--fit-test", action="store_true")
     parser.add_argument("--check-test", action="store_true")
+    parser.add_argument("--export", action="store_true")
     args = parser.parse_args()
     with threadpool_limits(1):
-        if args.check_test:
+        if args.export:
+            export()
+        elif args.check_test:
             check_test()
         elif args.fit_test:
             fit_test()
