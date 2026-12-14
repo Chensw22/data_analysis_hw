@@ -163,7 +163,54 @@ def run():
     (REPORT / "pooled_states.json").write_text(json.dumps(d, indent=2) + "\n")
 
 
-def replay():
+def opposed(out, base, food, reg, score, anchor, cell):
+    different = (out[4] >= 0.5) != (base >= 0.5)
+    keep = (food >= 0.5) == (base >= 0.5)
+    np.testing.assert_array_equal(different & ~keep, (out[0] >= 0.5) != (base >= 0.5))
+    chosen = different & keep
+    vote = np.array([reg, score, anchor])
+    confidence = np.where(base < 0.5, vote, 1 - vote)
+    weak = confidence[:2].min(0)
+    main = chosen & (weak >= 0.60)
+    flags = [
+        main,
+        chosen,
+        chosen & (weak >= 0.70),
+        main & (confidence[2] >= 0.60),
+        main & (abs(food - 0.5) > 0.30),
+        main & (base < 0.5),
+        main & (base >= 0.5),
+        main & (cell < 2),
+        main & (cell == 2),
+        main & (cell == 3),
+    ]
+    return np.where(flags, out[4], base)
+
+
+def opposition_report(y, g, panels, parts, off):
+    keys = ("both_60", "any", "both_70", "three_60", "food_80", "up", "down", "Earth", "Mars", "Europa")
+    metrics, ok = sleep_propensity.assess(y, g, parts, keys)
+    main = metrics[keys[0]]
+    support = np.sum([(v >= 0.5) != (b >= 0.5) for b, v in parts], axis=0)
+    net = np.subtract(main["fixed"], main["harmed"])
+    d = dict(
+        protocol="be47ca2e",
+        panels=panels,
+        order=["mean", "lower", "upper"],
+        arms=keys,
+        results=metrics,
+        unique_selected=(support > 0).sum(1).tolist(),
+        in_all_three=(support == 3).sum(1).tolist(),
+        test=off.sum(1).tolist(),
+        advance=bool(ok and (net > 0).all() and min(main["by_split_log_gain"]) > 0),
+        limits="Conditional on prior model disagreement. Selection has used the development labels and visible test features.",
+    )
+    assert d["test"][1] == 36
+    print("net, test", net, d["test"], d["advance"])
+    (REPORT / "opposed_prices.json").write_text(json.dumps(d, indent=2) + "\n")
+
+
+def replay(disagreement=False):
     from experiments.local_d14 import aligned_agreement as aa, late_stable
     from experiments.local_d14.roster_contrasts import CACHE, profiles
 
@@ -192,6 +239,8 @@ def replay():
     for key in (*aa.ar.PANELS, *(k for k in late_transfer.PANELS if k not in aa.ar.PANELS), "test"):
         full = key == "test"
         check = key in aa.ar.PANELS
+        if disagreement and not (check or full):
+            continue
         if not (check or full):
             fold = late_transfer.inputs(key, ids, g, n)[0]
             for k in np.unique(fold):
@@ -256,9 +305,13 @@ def replay():
                 use(reg, score),
             ]
         )
+        if disagreement:
+            out = opposed(out, base, food, reg, score, anchor, cell[n:] if full else cell[:n])
         if not full:
             parts.append((base, out))
     flips = (out >= 0.5) != (best >= 0.5)
+    if disagreement:
+        return opposition_report(y, g, aa.ar.PANELS, parts, flips)
     aa.equal(np.where(flips[1])[0], change)
     main, ok = sleep_propensity.assess(y, g, parts, arms)
     assert main["old"] == old["main"]["main"]
@@ -294,4 +347,9 @@ if __name__ == "__main__":
     import sys
 
     with threadpool_limits(1):
-        replay() if "--replay" in sys.argv else run()
+        if "--opposed" in sys.argv:
+            replay(True)
+        elif "--replay" in sys.argv:
+            replay()
+        else:
+            run()
