@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-15 07:20（北京时间），清理 16 份 nov25_certified_bill_margins 分折缓存及 6 份已淘汰的 mitra_hidden_nystrom_probe 读出模型，合计 31,362,050 字节。64 个 CatBoost 序列化结果逐一匹配保留的 proposal_n25_certified_bill_margins/models.joblib，按种子重建的训练、查询和标签相同。复核正式包与 Nyström 折外预测的哈希。前者可由 certified_bill_margins_n25.fit_train 重建，后者可把 mitra_hidden_nystrom_probe 的 OUT、REPORT 指向两个新目录复算。保留 v108_exact_oof 与 full_challenger_margin 的重放依赖。
+
 - 2026-12-15 07:16（北京时间），找到旧硬票主干 v96。原八折与当前五折训练订单不一致，预设按原 15 步逐折重训，仅留预测。检查 v96 与至少三类同折替代均反对组合时的净改判及迁移不确定性。
 
 - 2026-12-15 07:13（北京时间），按 4f3c6546，五种同折旧票下均为正收益，但识别 41 人的树模型和 TabICL 重合率未过门槛，淘汰。按每人原票及反票独立复算，修正旧票敏感人数为 133，另 7 人均相反、1 人均相同。
