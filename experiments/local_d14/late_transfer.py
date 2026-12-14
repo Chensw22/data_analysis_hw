@@ -21,8 +21,7 @@ def change(before, after, parent, ranked=True):
     return np.where(use, after, parent)
 
 
-def panel(key, ids, g, y):
-    n = len(y)
+def inputs(key, ids, g, n):
     fold, after, bases, pair = confidence_rank.inputs(key, ids, g, n)
     if key == "new":
         src = booking3.output_dir(False, False, seed=submit_replay.SEED) / "replay.npz"
@@ -42,6 +41,13 @@ def panel(key, ids, g, y):
         regional=2 * bases["blend"] - pair,
         payer_age=bases["payer_age"],
     )
+    return fold, after, references
+
+
+def panel(key, ids, g, y):
+    n = len(y)
+    fold, after, references = inputs(key, ids, g, n)
+    before = references["before"]
     results = {}
     for name, parent in references.items():
         result = {}

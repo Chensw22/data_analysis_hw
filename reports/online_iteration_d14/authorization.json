@@ -83,5 +83,19 @@
     "reference": "59789584",
     "scope": "One trial after reviewing both alternatives in 7cb4965. No fallback. Within the ten-attempt campaign.",
     "evidence": "reports/local_d14/adjacent_margin.json"
+  },
+  "fifth": {
+    "attempt": 5,
+    "required_total": 236,
+    "proposal": "proposal_d14_late_stable",
+    "sha256": "660d1eba456bb7d3dfab5f65b5f01156cf7741fe46a79d0324936a9ae217ae3c",
+    "reference": "59789584",
+    "scope": "One standalone trial within the ten-candidate limit. No fallback or automatic retry.",
+    "evidence": [
+      "reports/local_d14/submit_replay.json",
+      "reports/local_d14/late_transfer.json",
+      "reports/local_d14/late_stable.json"
+    ],
+    "decision": "Under c0df671 all twelve proxy comparisons improved by 13 to 24 classifications. Repeated proxy counts give 71.22% correct among retained changes and 66.84% among dropped changes. Only 24 test changes remain. No historical calibration replay used to select passengers."
   }
 }
