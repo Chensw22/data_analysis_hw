@@ -149,5 +149,20 @@
       "reports/local_d14/bill_response.json"
     ],
     "decision": "Half increment as fixed in 7244caa8. 11 vote-based proxies gained 3 to 18 correct each and improved log likelihood. 17 changes, 11 up. 14 retain at least four of six refits, 8 agree with food_density. Only 2 overlap the preceding trial. All 29,939 decisions reproduced independently. Adding it to a local model with previous ratio features harms accuracy. The proxy gains may overstate transfer."
+  },
+  "tenth": {
+    "attempt": 10,
+    "required_total": 241,
+    "proposal": "proposal_d14_four_vote",
+    "sha256": "495f9fd7f6ad0f294193665aa4af148c4970112f7d3303252410f1eddf36ef52",
+    "reference": "59849904",
+    "scope": "Final attempt within the ten-candidate budget. No fallback or automatic retry.",
+    "evidence": [
+      "reports/local_d14/four_vote.json",
+      "reports/local_d14/excluded_price.json",
+      "reports/local_d14/four_boundary.json",
+      "reports/local_d14/four_choice.json"
+    ],
+    "decision": "60af9884. Keep the original base model constraints and omit only the food gate. Four probabilities at least 0.60. Six booking splits gained 8, 20, 15, 18, 22, 22 in development. Historical fixed continuous predictions gave a net improvement of 15 to 21 over all choices of the old vote. The incremental rule remained positive with similar prices excluded. 10 upward changes preserve the prior 24. All 4277 decisions independently reproduced. Theoretical best after these edits is about 0.84078, below the leaders."
   }
 }

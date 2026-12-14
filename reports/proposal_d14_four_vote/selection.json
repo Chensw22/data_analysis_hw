@@ -1,0 +1,75 @@
+{
+  "version": "d14_four_vote",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59849904",
+  "protocol": "60af9884",
+  "rule": "Keep five negative decisions (59789584, 59849904, global pair, regional, paid). When both regional price models, the two-deck process and the pooled model are all at least 0.60, use the mean of the four. Preserve all 24 earlier edits.",
+  "selected": [
+    "1354_01",
+    "1917_01",
+    "3177_01",
+    "3207_01",
+    "3345_02",
+    "4394_01",
+    "7318_01",
+    "8784_01",
+    "8792_01",
+    "9143_02"
+  ],
+  "predictors": [
+    "regional19",
+    "regional21",
+    "deck",
+    "pooled"
+  ],
+  "changes": 10,
+  "validation": {
+    "net": [
+      17.5,
+      10.329,
+      25.667
+    ],
+    "log_gain": [
+      21.06,
+      11.84,
+      31.625
+    ],
+    "fixed": [
+      13,
+      23,
+      16,
+      20,
+      23,
+      23
+    ],
+    "harmed": [
+      5,
+      3,
+      1,
+      2,
+      1,
+      1
+    ],
+    "by_split_log_gain": [
+      11.114,
+      23.2944,
+      17.5872,
+      24.7494,
+      25.5712,
+      24.0451
+    ]
+  },
+  "historical_bounds": [
+    15,
+    21
+  ],
+  "support": [
+    "reports/local_d14/four_vote.json",
+    "reports/local_d14/excluded_price.json",
+    "reports/local_d14/four_boundary.json",
+    "reports/local_d14/four_choice.json"
+  ],
+  "limits": "Increment relative to the original gate only. Adaptive comparison on reused development data. The historical control fixes the continuous term and varies the legacy vote."
+}

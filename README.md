@@ -20,6 +20,18 @@
 
 在原来的六套整单和留出相近账单的六套验证中，单独计算移除 food_density 限制的增量。只有这部分在两种验证的订单重采样净增、对数似然及金额段重采样净增区间下界均为正，留出相近价格后的历史五折最低净增也为正，两名新增测试乘客在留出相近账单后四模型均值都仍超过 0.50，才选 10 人版。否则用原 8 人版，不再根据个别乘客增删。
 
+**选择 10 人版。** 只去掉 food_density 限制的增量在两种验证中都平均多判对 9.17 人。按订单重采样，净增区间下界分别为 +4.83 和 +4.67，对数似然下界分别为 +4.98 和 +4.38。按金额段重采样，净增下界分别为 +4.17 和 +4.67。排除相近账单后，固定历史连续项的增量净增 6 至 10 人，有一折下界为 −1。新增两名测试乘客的四模型概率在排除相近金额后全部超过 0.50。见[增量检验](reports/local_d14/four_choice.json)。
+
+相对整单划分的代理起点，完整规则在六套开发中分别净增 8、20、15、18、22、22 人。历史五折固定连续项的净增范围为 15 到 21 人。真实测试以 59849904 为起点，完整保留原 24 处改判，另将 10 人从否改为是。四者平均概率从 0.681 到 0.924。先前 9 份中仅第 2 份和第 9 份与本次改判各重合 1 人。重新计算并核对全部 4,277 人，未与已记载的 241 份重复。按 4,277 人估算，即使全部改对也至多到 0.84078，仍低于第三名。此次优先选择可重复的正向增量。
+
+在原有四模型和相近账单预测生成后，用下列命令可复算[选择记录](reports/proposal_d14_four_vote/selection.json)，末行仅导出到本地。
+
+```sh
+.venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d14.four_boundary",run_name="__main__")'
+.venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d14.four_choice",run_name="__main__")'
+.venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d14.four_choice",run_name="__main__")' --export
+```
+
 ## 留出相近账单后复验四模型交集
 
 固定刚才的 8 人名单，不根据本次结果增删乘客。将地球和火星所有正账单的已知小计 S 换成 u = log(S) / log(1.02)，以 floor(u) 对 4 的余数 k 分组。预测分组 k 中的乘客时，四个给出上调建议的模型排除该整段和左右各 0.15 段，剔除每个涉及订单的所有成员。完整账单的查询与同组训练账单在金额上至少相隔约 0.30%。仍可读取无标签舱层、金额、消费与登记信息。用相同四组预测覆盖全部 3,200 名开发对象和 1,598 名正式测试对象。先前双全局、原分区和 food_density 等用于筛选的起始判定保持各自整单隔离，未要求它们同时留出相近金额。
