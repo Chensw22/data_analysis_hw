@@ -580,6 +580,10 @@ DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .ve
 
 复验沿用 fare_transfer，同步替换价格校正和账单模型的档位似然比。两项分别替换只作对照。六折和十二折的正确人数和对数似然均增加，且联合订单重采样两项均值的 95% 区间下界大于零才保留。已查看过可见字段分布，所有结果限开发。
 
+**年龄定价能解释一部分账单，分类收益仍不确定。** 四折的[账单对数密度](reports/local_d15/age_offsets.json)分别提高 69.45、76.70、67.05、66.17，合计 +279.37，固定比例 +96.95，反向移动 −1.21。25 岁及以上按零偏移计价的估计比例在地球为 24.5% 至 29.4%，在火星为 20.3% 至 21.5%。这是估计权重，不能据此认定乘客的真实情况。独立重算火星首折 309 人对数密度为 −1730.61794，三组权重吻合。
+
+[传送复验](reports/local_d15/age_transfer.json)在两套划分各纠正 4 人，分别误改 5、2 人，净增 −1、+2，平均净增区间为 −4 至 +5。两套对数似然各提高约 1.65，均值区间含零。仅改账单模型的对数似然区间为 +0.02 至 +3.73，分类仍为 −1、+2。不替换原方案。复现先运行 `experiments.local_d15.age_offsets`，再在原支持 Numba 的环境中运行 `experiments.local_d15.fare_transfer --age-offsets`。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。

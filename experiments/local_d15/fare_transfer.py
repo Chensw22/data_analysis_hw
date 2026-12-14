@@ -1,33 +1,36 @@
 """Refit the price gate and two-state bills at nested sixths and twelfths of the roster."""
 
+import argparse
 import json
 import numpy as np
 from scipy.special import expit, logit
 from threadpoolctl import threadpool_limits
 from experiments.local_d14 import deck_process as dp
-from experiments.local_d15 import fare_shares as fs, support_scale as ss
+from experiments.local_d15 import age_offsets, fare_shares as fs, support_scale as ss
 from experiments.local_d15.support_scale import pc, lin, tw, cv
 
 METHODS = ("both", "gate", "bills")
 equal = cv.equal
 
 
-def rates(g, ids):
-    report = json.loads((cv.REPORT / "fare_shares.json").read_text())
-    assert report["pass_density"] and cv.b.sha256(fs.CACHED) == report["sha256"]
-    with np.load(fs.CACHED) as z:
+def rates(g, ids, source=fs):
+    name = source.__name__.split(".")[-1]
+    report = json.loads((cv.REPORT / f"{name}.json").read_text())
+    assert report["protocol"] == source.PROTOCOL
+    assert report["pass_density"] and cv.b.sha256(source.CACHED) == report["sha256"]
+    with np.load(source.CACHED) as z:
         equal(z["ids"], ids)
         equal(z["groups"], g)
         orders, inv = np.unique(g, return_inverse=True)
-        equal(z["fold"], (np.random.default_rng(fs.pt.SEED).permutation(len(orders)) % 4)[inv])
+        equal(z["fold"], (np.random.default_rng(source.pt.SEED).permutation(len(orders)) % 4)[inv])
         return z["ratios"]
 
 
-def designs(x, g, ids):
+def designs(x, g, ids, source=fs):
     pay, _, arrays = lin.design(x, g, ids)
     _, _, _, _, Z, V = arrays
     rows, pooled = cv.up.pooled_states.design(x, g)
-    rates2 = rates(g, ids)[:, rows]
+    rates2 = rates(g, ids, source)[:, rows]
     equal(pooled[-1], rates2[0])
     banks = list(dp.layouts(x, g, rows))
     where = np.searchsorted(rows, pay)
@@ -124,9 +127,9 @@ def panel(x, y, g, ids, pay, gates, new_bill, count):
     return before, after
 
 
-def run():
+def run(source=fs):
     x, y, g, ids = cv.b.load_manifest()
-    pay, gates, alt, aux = designs(x, g, ids)
+    pay, gates, alt, aux = designs(x, g, ids, source)
     pairs = [panel(x, y, g, ids, pay, gates, alt, count) for count in (6, 12)]
     stats, ok = cv.up.sleep_propensity.assess(y, g, pairs, METHODS)
     right = np.stack([(p >= 0.5) == y for p, _ in pairs])
@@ -141,18 +144,23 @@ def run():
     main = stats[METHODS[0]]
     passed = ok and min(main["net_by_size"]) > 0 and min(main["by_split_log_gain"]) > 0
     result = dict(
-        protocol=fs.PROTOCOL,
+        protocol=source.PROTOCOL,
         panels=[6, 12],
         reference=right.sum(1).tolist(),
         aux=aux,
         order=["mean", "lower", "upper"],
         stats=stats,
         advance=bool(passed),
-        limits="Each order is withheld from supervised estimators of both arms. Price shares use visible charges only. The same development orders inform both scores.",
+        limits="Each order is withheld from supervised estimators of both arms. Price evidence uses only visible charges, registration fields and aggregate tariffs. The same development orders inform both scores.",
     )
-    (cv.REPORT / "fare_transfer.json").write_text(json.dumps(result, indent=2) + "\n")
+    filename = "fare_transfer.json" if source is fs else "age_transfer.json"
+    print(result["reference"], main["correct"], main["log_gain"], passed)
+    (cv.REPORT / filename).write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--age-offsets", action="store_true")
+    args = cli.parse_args()
     with threadpool_limits(1):
-        run()
+        run(age_offsets if args.age_offsets else fs)
