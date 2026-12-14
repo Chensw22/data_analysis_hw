@@ -1,0 +1,771 @@
+{
+  "method": "On 59789584, use the negative part of the adult solo port shift. For a nonzero shift, halve the original logit and add the shift, changing the result only in the direction of the shift. Apply the same rule separately with the positive part of the G-deck party shift.",
+  "limits": "Selected on reused labels including direction and margin. Historical proxy lacks 161 rows and has cross-fold calibration risk. The extra models use new booking partitions, not new labels. Order resampling reuses inner probabilities. Complete unlabeled manifest needed for adjacency.",
+  "seed": 20270116,
+  "validation": {
+    "mixed": {
+      "fixed": 35,
+      "harmed": 18,
+      "net": 17,
+      "log_gain": 9.212,
+      "orders": {
+        "orders_up": 35,
+        "orders_down": 17,
+        "net_without_best": 16,
+        "interval": [
+          3.0,
+          32.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 26,
+        "orders_down": 10,
+        "net_without_best": 15,
+        "interval": [
+          4.0,
+          30.0
+        ]
+      },
+      "down_up_fixed_harmed": [
+        [
+          26,
+          12
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "weighted_net": 6.326
+    },
+    "aligned": {
+      "fixed": 36,
+      "harmed": 19,
+      "net": 17,
+      "log_gain": 9.17,
+      "orders": {
+        "orders_up": 34,
+        "orders_down": 18,
+        "net_without_best": 15,
+        "interval": [
+          2.0,
+          33.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 26,
+        "orders_down": 12,
+        "net_without_best": 14,
+        "interval": [
+          3.0,
+          32.0
+        ]
+      },
+      "fold_net": [
+        0,
+        7,
+        2,
+        8
+      ],
+      "down_up_fixed_harmed": [
+        [
+          24,
+          13
+        ],
+        [
+          12,
+          6
+        ]
+      ],
+      "weighted_net": 5.793
+    },
+    "third": {
+      "fixed": 36,
+      "harmed": 18,
+      "net": 18,
+      "log_gain": 10.463,
+      "orders": {
+        "orders_up": 35,
+        "orders_down": 18,
+        "net_without_best": 16,
+        "interval": [
+          4.0,
+          33.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 24,
+        "orders_down": 8,
+        "net_without_best": 16,
+        "interval": [
+          5.0,
+          31.0
+        ]
+      },
+      "fold_net": [
+        -1,
+        9,
+        10
+      ],
+      "down_up_fixed_harmed": [
+        [
+          27,
+          13
+        ],
+        [
+          9,
+          5
+        ]
+      ],
+      "weighted_net": 6.393
+    },
+    "block": {
+      "fixed": 36,
+      "harmed": 19,
+      "net": 17,
+      "log_gain": 9.089,
+      "orders": {
+        "orders_up": 36,
+        "orders_down": 18,
+        "net_without_best": 16,
+        "interval": [
+          2.0,
+          32.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 27,
+        "orders_down": 12,
+        "net_without_best": 15,
+        "interval": [
+          4.0,
+          30.0
+        ]
+      },
+      "fold_net": [
+        6,
+        6,
+        4,
+        1
+      ],
+      "down_up_fixed_harmed": [
+        [
+          27,
+          14
+        ],
+        [
+          9,
+          5
+        ]
+      ],
+      "weighted_net": 5.899
+    },
+    "repeat": {
+      "fixed": 35,
+      "harmed": 17,
+      "net": 18,
+      "log_gain": 10.062,
+      "orders": {
+        "orders_up": 34,
+        "orders_down": 17,
+        "net_without_best": 16,
+        "interval": [
+          4.0,
+          33.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 29,
+        "orders_down": 11,
+        "net_without_best": 16,
+        "interval": [
+          4.0,
+          32.0
+        ]
+      },
+      "fold_net": [
+        4,
+        7,
+        7
+      ],
+      "down_up_fixed_harmed": [
+        [
+          26,
+          13
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "weighted_net": 6.538
+    },
+    "macro": {
+      "fixed": 36,
+      "harmed": 13,
+      "net": 23,
+      "log_gain": 9.363,
+      "orders": {
+        "orders_up": 35,
+        "orders_down": 12,
+        "net_without_best": 21,
+        "interval": [
+          9.0,
+          38.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 28,
+        "orders_down": 7,
+        "net_without_best": 21,
+        "interval": [
+          10.0,
+          36.0
+        ]
+      },
+      "fold_net": [
+        9,
+        5,
+        9
+      ],
+      "down_up_fixed_harmed": [
+        [
+          27,
+          9
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "weighted_net": 9.038
+    },
+    "legacy": {
+      "fixed": 38,
+      "harmed": 20,
+      "net": 18,
+      "log_gain": 16.249,
+      "orders": {
+        "orders_up": 36,
+        "orders_down": 20,
+        "net_without_best": 15,
+        "interval": [
+          3.0,
+          34.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 28,
+        "orders_down": 11,
+        "net_without_best": 15,
+        "interval": [
+          3.0,
+          33.0
+        ]
+      },
+      "fold_net": [
+        10,
+        2,
+        1,
+        1,
+        4
+      ],
+      "down_up_fixed_harmed": [
+        [
+          29,
+          16
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "weighted_net": 5.872
+    },
+    "alternate": {
+      "fixed": 43,
+      "harmed": 20,
+      "net": 23,
+      "log_gain": 15.142,
+      "orders": {
+        "orders_up": 40,
+        "orders_down": 20,
+        "net_without_best": 20,
+        "interval": [
+          6.0,
+          40.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 28,
+        "orders_down": 12,
+        "net_without_best": 20,
+        "interval": [
+          8.0,
+          39.0
+        ]
+      },
+      "fold_net": [
+        2,
+        6,
+        9,
+        3,
+        3
+      ],
+      "down_up_fixed_harmed": [
+        [
+          30,
+          18
+        ],
+        [
+          13,
+          2
+        ]
+      ],
+      "weighted_net": 6.683
+    },
+    "rerouted": {
+      "fixed": 32,
+      "harmed": 17,
+      "net": 15,
+      "log_gain": 18.255,
+      "orders": {
+        "orders_up": 30,
+        "orders_down": 17,
+        "net_without_best": 12,
+        "interval": [
+          1.0,
+          30.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 23,
+        "orders_down": 10,
+        "net_without_best": 12,
+        "interval": [
+          1.0,
+          29.0
+        ]
+      },
+      "fold_net": [
+        10,
+        2,
+        -1,
+        0,
+        4
+      ],
+      "down_up_fixed_harmed": [
+        [
+          25,
+          13
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "weighted_net": 5.828
+    },
+    "cat": {
+      "fixed": 47,
+      "harmed": 22,
+      "net": 25,
+      "log_gain": 14.991,
+      "orders": {
+        "orders_up": 46,
+        "orders_down": 21,
+        "net_without_best": 23,
+        "interval": [
+          8.0,
+          42.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 33,
+        "orders_down": 9,
+        "net_without_best": 23,
+        "interval": [
+          9.0,
+          41.0
+        ]
+      },
+      "fold_net": [
+        5,
+        5,
+        0,
+        2,
+        6,
+        7
+      ],
+      "down_up_fixed_harmed": [
+        [
+          36,
+          19
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "weighted_net": 6.922
+    },
+    "budget": {
+      "fixed": 45,
+      "harmed": 21,
+      "net": 24,
+      "log_gain": 14.904,
+      "orders": {
+        "orders_up": 44,
+        "orders_down": 20,
+        "net_without_best": 22,
+        "interval": [
+          8.0,
+          40.0
+        ]
+      },
+      "blocks64": {
+        "orders_up": 31,
+        "orders_down": 8,
+        "net_without_best": 22,
+        "interval": [
+          8.0,
+          40.0
+        ]
+      },
+      "fold_net": [
+        5,
+        5,
+        0,
+        2,
+        5,
+        7
+      ],
+      "down_up_fixed_harmed": [
+        [
+          36,
+          18
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "weighted_net": 7.0
+    }
+  },
+  "controls": {
+    "mixed": {
+      "no_test": [
+        7,
+        2.656
+      ],
+      "train_only": [
+        4,
+        2.519
+      ],
+      "0.4": [
+        18,
+        8.998
+      ],
+      "0.45": [
+        18,
+        9.116
+      ],
+      "0.55": [
+        18,
+        9.301
+      ],
+      "0.6": [
+        18,
+        9.427
+      ],
+      "1.0": [
+        16,
+        10.802
+      ]
+    },
+    "aligned": {
+      "no_test": [
+        10,
+        2.871
+      ],
+      "train_only": [
+        6,
+        2.223
+      ],
+      "0.4": [
+        19,
+        9.046
+      ],
+      "0.45": [
+        18,
+        9.081
+      ],
+      "0.55": [
+        18,
+        9.283
+      ],
+      "0.6": [
+        19,
+        9.392
+      ],
+      "1.0": [
+        17,
+        10.583
+      ]
+    },
+    "third": {
+      "no_test": [
+        7,
+        3.197
+      ],
+      "train_only": [
+        2,
+        -0.037
+      ],
+      "0.4": [
+        20,
+        10.309
+      ],
+      "0.45": [
+        20,
+        10.37
+      ],
+      "0.55": [
+        18,
+        10.61
+      ],
+      "0.6": [
+        19,
+        10.75
+      ],
+      "1.0": [
+        18,
+        11.604
+      ]
+    },
+    "block": {
+      "no_test": [
+        11,
+        3.213
+      ],
+      "train_only": [
+        4,
+        1.399
+      ],
+      "0.4": [
+        17,
+        8.872
+      ],
+      "0.45": [
+        17,
+        8.992
+      ],
+      "0.55": [
+        18,
+        9.188
+      ],
+      "0.6": [
+        19,
+        9.316
+      ],
+      "1.0": [
+        15,
+        10.564
+      ]
+    },
+    "repeat": {
+      "no_test": [
+        6,
+        3.199
+      ],
+      "train_only": [
+        -4,
+        -1.834
+      ],
+      "0.4": [
+        17,
+        9.912
+      ],
+      "0.45": [
+        17,
+        9.983
+      ],
+      "0.55": [
+        18,
+        10.118
+      ],
+      "0.6": [
+        19,
+        10.216
+      ],
+      "1.0": [
+        14,
+        11.291
+      ]
+    },
+    "macro": {
+      "no_test": [
+        11,
+        3.748
+      ],
+      "train_only": [
+        2,
+        0.895
+      ],
+      "0.4": [
+        22,
+        9.383
+      ],
+      "0.45": [
+        22,
+        9.374
+      ],
+      "0.55": [
+        23,
+        9.391
+      ],
+      "0.6": [
+        23,
+        9.405
+      ],
+      "1.0": [
+        21,
+        9.797
+      ]
+    },
+    "legacy": {
+      "no_test": [
+        2,
+        6.418
+      ],
+      "train_only": [
+        2,
+        1.881
+      ],
+      "0.4": [
+        17,
+        16.469
+      ],
+      "0.45": [
+        19,
+        16.371
+      ],
+      "0.55": [
+        19,
+        16.02
+      ],
+      "0.6": [
+        11,
+        15.73
+      ],
+      "1.0": [
+        2,
+        12.32
+      ]
+    },
+    "alternate": {
+      "no_test": [
+        3,
+        5.392
+      ],
+      "train_only": [
+        4,
+        5.063
+      ],
+      "0.4": [
+        24,
+        15.113
+      ],
+      "0.45": [
+        23,
+        15.164
+      ],
+      "0.55": [
+        23,
+        15.093
+      ],
+      "0.6": [
+        20,
+        15.016
+      ],
+      "1.0": [
+        24,
+        14.368
+      ]
+    },
+    "rerouted": {
+      "no_test": [
+        1,
+        7.791
+      ],
+      "train_only": [
+        -1,
+        2.36
+      ],
+      "0.4": [
+        19,
+        18.543
+      ],
+      "0.45": [
+        17,
+        18.441
+      ],
+      "0.55": [
+        13,
+        18.032
+      ],
+      "0.6": [
+        9,
+        17.744
+      ],
+      "1.0": [
+        2,
+        12.203
+      ]
+    }
+  },
+  "control_fields": [
+    "net",
+    "log_gain"
+  ],
+  "test": {
+    "changed": 19,
+    "down_up": [
+      15,
+      4
+    ],
+    "nearest_submitted": 19,
+    "by_scale": {
+      "0.4": {
+        "withdrawn": 0,
+        "added": 8
+      },
+      "0.45": {
+        "withdrawn": 0,
+        "added": 5
+      },
+      "0.55": {
+        "withdrawn": 4,
+        "added": 0
+      },
+      "0.6": {
+        "withdrawn": 5,
+        "added": 0
+      },
+      "1.0": {
+        "withdrawn": 16,
+        "added": 0
+      }
+    },
+    "refit_probability_quantiles": [
+      0.525390625,
+      0.80712890625,
+      0.951171875,
+      0.986328125,
+      0.9990234375
+    ],
+    "below_75": 4,
+    "outside_at_least_25": 4
+  }
+}

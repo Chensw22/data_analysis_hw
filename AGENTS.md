@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 10:53（北京时间），7cb4965 补充复核完成。邻舱组合版对 59789584 改判 19 人，两套历史参照净增 18、23 人，替换校准净增 15 人，新六折两套树模型净增 25、24 人。选择 adjacent_margin 作第 4 次单独试验，独行版不连投。条件和摘要见 reports/online_iteration_d14/authorization.json 的 fourth 及 reports/local_d14/adjacent_margin.json。
+
 - 2026-12-14 10:50（北京时间），本地开发更新为 experiments.local_d14.adjacent_party.load() 再叠加 artifacts/complete_d14/adjacent_party.npz 的 chosen、aligned、third、block、repeat、macro，六套判对 7,478、7,483、7,455、7,449、7,413、7,416 人。共同错例 940，持续全错 660。见 reports/local_d14/adjacent_party.json。补充复核前固定两组迁移方案，左舷成年独行者仅下调，多人订单仅上调。对各组非零修正将既有对数赔率乘 0.5 后叠加相应完整修正，变化方向不符则保留原判。独行版测试改 15 人，两组合并改 19 人。下一步检查替换校准、20270116 整单随机六折 cat 和 budget、按订单重采样与历史改判方向，不自动上传。
 
 - 2026-12-14 10:37（北京时间），本地起点更新为 experiments.local_d14.adjacent_solo.load() 再叠加 artifacts/complete_d14/adjacent_solo.npz 的 chosen、aligned、third、block、repeat、macro。G 层左舷成年独行者的相邻舱号修正六套判对 7,473、7,475、7,445、7,441、7,404、7,409 人，最高 85.99%，连续 128 号段 85.23%。共同错例 946，持续全错 665。依赖完整无标签舱位表，只从训练折取邻居时五套退步。仅本地开发，未加入线上队列。见 reports/local_d14/adjacent_solo.json。
