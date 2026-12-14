@@ -71,6 +71,33 @@ def study(g, y, raw, deltas, p, paid, fixed):
     return out
 
 
+def size_check(y, g, ids, raw, deltas, p, k, paid, fixed):
+    mask = np.array(k) == 4
+    smaller = raw[:, ~mask].mean(1, keepdims=True)
+    base = raw[:, mask]
+    bigger = p[mask]
+    tags = np.array(late_transfer.PANELS)[mask].tolist()
+    folds = [late_transfer.inputs(tag, ids, g, len(y))[0] for tag in tags]
+    out = {}
+    for j, arm in enumerate(ARMS):
+        override = ((np.arange(3) == j) | (j == 3))[:, None, None]
+        for label, proposal in [(arm, smaller), (arm + "_half", 0.5 * (smaller + base))]:
+            mix = np.where(override, proposal, base)
+            a = score(mix, deltas[:, mask], bigger, paid, fixed)
+            out[label] = {}
+            for key, f, ref, v in zip(tags, folds, bigger, a, strict=True):
+                row = booking3_eval.summary(y, g[: len(y)], f, ref, v)
+                out[label][key] = {
+                    u: row[u] for u in ("fixed", "harmed", "net", "by_fold", "log_gain", "correct")
+                } | dict(interval=row["orders"]["interval"])
+            print(label, [(r["net"], r["log_gain"]) for r in out[label].values()], flush=True)
+    return dict(
+        protocol="9dc21ee6",
+        results=out,
+        advance=all(row[m] > 0 for row in out["all"].values() for m in ("net", "log_gain")),
+    )
+
+
 def run():
     x, y, g, ids = booking3.load_manifest()
     n = len(y)
@@ -97,6 +124,7 @@ def run():
         print(name, flush=True)
         results[name] = study(g[:n], y, raw[:, mask], deltas[:, mask], p[mask], paid, fixed)
     result = dict(
+        size_check=size_check(y, g, ids, raw, deltas, p, k, paid, fixed),
         protocol="4ad5744c",
         panels=late_transfer.PANELS,
         stats=["average", "lower", "upper"],
