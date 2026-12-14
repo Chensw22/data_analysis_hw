@@ -14,6 +14,7 @@ from experiments.local_d14.roster_contrasts import CACHE, REPORT, profiles, sha2
 
 OUT = CACHE / "aligned_65826658"
 PANELS = ("aligned", "new", "block")
+ADDITIONAL = ("third", "repeat", "macro")
 ARMS = ("half", "full", "average")
 equal = np.testing.assert_array_equal
 
@@ -36,7 +37,10 @@ def tables(x, g):
 
 
 def specs(key, k, y, g, ids, cell, digest):
-    t, q = age_queries.indices(key, g, len(y), k)
+    if key in ADDITIONAL:
+        t, q = booking3.split(g, len(y), k, repeat=key == "repeat", macro=key == "macro")
+    else:
+        t, q = age_queries.indices(key, g, len(y), k)
     assert not np.intersect1d(g[t], g[q]).size
     t, q = t[cell[t] < 4], q[cell[q] < 4]
     return dict(t=t, q=q, ids=ids[q], train=y[t], seed=441, digest=digest, checkpoint=booking3.WEIGHT)
@@ -56,7 +60,7 @@ def worker(key):
     variants, digest, _ = tables(x, g)
     OUT.mkdir(exist_ok=True)
     start = time.monotonic()
-    for k in range(3 if key == "new" else 4):
+    for k in range(4 if key in ("aligned", "block") else 3):
         spec = specs(key, k, y, g, ids, cell, digest)
         path = OUT / f"{key}{k}.npz"
         if path.exists():
@@ -144,7 +148,7 @@ def evaluate():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--fit", choices=PANELS)
+    parser.add_argument("--fit", choices=PANELS + ADDITIONAL)
     args = parser.parse_args()
     with threadpool_limits(1):
         if args.fit:
