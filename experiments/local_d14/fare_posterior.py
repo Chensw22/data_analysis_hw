@@ -119,23 +119,89 @@ def propose(best, locked, final, delta, require=True):
     return np.where(d == 0, best, expit(odds(best) + d))
 
 
-def resample(x, y, g, ids, z, pair, inner):
-    n = len(y)
-    q = np.arange(n, len(g))
+def recalibrate(x, g, z, t, labels, q):
+    # The subset order matches the cached six food_density refits in extra_transfer.
+    assert not np.intersect1d(g[t], g[q]).size and t.shape == labels.shape
     design = np.c_[
         booking3_eval.inputs(x, g)[0], x.CabinNumber.to_numpy(), x.Side.eq("S").fillna(False).to_numpy(float)
     ]
-    support = []
+    shifts = []
     for opt in (dict(seed=submit_replay.SEED), dict(macro=True)):
-        f = booking3.partition(g[:n], n, **opt)
+        f = booking3.partition(g[t], len(t), **opt)
         for k in range(3):
-            t = np.flatnonzero(f != k)
-            assert not np.intersect1d(g[t], g[q]).size
-            teacher = booking3_eval.inner_teacher(design[t], g[t], y[t], np.arange(len(t)))
-            d = estimate(z, t, y[t], teacher, q)
-            p = propose(*pair, inner[len(support)], d)
-            support.append((p >= 0.5) != (pair[0] >= 0.5))
-    return np.sum(support, axis=0)
+            use = f != k
+            a = t[use]
+            teacher = booking3_eval.inner_teacher(design[a], g[a], labels[use], np.arange(len(a)))
+            shifts.append(estimate(z, a, labels[use], teacher, q))
+    return np.stack(shifts)
+
+
+def votes(pair, inner, shifts):
+    assert inner.shape == shifts.shape == (6, len(pair[0]))
+    result = propose(*pair, inner, shifts)
+    return (result >= 0.5) != (pair[0] >= 0.5)
+
+
+def stability():
+    x, y, g, ids = booking3.load_manifest()
+    n = len(y)
+    z = features(evidence(x, 0))
+    original = json.loads((REPORT / "fare_posterior.json").read_text())
+    result = dict(
+        protocol="576454f",
+        panels={},
+        reference="59849904",
+        limits="All panels reuse outcomes. The base probabilities and unsupervised prior are fixed during the inner refits. Only the official set uses the scored reference.",
+    )
+    for key in (*extra_transfer.KEYS, "full"):
+        f, final, pairs, inner = baselines(key, x, y, g, ids)
+        delta = np.full(len(f), np.nan)
+        shifts = np.full_like(inner, np.nan)
+        for k, (t, q, teacher) in enumerate(signed_tariff.teachers(key, x, y, g, ids, f)):
+            loc = np.flatnonzero(f == k)
+            np.testing.assert_array_equal(q, loc + (n if key == "full" else 0))
+            np.testing.assert_array_equal(t, np.arange(n) if key == "full" else np.flatnonzero(f != k))
+            delta[loc] = estimate(z, t, y[t], teacher, q)
+            shifts[:, loc] = recalibrate(x, g, z, t, y[t], q)
+            print(key, k, len(q), flush=True)
+        assert np.isfinite(shifts).all() and np.isfinite(delta).all()
+        for name, pair in pairs.items():
+            best, locked = pair
+            main = propose(*pair, final, delta)
+            changed = (main >= 0.5) != (best >= 0.5)
+            vote = votes(pair, inner, shifts)
+            count = vote.sum(0)
+            kept = changed & (count >= 4)
+            sibling = changed & (vote[:3].sum(0) >= 2) & (vote[3:].sum(0) >= 2)
+            assert not np.any(changed & locked) and not np.any(sibling & ~kept)
+            pred = np.where(kept, main, best)
+            row = dict(histogram=np.bincount(count[changed], minlength=7).tolist())
+            if key == "full":
+                assert row["histogram"] == original["test"]["support_histogram"]
+                result["test"] = dict(
+                    **row,
+                    changed=int(kept.sum()),
+                    up=int(np.sum(kept & (best < 0.5))),
+                    both=int(sibling.sum()),
+                    unanimous=int(np.sum(changed & (count == 6))),
+                    overlap_first_four=extra_transfer.overlap(ids[n:], kept),
+                )
+                print(result["test"], flush=True)
+                continue
+            assert booking3_eval.summary(y, g, f, best, main) == original["panels"][key][name]["main"]
+            row.update(booking3_eval.summary(y, g, f, best, pred))
+            for label, mask in (
+                ("dropped", changed & ~kept),
+                ("unanimous", changed & (count == 6)),
+                ("both", sibling),
+                ("up", kept & (best < 0.5)),
+                ("down", kept & (best >= 0.5)),
+            ):
+                fixed = int(np.sum(mask & ((main >= 0.5) == y)))
+                row[label] = [fixed, int(mask.sum()) - fixed]
+            result["panels"].setdefault(key, {})[name] = row
+            print(key, name, row["fixed"], row["harmed"], row["by_fold"], row["dropped"], flush=True)
+    (REPORT / "fare_stability.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
 def run():
@@ -167,7 +233,7 @@ def run():
             trials = {j: propose(best, locked, final, d, j != "unrestricted") for j, d in deltas.items()}
             assert all(np.array_equal(p[locked], best[locked]) for p in trials.values())
             if key == "full":
-                support = resample(x, y, g, ids, variants["main"], (best, locked), inner)
+                support = votes((best, locked), inner, recalibrate(x, g, variants["main"], t, y[t], q)).sum(0)
                 changes = {j: (v >= 0.5) != (best >= 0.5) for j, v in trials.items()}
                 main = changes["main"]
                 results["test"] = dict(
@@ -187,5 +253,12 @@ def run():
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stability", action="store_true")
     with threadpool_limits(1):
-        run()
+        if parser.parse_args().stability:
+            stability()
+        else:
+            run()
