@@ -1,0 +1,550 @@
+{
+  "method": "Among passengers with a positive recorded expense, take mean tanh((threshold - absolute age difference)/5) to all other payers on their order. Missing ages contribute zero. Weight by maximum expense category, splitting ties equally. Fit one of 5 categories x 19 age thresholds on training-fold inner residuals only, using marginal log evidence with penalty 16.",
+  "limits": "Roughly 600 related party features and over 100 further combinations explored. Outer labels used in earlier screening. The extra tree models use a fresh partition under 3538de4, still on the same labels. The 1024 order bootstrap refits the selection and slope with fixed inner predictions.",
+  "source": "3967ba5558182b1511802e66b5759db0f92d914c0d931fee64c103cf2e993b10",
+  "selection": [
+    {
+      "panel": "fresh",
+      "winner": "ShoppingMall_15",
+      "slope": -0.488813
+    },
+    {
+      "panel": "fresh",
+      "winner": "ShoppingMall_17",
+      "slope": -0.458729
+    },
+    {
+      "panel": "fresh",
+      "winner": "ShoppingMall_19",
+      "slope": -0.29417
+    },
+    {
+      "panel": "fresh",
+      "winner": "ShoppingMall_15",
+      "slope": -0.377589
+    },
+    {
+      "panel": "alt",
+      "winner": "ShoppingMall_17",
+      "slope": -0.397648
+    },
+    {
+      "panel": "alt",
+      "winner": "ShoppingMall_21",
+      "slope": -0.399963
+    },
+    {
+      "panel": "alt",
+      "winner": "ShoppingMall_16",
+      "slope": -0.518809
+    },
+    {
+      "panel": "alt",
+      "winner": "ShoppingMall_15",
+      "slope": -0.409866
+    },
+    {
+      "panel": "alt",
+      "winner": "ShoppingMall_17",
+      "slope": -0.321483
+    },
+    {
+      "panel": "fold",
+      "winner": "ShoppingMall_16",
+      "slope": -0.366621
+    },
+    {
+      "panel": "fold",
+      "winner": "ShoppingMall_18",
+      "slope": -0.37632
+    },
+    {
+      "panel": "fold",
+      "winner": "ShoppingMall_17",
+      "slope": -0.447011
+    },
+    {
+      "panel": "fold",
+      "winner": "ShoppingMall_14",
+      "slope": -0.379337
+    },
+    {
+      "panel": "fold",
+      "winner": "ShoppingMall_16",
+      "slope": -0.452912
+    },
+    {
+      "panel": "full",
+      "winner": "ShoppingMall_18",
+      "slope": -0.459428
+    },
+    {
+      "panel": "third",
+      "winner": "ShoppingMall_17",
+      "slope": -0.371269
+    },
+    {
+      "panel": "third",
+      "winner": "ShoppingMall_12",
+      "slope": -0.382583
+    },
+    {
+      "panel": "third",
+      "winner": "ShoppingMall_19",
+      "slope": -0.469507
+    },
+    {
+      "panel": "block",
+      "winner": "ShoppingMall_21",
+      "slope": -0.321607
+    },
+    {
+      "panel": "block",
+      "winner": "ShoppingMall_16",
+      "slope": -0.348935
+    },
+    {
+      "panel": "block",
+      "winner": "ShoppingMall_14",
+      "slope": -0.520807
+    },
+    {
+      "panel": "block",
+      "winner": "ShoppingMall_19",
+      "slope": -0.393068
+    },
+    {
+      "panel": "repeat",
+      "winner": "ShoppingMall_23",
+      "slope": -0.361698
+    },
+    {
+      "panel": "repeat",
+      "winner": "ShoppingMall_13",
+      "slope": -0.440431
+    },
+    {
+      "panel": "repeat",
+      "winner": "ShoppingMall_18",
+      "slope": -0.279816
+    },
+    {
+      "panel": "macro",
+      "winner": "ShoppingMall_18",
+      "slope": -0.38933
+    },
+    {
+      "panel": "macro",
+      "winner": "ShoppingMall_17",
+      "slope": -0.364658
+    },
+    {
+      "panel": "macro",
+      "winner": "ShoppingMall_17",
+      "slope": -0.360624
+    }
+  ],
+  "stability": {
+    "winners": {
+      "ShoppingMall_18": 96,
+      "ShoppingMall_16": 89,
+      "ShoppingMall_19": 88,
+      "ShoppingMall_17": 85,
+      "ShoppingMall_15": 83,
+      "ShoppingMall_20": 80,
+      "ShoppingMall_21": 66,
+      "ShoppingMall_22": 56,
+      "ShoppingMall_13": 50,
+      "ShoppingMall_14": 49,
+      "ShoppingMall_24": 44,
+      "ShoppingMall_12": 24,
+      "ShoppingMall_23": 23,
+      "FoodCourt_24": 16,
+      "ShoppingMall_11": 13,
+      "VRDeck_6": 13,
+      "RoomService_10": 10,
+      "RoomService_22": 8,
+      "FoodCourt_11": 8,
+      "RoomService_9": 8,
+      "RoomService_21": 7,
+      "RoomService_19": 7,
+      "RoomService_20": 7,
+      "FoodCourt_8": 6,
+      "RoomService_18": 6,
+      "ShoppingMall_10": 5,
+      "RoomService_17": 5,
+      "FoodCourt_10": 5,
+      "RoomService_23": 5,
+      "RoomService_8": 5,
+      "RoomService_15": 4,
+      "RoomService_14": 4,
+      "RoomService_16": 4,
+      "FoodCourt_9": 4,
+      "VRDeck_7": 4,
+      "RoomService_6": 3,
+      "RoomService_12": 3,
+      "RoomService_7": 3,
+      "FoodCourt_12": 2,
+      "Spa_24": 2,
+      "FoodCourt_7": 2,
+      "RoomService_13": 2,
+      "VRDeck_8": 2,
+      "Spa_13": 2,
+      "RoomService_11": 2,
+      "FoodCourt_13": 2,
+      "RoomService_24": 2,
+      "Spa_6": 1,
+      "FoodCourt_6": 1,
+      "Spa_18": 1,
+      "ShoppingMall_7": 1,
+      "Spa_11": 1,
+      "ShoppingMall_8": 1,
+      "Spa_17": 1,
+      "ShoppingMall_9": 1,
+      "Spa_16": 1,
+      "Spa_12": 1
+    },
+    "predictions": {
+      "mixed": {
+        "changes": 8,
+        "up": 0,
+        "sorted_support": [
+          0.4297,
+          0.6533,
+          0.8311,
+          0.832,
+          0.832,
+          0.833,
+          0.833,
+          0.834
+        ]
+      },
+      "legacy": {
+        "changes": 3,
+        "up": 1,
+        "sorted_support": [
+          0.7881,
+          0.791,
+          0.833
+        ]
+      }
+    }
+  },
+  "before": 937,
+  "after": 933,
+  "recovered": 5,
+  "introduced": 1,
+  "persistent_before": 658,
+  "persistent_after": 658,
+  "eligible_train": 1227,
+  "eligible_test": 596,
+  "validation": {
+    "mixed": {
+      "fixed": 9,
+      "harmed": 4,
+      "net": 5,
+      "log_gain": 3.06,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 9,
+        "orders_down": 4,
+        "net_without_best": 4,
+        "interval": [
+          -2.0,
+          12.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.44
+      },
+      "correct": 7487,
+      "accuracy": 0.8612676866444265,
+      "shortfall": 1033,
+      "test_delta": 8
+    },
+    "aligned": {
+      "fixed": 13,
+      "harmed": 4,
+      "net": 9,
+      "log_gain": 3.361,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 13,
+        "orders_down": 3,
+        "net_without_best": 8,
+        "interval": [
+          0.0,
+          18.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.505
+      },
+      "correct": 7497,
+      "accuracy": 0.862418037501438,
+      "shortfall": 1023,
+      "test_delta": 8,
+      "by_fold": [
+        6,
+        0,
+        1,
+        2
+      ]
+    },
+    "third": {
+      "fixed": 10,
+      "harmed": 2,
+      "net": 8,
+      "log_gain": 2.98,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 2,
+        "net_without_best": 7,
+        "interval": [
+          2.0,
+          15.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.598
+      },
+      "correct": 7465,
+      "accuracy": 0.8587369147590015,
+      "shortfall": 1055,
+      "test_delta": 8,
+      "by_fold": [
+        3,
+        1,
+        4
+      ]
+    },
+    "legacy": {
+      "fixed": 4,
+      "harmed": 3,
+      "net": 1,
+      "log_gain": 5.333,
+      "rows": 8532,
+      "orders": {
+        "orders_up": 4,
+        "orders_down": 3,
+        "net_without_best": 0,
+        "interval": [
+          -4.0,
+          6.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 1,
+        "net": -1,
+        "log_gain": 0.598
+      }
+    },
+    "alternate": {
+      "fixed": 8,
+      "harmed": 5,
+      "net": 3,
+      "log_gain": 3.962,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 8,
+        "orders_down": 5,
+        "net_without_best": 2,
+        "interval": [
+          -4.0,
+          10.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.522
+      }
+    },
+    "block": {
+      "fixed": 10,
+      "harmed": 3,
+      "net": 7,
+      "log_gain": 2.714,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 3,
+        "net_without_best": 6,
+        "interval": [
+          0.0,
+          14.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.297
+      },
+      "correct": 7459,
+      "accuracy": 0.8580467042447947,
+      "shortfall": 1061,
+      "test_delta": 8,
+      "by_fold": [
+        0,
+        7,
+        0,
+        0
+      ]
+    },
+    "repeat": {
+      "fixed": 6,
+      "harmed": 5,
+      "net": 1,
+      "log_gain": 2.184,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 6,
+        "orders_down": 5,
+        "net_without_best": 0,
+        "interval": [
+          -5.0,
+          8.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.547
+      },
+      "correct": 7416,
+      "accuracy": 0.8531001955596457,
+      "shortfall": 1104,
+      "test_delta": 8,
+      "by_fold": [
+        -1,
+        0,
+        2
+      ]
+    },
+    "macro": {
+      "fixed": 5,
+      "harmed": 3,
+      "net": 2,
+      "log_gain": 4.099,
+      "rows": 8693,
+      "orders": {
+        "orders_up": 5,
+        "orders_down": 3,
+        "net_without_best": 1,
+        "interval": [
+          -3.0,
+          8.0
+        ]
+      },
+      "common": {
+        "fixed": 0,
+        "harmed": 0,
+        "net": 0,
+        "log_gain": -0.211
+      },
+      "correct": 7421,
+      "accuracy": 0.8536753709881514,
+      "shortfall": 1099,
+      "test_delta": 8,
+      "by_fold": [
+        1,
+        2,
+        -1
+      ]
+    }
+  },
+  "trees": {
+    "seed": 20270117,
+    "selection": [
+      {
+        "winner": "ShoppingMall_21",
+        "slope": -0.365712
+      },
+      {
+        "winner": "ShoppingMall_19",
+        "slope": -0.462105
+      },
+      {
+        "winner": "ShoppingMall_14",
+        "slope": -0.28465
+      },
+      {
+        "winner": "ShoppingMall_17",
+        "slope": -0.464829
+      },
+      {
+        "winner": "ShoppingMall_15",
+        "slope": -0.498293
+      },
+      {
+        "winner": "ShoppingMall_15",
+        "slope": -0.481027
+      }
+    ],
+    "cat": {
+      "fixed": 10,
+      "harmed": 10,
+      "net": 0,
+      "log_gain": 2.63,
+      "by_fold": [
+        2,
+        -1,
+        2,
+        -1,
+        -2,
+        0
+      ],
+      "orders": {
+        "orders_up": 10,
+        "orders_down": 10,
+        "net_without_best": -1,
+        "interval": [
+          -9.0,
+          9.0
+        ]
+      }
+    },
+    "budget": {
+      "fixed": 4,
+      "harmed": 4,
+      "net": 0,
+      "log_gain": -0.159,
+      "by_fold": [
+        -1,
+        -2,
+        1,
+        1,
+        0,
+        1
+      ],
+      "orders": {
+        "orders_up": 4,
+        "orders_down": 4,
+        "net_without_best": -1,
+        "interval": [
+          -6.0,
+          6.0
+        ]
+      }
+    }
+  },
+  "test": {
+    "file": "artifacts/complete_d14/payer_gap.csv",
+    "sha256": "20b8421c2ef796c36e17fc0200fdd30071caf8d8965255cfa6ad295100f0c952",
+    "changes_from_official": 358
+  }
+}

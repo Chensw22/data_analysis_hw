@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 11:19（北京时间），本地起点更新为 experiments.local_d14.payer_gap.load() 再叠加 artifacts/complete_d14/payer_gap.npz 的 chosen、aligned、third、block、repeat、macro。六套判对 7,487、7,497、7,465、7,459、7,416、7,421 人，最高 86.24%，共同错例 933，持续全错 658。不同实现复算六列和测试概率一致。按 3538de4 复核，六折标准树和账单树均净增 0，不单独提交。见 reports/local_d14/payer_gap.json。
+
 - 2026-12-14 11:17（北京时间），同单付费者的年龄差修正在开发筛查中有小幅增益，追加复核前固定 95 条规则、六折种子、两套树模型和重采样方法，见 README。现有验证都用过同一批标签。复核不自动提交。
 
 - 2026-12-14 11:13（北京时间），本地起点更新为 experiments.local_d14.mars_destination.load() 再叠加 artifacts/complete_d14/mars_destination.npz 的 chosen、aligned、third、block、repeat、macro。按目的地比较火星账单，六套判对 7,482、7,488、7,457、7,452、7,415、7,419 人。最高 86.14%，共同错例 937，持续全错 658。单项在公榜最佳的历史回放中两列净增均为 0，不单独上传。见 reports/local_d14/mars_destination.json。地球消费占比和同单分摊在训练折重选时分类收益不一致，家庭订单登记批次在连续 128 号段退步，均未合入。
