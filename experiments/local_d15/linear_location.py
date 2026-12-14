@@ -12,19 +12,8 @@ from experiments.local_d15 import curve as cv
 ARMS = ("shared", "separate", "one_state", "free", "logistic")
 
 
-def design(x, g, ids):
+def registration(x, g):
     assert "Transported" not in x
-    record = json.loads((dr.REPORT / "deck_regional.json").read_text())
-    assert dr.sha256(dr.PATH) == record["sha256"]
-    with np.load(dr.PATH) as z:
-        cv.equal(z["ids"], ids)
-        prior, post = z["columns"].T ** 2
-    cell = cv.at.profiles(x, g)[0]
-    i = np.flatnonzero(np.isfinite(post))
-    j = np.flatnonzero(cell == 4)
-    assert (cell[i] < 3).all()
-    fees = x[FEES].to_numpy(float)[i] / 1000
-    assert np.all(fees.sum(axis=1) > 0)
     deck = x.Deck.fillna("?").to_numpy()
     right = x.Side.eq("S").fillna(False).to_numpy(float)
     u = (x.CabinNumber.fillna(0).to_numpy(float) - 950) / 150
@@ -49,6 +38,23 @@ def design(x, g, ids):
         0.3 * (size > 1),
         0.2 * more,
     ]
+    return reg, space, age, awake
+
+
+def design(x, g, ids):
+    assert "Transported" not in x
+    record = json.loads((dr.REPORT / "deck_regional.json").read_text())
+    assert dr.sha256(dr.PATH) == record["sha256"]
+    with np.load(dr.PATH) as z:
+        cv.equal(z["ids"], ids)
+        prior, post = z["columns"].T ** 2
+    cell = cv.at.profiles(x, g)[0]
+    i = np.flatnonzero(np.isfinite(post))
+    j = np.flatnonzero(cell == 4)
+    assert (cell[i] < 3).all()
+    fees = x[FEES].to_numpy(float)[i] / 1000
+    assert np.all(fees.sum(axis=1) > 0)
+    reg, space, age, awake = registration(x, g)
     paid = np.c_[reg[i], 0.6 * (cell[i] == 2), 3 * fees]
     unpaid = np.c_[reg[j], 0.55 * awake[j], 0.3 * age[j] * awake[j, None], 0.25 * x.Age.isna().to_numpy()[j]]
     v = logit(post[i].clip(1e-6, 1 - 1e-6))
@@ -93,7 +99,7 @@ def loss(theta, cuts, train, y, u, mode):
     return 0.5 * theta @ theta - value.sum() - lp.sum(), theta - g
 
 
-def components(t, q, v, arrays, labels, other, mode):
+def coefficients(t, v, arrays, labels, other, mode):
     A, B, R, S, Z, V = arrays
     if mode == "separate":
         v = v[:0]
@@ -120,6 +126,12 @@ def components(t, q, v, arrays, labels, other, mode):
     )
     assert opt.success, opt.message
     b, _, d, e, h = np.split(opt.x, cuts)
+    return b, d, e, h
+
+
+def components(t, q, v, arrays, labels, other, mode):
+    A, _, R, _, Z, V = arrays
+    b, d, e, h = coefficients(t, v, arrays, labels, other, mode)
     s = A[q] @ b + R[q] @ d
     w = expit(V[q] + Z[q] @ e)
     link = (lambda z: expit(1.65 * z)) if mode == "logistic" else ndtr
