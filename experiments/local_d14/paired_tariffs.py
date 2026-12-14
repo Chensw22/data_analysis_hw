@@ -172,6 +172,84 @@ def run():
     (REPORT / "paired_tariffs.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
+def contrasts(x, g, table):
+    orders, code = np.unique(g, return_inverse=True)
+    fold = (np.random.default_rng(SEED).permutation(len(orders)) % 4)[code]
+    out = np.full(len(g), np.nan)
+    for h, i, L, w, a, r, _ in ap.inputs(x, g):
+        support, prior = catalog(h, table, "paired")
+        z = L - ap.AGE[h, a] - ap.ROUTE[h, r]
+        K = densities(z, np.hypot(w, 0.15), ap.PEAK[h], support, prior)
+        for k in range(4):
+            train = np.flatnonzero(fold[i] != k)
+            hold = np.flatnonzero(fold[i] == k)
+            theta, _ = fit(K, prior, train)
+            out[i[hold]] = np.log(K[1][hold] @ theta) - np.log(K[0][hold] @ theta)
+    return out
+
+
+def direct():
+    x, y, g, ids = booking3.load_manifest()
+    n = len(y)
+    vals, diag = features(x, g)
+    report = json.loads((REPORT / "paired_tariffs.json").read_text())
+    assert report["diagnostic"] == diag
+    use = np.isfinite(vals[0]) & x.HomePlanet.notna().to_numpy()
+    assert use[:n].sum() == 4232
+    table = port_lattice.counts()
+    np.testing.assert_allclose(contrasts(x, g, table), vals[0], atol=1e-11, rtol=0)
+    base = np.stack([late_transfer.inputs(key, ids, g, n)[1] for key in late_transfer.PANELS])
+    index = np.flatnonzero(use[:n])
+
+    def shifted(change):
+        ans = base.copy()
+        ans[:, index] = expit(logit(base[:, index]) + change[index])
+        return ans
+
+    names = ("quarter", "eighth", "half", "unit", "displaced", "no_port")
+    increments = [v * vals[0] for v in (0.25, 0.125, 0.5, 1)] + [0.25 * vals[1], 0.25 * vals[2]]
+    arms = np.stack([shifted(delta) for delta in increments])
+    parts = [(ref, arm) for ref, arm in zip(base, arms.swapaxes(0, 1), strict=True)]
+    summary, passed = sleep_propensity.assess(y, g, parts, names)
+
+    def gain(v):
+        net = ((v >= 0.5) == y).sum(1) - ((base >= 0.5) == y).sum(1)
+        ll = np.log(np.where(y, v / base, (1 - v) / (1 - base))).sum(1)
+        return [round(float(net.mean()), 5), round(float(ll.mean()), 5)]
+
+    true = np.array(gain(arms[0]))
+    rng = np.random.default_rng(SEED + 1)
+    _, code = np.unique(table.fare.to_numpy(), return_inverse=True)
+    comparison = []
+    for _ in range(31):
+        signed = rng.integers(3, 33, size=code.max() + 1) * rng.choice([-1, 1], size=code.max() + 1)
+        displaced = table.copy()
+        displaced["fare"] += signed[code] / 100
+        delta = contrasts(x, g, displaced)
+        comparison.append(gain(shifted(0.25 * delta)))
+    top = np.max(comparison, axis=0)
+    print("actual", true, "controls", top)
+    result = dict(
+        protocol="8e0e28eb",
+        panels=late_transfer.PANELS,
+        order=["mean", "lower", "upper"],
+        scores=summary,
+        seed=SEED + 1,
+        controls=comparison,
+        metrics=["net", "log_gain"],
+        advance=bool(passed and (true > top).all()),
+        limits="The same outcomes influenced offset discovery and the decision to test the direction of the density ratio.",
+    )
+    (REPORT / "tariff_contrast.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--direct", action="store_true")
     with threadpool_limits(1):
-        run()
+        if parser.parse_args().direct:
+            direct()
+        else:
+            run()
