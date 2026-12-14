@@ -93,11 +93,14 @@ def run():
     (REPORT / "narrow_amount.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
-def evaluate(x, y, g, ids, eligible, arms, predict):
+def evaluate(x, y, g, ids, eligible, arms, predict, *, logit_weights=None, groups=None):
     panels = {}
-    design = np.c_[
-        booking3_eval.inputs(x, g)[0], x.CabinNumber.to_numpy(), x.Side.eq("S").fillna(False).to_numpy(float)
-    ]
+    if logit_weights is None:
+        design = np.c_[
+            booking3_eval.inputs(x, g)[0],
+            x.CabinNumber.to_numpy(),
+            x.Side.eq("S").fillna(False).to_numpy(float),
+        ]
     for key in (*extra_transfer.KEYS, "matched", "test"):
         rows = []
         folds = []
@@ -107,7 +110,9 @@ def evaluate(x, y, g, ids, eligible, arms, predict):
         for j, (t, q, prev, stages, inner) in enumerate(cabin_exposure.sources(key, x, y, g, ids)):
             assert not np.intersect1d(g[t], g[q]).size
             labels = y[t]
-            teacher = booking3_eval.inner_teacher(design[t], g[t], labels, np.arange(len(t)))
+            teacher = None
+            if logit_weights is None:
+                teacher = booking3_eval.inner_teacher(design[t], g[t], labels, np.arange(len(t)))
             values = predict(t, q, labels, teacher)
             adjustments.append(np.stack([v[0] for v in values]))
             slopes.append([v[1].round(5).tolist() for v in values])
@@ -134,6 +139,8 @@ def evaluate(x, y, g, ids, eligible, arms, predict):
             b, lock = np.column_stack(values)
             table = rec[k] = {}
             for arm, d in zip(arms, delta, strict=True):
+                if logit_weights is not None:
+                    d = logit_weights[arm] * np.where(eligible[idx], d - odds(b), 0.0)
                 p = np.where(lock.astype(bool) | (d == 0), b, expit(odds(b) + d))
                 diff = (b >= 0.5) != (p >= 0.5)
                 if key == "test":
@@ -144,6 +151,20 @@ def evaluate(x, y, g, ids, eligible, arms, predict):
                         m: r[m] for m in ("fixed", "harmed", "net", "correct", "log_gain", "by_fold")
                     }
                     table[arm]["order_interval"] = r["orders"]["interval"]
+                if groups and arm == "main":
+                    detail = table[arm]["groups"] = {}
+                    for name, mask in groups.items():
+                        rows_used = mask[idx]
+                        change = diff & rows_used
+                        part = detail[name] = dict(rows=int(rows_used.sum()), changes=int(change.sum()))
+                        if key != "test":
+                            score = booking3_eval.compare(
+                                y[idx], b, odds(p) - odds(b), np.flatnonzero(rows_used)
+                            )
+                            part.update(net=score["net"], log_gain=score["log_gain"])
+                    assert sum(v["changes"] for v in detail.values()) == int(diff.sum())
+                    if key != "test":
+                        assert sum(v["net"] for v in detail.values()) == r["net"]
             if key == "test":
                 print(key, k, table, flush=True)
             else:
