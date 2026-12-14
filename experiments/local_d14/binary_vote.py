@@ -178,6 +178,95 @@ def run():
     (REPORT / "binary_vote.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
+def export():
+    """Use all training orders and recheck the six inner corrections against the frozen test rule."""
+    from experiments.local_d14 import same_vote, submit_replay
+    from experiments.local_d14.roster_contrasts import ROOT
+    from online_iteration_d11 import freeze
+
+    x, y, g, ids = booking3.load_manifest()
+    n = len(y)
+    t, q = np.arange(n), np.arange(n, len(ids))
+    assert "Transported" not in x and not np.intersect1d(g[t], g[q]).size
+    f, raw, stages, refs = extra_transfer.source("test", x, y, g, ids)
+    parent = refs["official"]
+    order, best = late_stable.scored()
+    equal = np.testing.assert_array_equal
+    equal(ids[q], order)
+    vote = official_vote(order)
+    full = submit_replay.predict(x, g, ids, t, y[t], q, raw)
+    ranked = full["ranked"]
+    refit = extra_transfer.calibrate(x, g, ids, t, y[t], q, raw)
+    cached = extra_transfer.refits(None, "test", x, y, g, ids, f, raw)
+    np.testing.assert_allclose(refit, cached, rtol=0, atol=1e-11)
+    np.testing.assert_allclose(stages, [full[k] for k in extra_transfer.STAGES], rtol=0, atol=1e-11)
+    np.testing.assert_allclose(
+        best, extra_transfer.decisions(f, stages, refit, parent)[0], rtol=0, atol=1e-11
+    )
+    locked = (parent >= 0.5) != (best >= 0.5)
+    final = full["food_density"]
+    variants, support = transfer(vote, parent, best, ranked, final, refit[:, -1])
+    pred = variants["main"]
+    changed = (pred >= 0.5) != (best >= 0.5)
+    equal(pred[locked], best[locked])
+    assert changed.sum() == 13 and (changed & (pred >= 0.5)).sum() == 7 and locked.sum() == 24
+    reports = [REPORT / f"{name}.json" for name in ("binary_vote", "same_vote")]
+    binary, same = [json.loads(p.read_text()) for p in reports]
+    assert binary["test"] == stats(vote, parent, best, ranked, variants, support, None, None, None)
+    assert same["test"] == same_vote.check_test(x, y, g, ids)
+    assert all(r["main"]["net"] > 0 for table in binary["panels"].values() for r in table.values())
+    assert all(min(same[k]["binary_vote"]["by_fold"]) > 0 for k in ("main", "tabicl", "combined"))
+    eta, _, tab = same_vote.layers("full", ids, y, t, q)
+    tree = confidence_rank.trees(confidence_rank.matrices(ids), g, t, y[t], q)
+    checks = {}
+    for key, v in dict(
+        original=vote, trees=tree.mean(0), tabicl=tab, combined=(tree.sum(0) + tab) / 3
+    ).items():
+        old = same_vote.reference(eta, v >= 0.5)
+        base = extra_transfer.decisions(f, stages, refit, old)[0]
+        other = transfer(v >= 0.5, old, base, ranked, final, refit[:, -1])[0]["main"]
+        delta = (other >= 0.5) != (base >= 0.5)
+        checks[key] = dict(
+            changed=int(delta.sum()),
+            overlap=int((changed & delta).sum()),
+            agrees_on_13=int(np.sum(changed & ((other >= 0.5) == (pred >= 0.5)))),
+        )
+    print(checks, flush=True)
+    packet = dict(
+        ids=order,
+        parent=best,
+        old=best,
+        new=pred,
+        weight=1.0,
+        recipe="increment",
+        locked=locked,
+        vote=vote,
+        previous=parent,
+        ranked=ranked,
+        final=final,
+        refits=refit[:, -1],
+        support=support,
+    )
+    selection = dict(
+        reference="59849904",
+        protocols=[binary["protocol"], same["protocol"]],
+        method="Apply the original 59199611 binary vote to both the Earth-routed base and final calibration. Require a confidence gain, agreement of at least four recalibrations and no reversal of the 24 prior changes.",
+        exploratory=True,
+        limits="Local proxies reuse development labels and cannot reproduce the original vote. Ten of the thirteen changes overlap with trappist. The matched replay also overestimated extra_relaxed.",
+        test=binary["test"],
+        prior_continuous_test=checks,
+        sources={str(p.relative_to(ROOT)): sha256(p) for p in reports},
+    )
+    return freeze("binary_vote", packet, selection, batch="d14")
+
+
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--export", action="store_true")
     with threadpool_limits(1):
-        run()
+        if parser.parse_args().export:
+            export()
+        else:
+            run()

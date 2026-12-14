@@ -1,0 +1,73 @@
+{
+  "version": "d14_binary_vote",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59849904",
+  "protocols": [
+    "9b60eb4",
+    "19d1b34"
+  ],
+  "method": "Apply the original 59199611 binary vote to both the Earth-routed base and final calibration. Require a confidence gain, agreement of at least four recalibrations and no reversal of the 24 prior changes.",
+  "exploratory": true,
+  "limits": "Local proxies reuse development labels and cannot reproduce the original vote. Ten of the thirteen changes overlap with trappist. The matched replay also overestimated extra_relaxed.",
+  "test": {
+    "rows": 4277,
+    "vote_disagreement": 85,
+    "near_boundary": 104,
+    "locked": 24,
+    "changes": 13,
+    "support": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      10
+    ],
+    "up": {
+      "count": 7
+    },
+    "down": {
+      "count": 6
+    },
+    "restores_vote": {
+      "count": 1
+    },
+    "agrees_ranked": {
+      "count": 10
+    },
+    "variant_changes": {
+      "main": 13,
+      "no_margin": 50,
+      "all_six": 10
+    }
+  },
+  "prior_continuous_test": {
+    "original": {
+      "changed": 10,
+      "overlap": 10,
+      "agrees_on_13": 12
+    },
+    "trees": {
+      "changed": 19,
+      "overlap": 8,
+      "agrees_on_13": 12
+    },
+    "tabicl": {
+      "changed": 17,
+      "overlap": 8,
+      "agrees_on_13": 12
+    },
+    "combined": {
+      "changed": 17,
+      "overlap": 8,
+      "agrees_on_13": 12
+    }
+  },
+  "sources": {
+    "reports/local_d14/binary_vote.json": "aef667bea6830eb76ee9babc87ca1d67f234d89c90d9976df018f81113460f66",
+    "reports/local_d14/same_vote.json": "7b22ff80946ecd728c4d91fa1a6c343d633f7290a8c699ff5520167926aa552f"
+  }
+}
