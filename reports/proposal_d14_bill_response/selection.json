@@ -1,0 +1,40 @@
+{
+  "version": "d14_bill_response",
+  "authorization": "reports/online_iteration_d14/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59849904",
+  "protocols": [
+    "d02223d1",
+    "7244caa8",
+    "856997b5"
+  ],
+  "method": "Apply half the log-odds effect of refitting the two-response bill model with cross-booking ratio counts. Keep the 24 decisions previously adopted. No group selection.",
+  "limits": "Repeated orders and prior selection. Historical votes are proxies. Only eight of the seventeen decisions agree with food_density. The increment does not improve that local model.",
+  "test": {
+    "changes": 17,
+    "up": 11,
+    "support": [
+      0,
+      0,
+      1,
+      2,
+      1,
+      2,
+      11
+    ],
+    "direct": {
+      "changes": 12
+    },
+    "food": {
+      "changes": 8
+    },
+    "stable": {
+      "changes": 14
+    }
+  },
+  "exploratory": true,
+  "sources": {
+    "reports/local_d14/bill_response.json": "0a620a93ae12c2e7374cb8c5a526680bc484224e885e08627dbeefa1b255a507"
+  }
+}
