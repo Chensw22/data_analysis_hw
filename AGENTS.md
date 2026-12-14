@@ -1,5 +1,7 @@
 # 项目约定
 
+- 2026-12-14 10:37（北京时间），本地起点更新为 experiments.local_d14.adjacent_solo.load() 再叠加 artifacts/complete_d14/adjacent_solo.npz 的 chosen、aligned、third、block、repeat、macro。G 层左舷成年独行者的相邻舱号修正六套判对 7,473、7,475、7,445、7,441、7,404、7,409 人，最高 85.99%，连续 128 号段 85.23%。共同错例 946，持续全错 665。依赖完整无标签舱位表，只从训练折取邻居时五套退步。仅本地开发，未加入线上队列。见 reports/local_d14/adjacent_solo.json。
+
 - 2026-12-14 10:03（北京时间），第 3 次按 d251b0d 单独提交 missing_position，59840185 已评分 0.83750。三份回执、CSV、预测包和官方成绩历史已核对。累计 235 次，第 11 / 2,379，59789584 的 0.83797 仍最高。本批余 7 次，跨日不补。原调度条件已结束，后续从 59789584 另行择优。详见 reports/online_iteration_d14/after.json。
 
 - 2026-12-14 10:02（北京时间），首批两份已评分，59840008（mars_ratio）0.83773、59840019（trappist）0.82698，均低于 59789584。官方累计 234，首批不会重跑。用户要求提交试验，另选已冻结的 missing_position 原包作为第 3 次，单独核验，不连投。具体条件及额外六折结果见 reports/online_iteration_d14/authorization.json 的 manual_after_queue。仍受整批累计 242 次的上限约束。
