@@ -1,10 +1,10 @@
 # Spaceship Titanic 课程项目
 
-**公榜新高 0.83843，第 10 / 2,386 名。** 2026 年 12 月 14 日 14:20（北京时间），[59849904 的回执](reports/proposal_d14_late_stable/online_attempts/20261214T062014743348Z.json)和[官方查询](reports/rank_first/official.json)一致。前一版 0.83797，本次提高 0.046 个百分点。距第一名 0.96539 仍差 12.696 个百分点。本轮已用 9 次，剩 1 次，累计上限 242 次。
+**公榜新高 0.83937，第 9 / 2,379 名，与第 8 名同分。** 北京时间 2026 年 12 月 15 日 01:06，[第十次回执](reports/proposal_d14_four_vote/online_attempts/20261214T170605886871Z.json)和[官方复核](reports/rank_first/official.json)都确认最佳为 59879182。比上次最高 0.83843 提高 0.094 个百分点，比本轮起点 0.83797 提高 0.140 个百分点。距第三名 0.85854 差 1.917 个百分点，距第一名 0.96539 差 12.602 个百分点。[本轮十次](reports/online_iteration_d14/after.json)均已完成，其中两次刷新最高分。Kaggle 当日剩余 0，累计 242 次，本轮已结束，日额度恢复后不再自动上传。
 
-本次从上一版出发，只有在本地模型改判且相对置信度提高、六次重新拟合校正项至少四次支持同一变化时，才替换旧判定。共改判 24 人。运行 `.venv/bin/python -B -c 'from experiments.local_d14.late_stable import scored; print(len(scored()[0]))'` 可从固定预测包核对全部 4,277 人。当前最佳的路径和哈希见[版本记录](reports/current_best_submission.json)。目前[本地价格校正](reports/local_d14/upward_local.json)的整单三折为 85.46%，早先 food_density 为 85.33%。线上最佳的完整历史组合没有可比的全员验证分数。
+最佳方案保留上一版的 24 处改判。在原有五项判定都为否的地球、火星付费乘客中，仅当两个分区模型、联合舱层模型与共用消费曲线均给出至少 60% 的传送概率，才采用四者均值。共上调 10 人。预测只使用提交时可见字段和训练订单标签，未将榜单反馈转换成训练标签。用 `.venv/bin/python -B -c 'from experiments.local_d14.four_choice import scored; print(len(scored()[0]))'` 可核对 4,277 行，见[最佳版本和校验值](reports/current_best_submission.json)。
 
-**后续结果**　[第九次核对](reports/online_iteration_d14/after.json)时仍为第 10 / 2,387 名，维持 59849904。
+可完整重训的[本地价格校正](reports/local_d14/upward_local.json)在整单三折中判对 7,429 / 8,693 人，准确率 85.46%。距 98% 至少还需净增 1,091 人。线上最佳的历史组合没有完整的全员留出验证分数。
 
 ## 上调名单对原模型门槛的敏感性
 
