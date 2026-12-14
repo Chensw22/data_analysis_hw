@@ -70,7 +70,7 @@ def objective(beta, X, Z, prior, ratio, y, mode):
     return 0.5 * beta @ beta - ll.sum(), grad + beta
 
 
-def fit(arrays, t, q, y, mode):
+def coefficients(arrays, t, y, mode):
     X, Z, prior, ratio = arrays
     if mode == "fixed":
         Z = Z[:, :0]
@@ -91,7 +91,12 @@ def fit(arrays, t, q, y, mode):
         options=dict(maxiter=1200, maxcor=25, ftol=1e-11),
     )
     assert opt.success, opt.message
-    b = opt.x
+    return opt.x, X, Z
+
+
+def fit(arrays, t, q, y, mode):
+    _, _, prior, ratio = arrays
+    b, X, Z = coefficients(arrays, t, y, mode)
     s = X[q] @ b[: X.shape[1]]
     if mode == "single":
         return expit(s), None
