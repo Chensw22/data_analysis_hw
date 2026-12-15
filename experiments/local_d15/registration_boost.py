@@ -110,7 +110,7 @@ def boost(X, t, q, y, parameters, mode="index"):
     return response(change, parameters[:, q], mode)[0]
 
 
-def panel(X, idx, arrays, f, labels, g, ref, bill):
+def panel(X, idx, arrays, f, labels, g):
     y = labels[idx]
     out = np.full((len(NAMES) + 1, len(idx)), np.nan)
     for k in np.unique(f):
@@ -129,22 +129,25 @@ def panel(X, idx, arrays, f, labels, g, ref, bill):
             if group == 0:
                 out[5, ask] = boost(X, train, ask, y[train], params, "gate")
         out[4, q] = boost(X, t, q, y[t], params, "odds")
+    return out
+
+
+def combine(out, idx, ref, bill):
     assert np.isfinite(out).all()
     paid, zero = idx[:NPAID], idx[NPAID:]
     old = out[-1]
     np.testing.assert_allclose(old[:NPAID], bill[paid], rtol=0, atol=1e-10)
-    models = np.tile(ref, (len(NAMES), 1))
+    models = np.tile(ref, (len(out) - 1, 1))
     models[:, paid] += 0.25 * (out[:-1, :NPAID] - old[:NPAID])
     shift = logit(np.clip(out[:, NPAID:], 1e-12, 1 - 1e-12))
     models[:, zero] = expit(logit(ref[zero]) + 0.25 * (shift[:-1] - shift[-1]))
     assert ((models > 0) & (models < 1)).all()
     np.testing.assert_allclose(models[0] - ref, (models[2] - ref) + (models[3] - ref), atol=1e-12)
     native = np.clip(out, 1e-12, 1 - 1e-12)
-    print(int(f.max() + 1), ((out >= 0.5) == y).sum(1), flush=True)
     return (ref, models), (native[-1], native[:-1])
 
 
-def run():
+def evaluate(forecast, names):
     args = cv.b.load_manifest()
     x, y, g, ids = args
     f, final, _, hashes = sc.inputs(y, g, ids)
@@ -162,16 +165,23 @@ def run():
         else:
             with np.load(tw.OUT / "replay.npz") as z:
                 bill = z["bill_estimate"]
-        a, b = panel(X, idx, arrays, f % count, y, g, ref, bill)
+        raw = forecast(X, idx, arrays, f % count, y, g)
+        print(count, ((raw >= 0.5) == y[idx]).sum(1), flush=True)
+        a, b = combine(raw, idx, ref, bill)
         score = ((b[0][NPAID:] >= 0.5) == y[idx[NPAID:]]).sum()
         cv.equal(score, prior["native"][str(count)]["nonpayer"]["correct"][0])
         full.append(a)
         native.append(b)
-    stats, ok = ct.summarize(y, g, final, full, np.isin(np.arange(n), idx[:NPAID]), NAMES)
-    detail, _ = cv.up.sleep_propensity.assess(y[idx], g[idx], native, NAMES)
+    stats, ok = ct.summarize(y, g, final, full, np.isin(np.arange(n), idx[:NPAID]), names)
+    detail, _ = cv.up.sleep_propensity.assess(y[idx], g[idx], native, names)
     for r in detail.values():
         r["net_by_split"] = np.subtract(r["fixed"], r["harmed"]).tolist()
-    passed = ok and min(detail["index"]["net_by_split"] + detail["index"]["by_split_log_gain"]) > 0
+    passed = ok and min(detail[names[0]]["net_by_split"] + detail[names[0]]["by_split_log_gain"]) > 0
+    return hashes, stats, detail, passed
+
+
+def run():
+    hashes, stats, detail, passed = evaluate(panel, NAMES)
     report = dict(
         protocol=PROTOCOL,
         sources=hashes,
