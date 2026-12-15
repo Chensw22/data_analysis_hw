@@ -36,7 +36,7 @@ def data():
         yield name, i, fold, g, (fees, deck, age, route, delta, di.missing_share.ALPHA[h])
 
 
-def recovery(t, q, m, fees, deck, age, route, delta, alpha):
+def kernels(t, q, m, fees, deck, age, route, delta, alpha, g=None):
     hidden = fees[q].copy()
     hidden[np.arange(len(q)), m] = 0
     a = alpha[m, None]
@@ -44,10 +44,12 @@ def recovery(t, q, m, fees, deck, age, route, delta, alpha):
     v, e = di.joint_prices.amounts(hidden, alpha, True)
     subtotal = v[:, None] - a / (1 + a)
     var = e[:, None] ** 2 - a / ((a + 2) * (1 + a) ** 2)
-    same = deck[t] == deck[q, None]
+    different = np.ones((len(q), len(t)), bool) if g is None else g[t] != g[q, None]
+    same = different & (deck[t] == deck[q, None])
     exact = same & (age[t] == age[q, None]) & (route[t] == route[q, None])
     count = same.sum(1, keepdims=True)
-    prior = 32 * np.where(count > 0, 0.8 * same / np.maximum(1, count) + 0.2 / len(t), 1.0 / len(t)) + exact
+    pool = different / different.sum(1, keepdims=True)
+    prior = 32 * np.where(count > 0, 0.8 * same / np.maximum(1, count) + 0.2 * pool, pool) + exact
 
     def support(ratio):
         total = np.broadcast_to(b * ratio, same.shape)
@@ -55,8 +57,18 @@ def recovery(t, q, m, fees, deck, age, route, delta, alpha):
         gap = total - subtotal
         hi = np.maximum(gap + width, 0)
         lo = np.maximum(gap - width, 0)
-        mass = hi**a
         base = prior * total ** (1 - alpha.sum()) / (2 * width)
+        return total, base, lo, hi
+
+    return subtotal, a, np.exp(delta[q, None] - delta[t]), support
+
+
+def recovery(t, q, m, *params):
+    subtotal, a, ratio, kernel = kernels(t, q, m, *params)
+
+    def support(scale):
+        total, base, lo, hi = kernel(scale)
+        mass = hi**a
         return total, base * (mass - lo**a), base * (mass - np.minimum(hi, np.maximum(251, lo)) ** a)
 
     def predict(total, w, tail):
@@ -70,7 +82,6 @@ def recovery(t, q, m, fees, deck, age, route, delta, alpha):
         prob = tail.sum(1) / np.where(norm > 0, norm, 1.0)
         return np.stack([share, prob, norm == 0])
 
-    ratio = np.exp(delta[q, None] - delta[t])
     raw = support(1.0)
     aligned = support(ratio)
     both = tuple(np.hstack(v) for v in zip(raw, aligned, strict=True))
