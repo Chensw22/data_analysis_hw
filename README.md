@@ -1724,6 +1724,8 @@ run_earth_experiment fixed_service
 
 六折和十二折按订单留出。主项在两套上都需多判对、总对数似然提升、修复两套共同错误多于损失共同正确，且两种指标在整单和连续 128 个订单号重采样下界均为正。还需比相同混合比例的联合逻辑回归多判对且对数似然更高。其他组不动，不在结果上调配比。
 
+按 `41fc0cc6`，小组枚举与精确条件似然及梯度吻合，1,777 人方向导数与中心差分相差不到 1e−8。主项六折、十二折对数似然提高 0.7584、1.1161，判对数变化 −6、+1。普通联合回归同样配比为 +0、+3，两项指标都优于条件模型。去掉邻舱信息后，条件模型两套对数似然都下降。单独使用条件模型少判对 58、54 人，保留原方案。运行 `run_earth_experiment profile_odds` 重建[模型](experiments/local_d15/profile_odds.py)和[结果](reports/local_d15/profile_odds.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
