@@ -2160,6 +2160,12 @@ G 层地球付费者的账单总额在左舷相距 1 至 5 舱的乘客间呈负
 
 主项留出账单的总对数密度高于原版且地球与火星合计提高，再按 fare_transfer 复算传送预测。六折和十二折都重建价格门槛与两档账单，分列单独替换的结果。两套同时替换后判对与似然均提高、按订单重采样增量下界均正且修复共同错例多于误伤共同正确者，才继续到新全员参照。
 
+按 `d4768ba8`，主项留出账单对数密度在地球增加 121.80、火星增加 85.13、木卫二减少 25.68，合计增加 181.25。间距缩到 0.05 时合计增加 185.70。用正态分布函数按格积分初始化，另用稠密矩阵在小样本上重算两种间距的初始和末次密度，最大差不足 8×10⁻¹⁴。取地球第一折，打乱其余订单，仅预测 7 名留出者，和批量的密度比对数最大差不足 10⁻¹⁵。
+
+地球与火星 4,798 人中，高档概率变动超过 0.10 的只有 101 人。两路一起替换，六折修对 4 人、误改 4 人，十二折修对 6 人、误改 3 人。按订单重采样的净增区间 −3 到 +6，对数似然增量 +0.732 到 +6.329。分类没有通过，不转入全员组合。只换两档账单净减 2 人和持平，只换价格上调条件则净增 2 和 3 人，均无新增误判。后者是从对照发现的线索。
+
+运行 `run_earth_experiment grid_prices` 和 `.venv/bin/python -B -c 'import sys; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); from experiments.local_d15 import fare_transfer as ft, grid_prices as src; ft.run(src)'` 可复算[原价估计](experiments/local_d15/grid_prices.py)、[各组密度](reports/local_d15/grid_prices.json)和[两套分类比较](reports/local_d15/grid_prices_transfer.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
