@@ -12,10 +12,10 @@ from experiments.local_d15.child_sleep import REPORT
 up = at.up
 
 
-def read_bases(x, y, g, ids, fold, cell, digest, *, out=OUT, source=None):
+def read_bases(x, y, g, ids, fold, cell, digest, *, out=OUT, source=None, nested=True):
     first, second, earth, region, aligned = np.full((5, len(y)), np.nan)
     peaks = []
-    retained = np.full(len(y), -1, int)
+    retained = np.full(len(y), -1, int) if nested else None
     if source is None:
         source = b.output_dir(False, False, seed=SEED)
     parent_count = len(np.unique(fold)) // 2
@@ -49,6 +49,8 @@ def read_bases(x, y, g, ids, fold, cell, digest, *, out=OUT, source=None):
                 assert np.isnan(region[ask]).all()
                 region[ask] = z["p"]
                 peaks.append(float(z["max_rss_mib"]))
+            if not nested:
+                continue
             for h in range(6):
                 with np.load(source / f"regional_{k % parent_count}_{h}.npz") as old:
                     rows = np.intersect1d(ask, old["query"])
@@ -56,7 +58,8 @@ def read_bases(x, y, g, ids, fold, cell, digest, *, out=OUT, source=None):
                         fold[old["train"]] % parent_count != k % parent_count
                     )
                     retained[rows] = len(np.intersect1d(train, old["train"]))
-    assert np.all((retained >= 0) & (retained <= 2048))
+    if nested:
+        assert np.all((retained >= 0) & (retained <= 2048))
     for score, mask in [
         (first, cell >= 0),
         (second, cell >= 0),

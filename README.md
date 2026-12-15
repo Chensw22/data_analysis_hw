@@ -2005,6 +2005,8 @@ G 层地球付费者的账单总额在左舷相距 1 至 5 舱的乘客间呈负
 
 若合并方案相对原组合净增及对数似然都为正，且两个单项都不降低判对人数，则记为方向复现。两种抽样下两项区间下界都大于零，才记为本次划分支持稳定增益。既有公榜候选顺序不随本次划分改变。
 
+复现时先运行 `run_earth_experiment fresh_orders` 依次生成各折的[基础预测](experiments/local_d15/fresh_orders.py)，再运行 `run_earth_experiment fresh_assess` 重训校正与[合并评分](experiments/local_d15/fresh_assess.py)。各折分别有 2,226、2,164、2,129、2,174 人，已确认每一折与旧八套的每一个留出组都有交集，不是旧划分重新编号。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
