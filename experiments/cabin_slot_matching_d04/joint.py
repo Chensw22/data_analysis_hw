@@ -3,19 +3,21 @@
 from collections import defaultdict
 import json
 from pathlib import Path
-import sys
 
 import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import csr_matrix
 
+if __package__:
+    from .matching import OUT, REPORT
+else:
+    from matching import OUT, REPORT
+
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-from experiments.cabin_slot_matching_d04.matching import OUT, REPORT
 
 
-def complete(frame, planet_filter):
+def complete(frame, planet_filter, *, share_outside_g=None):
     ids = frame.PassengerId.to_numpy(str)
     assert np.all(ids[1:] > ids[:-1])
     group = np.array([s[:4] for s in ids])
@@ -28,15 +30,25 @@ def complete(frame, planet_filter):
     group_room = {}
     owner = {}
     for r in np.flatnonzero(visible):
-        l, c = lane[r], int(num[r])
-        assert group_side.setdefault(group[r], l[1]) == l[1]
-        assert group_room.setdefault((group[r], l[0]), (l, c)) == (l, c)
-        assert owner.setdefault((l, c), group[r]) == group[r]
+        lane_id, c = lane[r], int(num[r])
+        assert group_side.setdefault(group[r], lane_id[1]) == lane_id[1]
+        assert group_room.setdefault((group[r], lane_id[0]), (lane_id, c)) == (lane_id, c)
+        assert owner.setdefault((lane_id, c), group[r]) == group[r]
     planet = frame.HomePlanet.groupby(group).transform("first").fillna("?").to_numpy(str)
     assert frame.HomePlanet.groupby(group).nunique().max() == 1
+    if share_outside_g is not None:
+        share_outside_g = np.asarray(share_outside_g, dtype=bool)
+        assert share_outside_g.shape == (len(ids),)
+        known_decks = defaultdict(set)
+        locked = {}
+        for r in np.flatnonzero(visible & share_outside_g):
+            if lane[r][0] != "G":
+                assert locked.setdefault(group[r], lane[r][0]) == lane[r][0]
+        for booking, level in group_room:
+            known_decks[booking].add(level)
     allowed_planets = defaultdict(set)
-    for l, p in zip(lane[visible], planet[visible]):
-        allowed_planets[l[0]].add(p)
+    for lane_id, p in zip(lane[visible], planet[visible]):
+        allowed_planets[lane_id[0]].add(p)
     # A number of -1 represents some room beyond this lane's observed maximum.
     # This option carries no known cabin number and creates no new required room.
     variables = []
@@ -44,18 +56,26 @@ def complete(frame, planet_filter):
     by_lane = defaultdict(list)
     by_group = defaultdict(list)
     gaps = {}
-    for l in sorted(set(lane[visible])):
-        residents = np.flatnonzero(lane == l)
+    for lane_id in sorted(set(lane[visible])):
+        residents = np.flatnonzero(lane == lane_id)
         pos = num[residents].astype(int)
         assert np.all(np.diff(pos) >= 0)
         peak = pos[-1]
         for c in sorted(set(range(peak + 1)) - set(pos)):
-            gaps[l, c] = []
+            gaps[lane_id, c] = []
         for r in unknown:
-            if group_side.get(group[r], l[1]) != l[1]:
+            if group_side.get(group[r], lane_id[1]) != lane_id[1]:
                 continue
-            if planet_filter and planet[r] != "?" and planet[r] not in allowed_planets[l[0]]:
+            if planet_filter and planet[r] != "?" and planet[r] not in allowed_planets[lane_id[0]]:
                 continue
+            # A restricted passenger outside G must share the deck of every companion.
+            if share_outside_g is not None and share_outside_g[r] and lane_id[0] != "G":
+                if known_decks[group[r]] - {lane_id[0]}:
+                    continue
+            if share_outside_g is not None:
+                # A visible restricted member outside G also fixes the missing member's deck.
+                if locked.get(group[r], lane_id[0]) != lane_id[0]:
+                    continue
             point = int(np.searchsorted(residents, r))
             lo = pos[point - 1] if point else 0
             hi = pos[point] if point < len(pos) else peak
@@ -63,17 +83,17 @@ def complete(frame, planet_filter):
             if point == len(pos):
                 domain.append(-1)
             for c in domain:
-                if (l, c) in owner and owner[l, c] != group[r]:
+                if (lane_id, c) in owner and owner[lane_id, c] != group[r]:
                     continue
-                if group_room.get((group[r], l[0]), (l, c)) != (l, c):
+                if group_room.get((group[r], lane_id[0]), (lane_id, c)) != (lane_id, c):
                     continue
                 j = len(variables)
-                variables.append((r, l, int(c)))
-                by_lane[l].append(j)
+                variables.append((r, lane_id, int(c)))
+                by_lane[lane_id].append(j)
                 by_row[r].append(j)
                 by_group[group[r]].append(j)
-                if (l, c) in gaps:
-                    gaps[l, c].append(j)
+                if (lane_id, c) in gaps:
+                    gaps[lane_id, c].append(j)
     assert all(by_row[r] for r in unknown) and all(gaps.values())
     clauses = []
     lower = []
@@ -92,7 +112,7 @@ def complete(frame, planet_filter):
     for indices in by_lane.values():
         # Variables for each lane are already in passenger order.
         for ii, j in enumerate(indices):
-            r, l, c = variables[j]
+            r, lane_id, c = variables[j]
             for k in indices[ii + 1 :]:
                 s, _, d = variables[k]
                 if r == s:
@@ -103,10 +123,13 @@ def complete(frame, planet_filter):
                     conflicts.add((j, k))
     for indices in by_group.values():
         for ii, j in enumerate(indices):
-            r, l, c = variables[j]
+            r, lane_id, c = variables[j]
             for k in indices[ii + 1 :]:
                 s, m, d = variables[k]
-                if r != s and (l[1] != m[1] or (l[0] == m[0] and c != d)):
+                cross = share_outside_g is not None and lane_id[0] != m[0] and (
+                    (share_outside_g[r] and lane_id[0] != "G") or (share_outside_g[s] and m[0] != "G")
+                )
+                if r != s and (lane_id[1] != m[1] or (lane_id[0] == m[0] and c != d) or cross):
                     conflicts.add((j, k))
     for pair in sorted(conflicts):
         add(pair, -np.inf, 1)
@@ -141,9 +164,9 @@ def complete(frame, planet_filter):
     for r in unknown:
         candidates = [variables[j][1:] for j in by_row[r] if exposed[j]]
         assert candidates
-        decks = {l[0] for l, c in candidates}
-        sides = {l[1] for l, c in candidates}
-        numbers = {c for l, c in candidates}
+        decks = {lane_id[0] for lane_id, c in candidates}
+        sides = {lane_id[1] for lane_id, c in candidates}
+        numbers = {c for lane_id, c in candidates}
         rows.append(
             dict(
                 PassengerId=ids[r],
@@ -154,7 +177,7 @@ def complete(frame, planet_filter):
                 choices=len(candidates),
             )
         )
-        domains.append([(l, int(c)) for l, c in candidates])
+        domains.append([(lane_id, int(c)) for lane_id, c in candidates])
     return (
         pd.DataFrame(rows),
         domains,
