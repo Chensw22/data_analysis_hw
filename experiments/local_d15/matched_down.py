@@ -51,7 +51,7 @@ def stress(train, test):
     )
 
 
-def run():
+def run(protocol=PROTOCOL, recover=None):
     x, y, g, ids = fr.cv.b.load_manifest()
     n = len(y)
     cell = fr.cv.at.profiles(x, g)[0]
@@ -109,6 +109,11 @@ def run():
     shifts = rank & (combined < 0.5) & missing
     truth = y == 1
     gap = truth & shifts.any(0)
+    details = None
+    if recover is not None:
+        down, details = recover(x, y, g, ids, missing)
+        assert not down[~missing].any()
+        gap = truth & down
     columns = [selected & ~truth, selected & truth, other, other & truth, gap, missing & truth]
     equal([c.sum() for c in columns[:3]], [105, 53, 53])
     by_fold = np.bincount(f, weights=(selected * (1 - 2 * y))[idx]).astype(int)
@@ -120,10 +125,10 @@ def run():
     stratified = stress(a, b)
     print("Train", a[0], "Test", b[0], pooled, stratified, flush=True)
     keep = min(pooled["matched"][1], stratified["matched"][1]) > 0 and by_fold.min() >= 0
-    packet = kv.archive(names, candidate, keep, output=kv.ma.mf.OUT.parent / PROTOCOL / "matched_down.csv")
+    packet = kv.archive(names, candidate, keep, output=kv.ma.mf.OUT.parent / protocol / "matched_down.csv")
     print(packet, flush=True)
     report = dict(
-        protocol=PROTOCOL,
+        protocol=protocol,
         sources=hashes,
         seed=SEED,
         draws=DRAWS,
@@ -142,7 +147,17 @@ def run():
         packet=packet,
         limits="Exploratory after earlier comparisons. Assumes the observed proxy disagreement rates transfer and three other fits cover possible harmful changes on missing rows. Extreme charges all uncovered positives. The resampling is conditional on fitted predictions. No leaderboard labels or uploads.",
     )
-    (fr.cv.REPORT / "matched_down.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    filename = "matched_down.json"
+    if details is not None:
+        prev = json.loads((fr.cv.REPORT / filename).read_text())
+        equal(prev["packet"]["sha256"], packet["sha256"])
+        equal(prev["test"], report["test"])
+        filename = "historical_gap.json"
+        report["replay"] = details
+        report["limits"] = (
+            "The matched set is unchanged. The recovered eligibility gate replaces the union of three alternative fits in the deduction. The old vote remains unknown for these 140 people. Proxy rates are assumed to transfer. No leaderboard labels or uploads."
+        )
+    (fr.cv.REPORT / filename).write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
