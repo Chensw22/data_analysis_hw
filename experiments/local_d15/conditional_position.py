@@ -20,7 +20,7 @@ def designs(x, g, ids):
     return [np.c_[trees.table(ids, frame=d), region] for d in frames]
 
 
-def panel(X, y, g, geometry, f, ref, deck):
+def panel(X, y, g, geometry, f, ref, deck, *, components=False):
     pair = np.full((2, len(y)), np.nan)
     for k in np.unique(f):
         t = np.flatnonzero(f != k)
@@ -59,6 +59,8 @@ def panel(X, y, g, geometry, f, ref, deck):
     native = {}
     for key, m in (("all", valid), ("paid", valid & paid), ("nonpayer", valid & ~paid)):
         native[key] = {k: po.paired(y, m, r, adjusted) for k, r in zip(("deck", "full"), pair, strict=True)}
+    if components:
+        return out, native, pair[1], adjusted
     return out, native
 
 
