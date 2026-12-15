@@ -18,17 +18,27 @@ def responses(eta, log_odds, gap):
 
 
 def panel(y, g, f, design, route):
-    pay, _, active, _, rows, partial, paid = design
+    pay, _, _, _, rows, partial, paid = design
+    plans = [(np.flatnonzero(f != k), np.flatnonzero(f == k)) for k in np.unique(f)]
+    out = replay(y, g, plans, route, pay, rows, partial, len(y))
+    cv.equal(np.flatnonzero(np.isfinite(out).all(0)), paid)
+    return out[:, paid]
+
+
+def replay(y, g, plans, route, pay, rows, partial, size):
+    """Fit each endpoint on the original training orders, allowing noncomplementary queries."""
     A, _, R, _, Z, V = route
     bills, space, context, service, donors = partial
-    out = np.full((4, len(y)), np.nan)
-    for k in np.unique(f):
-        held = f[pay[active]] == k
-        t, q = active[~held], active[held]
-        assert not np.intersect1d(g[pay[t]], g[: len(y)][f == k]).size
-        b, d, e, gap = ps.lin.coefficients(
-            t, ps.EMPTY, route, y[pay[t]], ps.EMPTY, "separate"
-        )
+    out = np.full((4, size), np.nan)
+    seen = np.zeros(size, bool)
+    for train, query_rows in plans:
+        assert train.max() < len(y) and not np.intersect1d(g[train], g[query_rows]).size
+        assert not seen[query_rows].any()
+        seen[query_rows] = True
+        t = np.flatnonzero(np.isin(pay, train))
+        q = np.flatnonzero(np.isin(pay, query_rows))
+        ask = np.isin(rows, query_rows)
+        b, d, e, gap = ps.lin.coefficients(t, ps.EMPTY, route, y[pay[t]], ps.EMPTY, "separate")
 
         out[:, pay[q]] = responses(A[q] @ b + R[q] @ d, V[q] + Z[q] @ e, gap)
         # Integrate all four responses separately. Mean gate times mean gap is not the mixture.
@@ -36,15 +46,15 @@ def panel(y, g, f, design, route):
         lookup = V + Z[:, split:] @ e[split:]
         lower, query = bills @ b + space @ d, context @ e[:split]
         for donor, group, weights, _, cost in donors:
-            select = f[rows[group]] == k
+            select = ask[group]
             j = group[select]
             shift = 3 * b[-5:][service[j]] / 1000
             eta = lower[j, None] + shift[:, None] * cost[select]
             grid = responses(eta, query[j, None] + lookup[donor], gap)
             np.testing.assert_allclose(weights[0, select].sum(1), 1, atol=1e-12, rtol=0)
             out[:, rows[j]] = np.einsum("ijk,jk->ij", grid, weights[0, select])
-    cv.equal(np.flatnonzero(np.isfinite(out).all(0)), paid)
-    return out[:, paid]
+    assert seen.all()
+    return out
 
 
 def consensus(args, f, base, sources):
@@ -79,28 +89,20 @@ def changes(flip, correct):
 
 
 def run():
-    args, design, original, route, names, folds, current, previous, fresh, sources = (
-        ps.inputs()
-    )
+    args, design, original, route, names, folds, current, previous, fresh, sources = ps.inputs()
     x, y, g, _ = args
     pay, _, _, _, rows, _, paid = design
     base = current[:, paid]
-    low, high, gate, mix = np.stack(
-        [panel(y, g, f, design, route) for f in folds], axis=1
-    )
+    low, high, gate, mix = np.stack([panel(y, g, f, design, route) for f in folds], axis=1)
     cv.equal(mix[names.index("fresh")], fresh[paid])
     for f, ref, prev, native in zip(folds, base, previous, mix, strict=True):
         old = ps.rw.dt.ft.update_bill(x, y, g, f, pay, original)
-        np.testing.assert_allclose(
-            prev[paid] + 0.25 * (native - old[paid]), ref, atol=1e-12, rtol=0
-        )
+        np.testing.assert_allclose(prev[paid] + 0.25 * (native - old[paid]), ref, atol=1e-12, rtol=0)
     floor, ceiling = (base + 0.25 * (endpoint - mix) for endpoint in (low, high))
     assert ((floor <= base + 1e-12) & (base <= ceiling + 1e-12)).all()
     assert ((base - 0.25 * mix >= -1e-12) & (base - 0.25 * mix <= 0.75 + 1e-12)).all()
 
-    all_no, missed, cell = consensus(
-        args, folds[names.index("twelvefold")], current, sources
-    )
+    all_no, missed, cell = consensus(args, folds[names.index("twelvefold")], current, sources)
     no, target = all_no[paid], y[paid] == 1
     miss = no & target
     cv.equal(miss, missed[paid])
@@ -141,13 +143,7 @@ def run():
         }
 
     groups = {"all": np.ones(len(paid), bool), "complete": ~partial, "partial": partial}
-    groups.update(
-        {
-            f"{p}_{k}": v & (planet == p)
-            for p in ("Earth", "Mars")
-            for k, v in groups.items()
-        }
-    )
+    groups.update({f"{p}_{k}": v & (planet == p) for p in ("Earth", "Mars") for k, v in groups.items()})
     panels = {}
     for i, (name, f) in enumerate(zip(names, folds[:, paid], strict=True)):
         panels[name] = {
@@ -175,17 +171,13 @@ def run():
         "all_no_controls": {
             "native_high": changes(no & (high.mean(0) >= 0.5), target),
             "always_reached": changes(no & up.all(0), target),
-            "reachable_gate_at_most_1pct": changes(
-                reachable & (weight <= 0.01), target
-            ),
+            "reachable_gate_at_most_1pct": changes(reachable & (weight <= 0.01), target),
             "reachable_gate_above_20pct": changes(reachable & (weight > 0.2), target),
         },
         "panels": panels,
     }
     print(result["mean_probabilities"]["all"], flush=True)
-    (cv.REPORT / "paid_endpoints.json").write_text(
-        json.dumps(result, indent=2, allow_nan=False) + "\n"
-    )
+    (cv.REPORT / "paid_endpoints.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
