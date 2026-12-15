@@ -153,7 +153,9 @@ def run(source=fs):
         advance=bool(passed),
         limits="Each order is withheld from supervised estimators of both arms. Price evidence uses only visible charges, registration fields and aggregate tariffs. The same development orders inform both scores.",
     )
-    filename = "fare_transfer.json" if source is fs else "age_transfer.json"
+    filename = {fs: "fare_transfer.json", age_offsets: "age_transfer.json"}.get(
+        source, source.__name__.rsplit(".", 1)[-1] + "_transfer.json"
+    )
     print(result["reference"], main["correct"], main["log_gain"], passed)
     (cv.REPORT / filename).write_text(json.dumps(result, indent=2) + "\n")
 
