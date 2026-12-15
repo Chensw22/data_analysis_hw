@@ -15,7 +15,7 @@ def fit(small, large, labels):
     return float(np.clip(gradient / (16 + information), 0, 1))
 
 
-def agreement(z, y, g, ids, fold):
+def vote_groups(z, y, g, ids, fold):
     """Retrospective coverage only. No selection or calibration uses these outcomes."""
     early = [*cv.replay.CHECKPOINTS, "prices", "bills", "neighbors"]
     extra = np.full((3, len(y)), np.nan)
@@ -37,6 +37,11 @@ def agreement(z, y, g, ids, fold):
         "seeds_aligned": extra,
         "crossed": np.stack([z["bases_only"], z["post_only"]]),
     }
+    return groups
+
+
+def agreement(z, y, g, ids, fold):
+    groups = vote_groups(z, y, g, ids, fold)
     total = 0
     correct = np.zeros(len(y), bool)
     counts = {}
