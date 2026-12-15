@@ -156,7 +156,7 @@ def run():
         limits="Outcome-free age probabilities. Label residuals fit on inner, group-disjoint training folds. Overlapping validation sets. No test outcomes.",
     )
     print(result["shared"], result["formal"], flush=True)
-    (cv.REPORT / "age_transfer.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    (cv.REPORT / "ticket_response.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
