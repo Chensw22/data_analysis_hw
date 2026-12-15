@@ -19,15 +19,15 @@ ROOT = kv.ROOT
 sv = kv.sv
 
 
-def regional(tag, c, train, ask):
+def regional(tag, c, train, ask, *, directory=OUT):
     with np.load(sv.ORDINARY / f"{tag}_cluster{c}.npz") as old:
         equal(train, old["train"])
         check = old["query"][:8]
         expected = old["p"][: len(check)]
     query = np.r_[ask, check]
-    dest = OUT / f"{tag}_cluster{c}.npz"
+    dest = directory / f"{tag}_cluster{c}.npz"
     if not dest.exists():
-        with tempfile.TemporaryDirectory(dir=OUT) as tmp:
+        with tempfile.TemporaryDirectory(dir=directory) as tmp:
             plan = Path(tmp) / "plan.npz"
             output = Path(tmp) / "scores.npz"
             np.savez_compressed(plan, train=train, query=query)

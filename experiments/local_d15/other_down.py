@@ -200,7 +200,7 @@ def scores(a, b):
     )
 
 
-def evaluate(y, g, cell, held, live):
+def evaluate(y, g, cell, held, live, *, audit_only=False):
     n = len(y)
     proxy, ranked, final, fold, use, missing = held
     name, real, base, other, keep, first, last = live
@@ -271,7 +271,9 @@ def evaluate(y, g, cell, held, live):
             promote = (
                 min(by_fold) >= 0 and min(pooled["matched"][1], separated["matched"][1]) > 0 and move.any()
             )
-            packet = kv.archive(name, out, bool(promote), output=ev.OUT.parent / PROTOCOL / "more_down.csv")
+            packet = kv.archive(
+                name, out, bool(promote and not audit_only), output=ev.OUT.parent / PROTOCOL / "more_down.csv"
+            )
     return dict(
         coverage=counts,
         rows=rows,
