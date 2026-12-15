@@ -76,7 +76,7 @@ def weights(t, q, L, z, sd):
     return kernel(d), kernel(L[q, None] - L[None, t]), kernel(d - GAP), kernel(d + GAP)
 
 
-def predict(t, q, X, L, z, sd, w, Y):
+def predict(t, q, X, L, z, sd, w, Y, *, components=False):
     pi = Y[t].mean(0)
     assert (pi > 0).all()
     model = LogisticRegression(C=0.4, max_iter=500).fit(X[t], Y[t].argmax(1))
@@ -97,6 +97,8 @@ def predict(t, q, X, L, z, sd, w, Y):
     def mix(A, B):
         return (1 - w[q, None]) * correct(A) + w[q, None] * correct(B)
 
+    if components:
+        return correct(low + above * w[t]), correct(high + below * (1 - w[t]))
     return np.stack(
         [
             p,
