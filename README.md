@@ -751,6 +751,10 @@ DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs" .ven
 DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs" .venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.receipt_residuals",run_name="__main__")'
 ```
 
+## 分类门槛附近的传送率和共同错误
+
+六折和十二折有 1,140 名乘客都判错。已查看两套概率均值按十分位宽分组的结果，发现地球 F 层付费者在 0.4 至 0.5 和 0.5 至 0.6 两个区间的传送率分别约 35% 和 64%。比较门槛两侧时需要扣除概率本身的斜率。固定在 0.5 两侧各取宽 0.10，按距离作三角加权，分别拟合直线，用两端截距差描述传送率的跳跃。对每个拟合算订单聚类稳健标准误，两套分别算再合并，并保留同一订单在两套中的相关性。另查宽度 0.05、0.15，0.30 至 0.70 每隔 0.05 的其他切点，六个人群、无正消费地球组及八个模型阶段。比较各阶段用 0.5 判定与把门槛在 0.45 至 0.55 均匀移动时的平均判对数。只作诊断，区间以拟合后的预测固定为条件。反复选型、离散预测和人群构成都可能造成跳跃，不能据此直接估计公榜分数。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
