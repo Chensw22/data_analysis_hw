@@ -1700,6 +1700,12 @@ run_earth_experiment fixed_service
 
 仅在五项消费齐全且至少一项为正、原始分类同意 v96 且细分版反对时，取细分版的票。继续执行同折连续项及 late_stable。检验新增多人改判时，同时排除原价格保护以及不依赖旧票方向的 late_stable 可见条件。后者须覆盖另外 24 个正式保护，主项对照为同样保护但不新加票价步骤。原 75 人保留。复算历史、六折、十二折和三折的分区、分方向估计及同单成败关联模拟。只有正式代理更接近现有最佳，且除三折对照外其余各套两种分组的新增净增模拟区间在整单和连续区块重采样下均高于零，才新增本地候选。
 
+按 `801eff6e`，重建全部 12,970 行的可见舱层概率，正式 4,277 人两列 TabICL 预测与存档最大差均为零。历史五折共 8,532 人，其中 4,525 人账单符合条件，两列分类有 297 处分歧。峰值内存 4,814 MiB，新缓存 157,315 字节，无新模型权重。
+
+排除两种可见保护的并集，开发 85 人、正式 51 人。保护范围覆盖原 34 处。其余五组中未受正式保护的 3,397 人，模拟旧版与最佳的分类分歧由 94 降至 69，多人单中由 35 降至 28。原 88 个额外改判中删除 1 人、增加 2 人。额外 89 人对应的历史五折修对 138 人、误改 60 人、另扣 8 人。分区加方向后的历史整单模拟区间 −13 至 +31 人，六折 −17 至 +25 人，十二折 −15 至 +27 人，未另存。
+
+依次运行 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 .venv-tabpfn/bin/python -Bu -m experiments.local_d15.fare_restore` 和 `run_earth_experiment fare_ballot`。见[五折重算](experiments/local_d15/fare_restore.py)、[复原记录](reports/local_d15/fare_restore.json)、[代理比较](experiments/local_d15/fare_ballot.py)与[分组风险](reports/local_d15/fare_ballot.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
