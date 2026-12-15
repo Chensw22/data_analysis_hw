@@ -136,7 +136,7 @@ def historical(args, cell, data):
     return out
 
 
-def archive(order, pred, keep):
+def archive(order, pred, keep, *, output=None):
     assert len(order) == len(set(order)) == 4277
     prior = []
     for path in (ROOT / "reports").glob("*/online_attempts/*.json"):
@@ -151,7 +151,7 @@ def archive(order, pred, keep):
     digest = hashlib.sha256(content).hexdigest()
     result = dict(checked=len(prior), minimum_difference=min(prior), sha256=digest, saved=False)
     if keep and min(prior) > 0:
-        path = ma.mf.OUT.parent / PROTOCOL / "keep_vote.csv"
+        path = output or ma.mf.OUT.parent / PROTOCOL / "keep_vote.csv"
         path.parent.mkdir(exist_ok=True)
         if path.exists():
             assert fr.cv.b.sha256(path) == digest

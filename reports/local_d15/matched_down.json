@@ -1,0 +1,169 @@
+{
+  "protocol": "98dbf4f4",
+  "sources": [
+    "c1c3435c8cadcd6a1ec6e41cb1c2f48c42c6fcbdf7296ca5425fceb0bf7e359f",
+    "177671c84076be44af644492576ca578a8682abcbf67840134f209fb437f8918",
+    "71601db7a944ddcbdd39e3410cd1fee55ff96e8b544c3e925dc08ec00c6cc3ac"
+  ],
+  "seed": 20270219,
+  "draws": 10000,
+  "age_bands": [
+    "under_25_or_missing",
+    "25_to_44",
+    "45_plus"
+  ],
+  "train_columns": [
+    "fixed",
+    "harmed",
+    "not_selected",
+    "could_harm",
+    "gap_harmed",
+    "gap_extreme"
+  ],
+  "test_columns": [
+    "both",
+    "sim_only",
+    "actual_only",
+    "neither"
+  ],
+  "train": [
+    [
+      73,
+      35,
+      25,
+      8,
+      6,
+      25
+    ],
+    [
+      26,
+      17,
+      23,
+      9,
+      6,
+      19
+    ],
+    [
+      6,
+      1,
+      5,
+      1,
+      4,
+      18
+    ]
+  ],
+  "test": [
+    [
+      45,
+      5,
+      7,
+      17
+    ],
+    [
+      25,
+      2,
+      1,
+      1
+    ],
+    [
+      5,
+      0,
+      0,
+      1
+    ]
+  ],
+  "changes_by_order": 67,
+  "historical_by_fold": [
+    14,
+    12,
+    10,
+    12,
+    4
+  ],
+  "missed_down": [
+    35,
+    32,
+    31
+  ],
+  "missed_down_positive": [
+    9,
+    7,
+    9
+  ],
+  "summary_order": [
+    "point",
+    "lower",
+    "upper"
+  ],
+  "pooled": {
+    "proxy": [
+      52,
+      27.0,
+      78.0
+    ],
+    "lost": [
+      14,
+      5.0,
+      25.0
+    ],
+    "uncovered": [
+      16,
+      9.0,
+      24.0
+    ],
+    "matched": [
+      22,
+      -6.0,
+      50.0
+    ],
+    "without_proxy": [
+      6,
+      -21.0,
+      36.0
+    ],
+    "extreme": [
+      -24,
+      -55.0,
+      6.0
+    ]
+  },
+  "stratified": {
+    "proxy": [
+      52,
+      27.0,
+      78.0
+    ],
+    "lost": [
+      15,
+      5.0,
+      27.0
+    ],
+    "uncovered": [
+      16,
+      9.0,
+      24.0
+    ],
+    "matched": [
+      21,
+      -7.0,
+      49.0
+    ],
+    "without_proxy": [
+      4,
+      -22.0,
+      37.0
+    ],
+    "extreme": [
+      -25,
+      -56.0,
+      5.0
+    ]
+  },
+  "packet": {
+    "checked": 242,
+    "minimum_difference": 75,
+    "sha256": "cb32d5d66fb5044450662916c35d58181c38ffdee0655b2c2cfa1d4663d4ea58",
+    "saved": false
+  },
+  "limits": "Exploratory after earlier comparisons. Assumes the observed proxy disagreement rates transfer and three other fits cover possible harmful changes on missing rows. Extreme charges all uncovered positives. The resampling is conditional on fitted predictions. No leaderboard labels or uploads."
+}
