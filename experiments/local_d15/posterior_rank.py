@@ -13,32 +13,41 @@ NAMES = ("posterior", "half", "reverse", "shuffle")
 METHODS = (NAMES[0], "base", *NAMES[1:])
 
 
-def shifts(h, groups, z, w):
+def grid(h, groups, z, w, rng):
     peak, rate = gp.ap.PEAK[h], (0.1, 0.05)[h]
     scale = np.hypot(w, 0.15)
     seed = gp.basis(z, w, peak, 0.1, smooth=True)
     obs = gp.basis(z, scale, peak, 0.1)
     orders, index = np.unique(groups, return_inverse=True)
-    rng = np.random.default_rng(gp.pt.SEED + h)
     f = (rng.permutation(len(orders)) % 4)[index]
-    delta = np.full(len(z), np.nan)
-    check = 0.0
     for k in range(4):
         t, q = f != k, f == k
         assert not np.intersect1d(groups[t], groups[q]).size
         mass, active = gp.learn(z, t, peak, rate, seed, obs, return_mass=True)
         support = np.flatnonzero(active) * 0.1 + 4000
-        numerator = np.zeros(q.sum())
-        den = np.zeros(q.sum())
-        base = np.zeros(q.sum())
+        pair = []
         for offs, prob, mat in zip((0, peak), (1 - rate, rate), obs, strict=True):
             loc = z[q] - offs
             broad = np.exp(-0.5 * ((loc - z[t].mean()) / 700) ** 2) / (700 * np.sqrt(2 * np.pi))
-            m = mat[q][:, active]
+            pair.append((prob, loc, broad * 0.05 / 0.95, mat[q][:, active]))
+        yield q, mass, support, pair
+
+
+def shifts(h, groups, z, w):
+    peak, rate = gp.ap.PEAK[h], (0.1, 0.05)[h]
+    scale = np.hypot(w, 0.15)
+    delta = np.full(len(z), np.nan)
+    check = 0.0
+    rng = np.random.default_rng(gp.pt.SEED + h)
+    for q, mass, support, pair in grid(h, groups, z, w, rng):
+        numerator = np.zeros(q.sum())
+        den = np.zeros(q.sum())
+        base = np.zeros(q.sum())
+        for prob, loc, broad, m in pair:
             pdf = m @ mass
             numerator += prob * (m @ (mass * support) - pdf * loc)
             den += prob * pdf
-            base += prob * broad * 0.05 / 0.95
+            base += prob * broad
         delta[q] = (w[q] / scale[q]) ** 2 * numerator / (den + base)
         # Independent dense check on the largest shifts. The broad component leaves the amount alone.
         for j in np.argsort(abs(delta[q]))[-3:]:
@@ -162,12 +171,8 @@ def evaluate(args, pay, options):
     return panel, paid
 
 
-def run():
-    cache, deck = position_test()
-    args, names, folds, current, previous, fresh, digests = ps.references()
-    x, y, g, ids = args
-    pay, _, original = ps.lin.design(x, g, ids)
-    options, gates = variants(cache, x, g, pay, original)
+def replay(args, pay, options, names, folds, current, previous, fresh):
+    y = args[1]
     panel, paid = evaluate(args, pay, options)
     parts = []
     for name, f, ref, before in zip(names, folds, current, previous, strict=True):
@@ -175,11 +180,21 @@ def run():
         np.testing.assert_allclose(before[paid] + 0.25 * (route - old), ref[paid], atol=1e-12, rtol=0)
         if name == "fresh":
             cv.equal(route, fresh[paid])
-        out = np.tile(ref, (len(NAMES), 1))
+        out = np.tile(ref, (len(options) - 2, 1))
         out[:, paid] += 0.25 * (np.stack(new) - route)
         assert ((out > 0) & (out < 1)).all()
         parts.append((ref, out))
         print(name, ps.po.paired(y, slice(None), ref, out[0]), flush=True)
+    return parts
+
+
+def run():
+    cache, deck = position_test()
+    args, names, folds, current, previous, fresh, digests = ps.references()
+    x, y, g, ids = args
+    pay, _, original = ps.lin.design(x, g, ids)
+    options, gates = variants(cache, x, g, pay, original)
+    parts = replay(args, pay, options, names, folds, current, previous, fresh)
     result = ps.evaluate(args, folds, names, parts, NAMES)
     result.update(
         protocol=PROTOCOL,
