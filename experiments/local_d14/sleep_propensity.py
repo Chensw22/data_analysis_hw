@@ -155,7 +155,7 @@ def assess(y, g, parts, names):
             log_gain=ll.tolist(),
             fixed=(after & ~before).sum(1).tolist(),
             harmed=(before & ~after).sum(1).tolist(),
-            by_split_log_gain=np.log(np.where(y, pred / p, (1 - pred) / (1 - p))).sum(1).round(4).tolist(),
+            by_split_log_gain=np.log(np.where(y, pred, 1 - pred) / np.where(y, p, 1 - p)).sum(1).round(4).tolist(),
         )
         print(name, net, ll)
     return results, bool((metrics[0, :, 1] > 0).all())
