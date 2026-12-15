@@ -1,6 +1,6 @@
 # Spaceship Titanic 课程项目
 
-**公榜最佳 0.83937，第 9 / 2,369 名，与第 8 名同分。** 北京时间 2026 年 12 月 15 日 07:32，[官方复核](reports/rank_first/official.json)确认排名和分数。最佳提交为 01:06 完成的[第十次提交 59879182](reports/proposal_d14_four_vote/online_attempts/20261214T170605886871Z.json)。比上次最高 0.83843 提高 0.094 个百分点，比本轮起点 0.83797 提高 0.140 个百分点。距第三名 0.85854 差 1.917 个百分点，距第一名 0.96539 差 12.602 个百分点。[本轮十次](reports/online_iteration_d14/after.json)均已完成，其中两次刷新最高分。Kaggle 当日剩余 0，累计 242 次，本轮已结束，日额度恢复后不再自动上传。
+**公榜最佳 0.83937，第 9 / 2,365 名，与第 8 名同分。** 北京时间 2026 年 12 月 15 日 11:43，[官方复核](reports/rank_first/official.json)确认排名和分数。最佳提交为 01:06 完成的[第十次提交 59879182](reports/proposal_d14_four_vote/online_attempts/20261214T170605886871Z.json)。比上次最高 0.83843 提高 0.094 个百分点，比本轮起点 0.83797 提高 0.140 个百分点。距第三名 0.86088 差 2.151 个百分点，距第一名 0.96539 差 12.602 个百分点。[本轮十次](reports/online_iteration_d14/after.json)均已完成，其中两次刷新最高分。Kaggle 日额度已恢复至 10 次，累计 242 次。[本轮总计十次的额度](reports/online_iteration_d14/authorization.json)已用完，后续仅在本地验证。
 
 最佳方案保留上一版的 24 处改判。在原有五项判定都为否的地球、火星付费乘客中，仅当两个分区模型、联合舱层模型与共用消费曲线均给出至少 60% 的传送概率，才采用四者均值。共上调 10 人。预测只使用提交时可见字段和训练订单标签，未将榜单反馈转换成训练标签。用 `.venv/bin/python -B -c 'from experiments.local_d14.four_choice import scored; print(len(scored()[0]))'` 可核对 4,277 行，见[最佳版本和校验值](reports/current_best_submission.json)。
 
@@ -11,6 +11,8 @@
 [补回邻舱后再混入双档账单模型](reports/local_d15/combined_neighbors.json)，同一六折判对 **7,497 / 8,693 人（86.24%）**，达到 98% 还需净增 1,023 人。相对仅修正账单多判对 8 人，按连续 25 单重采样的 95% 区间为 −1 至 +19。尚未确认邻舱修正的收益。[账单顺序积分](reports/local_d15/integrated_deck.json)改善了预测概率，主方案判对人数持平，两个对照均为 7,498 人（86.25%），未通过筛选。
 
 [完整十二折验证](reports/local_d15/twelvefold.json)每次使用 11/12 的训练订单，判对 7,496 人（86.23%），比六折少 1 人。两套概率等权平均为 7,500 人（86.28%），与六折差值的 95% 整单区间为 −12 至 +18，沿用六折参照。[检查 26 路现成判定](reports/local_d15/scale_mix.json)发现仍有 674 人无一判对，仅靠逐人选票无法达到 98%。
+
+[同舱层、同价的其他训练订单](reports/local_d15/fare_pairs.json)能让独立双档模型在六折和十二折各多判对 21、20 人，加入完整组合后的额外收益为 0、−1 人。[历史五折复验](reports/local_d15/rank_replay.json)显示，两种同价模型共同支持的改判与最佳提交相差 11 人，尚无稳定净增证据。[G 层连续舱段](reports/local_d15/cabin_runs.json)的分类收益为 0、−4 人，维持原参照。
 
 ## 地球儿童的休眠与年龄是否需要联动
 
