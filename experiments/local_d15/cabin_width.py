@@ -146,9 +146,14 @@ def legacy(args, cell, z, inputs, age):
     plans.append((np.arange(n), np.arange(n, len(g))))
     out, coefs = predict(g, y, r, inputs, age, plans)
     allowed, veto = anchors(args, cell, z, r, inputs[0])
+    return replay(g, y, f, z, r, out, allowed, veto, NAMES, coefs)
+
+
+def replay(g, y, f, z, r, out, allowed, veto, names, coefs):
+    n = len(y)
     before = allowed & (r < 0.5)
     report = {}
-    for key, p in zip(NAMES, out, strict=True):
+    for key, p in zip(names, out, strict=True):
         after = allowed & (p < 0.5)
         record = {}
         for name, rule in (("replace", after), ("extra", after | before), ("cancel", after & before)):
