@@ -96,7 +96,15 @@ def forecasts(theta, material, t, labels, q):
     return lower + delta * np.stack([posterior[q], other[q], single])
 
 
-def panel(args, pay, arrays, material, f, ref):
+def compare(start, material, t, labels, q):
+    params, gain = fit(material, t, labels, start)
+    update, _, base = forecasts(start, material, t, labels, q)
+    conditional, unlabelled, individual = forecasts(params, material, t, labels, q)
+    predictions = np.stack([base, conditional, update, unlabelled, individual])
+    return predictions, dict(training_gain=round(gain, 5), gap=round(float(params[-1] * 3), 5))
+
+
+def panel(args, pay, arrays, material, f, ref, evaluate, names):
     x, y, g, ids = args
     count = int(f.max() + 1)
     i = np.flatnonzero(pay < len(y))
@@ -109,7 +117,7 @@ def panel(args, pay, arrays, material, f, ref):
     else:
         with np.load(tw.OUT / "replay.npz") as z:
             origin, bill = z["neighbors"], z["bill_estimate"]
-    p = np.full((5, len(rows)), np.nan)
+    p = np.full((1 + len(names), len(rows)), np.nan)
     fits = []
     for k in range(count):
         t, q = i[f[rows] != k], i[f[rows] == k]
@@ -118,24 +126,21 @@ def panel(args, pay, arrays, material, f, ref):
         b, d, e, h = lin.coefficients(t, EMPTY, arrays, labels, EMPTY, "separate")
         assert len(d) == 4 and len(b) + len(d) == material[0].shape[1]
         start = np.r_[b, d, e, h]
-        params, gain = fit(material, t, labels, start)
-        update, _, base = forecasts(start, material, t, labels, q)
-        conditional, unlabelled, individual = forecasts(params, material, t, labels, q)
-        p[:, q] = np.stack([base, conditional, update, unlabelled, individual])
-        fits.append(dict(training_gain=round(gain, 5), gap=round(float(params[-1] * 3), 5)))
+        p[:, q], info = evaluate(start, material, t, labels, q)
+        fits.append(info)
         print(count, k, fits[-1], flush=True)
     assert np.isfinite(p).all()
     np.testing.assert_allclose(p[0], bill[rows], atol=1e-10, rtol=0)
     mixed = 0.75 * origin[rows] + 0.25 * p
     np.testing.assert_allclose(mixed[0], ref[rows], atol=1e-10, rtol=0)
-    result = np.tile(ref, (len(NAMES), 1))
+    result = np.tile(ref, (len(names), 1))
     result[:, rows] = mixed[1:]
     # Machine precision can round an extreme normal CDF to zero or one.
     native = np.clip(p, 1e-12, 1 - 1e-12)
     return (ref, result), (native[0], native[1:]), fits
 
 
-def run():
+def run(evaluate=compare, names=NAMES, protocol=PROTOCOL, filename="track_probit.json"):
     args = cv.b.load_manifest()
     x, y, g, ids = args
     pay, _, arrays = lin.design(x, g, ids)
@@ -143,16 +148,16 @@ def run():
     material = context(g, pay, arrays)
     parts, bills, fits = [], [], {}
     for m, ref in zip([6, 12], final[1:], strict=True):
-        part, bill, fits[m] = panel(args, pay, arrays, material, f % m, ref)
+        part, bill, fits[m] = panel(args, pay, arrays, material, f % m, ref, evaluate, names)
         parts.append(part)
         bills.append(bill)
     i = pay[pay < len(y)]
-    stats, ok = ct.summarize(y, g, final, parts, np.isin(np.arange(len(y)), i), NAMES)
-    native, _ = cv.up.sleep_propensity.assess(y[i], g[i], bills, NAMES)
-    primary = native[NAMES[0]]
+    stats, ok = ct.summarize(y, g, final, parts, np.isin(np.arange(len(y)), i), names)
+    native, _ = cv.up.sleep_propensity.assess(y[i], g[i], bills, names)
+    primary = native[names[0]]
     passed = bool(ok and min(primary[k][0] for k in ("net", "log_gain")) > 0)
     report = dict(
-        protocol=PROTOCOL,
+        protocol=protocol,
         sources=hashes,
         n=len(i),
         fits=fits,
@@ -161,7 +166,7 @@ def run():
         advance=passed,
         limits="The labeled training orders alone contribute outcome likelihoods. This development comparison uses the same passenger labels in both outer splits.",
     )
-    (cv.REPORT / "track_probit.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    (cv.REPORT / filename).write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
