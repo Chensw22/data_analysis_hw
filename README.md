@@ -2166,6 +2166,12 @@ G 层地球付费者的账单总额在左舷相距 1 至 5 舱的乘客间呈负
 
 运行 `run_earth_experiment grid_prices` 和 `.venv/bin/python -B -c 'import sys; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); from experiments.local_d15 import fare_transfer as ft, grid_prices as src; ft.run(src)'` 可复算[原价估计](experiments/local_d15/grid_prices.py)、[各组密度](reports/local_d15/grid_prices.json)和[两套分类比较](reports/local_d15/grid_prices_transfer.json)。
 
+## 单独更换价格上调条件能否复现
+
+只在有完整双档账单的地球、火星乘客中检验。上一步的两套对照已有 +2、+3，尚不清楚收益有多少来自同一批乘客，以及是否只出现在旧参照。现将价格上调环节的共用曲线改为使用 d4768ba8 的高低档网格密度比。保持 60% 界线、分区预测、航线校正、四分之一账单与其他步骤不变。主项用这项预测完整替换该环节。对照为只新增上调、只撤销上调和仅在上调资格不变时更新概率。
+
+对 3a504c7d 的九套参照按订单留出重算该环节，单列六折、十二折以外的七套，统计多套中反复发生的改判和 27 路共同错误。另按正式 59879182 规则重新判断四模型的一致上调，只换对应的一列，检查和本地改判是否同源。主项须在其余七套均净增、似然提高，并在订单与连续区块两种重采样中均有正的增量下界，九套无回退且共同错误修复增加、共同正确损失不增，正式名单也有新增改判才考虑进一步复验。仅作本地比较。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
