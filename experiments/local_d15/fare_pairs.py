@@ -19,6 +19,8 @@ def neighbors(x, g, idx, home):
     assert not x.Deck.iloc[idx].isna().any()
     edges = []
     for h, i, L, s, a, r, _ in ap.inputs(x, g):
+        if h > home.max():
+            break
         j = order[i]
         keep = j >= 0
         pos = j[keep]
