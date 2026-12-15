@@ -86,6 +86,71 @@ def compare(g, fold, cell, chosen, truth, early, targets):
     return dict(train=total.tolist(), test=targets.tolist(), main=primary, early=penalty), bool(minimum > 0)
 
 
+def protected(args, cell, live):
+    from experiments.local_d14 import four_vote as four
+
+    _, y, _, ids = args
+    n = len(y)
+    predict, reg, valid, _ = four.u.setup(*args)
+
+    def mask(raw, pair, deck, pool, groups):
+        avg = (raw[0] + raw[1]) / 2
+        paid = np.where(groups < 2, (avg + raw[2]) / 2, avg)
+        visible = np.stack([raw[0], raw[1], paid])
+        price = np.vstack((pair, deck, pool))
+        assert np.isfinite(visible).all() and np.isfinite(price).all()
+        return (visible < 0.5).all(0) & (price >= 0.6).all(0), visible
+
+    def select(eta, raw, stages, inner, pair, deck, pool, groups, j):
+        return mask(raw[:, j], pair, deck, pool, groups[j])[0]
+
+    choices, people, _ = four.history_parts(*args, predict, valid, select)
+    train = np.zeros(n, bool)
+    train[np.concatenate(people)] = np.concatenate(choices)
+    t, q = sv.get_rows("full")
+    idx, deck, pool = predict(t, q, True)
+    equal(idx, q[valid[q]])
+    _, raw, _ = sv.layers("full", ids, y, t, q)
+    pair = reg["test"][:, idx]
+    loc = idx - n
+    test = np.zeros(len(q), bool)
+    test[loc], observed = mask(raw[:, loc], pair, deck, pool, cell[idx])
+    name, real, _, proxy, locked, ranked, final = live
+    with np.load(ev.ROOT / "artifacts/proposal_d14_four_vote/prediction_packet.npz") as z:
+        equal(z["ids"], name)
+        equal(z["rows"], loc)
+        np.testing.assert_allclose(observed, z["checks"][1:], atol=1.0e-10, rtol=0)
+        np.testing.assert_allclose(np.vstack([pair, deck, pool]), z["scores"], atol=1.0e-7, rtol=0)
+        equal(test[loc], (z["checks"][1:].max(0) < 0.5) & (z["scores"].min(0) >= 0.60))
+        equal(test, real & (z["parent"] < 0.5))
+    initial = (cell[n:] != 4) & ~proxy & ~ranked & final
+    equal(test, initial & locked)
+    equal(
+        [test.sum(), initial.sum(), (locked & (cell[n:] == 4) & ranked & ~final & proxy).sum()], [10, 68, 0]
+    )
+    return train, test
+
+
+def check_rule(args, cell, held, live, early, targets):
+    _, y, g, _ = args
+    prior, ranked, final, fold, use, _ = held
+    choice = use & ~ranked & final & ~prior
+    audit = od.evaluate(y, g, cell, (*held[:-1], np.zeros(len(y), bool)), live, audit_only=True)
+    counts = np.array(audit["test"])[1::2]
+    equal(counts[:, 0], targets[:, 1])
+    equal(counts.sum(1), targets[:, 0])
+    comparison, ok = compare(g[: len(y)], fold, cell, choice, y, early, targets)
+    evidence = audit["results"]["up"]
+    train = np.array(comparison["train"])
+    equal(train[:, 0] + train[:, 2], np.array(audit["train"])[1::2, 0])
+    equal(train[:, 1], np.array(audit["train"])[1::2, 1])
+    passed = (
+        ok
+        and min(*evidence["folds"], evidence["pooled"]["matched"][1], evidence["separated"]["matched"][1]) > 0
+    )
+    return dict(**comparison, fallback=evidence, passed=passed)
+
+
 def run():
     args, cell, _ = ev.stage.roster()
     x, y, g, ids = args
@@ -121,7 +186,25 @@ def run():
     old = np.array(score["test"])[1::2]
     equal(table[:, 1], old[:, 0])
     equal(table[:, 0], old.sum(1))
-    comparison, keep = compare(g[:n], fold, cell, chosen, y, reference(args), table)
+    early = reference(args)
+    baseline, previous_ok = compare(g[:n], fold, cell, chosen, y, early, table)
+    assert previous_ok
+    blocked, reserve = protected(args, cell, live)
+    count = np.bincount(cell[n:][reserve], minlength=6)[list(od.CELLS)]
+    equal(count, [6, 1, 3, 0, 0])
+    all_rows = table.copy()
+    all_rows[:, 0] += count
+    control = check_rule(args, cell, held, (*live[:4], locked & ~reserve, first, last), early, all_rows)
+    after = (*held[:4], use & ~blocked, missing)
+    comparison = check_rule(args, cell, after, live, early, table)
+    omitted = chosen & blocked
+    keep = comparison["passed"]
+    equal(len(y[chosen & ~blocked]), np.sum(comparison["train"]))
+    equal(
+        np.array(comparison["fallback"]["folds"])
+        + np.bincount(fold[omitted], weights=2 * y[omitted].astype(int) - 1, minlength=5),
+        score["results"]["up"]["folds"],
+    )
     candidate = base | move
     equal(candidate[locked], real[locked])
     equal([((~candidate) & real).sum(), (candidate & ~real).sum(), (candidate != base).sum()], [75, 44, 44])
@@ -136,14 +219,24 @@ def run():
         test_columns=["eligible_proxy", "matched"],
         upgrade_by_order=len(np.unique(g[n:][move])),
         earlier_support=int((move & ~earlier).sum()),
-        fallback=score["results"]["up"],
+        correction="cbfbc36d",
+        before=dict(point=baseline["main"]["point"], folds=score["results"]["up"]["folds"]),
+        visible_gate=dict(
+            train=int(blocked.sum()),
+            omitted=int(omitted.sum()),
+            fixed=int(y[omitted].sum()),
+            test=count.tolist(),
+        ),
+        all_exclusions=control,
+        depends_on_gate=keep and not control["passed"],
         **comparison,
         packet=packet,
         advance=packet["saved"],
-        limits="Only 44 upward changes are assessed here. No test outcomes. The matched-mix calculation assumes transfer of stratum rates. Earlier and main references use the same legacy vote surrogate and the same development data.",
+        preferred=119 if packet["saved"] else 75,
+        limits="The symmetric visible gate reproduces the 10 prior test upgrades. It does not recover every historical training vote. Only 44 upward changes are assessed here. No test outcomes. The matched-mix calculation assumes transfer of stratum rates. Earlier and main references use the same legacy vote surrogate and the same development data.",
     )
     (me.REPORT / "matched_both.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    print(comparison, report["earlier_support"], packet, flush=True)
+    print(report["visible_gate"], report["preferred"], control["passed"], comparison["passed"], flush=True)
 
 
 if __name__ == "__main__":
