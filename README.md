@@ -1764,6 +1764,8 @@ run_earth_experiment fixed_service
 
 先重放原双档及原组合。在六、十二折中，只有原生双档及全员组合两项都提高判对数和对数似然，组合共同错例净减少且两项按订单及连续 128 号段的重采样区间下界都为正，才评估候选。
 
+按 `ceb337fa`，对齐价格更新让独立双档模型六折、十二折净增 5、6 人，放入完整组合变为 +2、−1 人。只匹配同层原金额的对照让独立模型净增 15、16 人，对数似然提升 19.9193、21.1024，整单重采样的平均净增区间 +5.5 至 +26 人；完整组合则是 0、−2 人，对数似然仍提高 2.6883、2.8425。没有替换组合。抽查首折每个母星每五人取一人，按两种基础价格逐项对照密度和预测值，最大误差 4 × 10⁻¹⁵ 以内。运行 `run_earth_experiment posterior_fares` 重建[模型](experiments/local_d15/posterior_fares.py)和[结果](reports/local_d15/posterior_fares.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
