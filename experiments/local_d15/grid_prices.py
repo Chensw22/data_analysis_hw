@@ -40,7 +40,7 @@ def basis(z, scale, peak, step, *, smooth=False):
     return row(z), row(z - peak)
 
 
-def learn(z, train, peak, rate, seed, obs):
+def learn(z, train, peak, rate, seed, obs, *, return_mass=False):
     # Each training observation initially spreads its mass over the uncertainty of its measured price.
     a, b = (m[train] for m in seed)
     mass = (1 - rate) * np.asarray(a.sum(0)).ravel() + rate * np.asarray(b.sum(0)).ravel()
@@ -66,6 +66,8 @@ def learn(z, train, peak, rate, seed, obs):
         mass *= fit.T @ (1 / density)
         mass /= mass.sum()
     assert np.diff(ll).min() >= -1e-8
+    if return_mass:
+        return mass, active
     return (
         held(),
         initial,

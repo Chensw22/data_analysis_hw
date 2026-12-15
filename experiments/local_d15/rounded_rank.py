@@ -14,7 +14,7 @@ SEED = 20270214
 NAMES = ("fixed", "own17", "own33", "median", "shuffled", "all32", "all64")
 
 
-def visible():
+def visible(*, with_offsets=False):
     fields = ["PassengerId", "HomePlanet", "Age", "Destination", "Cabin", *FEES]
     x = pd.concat(
         [pd.read_csv(ROOT / "data/official" / f"{part}.csv", usecols=fields) for part in ("train", "test")],
@@ -36,7 +36,7 @@ def visible():
     ratio = dp.ps.peer_prices.features(x, g)[0][0]
     grp, inv = np.unique(g, return_inverse=True)
     split = (np.random.default_rng(SEED).permutation(len(grp)) % 5)[inv]
-    for h, i, L, sd, *_ in dp.ps.ap.inputs(x, g):
+    for h, i, L, sd, a, r, _ in dp.ps.ap.inputs(x, g):
         if h > 1:
             continue
         ok = registered[i]
@@ -44,7 +44,7 @@ def visible():
         types, y = np.unique(deck[idx], return_inverse=True)
         assert "".join(types) == ("EFG", "DEF")[h] and len(idx) == (3580, 1218)[h]
         assert np.isfinite(ratio[idx]).all()
-        yield (
+        fields = (
             h,
             idx,
             g[idx],
@@ -55,6 +55,11 @@ def visible():
             ratio[idx],
             y,
         )
+        if with_offsets:
+            offset = dp.ps.ap.AGE[h, a[ok]] + dp.ps.ap.ROUTE[h, r[ok]]
+            yield (*fields, offset)
+        else:
+            yield fields
 
 
 def fit(t, L, y, u, r):

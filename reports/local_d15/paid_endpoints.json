@@ -1,0 +1,1273 @@
+{
+  "baseline": "4020e901",
+  "sources": {
+    "route_europa": "8ad65e219c831ff585325c37c626e5d79c3efb80d8b55d0fe8940a88dc5813cf",
+    "fresh_assess": "11dd5bffb513526cc4daa5c965c12dbfb0903d64023a35a6d6ee8635eb7848d1",
+    "twelvefold": "71601db7a944ddcbdd39e3410cd1fee55ff96e8b544c3e925dc08ec00c6cc3ac",
+    "other_missing": "e2a42c4aced0e48df3b616e7da4140f02b40a2ad4f29012a6a28bf85cb507aba"
+  },
+  "checks": "Fresh native mixture identical. All nine quarter-bill replays agree within 1e-12.",
+  "limits": "Descriptive only. The endpoints are model predictions, not observed states. The 36-output all_no mask ignores missing votes and is used only after prediction. Panels reuse people. Mean probabilities and consensus are not inference features.",
+  "interval": "base + 0.25 * ([low, high] - native mixture), positive at 0.5",
+  "paid_missed": 233,
+  "uncovered_by_profile": {
+    "Earth": 12,
+    "Mars": 2,
+    "Europa_or_other": 47
+  },
+  "uncovered_earth_mars": {
+    "HomePlanet": 4,
+    "Deck": 3,
+    "Destination": 3,
+    "Age": 3,
+    "multiple_charges": 1
+  },
+  "mean_probabilities": {
+    "all": {
+      "support": 3568,
+      "all_no": 2328,
+      "missed": 172,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 172,
+      "mixture_negative": 171,
+      "gate_below_10pct": 126,
+      "never_reached": 123,
+      "always_reached": 7,
+      "force_high": {
+        "flips": 89,
+        "repaired": 25,
+        "broken": 64,
+        "net": -39
+      }
+    },
+    "complete": {
+      "support": 3200,
+      "all_no": 2077,
+      "missed": 144,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 144,
+      "mixture_negative": 143,
+      "gate_below_10pct": 110,
+      "never_reached": 101,
+      "always_reached": 7,
+      "force_high": {
+        "flips": 75,
+        "repaired": 22,
+        "broken": 53,
+        "net": -31
+      }
+    },
+    "partial": {
+      "support": 368,
+      "all_no": 251,
+      "missed": 28,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 28,
+      "mixture_negative": 28,
+      "gate_below_10pct": 16,
+      "never_reached": 22,
+      "always_reached": 0,
+      "force_high": {
+        "flips": 14,
+        "repaired": 3,
+        "broken": 11,
+        "net": -8
+      }
+    },
+    "Earth_all": {
+      "support": 2687,
+      "all_no": 1682,
+      "missed": 128,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 128,
+      "mixture_negative": 127,
+      "gate_below_10pct": 90,
+      "never_reached": 92,
+      "always_reached": 6,
+      "force_high": {
+        "flips": 69,
+        "repaired": 18,
+        "broken": 51,
+        "net": -33
+      }
+    },
+    "Earth_complete": {
+      "support": 2403,
+      "all_no": 1491,
+      "missed": 112,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 112,
+      "mixture_negative": 111,
+      "gate_below_10pct": 83,
+      "never_reached": 78,
+      "always_reached": 6,
+      "force_high": {
+        "flips": 59,
+        "repaired": 17,
+        "broken": 42,
+        "net": -25
+      }
+    },
+    "Earth_partial": {
+      "support": 284,
+      "all_no": 191,
+      "missed": 16,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 16,
+      "mixture_negative": 16,
+      "gate_below_10pct": 7,
+      "never_reached": 14,
+      "always_reached": 0,
+      "force_high": {
+        "flips": 10,
+        "repaired": 1,
+        "broken": 9,
+        "net": -8
+      }
+    },
+    "Mars_all": {
+      "support": 881,
+      "all_no": 646,
+      "missed": 44,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 44,
+      "mixture_negative": 44,
+      "gate_below_10pct": 36,
+      "never_reached": 31,
+      "always_reached": 1,
+      "force_high": {
+        "flips": 20,
+        "repaired": 7,
+        "broken": 13,
+        "net": -6
+      }
+    },
+    "Mars_complete": {
+      "support": 797,
+      "all_no": 586,
+      "missed": 32,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 32,
+      "mixture_negative": 32,
+      "gate_below_10pct": 27,
+      "never_reached": 23,
+      "always_reached": 1,
+      "force_high": {
+        "flips": 16,
+        "repaired": 5,
+        "broken": 11,
+        "net": -6
+      }
+    },
+    "Mars_partial": {
+      "support": 84,
+      "all_no": 60,
+      "missed": 12,
+      "both_negative": 0,
+      "both_positive": 0,
+      "split": 12,
+      "mixture_negative": 12,
+      "gate_below_10pct": 9,
+      "never_reached": 8,
+      "always_reached": 0,
+      "force_high": {
+        "flips": 4,
+        "repaired": 2,
+        "broken": 2,
+        "net": 0
+      }
+    }
+  },
+  "all_no_controls": {
+    "native_high": {
+      "flips": 2074,
+      "repaired": 172,
+      "broken": 1902,
+      "net": -1730
+    },
+    "always_reached": {
+      "flips": 24,
+      "repaired": 7,
+      "broken": 17,
+      "net": -10
+    },
+    "reachable_gate_at_most_1pct": {
+      "flips": 35,
+      "repaired": 13,
+      "broken": 22,
+      "net": -9
+    },
+    "reachable_gate_above_20pct": {
+      "flips": 4,
+      "repaired": 2,
+      "broken": 2,
+      "net": 0
+    }
+  },
+  "panels": {
+    "aligned": {
+      "total": {
+        "high": {
+          "flips": 308,
+          "repaired": 110,
+          "broken": 198,
+          "net": -88
+        },
+        "low": {
+          "flips": 45,
+          "repaired": 9,
+          "broken": 36,
+          "net": -27
+        },
+        "high_all_no": {
+          "flips": 97,
+          "repaired": 30,
+          "broken": 67,
+          "net": -37
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 71,
+            "repaired": 26,
+            "broken": 45,
+            "net": -19
+          },
+          "low": {
+            "flips": 12,
+            "repaired": 2,
+            "broken": 10,
+            "net": -8
+          },
+          "high_all_no": {
+            "flips": 25,
+            "repaired": 5,
+            "broken": 20,
+            "net": -15
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 83,
+            "repaired": 25,
+            "broken": 58,
+            "net": -33
+          },
+          "low": {
+            "flips": 10,
+            "repaired": 3,
+            "broken": 7,
+            "net": -4
+          },
+          "high_all_no": {
+            "flips": 20,
+            "repaired": 7,
+            "broken": 13,
+            "net": -6
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 74,
+            "repaired": 23,
+            "broken": 51,
+            "net": -28
+          },
+          "low": {
+            "flips": 11,
+            "repaired": 2,
+            "broken": 9,
+            "net": -7
+          },
+          "high_all_no": {
+            "flips": 22,
+            "repaired": 7,
+            "broken": 15,
+            "net": -8
+          }
+        },
+        "3": {
+          "high": {
+            "flips": 80,
+            "repaired": 36,
+            "broken": 44,
+            "net": -8
+          },
+          "low": {
+            "flips": 12,
+            "repaired": 2,
+            "broken": 10,
+            "net": -8
+          },
+          "high_all_no": {
+            "flips": 30,
+            "repaired": 11,
+            "broken": 19,
+            "net": -8
+          }
+        }
+      }
+    },
+    "new": {
+      "total": {
+        "high": {
+          "flips": 293,
+          "repaired": 110,
+          "broken": 183,
+          "net": -73
+        },
+        "low": {
+          "flips": 46,
+          "repaired": 12,
+          "broken": 34,
+          "net": -22
+        },
+        "high_all_no": {
+          "flips": 86,
+          "repaired": 25,
+          "broken": 61,
+          "net": -36
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 108,
+            "repaired": 45,
+            "broken": 63,
+            "net": -18
+          },
+          "low": {
+            "flips": 13,
+            "repaired": 3,
+            "broken": 10,
+            "net": -7
+          },
+          "high_all_no": {
+            "flips": 32,
+            "repaired": 8,
+            "broken": 24,
+            "net": -16
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 84,
+            "repaired": 29,
+            "broken": 55,
+            "net": -26
+          },
+          "low": {
+            "flips": 21,
+            "repaired": 8,
+            "broken": 13,
+            "net": -5
+          },
+          "high_all_no": {
+            "flips": 29,
+            "repaired": 9,
+            "broken": 20,
+            "net": -11
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 101,
+            "repaired": 36,
+            "broken": 65,
+            "net": -29
+          },
+          "low": {
+            "flips": 12,
+            "repaired": 1,
+            "broken": 11,
+            "net": -10
+          },
+          "high_all_no": {
+            "flips": 25,
+            "repaired": 8,
+            "broken": 17,
+            "net": -9
+          }
+        }
+      }
+    },
+    "block": {
+      "total": {
+        "high": {
+          "flips": 309,
+          "repaired": 101,
+          "broken": 208,
+          "net": -107
+        },
+        "low": {
+          "flips": 49,
+          "repaired": 10,
+          "broken": 39,
+          "net": -29
+        },
+        "high_all_no": {
+          "flips": 101,
+          "repaired": 25,
+          "broken": 76,
+          "net": -51
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 79,
+            "repaired": 29,
+            "broken": 50,
+            "net": -21
+          },
+          "low": {
+            "flips": 12,
+            "repaired": 3,
+            "broken": 9,
+            "net": -6
+          },
+          "high_all_no": {
+            "flips": 21,
+            "repaired": 4,
+            "broken": 17,
+            "net": -13
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 77,
+            "repaired": 20,
+            "broken": 57,
+            "net": -37
+          },
+          "low": {
+            "flips": 14,
+            "repaired": 2,
+            "broken": 12,
+            "net": -10
+          },
+          "high_all_no": {
+            "flips": 30,
+            "repaired": 5,
+            "broken": 25,
+            "net": -20
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 67,
+            "repaired": 20,
+            "broken": 47,
+            "net": -27
+          },
+          "low": {
+            "flips": 14,
+            "repaired": 5,
+            "broken": 9,
+            "net": -4
+          },
+          "high_all_no": {
+            "flips": 21,
+            "repaired": 5,
+            "broken": 16,
+            "net": -11
+          }
+        },
+        "3": {
+          "high": {
+            "flips": 86,
+            "repaired": 32,
+            "broken": 54,
+            "net": -22
+          },
+          "low": {
+            "flips": 9,
+            "repaired": 0,
+            "broken": 9,
+            "net": -9
+          },
+          "high_all_no": {
+            "flips": 29,
+            "repaired": 11,
+            "broken": 18,
+            "net": -7
+          }
+        }
+      }
+    },
+    "third": {
+      "total": {
+        "high": {
+          "flips": 302,
+          "repaired": 111,
+          "broken": 191,
+          "net": -80
+        },
+        "low": {
+          "flips": 51,
+          "repaired": 14,
+          "broken": 37,
+          "net": -23
+        },
+        "high_all_no": {
+          "flips": 91,
+          "repaired": 26,
+          "broken": 65,
+          "net": -39
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 92,
+            "repaired": 31,
+            "broken": 61,
+            "net": -30
+          },
+          "low": {
+            "flips": 12,
+            "repaired": 5,
+            "broken": 7,
+            "net": -2
+          },
+          "high_all_no": {
+            "flips": 23,
+            "repaired": 5,
+            "broken": 18,
+            "net": -13
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 112,
+            "repaired": 47,
+            "broken": 65,
+            "net": -18
+          },
+          "low": {
+            "flips": 15,
+            "repaired": 2,
+            "broken": 13,
+            "net": -11
+          },
+          "high_all_no": {
+            "flips": 30,
+            "repaired": 11,
+            "broken": 19,
+            "net": -8
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 98,
+            "repaired": 33,
+            "broken": 65,
+            "net": -32
+          },
+          "low": {
+            "flips": 24,
+            "repaired": 7,
+            "broken": 17,
+            "net": -10
+          },
+          "high_all_no": {
+            "flips": 38,
+            "repaired": 10,
+            "broken": 28,
+            "net": -18
+          }
+        }
+      }
+    },
+    "repeat": {
+      "total": {
+        "high": {
+          "flips": 302,
+          "repaired": 105,
+          "broken": 197,
+          "net": -92
+        },
+        "low": {
+          "flips": 41,
+          "repaired": 7,
+          "broken": 34,
+          "net": -27
+        },
+        "high_all_no": {
+          "flips": 99,
+          "repaired": 25,
+          "broken": 74,
+          "net": -49
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 92,
+            "repaired": 36,
+            "broken": 56,
+            "net": -20
+          },
+          "low": {
+            "flips": 11,
+            "repaired": 3,
+            "broken": 8,
+            "net": -5
+          },
+          "high_all_no": {
+            "flips": 29,
+            "repaired": 9,
+            "broken": 20,
+            "net": -11
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 100,
+            "repaired": 31,
+            "broken": 69,
+            "net": -38
+          },
+          "low": {
+            "flips": 12,
+            "repaired": 1,
+            "broken": 11,
+            "net": -10
+          },
+          "high_all_no": {
+            "flips": 42,
+            "repaired": 9,
+            "broken": 33,
+            "net": -24
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 110,
+            "repaired": 38,
+            "broken": 72,
+            "net": -34
+          },
+          "low": {
+            "flips": 18,
+            "repaired": 3,
+            "broken": 15,
+            "net": -12
+          },
+          "high_all_no": {
+            "flips": 28,
+            "repaired": 7,
+            "broken": 21,
+            "net": -14
+          }
+        }
+      }
+    },
+    "macro": {
+      "total": {
+        "high": {
+          "flips": 318,
+          "repaired": 117,
+          "broken": 201,
+          "net": -84
+        },
+        "low": {
+          "flips": 56,
+          "repaired": 17,
+          "broken": 39,
+          "net": -22
+        },
+        "high_all_no": {
+          "flips": 105,
+          "repaired": 25,
+          "broken": 80,
+          "net": -55
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 100,
+            "repaired": 26,
+            "broken": 74,
+            "net": -48
+          },
+          "low": {
+            "flips": 21,
+            "repaired": 10,
+            "broken": 11,
+            "net": -1
+          },
+          "high_all_no": {
+            "flips": 36,
+            "repaired": 6,
+            "broken": 30,
+            "net": -24
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 114,
+            "repaired": 52,
+            "broken": 62,
+            "net": -10
+          },
+          "low": {
+            "flips": 17,
+            "repaired": 4,
+            "broken": 13,
+            "net": -9
+          },
+          "high_all_no": {
+            "flips": 38,
+            "repaired": 12,
+            "broken": 26,
+            "net": -14
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 104,
+            "repaired": 39,
+            "broken": 65,
+            "net": -26
+          },
+          "low": {
+            "flips": 18,
+            "repaired": 3,
+            "broken": 15,
+            "net": -12
+          },
+          "high_all_no": {
+            "flips": 31,
+            "repaired": 7,
+            "broken": 24,
+            "net": -17
+          }
+        }
+      }
+    },
+    "sixfold": {
+      "total": {
+        "high": {
+          "flips": 301,
+          "repaired": 97,
+          "broken": 204,
+          "net": -107
+        },
+        "low": {
+          "flips": 41,
+          "repaired": 9,
+          "broken": 32,
+          "net": -23
+        },
+        "high_all_no": {
+          "flips": 88,
+          "repaired": 22,
+          "broken": 66,
+          "net": -44
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 50,
+            "repaired": 19,
+            "broken": 31,
+            "net": -12
+          },
+          "low": {
+            "flips": 9,
+            "repaired": 2,
+            "broken": 7,
+            "net": -5
+          },
+          "high_all_no": {
+            "flips": 20,
+            "repaired": 5,
+            "broken": 15,
+            "net": -10
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 46,
+            "repaired": 11,
+            "broken": 35,
+            "net": -24
+          },
+          "low": {
+            "flips": 7,
+            "repaired": 2,
+            "broken": 5,
+            "net": -3
+          },
+          "high_all_no": {
+            "flips": 17,
+            "repaired": 4,
+            "broken": 13,
+            "net": -9
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 53,
+            "repaired": 16,
+            "broken": 37,
+            "net": -21
+          },
+          "low": {
+            "flips": 8,
+            "repaired": 2,
+            "broken": 6,
+            "net": -4
+          },
+          "high_all_no": {
+            "flips": 12,
+            "repaired": 2,
+            "broken": 10,
+            "net": -8
+          }
+        },
+        "3": {
+          "high": {
+            "flips": 50,
+            "repaired": 19,
+            "broken": 31,
+            "net": -12
+          },
+          "low": {
+            "flips": 9,
+            "repaired": 0,
+            "broken": 9,
+            "net": -9
+          },
+          "high_all_no": {
+            "flips": 11,
+            "repaired": 2,
+            "broken": 9,
+            "net": -7
+          }
+        },
+        "4": {
+          "high": {
+            "flips": 49,
+            "repaired": 16,
+            "broken": 33,
+            "net": -17
+          },
+          "low": {
+            "flips": 7,
+            "repaired": 3,
+            "broken": 4,
+            "net": -1
+          },
+          "high_all_no": {
+            "flips": 16,
+            "repaired": 6,
+            "broken": 10,
+            "net": -4
+          }
+        },
+        "5": {
+          "high": {
+            "flips": 53,
+            "repaired": 16,
+            "broken": 37,
+            "net": -21
+          },
+          "low": {
+            "flips": 1,
+            "repaired": 0,
+            "broken": 1,
+            "net": -1
+          },
+          "high_all_no": {
+            "flips": 12,
+            "repaired": 3,
+            "broken": 9,
+            "net": -6
+          }
+        }
+      }
+    },
+    "twelvefold": {
+      "total": {
+        "high": {
+          "flips": 289,
+          "repaired": 91,
+          "broken": 198,
+          "net": -107
+        },
+        "low": {
+          "flips": 47,
+          "repaired": 14,
+          "broken": 33,
+          "net": -19
+        },
+        "high_all_no": {
+          "flips": 90,
+          "repaired": 23,
+          "broken": 67,
+          "net": -44
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 24,
+            "repaired": 5,
+            "broken": 19,
+            "net": -14
+          },
+          "low": {
+            "flips": 1,
+            "repaired": 0,
+            "broken": 1,
+            "net": -1
+          },
+          "high_all_no": {
+            "flips": 10,
+            "repaired": 0,
+            "broken": 10,
+            "net": -10
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 27,
+            "repaired": 6,
+            "broken": 21,
+            "net": -15
+          },
+          "low": {
+            "flips": 5,
+            "repaired": 1,
+            "broken": 4,
+            "net": -3
+          },
+          "high_all_no": {
+            "flips": 12,
+            "repaired": 2,
+            "broken": 10,
+            "net": -8
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 24,
+            "repaired": 7,
+            "broken": 17,
+            "net": -10
+          },
+          "low": {
+            "flips": 4,
+            "repaired": 1,
+            "broken": 3,
+            "net": -2
+          },
+          "high_all_no": {
+            "flips": 6,
+            "repaired": 2,
+            "broken": 4,
+            "net": -2
+          }
+        },
+        "3": {
+          "high": {
+            "flips": 26,
+            "repaired": 12,
+            "broken": 14,
+            "net": -2
+          },
+          "low": {
+            "flips": 2,
+            "repaired": 1,
+            "broken": 1,
+            "net": 0
+          },
+          "high_all_no": {
+            "flips": 6,
+            "repaired": 0,
+            "broken": 6,
+            "net": -6
+          }
+        },
+        "4": {
+          "high": {
+            "flips": 23,
+            "repaired": 6,
+            "broken": 17,
+            "net": -11
+          },
+          "low": {
+            "flips": 8,
+            "repaired": 2,
+            "broken": 6,
+            "net": -4
+          },
+          "high_all_no": {
+            "flips": 7,
+            "repaired": 2,
+            "broken": 5,
+            "net": -3
+          }
+        },
+        "5": {
+          "high": {
+            "flips": 28,
+            "repaired": 11,
+            "broken": 17,
+            "net": -6
+          },
+          "low": {
+            "flips": 1,
+            "repaired": 0,
+            "broken": 1,
+            "net": -1
+          },
+          "high_all_no": {
+            "flips": 2,
+            "repaired": 1,
+            "broken": 1,
+            "net": 0
+          }
+        },
+        "6": {
+          "high": {
+            "flips": 26,
+            "repaired": 14,
+            "broken": 12,
+            "net": 2
+          },
+          "low": {
+            "flips": 3,
+            "repaired": 1,
+            "broken": 2,
+            "net": -1
+          },
+          "high_all_no": {
+            "flips": 10,
+            "repaired": 5,
+            "broken": 5,
+            "net": 0
+          }
+        },
+        "7": {
+          "high": {
+            "flips": 15,
+            "repaired": 5,
+            "broken": 10,
+            "net": -5
+          },
+          "low": {
+            "flips": 5,
+            "repaired": 2,
+            "broken": 3,
+            "net": -1
+          },
+          "high_all_no": {
+            "flips": 6,
+            "repaired": 2,
+            "broken": 4,
+            "net": -2
+          }
+        },
+        "8": {
+          "high": {
+            "flips": 25,
+            "repaired": 7,
+            "broken": 18,
+            "net": -11
+          },
+          "low": {
+            "flips": 6,
+            "repaired": 1,
+            "broken": 5,
+            "net": -4
+          },
+          "high_all_no": {
+            "flips": 6,
+            "repaired": 1,
+            "broken": 5,
+            "net": -4
+          }
+        },
+        "9": {
+          "high": {
+            "flips": 21,
+            "repaired": 6,
+            "broken": 15,
+            "net": -9
+          },
+          "low": {
+            "flips": 6,
+            "repaired": 0,
+            "broken": 6,
+            "net": -6
+          },
+          "high_all_no": {
+            "flips": 6,
+            "repaired": 3,
+            "broken": 3,
+            "net": 0
+          }
+        },
+        "10": {
+          "high": {
+            "flips": 27,
+            "repaired": 9,
+            "broken": 18,
+            "net": -9
+          },
+          "low": {
+            "flips": 6,
+            "repaired": 5,
+            "broken": 1,
+            "net": 4
+          },
+          "high_all_no": {
+            "flips": 9,
+            "repaired": 4,
+            "broken": 5,
+            "net": -1
+          }
+        },
+        "11": {
+          "high": {
+            "flips": 23,
+            "repaired": 3,
+            "broken": 20,
+            "net": -17
+          },
+          "low": {
+            "flips": 0,
+            "repaired": 0,
+            "broken": 0,
+            "net": 0
+          },
+          "high_all_no": {
+            "flips": 10,
+            "repaired": 1,
+            "broken": 9,
+            "net": -8
+          }
+        }
+      }
+    },
+    "fresh": {
+      "total": {
+        "high": {
+          "flips": 292,
+          "repaired": 91,
+          "broken": 201,
+          "net": -110
+        },
+        "low": {
+          "flips": 46,
+          "repaired": 15,
+          "broken": 31,
+          "net": -16
+        },
+        "high_all_no": {
+          "flips": 93,
+          "repaired": 20,
+          "broken": 73,
+          "net": -53
+        }
+      },
+      "folds": {
+        "0": {
+          "high": {
+            "flips": 77,
+            "repaired": 25,
+            "broken": 52,
+            "net": -27
+          },
+          "low": {
+            "flips": 12,
+            "repaired": 4,
+            "broken": 8,
+            "net": -4
+          },
+          "high_all_no": {
+            "flips": 21,
+            "repaired": 5,
+            "broken": 16,
+            "net": -11
+          }
+        },
+        "1": {
+          "high": {
+            "flips": 72,
+            "repaired": 19,
+            "broken": 53,
+            "net": -34
+          },
+          "low": {
+            "flips": 9,
+            "repaired": 7,
+            "broken": 2,
+            "net": 5
+          },
+          "high_all_no": {
+            "flips": 25,
+            "repaired": 5,
+            "broken": 20,
+            "net": -15
+          }
+        },
+        "2": {
+          "high": {
+            "flips": 67,
+            "repaired": 27,
+            "broken": 40,
+            "net": -13
+          },
+          "low": {
+            "flips": 11,
+            "repaired": 3,
+            "broken": 8,
+            "net": -5
+          },
+          "high_all_no": {
+            "flips": 16,
+            "repaired": 5,
+            "broken": 11,
+            "net": -6
+          }
+        },
+        "3": {
+          "high": {
+            "flips": 76,
+            "repaired": 20,
+            "broken": 56,
+            "net": -36
+          },
+          "low": {
+            "flips": 14,
+            "repaired": 1,
+            "broken": 13,
+            "net": -12
+          },
+          "high_all_no": {
+            "flips": 31,
+            "repaired": 5,
+            "broken": 26,
+            "net": -21
+          }
+        }
+      }
+    }
+  }
+}

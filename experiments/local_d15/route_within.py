@@ -121,11 +121,11 @@ def fold_fit(source, deck, f, ref):
     return params, record
 
 
-def full(source, deck):
+def full(source, deck, *, home=0):
     L, u, r, g, bank = source
     q = np.arange(len(g))
     prior = np.bincount(deck) / len(g)
-    cfg = json.loads((rr.dp.REPORT / "deck_calibration.json").read_text())["settings"][0]
+    cfg = json.loads((rr.dp.REPORT / "deck_calibration.json").read_text())["settings"][home]
     w = expit(u + cfg["bias"] + cfg["scale"] * r)
     T = rd.contrast(bank, q, q, deck, prior)
     j = np.argsort(L, kind="stable")
