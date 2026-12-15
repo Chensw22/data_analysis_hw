@@ -1706,6 +1706,12 @@ run_earth_experiment fixed_service
 
 依次运行 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 .venv-tabpfn/bin/python -Bu -m experiments.local_d15.fare_restore` 和 `run_earth_experiment fare_ballot`。见[五折重算](experiments/local_d15/fare_restore.py)、[复原记录](reports/local_d15/fare_restore.json)、[代理比较](experiments/local_d15/fare_ballot.py)与[分组风险](reports/local_d15/fare_ballot.json)。
 
+## 补回旧票的零账单、两类服务及舱位修正
+
+只改地球无正消费组以外的五组。已用正式预测看过这三步叠加票价修正时，旧代理与最佳的分歧可由 94 人降至 53 人。按原历史五折逐折复算。置信度沿用同折 v96 概率截在 0.003 至 0.997 后的绝对对数赔率，模拟历史三模型中位数。先用 11 月 26 日两次票价推断更新分类。对没有任何已登记正消费的乘客执行双向账单似然修正，之后执行服务同时使用且基础概率也支持的修正，再用舱层及舷侧两个条件模型都支持的修正。历史上各版本还依赖更早的共同意见，模拟时不读取这些跨折旧票。原 75 人和地球无正消费组不动。
+
+对照依次去掉舱位一步、去掉票价一步、仅保留票价。先核对完整名单的两套舱位似然与正式存档，检验从阶段输出到历史分类的还原；再核验票价对照、各折分歧及风险。沿用 `801eff6e` 的两种保护与风险条件。另记录新的代理对原 163 人文件中 88 个额外判定的支持，不通过事前条件就不替换。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
