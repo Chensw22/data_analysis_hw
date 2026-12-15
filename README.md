@@ -1734,6 +1734,8 @@ run_earth_experiment fixed_service
 
 主项在六、十二折都要提高判对数和对数似然，另外五套不允许任一指标为负，五套均值的两项整单及连续区块重采样下界均须大于零。只把通过的主项带入正式名单的候选对照。
 
+按 `f1c419dd`，开发 100 人分布于 94 个订单，正式 55 人分布于 48 个订单。六、十二折对数似然提高 0.0070、0.1896，分类均未改变，未通过。另五套按预定顺序判对数变化 0、0、0、+5、+4，平均提高 1.8 人，整单重采样区间 +0.6 至 +3.2；对数似然五套均提高，前一号和后两号的对照则均下降。五套变化全部来自两套，且沿用相同标签。运行 `run_earth_experiment mars_next` 重建[计算](experiments/local_d15/mars_next.py)和[结果](reports/local_d15/mars_next.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
