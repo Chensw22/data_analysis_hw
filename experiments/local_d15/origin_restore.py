@@ -14,7 +14,7 @@ NAMES = ("combined", "order", "surname_increment", "route_only", "planet_only", 
 SEEDS = (1401, 1402)
 
 
-def restored(x, g, ids, n):
+def planets(x, g, ids):
     assert "Transported" not in x and "Name" not in x
     names = pd.concat(
         [
@@ -44,6 +44,12 @@ def restored(x, g, ids, n):
     within = home.fillna(home.groupby(g).transform("first"))
     filled = within.fillna(inferred)
     cv.equal(filled[known], home[known])
+    return within, filled, validation
+
+
+def restored(x, g, ids, n):
+    within, filled, validation = planets(x, g, ids)
+    known = x.HomePlanet.notna()
     raw = cv.at.profiles(x, g)[0]
     local = x.assign(HomePlanet=within)
     final = x.assign(HomePlanet=filled)
