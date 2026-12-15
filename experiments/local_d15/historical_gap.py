@@ -107,7 +107,7 @@ def partitions(x, y, g, ids, missing):
     return plans
 
 
-def recover(x, y, g, ids, missing):
+def recover(x, y, g, ids, missing, *, certify=None):
     plans = partitions(x, y, g, ids, missing)
     cell = fr.cv.at.profiles(x, g)[0]
     fixed, _ = fr.rn.recover(x, ids)
@@ -138,6 +138,11 @@ def recover(x, y, g, ids, missing):
         final = expit(logit(scores["food_density"][n:]) + shift)
         equal(base, raw[:2, n:].mean(0))
         down = (base >= 0.5) & (final < 0.5)
+        extra = {}
+        if certify is not None:
+            locked, audit = certify(x, g, ids, t, y[t], q, raw, scores, n, k, down)
+            extra["late"] = audit
+            down = down & ~locked
         seen[ask] += 1
         eligible[ask] = down
         details.append(
@@ -149,6 +154,7 @@ def recover(x, y, g, ids, missing):
                 stage_error=errors,
                 eligible=int(down.sum()),
                 potential_harm=int(y[ask[down]].sum()),
+                **extra,
             )
         )
         print("Recovered", k, errors, len(ask), int(down.sum()), flush=True)

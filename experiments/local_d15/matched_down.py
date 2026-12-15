@@ -51,7 +51,7 @@ def stress(train, test):
     )
 
 
-def run(protocol=PROTOCOL, recover=None):
+def run(protocol=PROTOCOL, recover=None, *, report_name="historical_gap.json"):
     x, y, g, ids = fr.cv.b.load_manifest()
     n = len(y)
     cell = fr.cv.at.profiles(x, g)[0]
@@ -152,7 +152,7 @@ def run(protocol=PROTOCOL, recover=None):
         prev = json.loads((fr.cv.REPORT / filename).read_text())
         equal(prev["packet"]["sha256"], packet["sha256"])
         equal(prev["test"], report["test"])
-        filename = "historical_gap.json"
+        filename = report_name
         report["replay"] = details
         report["limits"] = (
             "The matched set is unchanged. The recovered eligibility gate replaces the union of three alternative fits in the deduction. The old vote remains unknown for these 140 people. Proxy rates are assumed to transfer. No leaderboard labels or uploads."
