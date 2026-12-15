@@ -1943,6 +1943,14 @@ G 层地球付费者的账单总额在左舷相距 1 至 5 舱的乘客间呈负
 
 运行 `OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv-tabpfn/bin/python -Bu -m experiments.local_d15.receipt_complete --prices`，再运行 `run_earth_experiment receipt_complete`。见[复算程序](experiments/local_d15/receipt_complete.py)、[票价复原](reports/local_d15/receipt_prices.json)和[九套增量比较](reports/local_d15/receipt_complete.json)。价格推断峰值约 3.88 GiB，保留的五个概率文件共 143,100 字节，没有新增模型权重。
 
+## 右舷位置效应是连续减弱还是只影响部分乘客
+
+沿用 `joint_peak` 的右舷 F、G 层高斯曲线、付费者两档 Probit 和地球无正消费 Probit。设某层中心的效应为 d，位置权重为 w，未计位置的得分为 z。旧高斯模型给每人相同的平均偏移，传送概率为 Φ(z+wd)。另一种可能是同位置只有一部分乘客受到整个偏移，传送概率为 (1−w)Φ(z)+wΦ(z+d)。这两者的平均得分相同，传送概率可能不同。在每个价格档内分别计算，再依原档位概率和缺项金额分布积分。
+
+主项为两种结果的凸组合，新增一个全体共用参数 λ，限制在 0 至 1，沿用单位二次惩罚。每个外折都用训练订单同时拟合原模型参数和 λ。对照为仅用原连续项、仅用整段偏移混合项，以及固定原参数直接代入混合项。核验 λ 为零时的损失与导数、数值梯度、原模型分类与对数评分。使用原六折、十二折，沿用四分之一权重替换流程。训练单和留出单无交集，不读取乘客的历史对错。
+
+只有主项在两套都比连续项多判对且对数似然提高，并且相对完整组合两套均净增、对数似然提高、共同错例的修复多于误改、按订单和连续 128 单号区间的两项下界均正，才考虑全量推断。另查 27 路共同错误，不把单项改善当作整体进步。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
