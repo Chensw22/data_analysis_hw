@@ -69,7 +69,7 @@ def official(ids, base, pred):
     return result
 
 
-def history(args, data, extra, options, pay):
+def predictions(args, data, extra, options, pay):
     _, y, g, ids = args
     n = len(y)
     hashes, base, f, bill = rb.load(args)
@@ -97,7 +97,13 @@ def history(args, data, extra, options, pay):
         plans.append((t, np.r_[q, rest]))
     dev = cd.replay(data, extra, y, g, ref[:n], plans)[0][0]
     test = cd.replay(data, extra, y, g, ref[n:], [(np.arange(n), np.arange(len(g) - n))], n)[0][0]
-    pred = combine(ref, paid, np.r_[dev, test])
+    return ref, combine(ref, paid, np.r_[dev, test]), plans, hashes
+
+
+def history(args, data, extra, options, pay):
+    _, y, g, ids = args
+    n = len(y)
+    ref, pred, plans, hashes = predictions(args, data, extra, options, pay)
     report = {}
     for name, new in zip(METHODS, pred[:, :n], strict=True):
         stats = ps.po.paired(y, slice(None), ref[:n], new)
