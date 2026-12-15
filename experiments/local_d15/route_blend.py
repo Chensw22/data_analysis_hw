@@ -28,14 +28,15 @@ def load(args):
         return hashes, combo, p["fold"], z["bill_estimate"]
 
 
-def estimates(args, fold):
+def estimates(args, fold, options=None):
     x, y, g, ids = args
     n = len(y)
     data, pay, rows, service = fr.pc.inputs(x, g)
     bank, _, arrays = fr.lin.design(x, g, ids)
     equal(pay, bank)
     partial = fr.pc.partial_design(x, g, data, pay, rows, service)
-    options, _ = rx.rw.variants(x, g, pay, arrays)
+    if options is None:
+        options, _ = rx.rw.variants(x, g, pay, arrays)
     blank = np.array([], int)
     out = np.full((2, len(g)), np.nan)
     known = np.zeros(n, bool)
