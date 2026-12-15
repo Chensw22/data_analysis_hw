@@ -1503,6 +1503,14 @@ run_earth_experiment extended_vote
 
 先运行 `DYLD_LIBRARY_PATH="$PWD/.venv-tabpfn/lib/python3.12/site-packages/torch/lib" .venv-tabpfn/bin/python -Bu -m experiments.local_d15.other_region`，再用前文函数运行 `run_earth_experiment other_down`。见[第四分区](experiments/local_d15/other_region.py)、[改判复验](experiments/local_d15/other_down.py)和[五组净增及扣减](reports/local_d15/other_down.json)。
 
+## 补足历史订单划分中的最后 21 人
+
+上一项的完整组合在其他五组 6,895 人中判对 6,185 人，加上地球无正消费组 1,777 人的 1,270 人，合计 7,455 / 8,672 人。已见结果，最后 21 人即使全部判对也不会超过现有的六折成绩。补出这一套不同来源的整单预测，用于检查已有组合的共同错误，并准确界定上调和下调各自的未覆盖风险。
+
+复用原五折全局预测及训练订单，分别补出 8、2、5、5、1 人。按原六区域、地球付费者特征、四个价格分区及各自种子推断。每次重训同时预测历史对照乘客，核对概率及决定。补算后在同折重放阶段概率、邻舱、价格上调和双档账单，其他五组原 6,895 人及地球无正消费组的 1,777 人必须逐人复原。只重算原 21 人进入 ranked 与 combined 判定相反的必要条件，不用缺少的旧票，所有满足方向且可能误改的乘客仍全扣。对照上调在此前两种扣减下均跨零，补算不得由对照直接晋级。
+
+用完整的 8,693 份预测检查六折及十二折组合的共同错误。三套平均仅作固定对照，报告相对六折、十二折两套概率等权的整单区间与连续 128 单号的区间。不得使用其他折留出的标签填补预测。只在本地保留必要的概率和校验值。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
