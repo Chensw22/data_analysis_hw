@@ -1417,6 +1417,30 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREAD
 
 保留原方案筛选条件。测试名单代理与实际的不重合比例按总体及三个原年龄组分别移到开发样本，优先扣掉正确修改。沿用 20270219 和两份名单独立的 10,000 次整单重采样。主项五折各自不得退步，总体和分年龄区间下界都须为正，且文件须与全部已提交文件不同，才在本地保留为待复核备选。另报从三个半数门槛到赔率乘积的独立复算、只补新增人群带来的差异。开发名单经过多次探索，估计依赖代理差异能迁移的假设，不代表公榜收益。不得新增上传。
 
+**固定的 75 人方案通过本地筛选。** 按 `8258edfe` 逐折补齐后，原 8,532 人在三个阶段、六套内部重训和 ranked 的最大概率差均为零。对扩大后的验证名单重新计算名次，原目标人群分类未改变。旧 1,637 人修对 105 人、误改 53 人，补回的 140 人中 38 人满足两模型的方向条件，28 人还满足票源条件，修对 20 人、误改 8 人。
+
+| 模拟参照 | 原判对 / 下调后判对（共 1,777 人） | 五折净增 | 修对 / 误改 | 总体扣减后净增及 95% 区间 | 分年龄扣减后净增及 95% 区间 |
+|---|---:|---|---:|---:|---:|
+| 主项 59376537 | 1,168 / 1,232 | +18、+15、+14、+13、+4 | 125 / 61 | +48，+19 至 +76.025 | +48，+18 至 +76 |
+| 对照 59254610 | 1,169 / 1,231 | +17、+14、+14、+13、+4 | 124 / 62 | +46，+16 至 +75 | +46，+16 至 +75 |
+
+主项与当前最佳在测试分组 861 人内仍有 44 处分歧。在符合方向条件的 109 人中，双方都判是 75 人，仅模拟判是 7 人，仅当前最佳判是 8 人，双方都判否 19 人。只保留交集，涉及 67 张订单。独立核对原始表可见字段，73 人明确登记地球，2 人按同单或舱层归组。相对 59879182 全部为从是改否，34 处保护名单未动。4,277 行顺序正确。与 242 份历史文件逐份比较，最少相差 75 行。文件摘要与补算前的固定方案一致，保存在本地 `artifacts/local_d15/8258edfe/matched_down.csv`。
+
+扣减后的 +48 是把测试不一致比例迁移至 1,777 名开发乘客后估算的净增。没有用测试结局，也无法由此推断测试 75 人中能修对多少人。该方案未上传，不改变全员开发准确率及公榜最佳。[阶段复算](experiments/local_d15/extended_stage.py) 与 [阶段校验](reports/local_d15/extended_stage.json) · [判定脚本](experiments/local_d15/extended_vote.py) · [主项](reports/local_d15/extended_full.json) 与 [早期对照](reports/local_d15/extended_early.json)
+
+本机可用下列命令按顺序复算。主参照仅在全部条件通过后写入本地文件。
+
+```sh
+export DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs"
+export OMP_NUM_THREADS=1
+run_earth_experiment() {
+    .venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); name=sys.argv.pop(1); runpy.run_module("experiments.local_d15."+name,run_name="__main__")' "$@"
+}
+run_earth_experiment extended_stage
+run_earth_experiment extended_vote --early
+run_earth_experiment extended_vote
+```
+
 ## 反向上调是否能在已固定的下调之外提供增量
 
 旧名单的 1,637 人里，完整组合相对 both 代理的全部上调净增 29 人。这个方向此前只单独检验过 45 岁以上。现固定全龄对称规则，限地球无已知正消费。主项要求 ranked 判否、combined 判是、59376537 对应的模拟参照判否。测试还要求当前最佳判否并保留 34 处后续改动。对照项取消 ranked 判否要求。只评估上调本身，不让下调的收益抵消上调的损失。
