@@ -91,7 +91,7 @@ def refit(initial, rule, train, bounds, check):
     return result.x
 
 
-def inputs():
+def references():
     x, y, g, ids = cv.b.load_manifest()
     assert "Transported" not in x and "Name" not in x
     n = len(y)
@@ -121,6 +121,13 @@ def inputs():
         previous = np.vstack([previous, z["original"]])
         fresh_bill = z["route_bill"]
     assert ((current > 0) & (current < 1)).all()
+    return (x, y, g, ids), (*names, "fresh"), folds, current, previous, fresh_bill, digests
+
+
+def inputs():
+    args, names, folds, current, previous, fresh_bill, digests = references()
+    x, y, g, ids = args
+    n = len(y)
     pay, zero, original = lin.design(x, g, ids)
     route = rw.variants(x, g, pay, original)[0][1]
     data, bank, rows, service = pc.inputs(x, g)
@@ -133,18 +140,7 @@ def inputs():
     cv.equal(np.flatnonzero(np.isfinite(fresh_bill)), paid)
     assert len(np.unique(np.r_[paid, zero[other]])) == 5345
     design = (pay, zero, active, other, rows, partial, paid)
-    return (
-        (x, y, g, ids),
-        design,
-        original,
-        route,
-        (*names, "fresh"),
-        folds,
-        current,
-        previous,
-        fresh_bill,
-        digests,
-    )
+    return args, design, original, route, names, folds, current, previous, fresh_bill, digests
 
 
 def panel(y, g, f, design, arrays, ref, check):
