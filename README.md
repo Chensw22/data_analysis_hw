@@ -1626,6 +1626,8 @@ run_earth_experiment fixed_service
 
 只在整单六折及十二折均较完整组合多判对、对数似然提高，按订单及连续 128 个订单号区块重采样的两项区间下界为正，且各自对两折和 27 路共同错误的修复均多于损坏共同正确时考虑全量推断。
 
+按 `ce6cefff`，主项在六折修对 27 人、误改 31 人，在十二折修对 27 人、误改 23 人。两套各修对 1 个 27 路共同错误，分别损坏 0、1 个共同正确。平均净增为零，整单区间 −12 至 +12。对数似然分别变化 −3.08、−2.89。原模型的分类计数与存档一致，四种设置的位置导数与有限差分的最大差小于 4×10⁻⁹。未采用。运行 `run_earth_experiment passenger_spread` 重建[脚本](experiments/local_d15/passenger_spread.py)对应的[比较结果](reports/local_d15/passenger_spread.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
