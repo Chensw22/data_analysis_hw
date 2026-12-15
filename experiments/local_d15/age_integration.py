@@ -22,9 +22,9 @@ def data(x, g):
     return z.to_numpy(float), z.columns.get_loc("Age"), digest
 
 
-def train(X, labels, Q):
+def train(X, labels, Q, seeds=SEEDS):
     p = []
-    for seed in SEEDS:
+    for seed in seeds:
         tree = CatBoostClassifier(
             depth=6,
             iterations=320,
