@@ -30,8 +30,8 @@ def substitute(mitra, prior, raw, fine, eligible):
     return new
 
 
-def build():
-    args, cell, live, panels, flags, sources = risk.inc.inputs()
+def build(source=None):
+    args, cell, live, panels, flags, sources = risk.inc.inputs() if source is None else source
     x, y, g, ids = args
     n = len(y)
     name, real, base, vote, locked, _, final = live
