@@ -83,7 +83,7 @@ def calibrate():
             print(k, len(u), len(ask), z["errors"], flush=True)
 
 
-def recover(args, cell, previous, earlier, missing):
+def recover(args, cell, previous, earlier, missing, *, observe=None):
     _, y, g, ids = args
     refs = np.stack([previous, earlier])
     completed = refs.copy()
@@ -148,6 +148,8 @@ def recover(args, cell, previous, earlier, missing):
                 enlarged = decide(scores, len(full))
                 completed[r, ask] = enlarged[len(u) :]
                 changed.append(int((old != enlarged[: len(u)]).sum()))
+            if observe is not None:
+                observe(full, (len(q), len(u), len(full)), updated, vote, stages, inner)
             records.append(
                 dict(
                     fold=k,
