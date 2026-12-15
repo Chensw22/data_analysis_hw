@@ -743,6 +743,14 @@ DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs" .ven
 
 三折、六折、十二折每折都用本折之外的订单拟合账单证据。六折和十二折的系数从不含当前查询订单的更小模型和同组其他留出订单估计。主项需在两套中都净增，且平均分类与对数似然增量按整单重采样的 95% 区间下限都为正，再考虑用于全量名单。
 
+**不改变全员组合。** 两个似然增量同时加入或分别加入，六折和十二折都没有一人越过分类门槛，仍为 7,497、7,496 人。主项平均对数似然增量 −0.013，95% 整单区间为 −0.134 到 +0.114。改用两项原始对数赔率，两套分别净增 0、−4 人。依次直接改判则六折 6 修 5 伤，十二折 2 修 6 伤。旧规则有助于复原历史判断，在当前全员组合上未得到一致改善。见[脚本](experiments/local_d15/receipt_residuals.py)和[21 个外折的结果](reports/local_d15/receipt_residuals.json)。
+
+使用下列命令可在原环境复现。
+
+```sh
+DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs" .venv/bin/python -B -c 'import sys,runpy; sys.path.append(".venv-limix2/lib/python3.12/site-packages"); runpy.run_module("experiments.local_d15.receipt_residuals",run_name="__main__")'
+```
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。

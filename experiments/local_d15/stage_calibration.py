@@ -73,7 +73,7 @@ def fit(x, offset, labels):
 
 def predict(y, g, f, final, designs, count):
     stage = 1 if count == 6 else 2
-    out = np.full((3, len(y)), np.nan)
+    out = np.full((len(designs), len(y)), np.nan)
     details = []
     logits = logit(final)
     for k in range(count):
