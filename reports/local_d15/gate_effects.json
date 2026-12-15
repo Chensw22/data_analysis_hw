@@ -1,0 +1,251 @@
+{
+  "protocol": "376e243b",
+  "sources": [
+    "c1c3435c8cadcd6a1ec6e41cb1c2f48c42c6fcbdf7296ca5425fceb0bf7e359f",
+    "177671c84076be44af644492576ca578a8682abcbf67840134f209fb437f8918",
+    "71601db7a944ddcbdd39e3410cd1fee55ff96e8b544c3e925dc08ec00c6cc3ac"
+  ],
+  "columns": [
+    "prices",
+    "neighbors",
+    "bills"
+  ],
+  "decomposition": {
+    "columns": [
+      "boundary_jump",
+      "correct",
+      "uniform_correct",
+      "log_likelihood"
+    ],
+    "combinations": [
+      [
+        0.03317,
+        7463.0,
+        7451.565453,
+        -2707.159278
+      ],
+      [
+        0.034,
+        7472.5,
+        7460.770703,
+        -2698.610777
+      ],
+      [
+        0.093035,
+        7469.5,
+        7452.995092,
+        -2706.357821
+      ],
+      [
+        0.094365,
+        7479.0,
+        7462.226407,
+        -2697.845732
+      ],
+      [
+        0.067085,
+        7484.5,
+        7468.913745,
+        -2656.321091
+      ],
+      [
+        0.06988,
+        7490.0,
+        7474.405601,
+        -2651.037154
+      ],
+      [
+        0.11348,
+        7491.0,
+        7471.275691,
+        -2655.482723
+      ],
+      [
+        0.119055,
+        7496.5,
+        7476.606158,
+        -2650.219525
+      ]
+    ],
+    "attribution": {
+      "prices": [
+        0.002823,
+        7.5,
+        7.299101,
+        6.903237
+      ],
+      "neighbors": [
+        0.05414,
+        6.5,
+        1.84634,
+        0.806931
+      ],
+      "bills": [
+        0.028922,
+        19.5,
+        15.895264,
+        49.229584
+      ]
+    }
+  },
+  "results": {
+    "uniform": {
+      "net": [
+        0.5,
+        -1.5,
+        3.0
+      ],
+      "log_gain": [
+        0.181,
+        -0.245,
+        0.773
+      ],
+      "fixed": [
+        1,
+        1
+      ],
+      "harmed": [
+        0,
+        1
+      ],
+      "by_split_log_gain": [
+        0.502,
+        -0.1404
+      ],
+      "correct": [
+        7498,
+        7496
+      ],
+      "common_rescued": [
+        1,
+        1
+      ],
+      "common_rescued_both": 1,
+      "jump": [
+        0.12189,
+        0.01591,
+        0.22788
+      ],
+      "test_flips": 0
+    },
+    "independent": {
+      "net": [
+        1.0,
+        0.0,
+        3.0
+      ],
+      "log_gain": [
+        0.084,
+        -0.373,
+        0.554
+      ],
+      "fixed": [
+        1,
+        1
+      ],
+      "harmed": [
+        0,
+        0
+      ],
+      "by_split_log_gain": [
+        0.3986,
+        -0.2305
+      ],
+      "correct": [
+        7498,
+        7497
+      ],
+      "common_rescued": [
+        1,
+        1
+      ],
+      "common_rescued_both": 1,
+      "jump": [
+        0.12744,
+        0.02157,
+        0.2333
+      ],
+      "test_flips": 0
+    },
+    "no_food": {
+      "net": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "log_gain": [
+        -0.289,
+        -2.192,
+        1.388
+      ],
+      "fixed": [
+        0,
+        0
+      ],
+      "harmed": [
+        0,
+        0
+      ],
+      "by_split_log_gain": [
+        -0.2279,
+        -0.3499
+      ],
+      "correct": [
+        7497,
+        7496
+      ],
+      "common_rescued": [
+        0,
+        0
+      ],
+      "common_rescued_both": 0,
+      "jump": [
+        0.12194,
+        0.01589,
+        0.228
+      ],
+      "test_flips": 0
+    },
+    "no_price": {
+      "net": [
+        -5.5,
+        -12.5,
+        1.0
+      ],
+      "log_gain": [
+        -5.263,
+        -10.16,
+        -0.782
+      ],
+      "fixed": [
+        4,
+        3
+      ],
+      "harmed": [
+        9,
+        9
+      ],
+      "by_split_log_gain": [
+        -5.0699,
+        -5.4565
+      ],
+      "correct": [
+        7492,
+        7490
+      ],
+      "common_rescued": [
+        3,
+        3
+      ],
+      "common_rescued_both": 3,
+      "jump": [
+        0.11348,
+        0.00778,
+        0.21918
+      ],
+      "test_flips": 11
+    }
+  },
+  "retain": false,
+  "limits": "Conditional on existing predictions and development outcomes. Each model is trained without its evaluation orders. Test shifts count changed decisions, not accuracy. Bit values for prices, neighbors, and bills are 1, 2, 4."
+}
