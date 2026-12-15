@@ -1646,6 +1646,8 @@ run_earth_experiment fixed_service
 
 进入全量前须满足六折和十二折全员判对数及对数似然均提高，整单及连续 128 个订单号区块重采样两项区间下界都大于零。两套各自修复共同错误多于损坏共同正确，另查 27 路共同错误与共同正确。
 
+按 `d5abc7fe`，限原登记时，火星 F 层右舷 238 人中实际传送 51 人，校准将六折预期从 66.18 降至 63.33，十二折从 66.65 降至 62.87。这组判对数变化为 0、+2。四组合计六折少判对 16 人、十二折多判对 5 人，平均对数似然降低 4.92。27 路共同错误均未修复。四组分开求根与联合拟合的概率差不超过 1.4×10⁻⁸，分类全部相同。未采用。运行 `run_earth_experiment origin_side` 重建[脚本](experiments/local_d15/origin_side.py)对应的[结果](reports/local_d15/origin_side.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
