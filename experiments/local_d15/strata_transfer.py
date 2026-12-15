@@ -75,7 +75,7 @@ def predict(design, plans, y, g, old, ref):
     return out, target
 
 
-def pooled(x, y, g, cell, folds, parts):
+def pooled(x, y, g, cell, folds, parts, methods=NAMES):
     n = len(y)
     near = nr.neighbors(x, g, cell, n)
     W = nr.weights(folds, g, near, n)[0]
@@ -86,7 +86,7 @@ def pooled(x, y, g, cell, folds, parts):
         values = np.where(cell[:n] < 4, pool, bank[0])
         cv.equal(int(((values[0] >= 0.5) == y).sum()), 7538)
         result[name] = {
-            m: ps.po.paired(y, slice(None), values[0], p) for m, p in zip(NAMES, values[1:], strict=True)
+            m: ps.po.paired(y, slice(None), values[0], p) for m, p in zip(methods, values[1:], strict=True)
         }
     return result
 
