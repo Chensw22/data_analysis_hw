@@ -42,7 +42,8 @@ def sorted_fields(bank, arrays):
 
 def context(params, prior, deck, space, mask):
     error = expit(params[2])
-    keep = np.exp(-space[:, None] / np.exp(params[3:]))
+    distance = space[:, None] if space.ndim == 1 else space
+    keep = np.exp(-distance / np.exp(params[3:]))
     if keep.shape[1] == 1:
         keep = keep.repeat(2, axis=1)
     obs = (1 - error) * np.eye(3)[deck] + error * prior[deck, None]
