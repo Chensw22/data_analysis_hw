@@ -26,7 +26,7 @@ def changed(pay, arrays, material, t, q, g, labels):
     return pay[b], new, flags
 
 
-def replay(args, context):
+def replay(args, context, classify=changed, rules=NAMES):
     x, y, g, ids = args
     pay = context[0]
     model = bt.choice.m
@@ -38,7 +38,7 @@ def replay(args, context):
         t, q = bt.same_vote.get_rows(f"fold{k}")
         with np.load(cv.up.CACHE / f"same_vote_fold{k}.npz") as z:
             np.testing.assert_allclose(paid, z["ranked"], rtol=0, atol=1e-10)
-        rows, alt, flags = changed(*context, t, q, g, y[t])
+        rows, alt, flags = classify(*context, t, q, g, y[t])
         cv.equal(i, rows)
         j = np.searchsorted(q, i)
         cv.equal(q[j], i)
@@ -57,7 +57,7 @@ def replay(args, context):
     ci = bootstrap(g[i], low)
     money = bootstrap(bands, low)
     report = {}
-    for h, name in enumerate(NAMES):
+    for h, name in enumerate(rules):
         report[name] = dict(
             eligible=int(flags[h].sum()),
             native=int(native[h].sum()),
@@ -74,11 +74,11 @@ def replay(args, context):
     return report
 
 
-def coverage(args, context):
+def coverage(args, context, classify=changed, rules=NAMES):
     _, y, g, ids = args
     n = len(y)
     t, q = np.arange(n), np.arange(n, len(g))
-    idx, alt, flags = changed(*context, t, q, g, y)
+    idx, alt, flags = classify(*context, t, q, g, y)
     assert len(idx) == 1598
     with np.load(cv.up.CACHE / "upward_prices.npz") as z:
         cv.equal(z["ids"], ids)
@@ -87,7 +87,7 @@ def coverage(args, context):
     cv.equal(names, ids[q])
     incumbent = best[idx - n] >= 0.5
     report = {}
-    for name, mask in zip(NAMES, flags, strict=True):
+    for name, mask in zip(rules, flags, strict=True):
         flip = mask & (incumbent != alt)
         report[name] = dict(
             changed=int(mask.sum()),
