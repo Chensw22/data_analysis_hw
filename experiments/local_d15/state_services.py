@@ -106,16 +106,17 @@ def fit(start, material, t, y, q):
     return np.stack(p), dict(max_error=max(errors), multipliers=multipliers)
 
 
-def unanimous(y, g, ids, f, inputs, idx):
+def unanimous(y, g, ids, f, inputs, idx, expected=197, names=NAMES):
     with np.load(tp.tw.OUT / "replay.npz") as z:
         votes = np.vstack(list(sm.vote_groups(z, y, g, ids, f).values()))
     valid = np.isfinite(votes)
     ok = (votes >= 0.5) == y
     error = ~(valid & ok).any(0)
     right = ~(valid & ~ok).any(0)
-    cv.equal([len(votes), error.sum(), error[idx].sum()], [26, 674, 197])
+    cv.equal([len(votes), error.sum(), error[idx].sum()], [26, 674, expected])
     ret = {}
-    for j, name in enumerate(NAMES):
+    assert all(len(p) == len(names) for _, p in inputs)
+    for j, name in enumerate(names):
         hit = np.stack([(p[j] >= 0.5) == y for _, p in inputs])
         ret[name] = dict(repaired=hit[:, error].sum(1).tolist(), broken=(~hit[:, right]).sum(1).tolist())
     return ret
