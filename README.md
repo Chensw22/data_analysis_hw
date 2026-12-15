@@ -1742,6 +1742,8 @@ run_earth_experiment fixed_service
 
 主项仍须满足 `f1c419dd` 原七套条件，同时六折、十二折的整单与区块重采样净增和对数似然下界均须为正。用训练部分四组内打乱目标的残差作方向检查，只解释为已筛选变量的探索性参考，不把同一批乘客算作多次独立验证。
 
+按 `babc2955`，七套划分 35 个训练折的主项系数全为正，范围 0.874 至 1.778。七套对数似然均提高，但六、十二折分别修对 6、6 人，误改 6、8 人，净增 0、−2。其余五套净增 0、−4、−4、+6、+1，平均 −0.2 人，整单区间 −6.2 至 +5.6 人。当前不能用下一舱的消费直接支持改判，未转入正式名单。运行 `run_earth_experiment mars_conditional` 重建[条件估计](experiments/local_d15/mars_conditional.py)和[结果](reports/local_d15/mars_conditional.json)。
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。
