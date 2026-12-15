@@ -100,20 +100,22 @@ def moments(K, t, group, r, w):
     return np.stack([fit(full), fit(full[full != 2]), np.full(len(K), 1 / 32)])
 
 
-def transfer(K, t, q, coef, r, w):
+def transfer(K, t, q, coef, r, w, by_view=False):
     # Solve in the equivalent symmetric system I + sqrt(W) C sqrt(W).
     S = np.zeros((len(t), len(t)))
-    Q = np.zeros((len(q), len(t)))
     for a, k in zip(coef, K, strict=True):
         if a > 0:
             S += float(a) * k[np.ix_(t, t)].astype(float)
-            Q += float(a) * k[np.ix_(q, t)].astype(float)
     root = np.sqrt(w)
     S *= root
     S *= root[:, None]
     S.flat[:: len(t) + 1] += 1.0
     alpha = root * cho_solve(cho_factor(S, check_finite=False), r / root, check_finite=False)
-    return Q @ alpha
+    parts = np.zeros((len(K), len(q)))
+    for j, a in enumerate(coef):
+        if a > 0:
+            parts[j] = a * (K[j][np.ix_(q, t)].astype(float) @ alpha)
+    return parts if by_view else parts.sum(0)
 
 
 def solve(K, t, q, group, p, labels):
