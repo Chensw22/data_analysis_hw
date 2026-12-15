@@ -19,9 +19,10 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from threadpoolctl import threadpool_limits
 
-PROTOCOL = "72926699"
+from experiments.local_d15.gap_scope import PREFIX, PROTOCOL, SIZES
+
 OUT = hw.ART / "local_d15" / PROTOCOL
-REPORT = hw.ROOT / "reports/local_d15/gap_tabicl.json"
+REPORT = hw.ROOT / f"reports/local_d15/{PREFIX}_tabicl.json"
 WEIGHT = "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0"
 orig = hw.original
 equal = np.testing.assert_array_equal
@@ -151,7 +152,7 @@ def run_fold(k, path):
         ask = z["ask"]
         for key, value in dict(ids=ids, g=ids.astype("U4").astype(int), t=t, q=q).items():
             equal(z[key], value)
-    assert len(ask) == (38, 33, 35, 34)[k] and (ask < len(labels)).all() and (ask >= 0).all()
+    assert len(ask) == SIZES[k] and (ask < len(labels)).all() and (ask >= 0).all()
     assert len(np.unique(np.r_[q, ask])) == len(q) + len(ask)
     groups = ids.astype("U4")
     assert not np.intersect1d(groups[t], groups[np.r_[q, ask]]).size
@@ -183,7 +184,7 @@ def run_fold(k, path):
 
 
 def main():
-    plans = [OUT / f"plan{k}.npz" for k in range(4)]
+    plans = [OUT / f"plan{k}.npz" for k in range(len(SIZES))]
     assert all(p.is_file() for p in plans)
     assert hw.sha256(orig.four.WEIGHT) == WEIGHT
     folds = []

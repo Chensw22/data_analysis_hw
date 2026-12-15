@@ -1,4 +1,4 @@
-"""Recover both historical distance corrections for the omitted Earth orders."""
+"""Recover both historical distance corrections for the omitted queries."""
 
 import json
 
@@ -8,11 +8,11 @@ from threadpoolctl import threadpool_limits
 
 from experiments.booking_conformity_ranks_d04 import run as ranks
 
-PROTOCOL = "72926699"
+from experiments.local_d15.gap_scope import ORDERS, PREFIX, PROTOCOL, SIZES
+
 CACHE = ranks.ART / "local_d15" / PROTOCOL
-REPORT = ranks.ROOT / "reports/local_d15/gap_conformity.json"
+REPORT = ranks.ROOT / f"reports/local_d15/{PREFIX}_conformity.json"
 TRAIN = ranks.ROOT / "data/official/train.csv"
-SIZES = (38, 33, 35, 34)
 equal = np.testing.assert_array_equal
 
 
@@ -149,14 +149,14 @@ def run():
             )
         )
         print(k, len(q), size, [v["max_error"] for v in stats], flush=True)
-    assert len(set(covered)) == 140 and len(np.unique(g[covered])) == 132
+    assert len(set(covered)) == sum(SIZES) and len(np.unique(g[covered])) == ORDERS
     record = dict(
         protocol=PROTOCOL,
         direction_order=["original", "reversed"],
         error_order=["real", "control"],
         checked=sum(v["checked"] for v in report),
         added=len(covered),
-        orders=132,
+        orders=ORDERS,
         folds=report,
     )
     REPORT.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")

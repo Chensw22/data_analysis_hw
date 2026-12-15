@@ -1,4 +1,4 @@
-"""Restore the original Causilo supports and predict only missing Earth orders plus controls."""
+"""Restore the original Causilo supports and predict only missing queries plus controls."""
 
 import json
 import os
@@ -14,13 +14,14 @@ from experiments.lightpfn_d02.run import load_manifest, ROOT
 from kaggle_workflow import sha256
 from experiments.causilo_cluster_context_d02.geometry import distances
 
-PROTOCOL = "72926699"
+from experiments.local_d15.gap_scope import PREFIX, PROTOCOL, REMAINING, SIZES
+
 ART = ROOT / "artifacts"
 OUT = ART / "local_d15" / PROTOCOL
 FOUR = ART / "causilo_four_member_context_d02"
 EIGHT = ART / "causilo_eight_context_members_d03"
 WEIGHT = ART / "causilo_d02/model.safetensors"
-REPORT = ROOT / "reports/local_d15/gap_causilo.json"
+REPORT = ROOT / f"reports/local_d15/{PREFIX}_causilo.json"
 equal = np.testing.assert_array_equal
 
 
@@ -45,8 +46,8 @@ def prepare():
         with np.load(ART / f"causilo_full_d02/fold{k}.npz") as z:
             roster = pd.Index(ids).get_indexer(z["ids"])
             assert (roster >= 0).all()
-        ask = roster[np.isin(roster, new) & (cell[roster] == 4)]
-        equal(len(ask), [38, 33, 35, 34, 0][k])
+        ask = roster[np.isin(roster, new) & ((cell[roster] != 4) == REMAINING)]
+        equal(len(ask), SIZES[k] if k < len(SIZES) else 0)
         if not len(ask):
             continue
         assert not np.intersect1d(g[t], g[np.r_[q, ask]]).size
@@ -130,7 +131,7 @@ def run():
     results = []
     workers = ROOT / ".venv-tabpfn"
     env = dict(os.environ, DYLD_LIBRARY_PATH=str(workers / "lib/python3.12/site-packages/torch/lib"))
-    for k in range(4):
+    for k in range(len(SIZES)):
         with np.load(OUT / f"plan{k}.npz") as z:
             ask, ids = z["ask"], z["ids"]
         pred = np.full((2, len(ask)), np.nan)

@@ -1864,6 +1864,35 @@ G 层地球付费者的账单总额在左舷相距 1 至 5 舱的乘客间呈负
 
 复现 `60b889f0` 的历史、三折、六折和十二折记录，再把原 21 人的最差扣减改为实际同折模拟的得失。重算 `a5290cf4` 中 88 人增量按六区及六区分方向的区间，原有 34 处保护、方向、正式分组人数均不变。只有历史五折、六折和十二折所有分组的两种重采样模拟区间下界都正，才调整优先级。旧版仍是代理，不用历史泄漏票、隐藏结果或榜单反馈。
 
+**五折旧版模拟已覆盖 8,693 人。** 按 `73038bba`，新增 21 人分属 21 张多人订单。Causilo 的 20 批 160 次对照预测和 TabICL 的 33 批 264 次对照预测全部维持分类，概率最大偏差分别为 0.00000141、0.00000406 以内。两套距离校正逐值复现原 8,532 人。重算各阶段及六次内部校正后，与原 8,672 人对照的最大偏差为零。两种代理扩大排序参照后，原有判定均未改变。新增者均不满足四模型价格保护的必要条件。旧版仍由同折模型模拟，无法凭此确认最佳版对测试乘客的判断对错。
+
+补齐前的增量记录及两份文件的风险模拟均已逐项重现。补齐后，历史五折的 21 人中只有 4 处改判，修对和误改各 2 处，原估计扣除的 8 人可还原。多人增量在历史代理上合计修对 146、误改 56 人，逐折净增 23、21、22、24、0 人。第一份全局概率对照为修对 160、误改 63 人。三折、六折、十二折原先分别扣除 9、9、10 人，实际追加的净变化分别是 −1、−1、−2 人。
+
+下表只评价 163 人文件相对于 75 人文件多出的 88 处改判。每格为对应分组下按订单重采样、模拟同单共同成败的 95% 区间。各套仍使用同一批开发乘客，区间依赖修正率可迁移的假设。
+
+| 参照 | 六个分区 | 分区再分上调与下调 |
+| --- | ---: | ---: |
+| 历史五折 | +2 至 +48 | −4 至 +38 |
+| 六折 | −8 至 +38 | −10 至 +30 |
+| 十二折 | −4 至 +40 | −8 至 +32 |
+| 三折对照 | −10 至 +34 | −10 至 +32 |
+
+按方向细分，历史、六折和十二折均有 4 处上调仍缺参照。连续区块模拟也未满足优先级调整条件，保留 **75 人文件优先，163 人文件备选**。两个原始文件的校验值均不变。见[补齐与比较](experiments/local_d15/remaining_vote.py)、[决策与模拟](reports/local_d15/remaining_vote.json)、[Causilo 对照](reports/local_d15/remaining_causilo.json)、[TabICL 对照](reports/local_d15/remaining_tabicl.json)及[距离校正](reports/local_d15/remaining_conformity.json)。
+
+新增本地缓存 376,646 字节，未保存模型权重。最大子进程峰值为 8,562 MiB。复算使用前文的 `run_earth_experiment` 函数，在子 shell 设置此次人群，默认仍按原地球无正消费组运行。
+
+```sh
+(
+    export ML1_GAP_SCOPE=remaining OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+    .venv/bin/python -B -m experiments.local_d15.gap_causilo --prepare &&
+    .venv-tabpfn/bin/python -Bu -m experiments.local_d15.gap_tabicl &&
+    .venv/bin/python -Bu -m experiments.local_d15.gap_conformity &&
+    .venv/bin/python -Bu -m experiments.local_d15.gap_causilo &&
+    run_earth_experiment remaining_vote --calibrate &&
+    run_earth_experiment remaining_vote
+)
+```
+
 ## 四模型规则覆盖不到的本地错误
 
 将已验证的四模型规则放在能完整重训的 food_density 上。每一折都只在全局、分区、付费组合与 food_density 同判为否时，才用四模型一致上调。正式测试也用同一规则，无需历史投票。每套的全员判对数可用 [correct_before](reports/local_d14/upward_local.json) 加上[同折交集](reports/local_d14/four_vote.json)中 all 的 fixed，减去 harmed。已逐人复算并核对两种算法。测试改 8 人，结果仍与 59879182 有 334 处不同。

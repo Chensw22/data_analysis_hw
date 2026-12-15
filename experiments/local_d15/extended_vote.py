@@ -13,10 +13,10 @@ from experiments.local_d15 import keep_vote as kv
 ROOT = me.mf.ROOT
 
 
-def added_eta(k, ids, ask, first):
+def added_eta(k, ids, ask, first, *, directory=COMP):
     terms = {}
     for name in ("caus", "tab", "conf"):
-        with np.load(COMP / f"{name}{k}.npz") as z:
+        with np.load(directory / f"{name}{k}.npz") as z:
             equal(z["ask"], ask)
             equal(z["ids"], ids[ask])
             for col in ("ordinary", "eight", "tab", "repr_p", "sensitive", "real", "control"):

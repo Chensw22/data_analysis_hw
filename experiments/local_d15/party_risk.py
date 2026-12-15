@@ -59,8 +59,8 @@ def simulation(p, unit, bin_id, inc_only, rng):
     }
 
 
-def prepare():
-    args, cell, live, panels, flags, hashes = inc.inputs()
+def prepare(source=None):
+    args, cell, live, panels, flags, hashes = inc.inputs() if source is None else source
     x, y, g, _ = args
     n = len(y)
     prior, _, missing, blocked, reserve, _ = flags
@@ -119,8 +119,7 @@ def indicators(info, panel):
     return mask
 
 
-def run():
-    info, panels, packet, target, unit, bins, extra = prepare()
+def evaluate(info, panels, packet, target, unit, bins, extra):
     g = info[1]
     rng = np.random.default_rng(SEED)
     result = {}
@@ -172,6 +171,11 @@ def run():
         promote=bool(passed),
         limits="Conditional transfer scenarios. Same-order outcomes use a shared uniform draw after unmatched support is deducted. Adaptive selection and individual test outcomes are unobserved.",
     )
+    return report
+
+
+def run():
+    report = evaluate(*prepare())
     (me.REPORT / "party_risk.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
