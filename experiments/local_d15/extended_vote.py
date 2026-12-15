@@ -54,7 +54,7 @@ def decision(eta, vote, stages, inner):
     return raw
 
 
-def held(args, cell, early):
+def held(args, cell, early, *, decide=decision):
     x, y, g, ids = args
     extra = list(me.plans(ids[: len(y)]))
     records = json.loads((me.REPORT / "extended_stage.json").read_text())["folds"]
@@ -84,9 +84,9 @@ def held(args, cell, early):
             else:
                 eta = z["eta"]
             stages, inner = z["stages"], z["inner"]
-            enlarged = decision(eta, vote, stages, inner)
+            enlarged = decide(eta, vote, stages, inner)
             prior = enlarged.copy()
-            prior[:n] = decision(eta[:n], vote[:n], stages[:, :n], inner[:, :, :n])
+            prior[:n] = decide(eta[:n], vote[:n], stages[:, :n], inner[:, :, :n])
             final = logit(stages[-1]) + z["shift"]
             down = (z["ranked"] >= 0.5) & (final < 0)
             equal(down, (z["ranked"] >= 0.5) & (stages[-1] / (1 - stages[-1]) * np.exp(z["shift"]) < 1))
@@ -106,7 +106,7 @@ def held(args, cell, early):
     return joined
 
 
-def test_reference(args, cell, early):
+def test_reference(args, cell, early, *, decide=decision):
     x, y, g, ids = args
     t, q = sv.get_rows("full")
     equal(t, np.arange(len(y)))
@@ -138,7 +138,7 @@ def test_reference(args, cell, early):
     assert me.sha(fr.CACHE) == json.loads((me.REPORT / "full_roster.json").read_text())["sha256"]
     with np.load(fr.CACHE) as z:
         equal(z["ids"], order)
-        proxy = decision(eta, vote, np.stack([z[k] for k in et.STAGES]), inner)
+        proxy = decide(eta, vote, np.stack([z[k] for k in et.STAGES]), inner)
         return order, actual, proxy, protected, a, z["ranked"] >= 0.5, z["combined"] >= 0.5
 
 
