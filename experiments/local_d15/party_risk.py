@@ -37,7 +37,7 @@ def distribution(p, unit):
     )
 
 
-def simulation(p, unit, bin_id, inc_only, rng):
+def simulation(p, unit, bin_id, inc_only, rng, *, include_original=False):
     _, inv = np.unique(unit, return_inverse=True)
     z = p[:, bin_id]
     values = []
@@ -49,13 +49,17 @@ def simulation(p, unit, bin_id, inc_only, rng):
         equal(all_rows - extra, net[:, ~inc_only].sum(1))
         values.append(np.c_[extra, all_rows])
     y = np.vstack(values)
+    keys = ["extra", "both"]
+    if include_original:
+        keys.append("original")
+        y = np.c_[y, y[:, 1] - y[:, 0]]
     return {
         key: dict(
             mean=round(float(a.mean()), 4),
             interval=np.quantile(a, [0.025, 0.5, 0.975], method="inverted_cdf").tolist(),
             nonpositive=round(float((a <= 0).mean()), 5),
         )
-        for key, a in zip(("extra", "both"), y.T, strict=True)
+        for key, a in zip(keys, y.T, strict=True)
     }
 
 

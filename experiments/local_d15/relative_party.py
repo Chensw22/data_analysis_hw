@@ -20,8 +20,8 @@ def details(eta, v, stages, inner):
     return np.stack([raw, p, eta, v.astype(float)])
 
 
-def inputs():
-    args, cell, live, panels, flags, sha = inc.inputs()
+def inputs(source=None):
+    args, cell, live, panels, flags, sha = inc.inputs() if source is None else source
     _, y, g, ids = args
     n = len(y)
     name, real, base, proxy, locked, first, last = live
@@ -105,7 +105,7 @@ def masks(r, p, s):
     )
 
 
-def compare(bundle, columns, methods):
+def compare(bundle, columns, methods, panels=PANELS):
     args, cell, live, checks, previous = bundle
     _, y, g, ids = args
     n = len(y)
@@ -128,7 +128,7 @@ def compare(bundle, columns, methods):
         )
         ok = len(who) > 0
         rng = np.random.default_rng(cp.pr.SEED)
-        for label in PANELS:
+        for label in panels:
             _, p, _, scope, f = checks[label]
             select = scope & columns[label][a]
             idx = np.flatnonzero(select)
@@ -160,7 +160,7 @@ def compare(bundle, columns, methods):
             len(who),
             [
                 (k, result[k]["net"], result[k].get("direction", {}).get("booking", {}).get("interval"))
-                for k in PANELS
+                for k in panels
             ],
             flush=True,
         )
