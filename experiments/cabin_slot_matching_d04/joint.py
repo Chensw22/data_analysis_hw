@@ -126,8 +126,10 @@ def complete(frame, planet_filter, *, share_outside_g=None):
             r, lane_id, c = variables[j]
             for k in indices[ii + 1 :]:
                 s, m, d = variables[k]
-                cross = share_outside_g is not None and lane_id[0] != m[0] and (
-                    (share_outside_g[r] and lane_id[0] != "G") or (share_outside_g[s] and m[0] != "G")
+                cross = (
+                    share_outside_g is not None
+                    and lane_id[0] != m[0]
+                    and ((share_outside_g[r] and lane_id[0] != "G") or (share_outside_g[s] and m[0] != "G"))
                 )
                 if r != s and (lane_id[1] != m[1] or (lane_id[0] == m[0] and c != d) or cross):
                     conflicts.add((j, k))
