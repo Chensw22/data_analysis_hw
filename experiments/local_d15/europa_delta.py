@@ -81,6 +81,18 @@ def roster(ids, idx, z):
     return output
 
 
+def panel(i, designs, inside, query, fold, g, y):
+    target = i[query]
+    n = len(y)
+    pred = np.full((4, len(query)), np.nan)
+    for k in np.unique(fold):
+        t = inside[fold[i[inside]] != k]
+        q = np.flatnonzero(fold[target] == k)
+        assert not np.intersect1d(g[i[t]], g[:n][fold == k]).size
+        pred[:, q] = estimate(designs, t, query[q], y[i[t]])
+    return pred
+
+
 def run():
     args = et.cv.b.load_manifest()
     x, y, g, ids = args
@@ -99,12 +111,7 @@ def run():
     native = []
     for name, f, ref in zip(names, folds, p, strict=True):
         fold = f[inv]
-        pred = np.full((4, len(query)), np.nan)
-        for k in np.unique(f):
-            t = inside[fold[i[inside]] != k]
-            q = np.flatnonzero(fold[target] == k)
-            assert not np.intersect1d(g[i[t]], g[:n][fold == k]).size
-            pred[:, q] = estimate(designs, t, query[q], y[i[t]])
+        pred = panel(i, designs, inside, query, fold, g, y)
         result = np.tile(ref, (len(MODES), 1))
         result[:, target] = apply(ref[target], pred)
         parts.append((ref, result))
