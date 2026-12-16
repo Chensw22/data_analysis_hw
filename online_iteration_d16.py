@@ -99,6 +99,30 @@ def recipes():
             "4090 public47, complete model with a prior on 47 published fares, no external outcomes. Four reused group splits gain 8/5/6/1 over its own baseline.",
         ),
     }
+    z = cache("upper_bound")
+    n = 8693
+    equal(z["ids"][n:], ids)
+    equal(z["best"], old >= 0.5)
+    s = z["base"][:, n:]
+    allow = ~z["reserved"]
+    rise = (s >= 0.6).all(0) & (~z["views"][:, n:]).all(0) & allow & ~z["best"]
+    equal(rise.sum(), 44)
+    turn = ((s[0] >= 0.5) != (s[1] >= 0.5)) & ~z["locked"] & ((s[1] >= 0.5) != z["best"])
+    equal(turn.sum(), 6)
+    assert not (turn & (veto | extra | rise)).any()
+    lifted = patch(rise, s.mean(0))
+    options["dual_rise"] = (
+        lifted,
+        "Both Mac route and integrated estimates >=0.60 vs negative historical views and 59879182. Exclude reserved decisions. Historical proxy fixed 103 vs 29 harmed. Five folds net 22/9/15/20/8; proxy mismatch can dominate.",
+    )
+    options["route"] = (
+        patch(turn, s[1]),
+        "Apply six changes from the integrated route model relative to the previous route, protecting 34 prior edits. Proxy net 4/5 with uncertain intervals. See joint_direction.json.",
+    )
+    options["dual_party"] = (
+        patch(extra & ~rise, p, lifted),
+        "Combine the 44 high-confidence upgrades with incremental personal party votes, counting their 18 shared upgrades once.",
+    )
     return ids, old, options
 
 
