@@ -1,0 +1,21 @@
+{
+  "version": "d16_calibrate",
+  "authorization": "reports/online_iteration_d16/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59879182",
+  "rule": "4090 V24 probability-only calibration against V16, 12 changes where prior still agrees with V16. Nested training, main fold set net +13 against V16, not against 59879182.",
+  "prior_vectors": 246,
+  "minimum_distance": 12,
+  "up": 8,
+  "down": 4,
+  "server_manifest": "reports/online_iteration_d16/server_manifest.json",
+  "server_archive_sha256": "e171d92720872cca928e005a8b1f69712e665fac195bbb2bf59fdeeed2f196aa",
+  "local_sources": [
+    "location_veto",
+    "personal_party",
+    "full_roster",
+    "upper_bound"
+  ],
+  "limits": "Adaptive local selection on previously used labels. No per-passenger inference from submission results."
+}

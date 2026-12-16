@@ -123,6 +123,58 @@ def recipes():
         patch(extra & ~rise, p, lifted),
         "Combine the 44 high-confidence upgrades with incremental personal party votes, counting their 18 shared upgrades once.",
     )
+    r = remote.origin.to_numpy()
+    f = remote.fare_only.to_numpy()
+    baseline = r >= 0.5
+    fare_changes = (baseline != (f >= 0.5)) & allow & ((f >= 0.5) != z["best"])
+    equal(fare_changes.sum(), 5)
+    public = patch(fare_changes, f)
+    options["fare_delta"] = (
+        public,
+        "4090 V19 public47 vs V16 signed changes, where baseline agrees with 59879182. Four held evaluations net 8/5/6/1 on the Linux pipeline. Five new downgrades.",
+    )
+
+    def model(path, digest):
+        source = OUT / "mirror/artifacts" / path / "test.csv"
+        assert sha256(source) == digest
+        data = pd.read_csv(source)
+        equal(data.PassengerId, ids)
+        return data
+
+    fit = model(
+        "server_v24/influence/307989", "cf5e826aeff61238b7d2b0228b9bb41bb417bcd8cda40229f20d9ae175d8c4b3"
+    )
+    h = fit.prob_only.to_numpy()
+    equal(
+        h >= 0.5,
+        load_csv(
+            OUT / "mirror/artifacts/server_v24/influence/307989/prob_only.csv",
+            ids,
+            "b79058a84ddbeae909e20c07fee3b52163896e0c7221d46c378618a368ad816f",
+        ),
+    )
+    adjust = ((h >= 0.5) != baseline) & allow & ((h >= 0.5) != z["best"])
+    equal(adjust.sum(), 12)
+    calibrate = patch(adjust, h)
+    options["calibrate"] = (
+        calibrate,
+        "4090 V24 probability-only calibration against V16, 12 changes where prior still agrees with V16. Nested training, main fold set net +13 against V16, not against 59879182.",
+    )
+    assert not np.any(adjust & fare_changes)
+    options["calibrated_fare"] = (
+        patch(adjust, h, public),
+        "Apply the non-overlapping 4090 V24 and V19 changes where V16 agrees with 59879182.",
+    )
+    both = np.zeros(len(ids), bool)
+    rows = z["rows"]
+    active = rows >= n
+    both[rows[active] - n] = (z["full"][:, 3, :][:, active] >= 0.6).all(0)
+    tight = rise & both
+    equal(tight.sum(), 14)
+    options["four_agree"] = (
+        patch(tight, s.mean(0)),
+        "Two full models and both underlying bill models clear 0.60 against two negative historical views. Same proxy rule on training fixed 30 and harmed 5 in five folds.",
+    )
     return ids, old, options
 
 
