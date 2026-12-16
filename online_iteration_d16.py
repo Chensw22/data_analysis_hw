@@ -203,6 +203,33 @@ def recipes():
         prices,
         "Keep 59944973. For four original price experts replace the 0.60 floor by unanimous positive classification. Require unanimous prior negatives and protect reserved rows. Increment on six development panels positive, historical bound +1 to +9. See vote_audit.json s50.",
     )
+    # Use two distinct sets of four: the original regional and price experts, and
+    # the two full predictions plus the two standalone estimates at each endpoint fit.
+    bill = np.full((2, len(ids)), np.nan)
+    bill[:, rows[active] - n] = z["full"][:, 3, :][:, active]
+    joint = np.vstack([s, bill])
+    unanimous = (joint >= 0.5).all(0)
+    eligible = allow & (prices < 0.5) & ~z["best"] & unanimous
+    selection = eligible[ix] & (vote.min(0) >= 0.5) & (vote.mean(0) >= 0.60)
+    equal(selection.sum(), 4)
+    eight = prices.copy()
+    chosen = ix[selection]
+    eight[chosen] = (vote[:, selection].mean(0) + joint[:, chosen].mean(0)) / 2
+    options["eight"] = (
+        eight,
+        "Keep 59945123. All eight model estimates positive on complete bills and the four earlier experts average >=0.60. Two legacy controls each net +4, six earlier proxy panels +1/0/+2/-1/+1/-1. Correlated predictors and reused validation.",
+    )
+    columns = ["RoomService", "FoodCourt", "ShoppingMall", "Spa", "VRDeck"]
+    missing = pd.read_csv(ROOT / "data/official/test.csv", usecols=columns).isna().sum(axis=1).to_numpy() == 1
+    partial = eligible & missing & ~z["views"][:, n:].any(0)
+    equal(partial.sum(), 5)
+    equal(np.isin(ix, np.flatnonzero(partial)).sum(), 0)
+    masked = joint.mean(0)
+    for tag, ref, code in [("partial", prices, "59945123"), ("joint_partial", eight, "eight")]:
+        options[tag] = (
+            patch(partial, masked, ref),
+            f"Keep {code}. One unknown bill item and two negative legacy views. Both marginal bill estimates and both complete ensemble probabilities are positive. Historical proxy 3 repaired and 1 harmed, 9 reused panel net changes 4/3/0/2/2/2/3/4/4. Very small support.",
+        )
     return ids, old, options
 
 
