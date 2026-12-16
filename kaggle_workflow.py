@@ -144,7 +144,7 @@ def submission_limits():
 def campaign_remaining(limits):
     # This campaign spans daily resets. The official total includes attempts
     # by other launchers or clients, even if no local score was recorded.
-    policy = json.loads((ROOT / "reports/online_iteration_d14/authorization.json").read_text())
+    policy = json.loads((ROOT / "reports/online_iteration_d16/authorization.json").read_text())
     used = limits["numTotal"] - policy["baseline_total"]
     if used < 0 or policy["competition"] != COMPETITION:
         raise ValueError("Unexpected competition or total for the active submission campaign.")

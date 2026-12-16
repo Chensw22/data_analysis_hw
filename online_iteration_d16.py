@@ -1,0 +1,170 @@
+"""Prepare today's candidates against 59879182. No Kaggle upload during preparation."""
+
+import json
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+from kaggle_workflow import sha256, validate_submission
+from online_iteration_d11 import freeze, replay, submit
+from online_iteration_d14 import verify
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "artifacts/online_iteration_d16"
+REPORT = ROOT / "reports/online_iteration_d16"
+DAY = "d16"
+equal = np.testing.assert_array_equal
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def report(key):
+    return read(ROOT / "reports/local_d15" / (key + ".json"))
+
+
+def load_csv(path, ids, digest):
+    check = validate_submission(path, ROOT / "data/official/test.csv")
+    assert check["sha256"] == digest
+    table = pd.read_csv(path)
+    equal(table.PassengerId, ids)
+    return table.Transported.to_numpy(bool)
+
+
+def cache(key):
+    meta = report(key)
+    path = ROOT / meta["cache"]
+    assert sha256(path) == meta["sha256"]
+    with np.load(path) as data:
+        return dict(data)
+
+
+def sources():
+    base = ROOT / "artifacts/proposal_d14_four_vote"
+    prior = read(ROOT / "reports/proposal_d14_four_vote/manifest.json")
+    assert sha256(base / "prediction_packet.npz") == prior["model_sha256"]
+    with np.load(base / "prediction_packet.npz") as data:
+        ids, old = data["ids"], replay(data)
+    best = old >= 0.5
+    equal(best, load_csv(base / "submission.csv", ids, prior["sha256"]))
+    local = cache("full_roster")
+    equal(local["ids"], ids)
+    p = local["combined"]
+    spec = read(REPORT / "server_manifest.json")
+    remote = pd.read_csv(OUT / "public_test.csv")
+    assert (
+        sha256(OUT / "public_test.csv") == "b260f538bfa5cb94a1468854fd4533011350f67719e70638d160dd167792fb5d"
+    )
+    equal(remote.PassengerId, ids)
+    for key, s in [("public47.csv", remote.fare_only), ("baseline.csv", remote.origin)]:
+        equal(s >= 0.5, load_csv(OUT / "mac_candidates" / key, ids, spec["candidates"][key]["sha256"]))
+
+    def mask(key, count):
+        packet = report(key)["packet"]
+        target = load_csv(ROOT / packet["file"], ids, packet["sha256"])
+        rows = target != best
+        equal(rows.sum(), count)
+        equal(p[rows] >= 0.5, target[rows])
+        return rows
+
+    veto = mask("location_veto", 74)
+    down = mask("extended_full", 75)
+    party = mask("personal_party", 145)
+    assert not (veto & ~down).any() and not (down & ~party).any()
+    return ids, old, p, local, remote, veto, party & ~down
+
+
+def recipes():
+    ids, old, p, local, remote, veto, extra = sources()
+
+    def patch(mask, value, base=old):
+        return np.where(mask, value, base)
+
+    options = {
+        "location": (
+            patch(veto, p),
+            "Mac location_veto, the 74 Earth nonpayers from 26084489. Historical evidence for 75 is proxy-based. One restored location has no direct historical match.",
+        ),
+        "party": (
+            patch(extra, p),
+            "Mac personal_party incremental 70 rows only. Two historical surrogates agree. Some development partitions regress.",
+        ),
+        "combined": (
+            patch(veto | extra, p),
+            "Combine 74 Earth nonpayer downgrades with 70 additional party decisions, retaining the restored cabin.",
+        ),
+        "fare": (
+            remote.fare_only.to_numpy(),
+            "4090 public47, complete model with a prior on 47 published fares, no external outcomes. Four reused group splits gain 8/5/6/1 over its own baseline.",
+        ),
+    }
+    return ids, old, options
+
+
+def prepare(names):
+    ids, old, options = recipes()
+    previous = []
+    for path in (ROOT / "reports").glob("*/online_attempts/*.json"):
+        csv = ROOT / "artifacts" / path.parents[1].name / "submission.csv"
+        assert sha256(csv) == read(path)["file_sha256"]
+        frame = pd.read_csv(csv)
+        equal(frame.PassengerId, ids)
+        previous.append(frame.Transported.to_numpy(bool))
+    assert len(previous) >= 242
+    for key in names:
+        scores, rule = options[key]
+        assert scores.shape == (4277,) and np.isfinite(scores).all() and ((scores >= 0) & (scores <= 1)).all()
+        flags = scores >= 0.5
+        distances = np.count_nonzero(np.array(previous) != flags, axis=1)
+        assert distances.min() > 0, key
+        evidence = dict(
+            reference="59879182",
+            rule=rule,
+            prior_vectors=len(previous),
+            minimum_distance=int(distances.min()),
+            up=int((flags & (old < 0.5)).sum()),
+            down=int((~flags & (old >= 0.5)).sum()),
+            server_manifest="reports/online_iteration_d16/server_manifest.json",
+            server_archive_sha256="e171d92720872cca928e005a8b1f69712e665fac195bbb2bf59fdeeed2f196aa",
+            local_sources=["location_veto", "personal_party", "full_roster", "upper_bound"],
+            limits="Adaptive local selection on previously used labels. No per-passenger inference from submission results.",
+        )
+        packet = dict(parent=old, old=old, new=scores, weight=1.0, recipe="increment", ids=ids)
+        equal(replay(packet) >= 0.5, flags)
+        name = freeze(key, packet, evidence, batch=DAY)
+        equal(pd.read_csv(ROOT / "artifacts" / name / "submission.csv").Transported, flags)
+        previous.append(flags)
+
+
+def send(key):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from kaggle_workflow import submission_limits
+
+    policy = read(REPORT / "authorization.json")
+    assert (
+        policy["state"] == "active"
+        and datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat() == policy["date"]
+    )
+    name = f"proposal_{DAY}_{key}"
+    digest = read(ROOT / "reports" / name / "manifest.json")["sha256"]
+    verify(dict(proposal=name, sha256=digest))
+    previous = [read(p) for p in (REPORT / "attempts").glob("*.json")]
+    assert all(p["state"] == "complete" and p["evaluation"]["Status"] == "COMPLETE" for p in previous)
+    limits = submission_limits()
+    assert limits["numTotal"] == policy["baseline_total"] + len(previous) and limits["numAllowedNow"] > 0
+    submit(name, DAY)
+
+
+if __name__ == "__main__":
+    import sys
+
+    action, *names = sys.argv[1:]
+    if action == "prepare":
+        prepare(names)
+    elif action == "submit":
+        (key,) = names
+        send(key)
+    else:
+        raise ValueError(action)
