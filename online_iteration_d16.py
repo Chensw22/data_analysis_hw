@@ -233,6 +233,40 @@ def recipes():
     return ids, old, options
 
 
+def scored():
+    """Replay 59945444 from the four successive best packets and verify their official receipts."""
+    name = "proposal_d14_four_vote"
+    source = ROOT / "artifacts" / name
+    ids = pd.read_csv(ROOT / "data/official/test.csv").PassengerId.to_numpy(str)
+    ref = load_csv(source / "submission.csv", ids, read(ROOT / "reports" / name / "manifest.json")["sha256"])
+    initial = ref.copy()
+    for key, reference, up, down in (
+        ("fare_delta", "59944820", 0, 5),
+        ("bill_fare", "59944973", 14, 0),
+        ("price_vote", "59945123", 5, 0),
+        ("partial", "59945444", 5, 0),
+    ):
+        proposal = f"proposal_{DAY}_{key}"
+        attempt = read(REPORT / "attempts" / f"{proposal}.json")
+        receipt = read(ROOT / attempt["receipt"])
+        assert receipt["submission_ref"] == reference and receipt["evaluation"] == attempt["evaluation"]
+        assert receipt["evaluation"]["Status"] == "COMPLETE"
+        path = ROOT / "artifacts" / proposal
+        meta = read(ROOT / "reports" / proposal / "manifest.json")
+        assert sha256(path / "prediction_packet.npz") == meta["model_sha256"]
+        assert receipt["file_sha256"] == attempt["sha256"] == meta["sha256"]
+        with np.load(path / "prediction_packet.npz") as packet:
+            equal(packet["ids"], ids)
+            equal(packet["parent"] >= 0.5, initial)
+            p = replay(packet)
+        actual = load_csv(path / "submission.csv", ids, meta["sha256"])
+        equal(p >= 0.5, actual)
+        equal([(actual & ~ref).sum(), (~actual & ref).sum()], [up, down])
+        ref = actual
+    equal((ref != initial).sum(), 29)
+    return ids, p
+
+
 def prepare(names):
     ids, old, options = recipes()
     previous = []
