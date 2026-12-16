@@ -175,6 +175,20 @@ def recipes():
         patch(tight, s.mean(0)),
         "Two full models and both underlying bill models clear 0.60 against two negative historical views. Same proxy rule on training fixed 30 and harmed 5 in five folds.",
     )
+    assert not (turn & fare_changes).any() and not (tight & (fare_changes | turn)).any()
+    route_fare = patch(turn, s[1], public)
+    options["route_fare"] = (
+        route_fare,
+        "Keep 59944820 and apply six independent Mac route and cabin changes. Five historical folds favorable on both legacy views. See joint_direction.json.",
+    )
+    options["bill_fare"] = (
+        patch(tight, s.mean(0), public),
+        "Keep 59944820 and require both full and both bill-only models to clear 0.60 for upgrades. Proxy fixed 30 vs 5 harmed, five net gains 6/7/3/7/2. Subset of dual_rise.",
+    )
+    options["bill_route"] = (
+        patch(tight, s.mean(0), route_fare),
+        "Preserve both the public fare and integrated route changes, then add 14 upgrades supported by both bill models and both full models.",
+    )
     return ids, old, options
 
 

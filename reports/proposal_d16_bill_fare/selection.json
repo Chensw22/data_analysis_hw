@@ -1,0 +1,21 @@
+{
+  "version": "d16_bill_fare",
+  "authorization": "reports/online_iteration_d16/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59879182",
+  "rule": "Keep 59944820 and require both full and both bill-only models to clear 0.60 for upgrades. Proxy fixed 30 vs 5 harmed, five net gains 6/7/3/7/2. Subset of dual_rise.",
+  "prior_vectors": 248,
+  "minimum_distance": 14,
+  "up": 14,
+  "down": 5,
+  "server_manifest": "reports/online_iteration_d16/server_manifest.json",
+  "server_archive_sha256": "e171d92720872cca928e005a8b1f69712e665fac195bbb2bf59fdeeed2f196aa",
+  "local_sources": [
+    "location_veto",
+    "personal_party",
+    "full_roster",
+    "upper_bound"
+  ],
+  "limits": "Adaptive local selection on previously used labels. No per-passenger inference from submission results."
+}

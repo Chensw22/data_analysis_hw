@@ -1,0 +1,21 @@
+{
+  "version": "d16_route_fare",
+  "authorization": "reports/online_iteration_d16/authorization.json",
+  "recipe": "increment",
+  "weight": 1.0,
+  "reference": "59879182",
+  "rule": "Keep 59944820 and apply six independent Mac route and cabin changes. Five historical folds favorable on both legacy views. See joint_direction.json.",
+  "prior_vectors": 247,
+  "minimum_distance": 6,
+  "up": 2,
+  "down": 9,
+  "server_manifest": "reports/online_iteration_d16/server_manifest.json",
+  "server_archive_sha256": "e171d92720872cca928e005a8b1f69712e665fac195bbb2bf59fdeeed2f196aa",
+  "local_sources": [
+    "location_veto",
+    "personal_party",
+    "full_roster",
+    "upper_bound"
+  ],
+  "limits": "Adaptive local selection on previously used labels. No per-passenger inference from submission results."
+}
