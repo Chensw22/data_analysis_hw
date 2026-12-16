@@ -189,6 +189,20 @@ def recipes():
         patch(tight, s.mean(0), route_fare),
         "Preserve both the public fare and integrated route changes, then add 14 upgrades supported by both bill models and both full models.",
     )
+    base = options["bill_fare"][0]
+    with np.load(ROOT / "artifacts/proposal_d14_four_vote/prediction_packet.npz") as record:
+        ix = record["rows"]
+        equal(ids, record["ids"])
+        ok = (base[ix] < 0.5) & allow[ix] & (record["parent"][ix] < 0.5) & (record["checks"] < 0.5).all(0)
+        vote = record["scores"]
+        mask = ok & (vote >= 0.5).all(0)
+        equal(mask.sum(), 5)
+        prices = base.copy()
+        prices[ix[mask]] = vote[:, mask].mean(0)
+    options["price_vote"] = (
+        prices,
+        "Keep 59944973. For four original price experts replace the 0.60 floor by unanimous positive classification. Require unanimous prior negatives and protect reserved rows. Increment on six development panels positive, historical bound +1 to +9. See vote_audit.json s50.",
+    )
     return ids, old, options
 
 
