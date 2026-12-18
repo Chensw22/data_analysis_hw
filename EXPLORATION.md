@@ -6,7 +6,7 @@
 
 **首版与最终版在 4,277 人里有 378 处判断不同，折算净多判对 160 人。** 按全测试集计分和二分类关系推算，约 269 处改对、109 处把原本正确的判断改错。整个过程最费力的地方，就是找出哪些情况下新模型有理由推翻已经很强的旧判断。
 
-这份复盘以本地实验报告、预测文件、Kaggle 回执和 4090 上的离线日志为依据。下文按北京时间记录，排名取当时的快照。正文保留影响路线选择的成功和失败实验，文末逐笔列出 252 份正式提交。离线研究按问题归纳，没有把每次参数调整单独列成一次成果。
+这份复盘以本地实验报告、预测文件和 Kaggle 评分为依据，按时间梳理问题、实验方法、结果和转向原因。日期均为北京时间，排名取当时的快照。
 
 ## 一、先看整个过程
 
@@ -22,11 +22,11 @@
 | 12/10–13 | 试损失、阈值、特征表示，再用相似乘客的预测误差校正 | 0.83797 | 7 人 | 11 / 2,354 |
 | 12/14 | 更换部分训练订单，筛掉容易随划分而变的改判 | 0.83843 | 2 人 | 10 / 2,386 |
 | 12/15 凌晨 | 四个价格相关模型同时支持才追加上调 | 0.83937 | 4 人 | 9 / 2,379 |
-| 12/16 | 4090 的票价对照加上 Mac 的三组账单修正 | **0.84428** | **21 人** | **4 / 2,365** |
+| 12/16 | 公开票价先验与三组账单修正 | **0.84428** | **21 人** | **4 / 2,365** |
 
-252 份已评分文件均有不同的提交编号和文件哈希。以首份为基准，其后 **34 次刷新历史最高分，25 次追平，192 次低于提交前的最佳**。追平不代表预测相同。排名也会随参赛队伍变化，例如 11 月 17 日到 25 日准确率提高了，名次却从第 109 变成第 112。
+排名也会随参赛队伍变化。例如，11 月 17 日到 25 日准确率提高了，名次却从第 109 变成第 112。
 
-全程有三次值得单独看的变化。11 月 27 日，我们把账单中很细的金额差异转换成舱层信息。12 月 2 日，我们让新表格模型参考更相似的人，并让旧判断影响改判门槛。12 月 16 日，两台机器分别提供证据，最终只接纳了四组变化。以下按这三条线索展开。
+全程有三次值得单独看的变化。11 月 27 日，我们把账单中很细的金额差异转换成舱层信息。12 月 2 日，我们让新表格模型参考更相似的人，并让旧判断影响改判门槛。12 月 16 日，我们分别检验票价和账单修正，最终只保留四组改判。以下按这三条线索展开。
 
 ## 二、11 月 12 日至 17 日，从原始数据到第一批模型
 
@@ -75,7 +75,7 @@ Mitra 等预训练表格模型可以利用已知标签的训练样本作为预�
 | v93 每步参考人数从 1,024 扩至 3,072 | 82.11102% | 0.81295 | 比 v81 本地多对 22 人，公榜折算少对 5 人 |
 | v96 固定训练 15 步，增加同行人数和同舱人数 | 未新增完整三折 | **0.81529** | 11 月 17 日用 8,693 人全量训练，保存重载后核对 4,277 条预测 |
 
-早期希望本地达到 83%，并用重复划分和配对结果筛选稳定方案。v93 仍未过线。部分模型后来直接做了公榜探索，v96 就属于这种情况。不能给它填上 v93 的本地成绩。v93 全量导出还遇到 Mac 的 MPS 内存上限，清理验证前缓存、核对模型状态后才完成。工程上能跑完和预测上能提高是两件事。[11 月 17 日记录](reports/online_iteration_20261117/RESULTS.md) · [v96 训练清单](reports/proposal_online_first_counts15/manifest.json)
+早期希望本地达到 83%，并用重复划分和配对结果筛选稳定方案。v93 仍未过线。部分模型后来直接做了公榜探索，v96 就属于这种情况。不能给它填上 v93 的本地成绩。v93 全量导出还遇到 内存上限，清理验证前缓存、核对模型状态后才完成。工程上能跑完和预测上能提高是两件事。[11 月 17 日记录](reports/online_iteration_20261117/RESULTS.md) · [v96 训练清单](reports/proposal_online_first_counts15/manifest.json)
 
 ### 4. 为什么从换模型转向找信息
 
@@ -191,7 +191,7 @@ v96 到 v131 合计改了 61 人，公榜净多对约 7 人。11 月 19 日试�
 
 这个版本在 1,033 名匹配留出乘客上从 848 人正确降为 847 人。在正式文件中只改了 8 人，公榜却从 0.83703 升至 **0.83797，第 11 / 2,354**。同一天最后三版分别改 92、111、318 人，分数为 0.82908、0.83119、0.82347。其中最后一版去掉了旧模型的固定投票并等权混合新旧全量模型，损失最大。[邻域校正与三套本地结果](reports/proposal_d13_neighborhood/selection.json) · [当天十次明细](reports/online_iteration_d13/summary.json)
 
-## 五、12 月 14 日至 16 日，Mac 和 4090 是怎样配合的
+## 五、12 月 14 日至 16 日，用重复验证筛选局部改动
 
 ### 12. 先固定原版，再检验哪些局部改动经得起重训
 
@@ -203,7 +203,7 @@ v96 到 v131 合计改了 61 人，公榜净多对约 7 人。11 月 19 日试�
 
 下一步保护这 24 处，检查原来五个判断均为否的人。只有两套价格分区模型、两档舱层模型、共用消费模型都给出至少 0.60 的概率时才上调。新增 10 人，公榜 **0.83937**，折算净多对 4 人。提交编号 59879182，实际时间是 12 月 15 日 01:06，归入 12 月 14 日开始的十次实验批次。[四模型规则](reports/proposal_d14_four_vote/selection.json) · [跨日批次](reports/online_iteration_d14/after.json)
 
-### 13. 没有提交时，Mac 在做哪些研究
+### 13. 账单、邻舱与概率校正的离线实验
 
 12 月 15 日，我们在训练集反复比较分区、年龄缺失、详细账单、邻舱及概率校正。下表记录部分开发过程。各行使用的折外预测组合有所不同，所有行均为本地结果。
 
@@ -217,46 +217,41 @@ v96 到 v131 合计改了 61 人，公榜净多对约 7 人。11 月 19 日试�
 
 当时九套预测有 858 个共同错误，最后多对的那个人并不在这 858 人里。我们还保存了地球无正消费组下调 75 人的方案、叠加同行改动后的 145 人方案，以及撤回一处下调的 74 人方案。同行部分多出的 70 人，在若干划分上有退步风险。旧版缺少可完全对齐的历史预测，只能用近似重建的票来模拟部分条件。次日公榜证实，前两类改动单独提交都没能提分。[74 人版本](reports/local_d15/location_veto.json) · [同行增量检验](reports/local_d15/party_panels.json)
 
-### 14. 4090 的离线工作和外部票价来源
-
-12 月 15–16 日，4090 在 Linux 项目副本上做离线重训、候选比较和独立复核，Mac 保存既有正式预测并负责提交。两边按乘客编号、数据哈希和实际分类对齐。服务器的全量模型与 Mac 历史最佳有数百个不同判断，不能把两个版本的全部差异都归给刚加入的一项特征。
+### 14. 公开历史票价能否提供额外信息
 
 **要区分两种“票价”。** 11 月的金额峰值来自比赛给出的五项消费。12 月中旬我们另行读取了 [Titanic3 历史表](https://hbiostat.org/data/repo/titanic3.csv) 的舱等、票价、船票、年龄、亲属人数、登船港等字段，没有读取历史生还标签。[读取字段与哈希](experiments/bills_d14/fare_source.py)
 
 一个探索性检验是假设火星乘客与历史二等舱存在金额对应，把历史票价放大 100 倍，给每项正消费补 0.5。1,314 个火星完整正账单中有 273 笔与最近票价的距离不超过 1.25。将金额分别加 16、减 16 后，匹配数降至 68、83。这个现象支持进一步试验，只能说明分布有重合，无法据此确认比赛数据的生成方式。
 
-服务器上几条值得记录的结果如下。
+为判断票价信息本身的贡献，我们在相同的数据划分上，对比了加入票价前后的预测。
 
-- **恢复 Causilo 和原有校正。** 在相同的两套整单划分和一套连续编号划分上，V16 分别判对 7,471、7,495、7,485 人。后面把独行登记密度和公开票价先验分别与这套同机基线比较。
-- **V17 复现 Mac 开发组合。** 从 7,553 人出发，按 G 层付费独行者附近的登记密度校正，到 7,555 / 8,693，约 86.91%。各划分有升有降，这项变化在对应的全量测试预测上没有改变任何人的分类。它没有产生一份更高的公榜提交。
-- **V18–V19 的 47 档历史二等舱票价。** 加入公开票价先验，前三套验证净增 8、5、6 人。额外一套整单五折从 7,469 到 7,470，净增 1 人，按订单重采样的 95% 区间为 −2 至 +4 人。同一次复验中独行密度版少对 6 人。最终优先试票价差异。[服务器核对包](reports/online_iteration_d16/server_manifest.json)
+- **恢复 Causilo 和原有校正。** 在相同的两套整单划分和一套连续编号划分上，V16 分别判对 7,471、7,495、7,485 人。后面把独行登记密度和公开票价先验分别与这套基线比较。
+- **V17 在原开发组合上增加登记密度校正。** 从 7,553 人出发，按 G 层付费独行者附近的登记密度校正，到 7,555 / 8,693，约 86.91%。各划分有升有降，这项变化在对应的全量测试预测上没有改变任何人的分类。它没有产生一份更高的公榜提交。
+- **V18–V19 的 47 档历史二等舱票价。** 加入公开票价先验，前三套验证净增 8、5、6 人。额外一套整单五折从 7,469 到 7,470，净增 1 人，按订单重采样的 95% 区间为 −2 至 +4 人。同一次复验中独行密度版少对 6 人。最终优先试票价差异。[票价对照结果](reports/online_iteration_d16/server_manifest.json)
 - **其他路线。** V24 的纯概率校正三套分别净增 13、5、−6 人，迁移后当日第 5 次公榜持平。V29 的双票替换在主划分增 9 人，V30 复验为 −3、+2。另一项区域价格校正三次为 +5、−4、−6。后两项没有进入最终文件。
-
-服务器记录位于 4090 的 `~/projects/kaggle/EXPERIMENT_LOG.md`、`reports/server_v16/record/report.md` 和 `reports/server_v30/{tracks,paired}/README.md`。这些文件只在服务器副本中，本仓库保留了实际提交使用的对照包。日志里的 20261219、20261220、20261223 等数字是划分种子。
-
 
 ### 15. 最后十次提交，哪些留了下来
 
-12 月 16 日开场，已有 242 份记录，账号最高 0.83937，排名第 9 / 2,370。下表中累计变动人数统一与开场版本 59879182 比较。加粗的四行进入最终文件。[开场记录](reports/online_iteration_d16/before.json) · [最后十次正式评分](reports/online_iteration_d16/after.json)
+12 月 16 日开场，账号最高 0.83937，排名第 9 / 2,370。下表中累计变动人数统一与开场版本 59879182 比较。加粗的四行进入最终文件。[开场记录](reports/online_iteration_d16/before.json) · [最后十次正式评分](reports/online_iteration_d16/after.json)
 
-| 次序 | 实际起点 | 改动内容 | 累计变动人数 | 公榜分 | 提交编号 |
-|---|---|---|---:|---:|---|
-| 1 | 昨日最佳 | 地球无正消费下调 | 74 | 0.83516 | 59944704 |
-| 2 | 昨日最佳 | 两套综合概率均不低于 0.60 | 44 | 0.83843 | 59944759 |
-| 3 | 昨日最佳 | 同行订单单独修正 | 70 | 0.83656 | 59944779 |
-| **4** | 昨日最佳 | 迁移服务器票价先验的增量 | 5 | **0.84007** | 59944820 |
-| 5 | 第 4 版 | 增加概率校正 | 17 | 0.84007 | 59944854 |
-| 6 | 第 4 版 | 追加航线与舱位修正 | 11 | 0.83960 | 59944943 |
-| **7** | 第 4 版 | 两套综合与两套账单模型均达到 0.60 | 19 | **0.84288** | 59944973 |
-| **8** | 第 7 版 | 四个早期价格模型均判正 | 24 | **0.84404** | 59945123 |
-| 9 | 第 8 版 | 完整账单八项一致上调 | 28 | 0.84404 | 59945427 |
-| **10** | 第 8 版 | 缺一项账单且四项均判正 | 29 | **0.84428** | 59945444 |
+| 次序 | 实际起点 | 改动内容 | 累计变动人数 | 公榜分 |
+|---|---|---|---:|---: |
+| 1 | 昨日最佳 | 地球无正消费下调 | 74 | 0.83516 |
+| 2 | 昨日最佳 | 两套综合概率均不低于 0.60 | 44 | 0.83843 |
+| 3 | 昨日最佳 | 同行订单单独修正 | 70 | 0.83656 |
+| **4** | 昨日最佳 | 只采用票价先验带来的变化 | 5 | **0.84007** |
+| 5 | 第 4 版 | 增加概率校正 | 17 | 0.84007 |
+| 6 | 第 4 版 | 追加航线与舱位修正 | 11 | 0.83960 |
+| **7** | 第 4 版 | 两套综合与两套账单模型均达到 0.60 | 19 | **0.84288** |
+| **8** | 第 7 版 | 四个早期价格模型均判正 | 24 | **0.84404** |
+| 9 | 第 8 版 | 完整账单八项一致上调 | 28 | 0.84404 |
+| **10** | 第 8 版 | 缺一项账单且四项均判正 | 29 | **0.84428** |
 
 前三次改动各自都低于原版。第 2 次尤其值得复盘，两套综合模型同时达到六成时共上调 44 人，公榜反而净少对约 4 人。第 7 次在此基础上增加两套单独账单模型也达到六成的条件，只剩 14 人。这是最后一天提升最大的一步。
 
 | 进入最终版本的步骤 | 当时实际使用的条件 | 新增改判 | 较直接起点净多对约 |
 |---|---|---:|---:|
-| [第 4 次](reports/proposal_d16_fare_delta/selection.json) | 4090 票价版与 Mac 最佳差 318 人，同一服务器有无票价先验只差 6 人。保留原有受保护的判断，只接收与 Mac 旧判方向匹配的增量 | 下调 5 人 | +3 |
+| [第 4 次](reports/proposal_d16_fare_delta/selection.json) | 票价版与原最佳相差 318 人，但固定其余条件后，加入票价先验只改变 6 人。排除已处理的判断后，保留 5 处下调 | 下调 5 人 | +3 |
 | [第 7 次](reports/proposal_d16_bill_fare/selection.json) | 两个历史模拟判断都为否，两套综合和两套账单概率都至少为 0.60 | 上调 14 人 | +12 |
 | [第 8 次](reports/proposal_d16_price_vote/selection.json) | 原五个判断都为否，两个价格分区模型、两档舱层模型和共用消费模型都至少为 0.50 | 上调 5 人 | +5 |
 | [第 10 次](reports/proposal_d16_partial/selection.json) | 账单恰好缺一项，两套历史判断都为否，两套综合和两套账单概率都至少为 0.50 | 上调 5 人 | +1 |
@@ -266,8 +261,6 @@ v96 到 v131 合计改了 61 人，公榜净多对约 7 人。11 月 19 日试�
 ## 六、最后交付的是什么，我们能确认什么
 
 **最终方案是一套逐步更新的分类组合。** 先用同行、舱位、消费和多模型复核形成旧判断，再由 Causilo 结合全局和分区参考样本更新概率，保留旧判断对改判门槛的影响。后续加入表征检索、跨订单搭档、邻域误差和价格相关模型。最后对满足条件的少数人更新分类，其他人保留前一版判断。部分组件后来被替换，早期尝试过的所有模型并没有同时进入最终投票。
-
-**实际协作方式。** 这个项目使用了 AI Agent 辅助编写代码、并行探索候选、检查历史预测和整理回执。Mac 与 4090 的离线实验分开记录，最后一轮通过 Mac 单一入口逐次提交。实验中保存过划分、输入字段、训练结果、实际预测、文件哈希和提交编号。遇到同分版本时需要核对文件本身，因为同分的乘客名单可能不同。代码和摘要在 Git 中，原始数据、模型权重和大部分预测缓存只保留在实验设备上。
 
 **成绩的边界。** 公开榜按全体测试乘客计分。部分特征用到了无标签测试名单的整体分布，后期还用了公开历史票价。我们没有测试乘客的逐人真实传送标签。多次根据整体公榜成绩保留版本，存在选型偏差。86.89% 和 86.91% 是反复试验后的本地开发组合，84.428% 是正式提交的公榜分。三者的计算数据和配方不同，不能相减当作泛化误差。此前探索中设过的 95% 和 98% 目标都没有达到。
 
@@ -293,267 +286,3 @@ v96 到 v131 合计改了 61 人，公榜净多对约 7 人。11 月 19 日试�
 ```bash
 .venv/bin/python -B -c "from online_iteration_d16 import scored; print(len(scored()[0]))"
 ```
-
-## 附录 · 252 次正式提交原始记录
-
-按提交开始时间排序。点击编号可查看原始回执。结果列与当时历史最高分比较，和实验直接前序可能不同。保留原始版本名，便于按名称查找配置。
-
-<details>
-<summary>展开完整流水，含所有未提分版本</summary>
-
-| 序号 | 北京时间 | 版本 | 公榜 | 结果 | 回执 |
-|---:|---|---|---:|---|---:|
-| 1 | 11/12 14:29:40 | `v6_no_id_features` | 0.80687 | 首版 | [58263745](reports/run_002/online_attempts/20261112T062940497588Z.json) |
-| 2 | 11/12 15:34:24 | `v34_contrasts_spatial` | 0.80967 | 新高 | [58265401](reports/proposal_run012/online_attempts/20261112T073424626122Z.json) |
-| 3 | 11/12 22:28:55 | `v44_seed_ensemble` | 0.80944 | 低于最佳 | [58275856](reports/proposal_batch_v44/online_attempts/20261112T142855233696Z.json) |
-| 4 | 11/12 22:40:42 | `v65_TabPFN_default32` | 0.80664 | 低于最佳 | [58276170](reports/proposal_batch_pfn32/online_attempts/20261112T144042233492Z.json) |
-| 5 | 11/12 22:44:02 | `v71_Mitra2_zeroshot` | 0.81155 | 新高 | [58276251](reports/proposal_batch_mitra2/online_attempts/20261112T144402339906Z.json) |
-| 6 | 11/12 22:57:13 | `v56_nested_linear_leaf` | 0.80289 | 低于最佳 | [58276576](reports/proposal_a_linear_leaf/online_attempts/20261112T145713969771Z.json) |
-| 7 | 11/12 22:59:30 | `TabPFN_v2_compact8` | 0.80687 | 低于最佳 | [58276627](reports/proposal_a_pfn8/online_attempts/20261112T145930573722Z.json) |
-| 8 | 11/12 23:03:48 | `v37_TabICL_engineered4` | 0.80734 | 低于最佳 | [58276759](reports/proposal_a_tabicl/online_attempts/20261112T150348918043Z.json) |
-| 9 | 11/13 10:36:55 | `v80_MitraCat_mean` | 0.80804 | 低于最佳 | [58292572](reports/proposal_crossfamily_v80/online_attempts/20261113T023655669610Z.json) |
-| 10 | 11/16 10:38:20 | `v74_Mitra_mirror4` | 0.80921 | 低于最佳 | [58411743](reports/proposal_nov16_mirror/online_attempts/20261116T023820598348Z.json) |
-| 11 | 11/16 16:27:11 | `v82_TabDPT13_full8` | 0.80687 | 低于最佳 | [58423221](reports/proposal_nov16_tabdpt/online_attempts/20261116T082711151879Z.json) |
-| 12 | 11/16 17:19:09 | `v81_Mitra_full_episode50` | 0.81412 | 新高 | [58424738](reports/proposal_nov16_full_episode/online_attempts/20261116T091909572464Z.json) |
-| 13 | 11/16 18:22:57 | `v83_Kumo_medium8` | 0.80851 | 低于最佳 | [58426834](reports/proposal_nov16_kumo/online_attempts/20261116T102257033351Z.json) |
-| 14 | 11/16 21:34:02 | `v76_Mitra_lastblock100` | 0.81155 | 低于最佳 | [58431795](reports/proposal_nov16_lastblock/online_attempts/20261116T133402167471Z.json) |
-| 15 | 11/16 21:38:38 | `v86_Mitra_prior_adapt_equal2` | 0.81271 | 低于最佳 | [58431944](reports/proposal_nov16_prior_adapt/online_attempts/20261116T133838181698Z.json) |
-| 16 | 11/16 23:47:43 | `v85_Mitra_group_episode50` | 0.81248 | 低于最佳 | [58436119](reports/proposal_nov16_group_episode/online_attempts/20261116T154743071608Z.json) |
-| 17 | 11/17 02:12:24 | `v88_Mitra_full_episode50_two_seed_mean` | 0.81365 | 低于最佳 | [58439927](reports/proposal_nov16_seed_mean/online_attempts/20261116T181224066012Z.json) |
-| 18 | 11/17 11:43:37 | `v93_Mitra_support3072_lifecycle` | 0.81295 | 低于最佳 | [58454737](reports/proposal_nov17_support3072_lifecycle/online_attempts/20261117T034337004379Z.json) |
-| 19 | 11/17 16:51:15 | `v84_Mitra_TabDPT_Kumo_equal3` | 0.80967 | 低于最佳 | [58463124](reports/proposal_online_first_v84/online_attempts/20261117T085115823439Z.json) |
-| 20 | 11/17 16:59:24 | `EXAONE_v91_CAST_online_first` | 0.80664 | 低于最佳 | [58463246](reports/proposal_online_first_exaone_fixed/online_attempts/20261117T085924358092Z.json) |
-| 21 | 11/17 17:02:54 | `v81_v93_equal2_online_first` | 0.81318 | 低于最佳 | [58463400](reports/proposal_online_first_context_half/online_attempts/20261117T090254311883Z.json) |
-| 22 | 11/17 17:03:31 | `v81_EXAONE_equal2_online_first` | 0.81178 | 低于最佳 | [58463424](reports/proposal_online_first_exaone_adapt_half/online_attempts/20261117T090331824840Z.json) |
-| 23 | 11/17 17:59:19 | `iLTM_r128bn_native8_online_first` | 0.78138 | 低于最佳 | [58464775](reports/proposal_online_first_iltm/online_attempts/20261117T095919204178Z.json) |
-| 24 | 11/17 19:27:16 | `v95_Mitra_contrasts_fixed15_online_first` | 0.80944 | 低于最佳 | [58467018](reports/proposal_online_first_contrasts15/online_attempts/20261117T112716854948Z.json) |
-| 25 | 11/17 19:33:17 | `v97_v81_v44_equal2_online_first` | 0.81155 | 低于最佳 | [58467155](reports/proposal_online_first_adapt_tree_half/online_attempts/20261117T113317874554Z.json) |
-| 26 | 11/17 19:42:14 | `v96_Mitra_counts_fixed15_online_first` | 0.81529 | 新高 | [58467382](reports/proposal_online_first_counts15/online_attempts/20261117T114214816867Z.json) |
-| 27 | 11/17 19:43:13 | `v98_v81_v96_equal2_online_first` | 0.81365 | 低于最佳 | [58467413](reports/proposal_online_first_counts_half/online_attempts/20261117T114313509401Z.json) |
-| 28 | 11/18 10:06:11 | `v101_rawMitra_nonlinear_residual_ready` | 0.80874 | 低于最佳 | [58490539](reports/proposal_ready_nonlinear_residual_v2/online_attempts/20261118T020611052500Z.json) |
-| 29 | 11/18 10:48:43 | `v99_Mitra_peercryo_fixed15_ready` | 0.81342 | 低于最佳 | [58491819](reports/proposal_ready_peercryo17/online_attempts/20261118T024843727494Z.json) |
-| 30 | 11/18 11:11:29 | `v104_TabDPT_numpy_retrieval256_oneview` | 0.80032 | 低于最佳 | [58492453](reports/proposal_nov18_retrieval256/online_attempts/20261118T031129923230Z.json) |
-| 31 | 11/18 15:47:05 | `v106_v96_peer_cabin` | 0.81575 | 新高 | [58500453](reports/proposal_nov18_peer_cabin/online_attempts/20261118T074705276559Z.json) |
-| 32 | 11/18 16:21:26 | `v107_spending_cabin_mitra_stack` | 0.80874 | 低于最佳 | [58501492](reports/proposal_top3_split_views/online_attempts/20261118T082126467882Z.json) |
-| 33 | 11/18 17:24:32 | `v108_peer_bills_v106` | 0.81646 | 新高 | [58503435](reports/proposal_v108_party_bills/online_attempts/20261118T092432670422Z.json) |
-| 34 | 11/18 20:53:08 | `v109_v106_hard_student_half` | 0.81201 | 低于最佳 | [58510111](reports/proposal_v109_champion_tree/online_attempts/20261118T125308310924Z.json) |
-| 35 | 11/18 21:00:10 | `v110_v106_party_count_residual` | 0.81505 | 低于最佳 | [58510352](reports/proposal_v110_party_counts/online_attempts/20261118T130010623683Z.json) |
-| 36 | 11/18 21:24:35 | `v111_Mitra_counts_reconstructed_manifest` | 0.81435 | 低于最佳 | [58511260](reports/proposal_v111_reconstructed_mitra/online_attempts/20261118T132435519426Z.json) |
-| 37 | 11/18 21:34:58 | `v113_v108_population_weight_effect` | 0.80991 | 低于最佳 | [58511639](reports/proposal_v113_population_transfer/online_attempts/20261118T133458001221Z.json) |
-| 38 | 11/19 08:52:15 | `v115_v108_consensus_and_divided_routes` | 0.81342 | 低于最佳 | [58533115](reports/proposal_v115_consensus_error_routes/online_attempts/20261119T005215540980Z.json) |
-| 39 | 11/19 11:42:10 | `v116_majority_consensus_specialist` | 0.80944 | 低于最佳 | [58539379](reports/proposal_v116_majority_specialist/online_attempts/20261119T034210862164Z.json) |
-| 40 | 11/19 11:44:29 | `v117_v108_consensus_only` | 0.81529 | 低于最佳 | [58539481](reports/proposal_v117_consensus_only/online_attempts/20261119T034429195067Z.json) |
-| 41 | 11/21 00:19:04 | `v114_v108_three_expert_unanimous_flip` | 0.81248 | 低于最佳 | [58621742](reports/proposal_v114_error_joint/online_attempts/20261120T161904073997Z.json) |
-| 42 | 11/21 00:23:14 | `v118_error_union` | 0.81318 | 低于最佳 | [58621903](reports/proposal_v118_error_union/online_attempts/20261120T162314617500Z.json) |
-| 43 | 11/21 00:23:43 | `v119_error_committee` | 0.81482 | 低于最佳 | [58621921](reports/proposal_v119_error_committee/online_attempts/20261120T162343444962Z.json) |
-| 44 | 11/21 00:24:11 | `v120_error_tree` | 0.81295 | 低于最佳 | [58621938](reports/proposal_v120_error_tree/online_attempts/20261120T162411049048Z.json) |
-| 45 | 11/21 00:24:36 | `v121_soft_vote` | 0.80851 | 低于最佳 | [58621960](reports/proposal_v121_soft_vote/online_attempts/20261120T162436325707Z.json) |
-| 46 | 11/21 00:25:00 | `v122_second_confirms` | 0.80944 | 低于最佳 | [58621977](reports/proposal_v122_second_confirms/online_attempts/20261120T162500886616Z.json) |
-| 47 | 11/21 00:25:30 | `v123_matched_donor` | 0.81505 | 低于最佳 | [58621994](reports/proposal_v123_matched_donor/online_attempts/20261120T162530596277Z.json) |
-| 48 | 11/21 00:25:55 | `v124_first_head` | 0.81412 | 低于最佳 | [58622013](reports/proposal_v124_first_head/online_attempts/20261120T162555845101Z.json) |
-| 49 | 11/21 00:26:20 | `v125_sequential_heads` | 0.81271 | 低于最佳 | [58622030](reports/proposal_v125_sequential_heads/online_attempts/20261120T162620729238Z.json) |
-| 50 | 11/21 00:26:47 | `v126_parallel_heads` | 0.81388 | 低于最佳 | [58622050](reports/proposal_v126_parallel_heads/online_attempts/20261120T162647767806Z.json) |
-| 51 | 11/21 13:55:19 | `v127_sleeper_scope` | 0.81458 | 低于最佳 | [58652932](reports/proposal_v127_sleeper_scope/online_attempts/20261121T055519886837Z.json) |
-| 52 | 11/21 13:58:05 | `v128_manifest_confirmation` | 0.81669 | 新高 | [58653032](reports/proposal_v128_manifest_confirmation/online_attempts/20261121T055805844173Z.json) |
-| 53 | 11/21 14:10:43 | `v129_basic_manifest` | 0.81622 | 低于最佳 | [58653440](reports/proposal_v129_basic_manifest/online_attempts/20261121T061043917755Z.json) |
-| 54 | 11/21 14:11:09 | `v130_relative_berth` | 0.81505 | 低于最佳 | [58653452](reports/proposal_v130_relative_berth/online_attempts/20261121T061109193342Z.json) |
-| 55 | 11/21 14:12:24 | `v133_matched_margin` | 0.81318 | 低于最佳 | [58653495](reports/proposal_v133_matched_margin/online_attempts/20261121T061224557627Z.json) |
-| 56 | 11/21 14:13:06 | `v134_corroborated_votes` | 0.81458 | 低于最佳 | [58653514](reports/proposal_v134_corroborated_votes/online_attempts/20261121T061306289051Z.json) |
-| 57 | 11/21 14:15:48 | `v131_party_consensus` | 0.81692 | 新高 | [58653601](reports/proposal_v131_party_consensus/online_attempts/20261121T061548706760Z.json) |
-| 58 | 11/21 14:16:14 | `v132_party_contrast` | 0.81552 | 低于最佳 | [58653611](reports/proposal_v132_party_contrast/online_attempts/20261121T061614054559Z.json) |
-| 59 | 11/21 14:16:55 | `v135_berth_neighbors` | 0.81599 | 低于最佳 | [58653636](reports/proposal_v135_berth_neighbors/online_attempts/20261121T061655388225Z.json) |
-| 60 | 11/21 14:18:57 | `v136_party_bill_likelihood` | 0.81669 | 低于最佳 | [58653698](reports/proposal_v136_party_bill_likelihood/online_attempts/20261121T061857072169Z.json) |
-| 61 | 11/23 11:07:40 | `confidence_rank_trim_six_v131_locked` | 0.81295 | 低于最佳 | [58755363](reports/nov23_robust_release_center/online_attempts/20261123T030740317929Z.json) |
-| 62 | 11/23 11:11:06 | `n23_budget_quarter_three_family` | 0.81131 | 低于最佳 | [58755480](reports/proposal_n23_budget_quarter_three_family/online_attempts/20261123T031106352767Z.json) |
-| 63 | 11/23 11:17:22 | `n23_all_ten_expert_posterior_vote` | 0.80734 | 低于最佳 | [58755782](reports/nov23_specialist_full_manifest/online_attempts/20261123T031722017192Z.json) |
-| 64 | 11/23 11:25:42 | `n23_incumbent_quarter_tabicl_budget` | 0.81084 | 低于最佳 | [58756017](reports/proposal_n23_incumbent_quarter_tabicl_budget/online_attempts/20261123T032542445601Z.json) |
-| 65 | 11/23 12:03:22 | `five_release_majority` | 0.81365 | 低于最佳 | [58757514](reports/proposal_n23_five_release_majority/online_attempts/20261123T040322034612Z.json) |
-| 66 | 11/23 12:21:43 | `n23_joint_basket_quarter` | 0.81318 | 低于最佳 | [58758335](reports/proposal_n23_joint_basket_quarter/online_attempts/20261123T042143058458Z.json) |
-| 67 | 11/23 12:31:00 | `n23_direct_basket_quarter` | 0.81342 | 低于最佳 | [58758693](reports/proposal_n23_direct_basket_quarter/online_attempts/20261123T043100517757Z.json) |
-| 68 | 11/23 12:31:29 | `n23_sleep_basket_joint_quarter` | 0.81084 | 低于最佳 | [58758705](reports/proposal_n23_sleep_basket_joint_quarter/online_attempts/20261123T043129591520Z.json) |
-| 69 | 11/23 12:36:39 | `n23_posterior_spending_risk` | 0.81412 | 低于最佳 | [58758940](reports/proposal_n23_posterior_spending_risk/online_attempts/20261123T043639487702Z.json) |
-| 70 | 11/23 12:38:43 | `n23_partition_residual` | 0.81178 | 低于最佳 | [58759013](reports/proposal_n23_partition_residual/online_attempts/20261123T043843821439Z.json) |
-| 71 | 11/24 10:21:00 | `n23_service_pair_zero_donor` | 0.81084 | 低于最佳 | [58806259](reports/proposal_n23_service_pair_zero_donor/online_attempts/20261124T022100706478Z.json) |
-| 72 | 11/24 10:26:01 | `n23_service_bag_quarter` | 0.81529 | 低于最佳 | [58806456](reports/proposal_n23_service_bag_quarter/online_attempts/20261124T022601288325Z.json) |
-| 73 | 11/24 10:33:05 | `n23_half_roster_disagreement` | 0.81248 | 低于最佳 | [58806722](reports/proposal_n23_half_roster_disagreement/online_attempts/20261124T023305490494Z.json) |
-| 74 | 11/24 10:35:00 | `n23_adaptive_bill_prior` | 0.81225 | 低于最佳 | [58806798](reports/proposal_n23_adaptive_bill_prior/online_attempts/20261124T023500913669Z.json) |
-| 75 | 11/24 11:11:10 | `n23_service_pair_quarter` | 0.81038 | 低于最佳 | [58808201](reports/proposal_n23_service_pair_quarter/online_attempts/20261124T031110606419Z.json) |
-| 76 | 11/24 11:31:25 | `n23_registration_tree_quarter` | 0.81155 | 低于最佳 | [58808940](reports/proposal_n23_registration_tree_quarter/online_attempts/20261124T033125166561Z.json) |
-| 77 | 11/24 12:08:24 | `n23_three_corrections_mean` | 0.81412 | 低于最佳 | [58810277](reports/proposal_n23_three_corrections_mean/online_attempts/20261124T040824439312Z.json) |
-| 78 | 11/24 12:27:21 | `n24_random_subspace` | 0.81435 | 低于最佳 | [58810954](reports/proposal_n24_random_subspace/online_attempts/20261124T042721242061Z.json) |
-| 79 | 11/24 12:28:52 | `n23_personal_bill_quarter` | 0.81318 | 低于最佳 | [58811011](reports/proposal_n23_personal_bill_quarter/online_attempts/20261124T042852177019Z.json) |
-| 80 | 11/24 12:29:55 | `n24_two_family_support` | 0.80921 | 低于最佳 | [58811050](reports/proposal_n24_two_family_support/online_attempts/20261124T042955172487Z.json) |
-| 81 | 11/25 15:01:37 | `n24_selected_dissent` | 0.81739 | 新高 | [58873426](reports/proposal_n24_selected_dissent/online_attempts/20261125T070137804381Z.json) |
-| 82 | 11/25 15:03:00 | `n24_solo_random_nine` | 0.81552 | 低于最佳 | [58873486](reports/proposal_n24_solo_random_nine/online_attempts/20261125T070300670114Z.json) |
-| 83 | 11/25 15:03:31 | `n24_bagged_net_edits` | 0.81529 | 低于最佳 | [58873513](reports/proposal_n24_bagged_net_edits/online_attempts/20261125T070331240320Z.json) |
-| 84 | 11/25 15:16:26 | `n25_selected_tree_pair` | 0.81061 | 低于最佳 | [58874042](reports/proposal_n25_selected_tree_pair/online_attempts/20261125T071626732102Z.json) |
-| 85 | 11/25 20:21:04 | `n25_certified_tree` | 0.81529 | 低于最佳 | [58886596](reports/proposal_n25_certified_tree/online_attempts/20261125T122104052151Z.json) |
-| 86 | 11/25 20:32:44 | `n25_certified_bill_margins` | 0.81622 | 低于最佳 | [58887195](reports/proposal_n25_certified_bill_margins/online_attempts/20261125T123244024827Z.json) |
-| 87 | 11/25 20:42:48 | `n25_replica_supported_dissent` | 0.81575 | 低于最佳 | [58887684](reports/proposal_n25_replica_supported_dissent/online_attempts/20261125T124248782053Z.json) |
-| 88 | 11/25 21:07:45 | `n25_frozen_binary` | 0.81458 | 低于最佳 | [58888895](reports/proposal_n25_frozen_binary/online_attempts/20261125T130745304991Z.json) |
-| 89 | 11/25 21:09:13 | `n25_frozen_binary_confirmed` | 0.81529 | 低于最佳 | [58888964](reports/proposal_n25_frozen_binary_confirmed/online_attempts/20261125T130913094746Z.json) |
-| 90 | 11/25 21:14:51 | `n25_frozen_binary_matched_support` | 0.81458 | 低于最佳 | [58889212](reports/proposal_n25_frozen_binary_matched_support/online_attempts/20261125T131451158073Z.json) |
-| 91 | 11/26 08:07:56 | `n25_confirmed_random_fields` | 0.81692 | 低于最佳 | [58916339](reports/proposal_n25_confirmed_random_fields/online_attempts/20261126T000756035963Z.json) |
-| 92 | 11/26 08:09:13 | `n25_awake_personal_tabicl` | 0.81155 | 低于最佳 | [58916421](reports/proposal_n25_awake_personal_tabicl/online_attempts/20261126T000913840217Z.json) |
-| 93 | 11/26 08:13:17 | `n25_awake_error_confirmation` | 0.81669 | 低于最佳 | [58916666](reports/proposal_n25_awake_error_confirmation/online_attempts/20261126T001317063828Z.json) |
-| 94 | 11/26 08:15:23 | `n26_dispute_band` | 0.81201 | 低于最佳 | [58916785](reports/proposal_n26_dispute_band/online_attempts/20261126T001523211037Z.json) |
-| 95 | 11/26 08:19:19 | `n26_joint_dispute_awake` | 0.80851 | 低于最佳 | [58916987](reports/proposal_n26_joint_dispute_awake/online_attempts/20261126T001919421953Z.json) |
-| 96 | 11/26 08:22:23 | `n26_consensus_review` | 0.80991 | 低于最佳 | [58917149](reports/proposal_n26_consensus_review/online_attempts/20261126T002223997807Z.json) |
-| 97 | 11/26 08:25:41 | `n26_fare_deck` | 0.81412 | 低于最佳 | [58917290](reports/proposal_n26_fare_deck/online_attempts/20261126T002541273086Z.json) |
-| 98 | 11/26 08:30:05 | `n26_six_way_dispute` | 0.81552 | 低于最佳 | [58917457](reports/proposal_n26_six_way_dispute/online_attempts/20261126T003005834939Z.json) |
-| 99 | 11/26 08:31:36 | `n26_tabnet_attention` | 0.81505 | 低于最佳 | [58917525](reports/proposal_n26_tabnet_attention/online_attempts/20261126T003136937582Z.json) |
-| 100 | 11/26 08:35:13 | `n26_historical_veto` | 0.81599 | 低于最佳 | [58917653](reports/proposal_n26_historical_veto/online_attempts/20261126T003513733446Z.json) |
-| 101 | 11/27 08:24:51 | `n26_champion_fare_six` | 0.82277 | 新高 | [58972881](reports/proposal_n26_champion_fare_six/online_attempts/20261127T002451617384Z.json) |
-| 102 | 11/27 08:29:54 | `n26_joint_fare_foundations` | 0.82277 | 追平 | [58973096](reports/proposal_n26_joint_fare_foundations/online_attempts/20261127T002954087608Z.json) |
-| 103 | 11/27 08:33:18 | `n27_unpaid_group_transfer` | 0.82183 | 低于最佳 | [58973236](reports/proposal_n27_unpaid_group_transfer/online_attempts/20261127T003318948850Z.json) |
-| 104 | 11/27 08:37:38 | `n27_directional_foundation` | 0.82370 | 新高 | [58973378](reports/proposal_n27_directional_foundation/online_attempts/20261127T003738914510Z.json) |
-| 105 | 11/27 08:52:23 | `n27_independent_tabnet` | 0.82066 | 低于最佳 | [58973900](reports/proposal_n27_independent_tabnet/online_attempts/20261127T005223756398Z.json) |
-| 106 | 11/27 08:56:20 | `n27_joint_masked_fare` | 0.82277 | 低于最佳 | [58974048](reports/proposal_n27_joint_masked_fare/online_attempts/20261127T005620588100Z.json) |
-| 107 | 11/27 09:13:02 | `n27_three_payment_states` | 0.82370 | 追平 | [58974639](reports/proposal_n27_three_payment_states/online_attempts/20261127T011302622743Z.json) |
-| 108 | 11/27 09:16:06 | `n27_independent_payment_arbitration` | 0.82347 | 低于最佳 | [58974765](reports/proposal_n27_independent_payment_arbitration/online_attempts/20261127T011606187336Z.json) |
-| 109 | 11/27 09:23:09 | `n27_receipt_mitra_party_union` | 0.82370 | 追平 | [58975011](reports/proposal_n27_receipt_mitra_party_union/online_attempts/20261127T012309411024Z.json) |
-| 110 | 11/27 09:27:21 | `n27_joint_error_experts` | 0.82160 | 低于最佳 | [58975157](reports/proposal_n27_joint_error_experts/online_attempts/20261127T012721334853Z.json) |
-| 111 | 11/28 22:26:41 | `n27_conditional_party_allocation` | 0.82183 | 低于最佳 | [59056549](reports/proposal_n27_conditional_party_allocation/online_attempts/20261128T142641366756Z.json) |
-| 112 | 11/28 22:31:41 | `n27_complete_receipt_average` | 0.82370 | 追平 | [59056724](reports/proposal_n27_complete_receipt_average/online_attempts/20261128T143141378203Z.json) |
-| 113 | 11/28 22:33:29 | `n28_divided_manifest_axes` | 0.82277 | 低于最佳 | [59056781](reports/proposal_n28_divided_manifest_axes/online_attempts/20261128T143329199932Z.json) |
-| 114 | 11/28 22:34:48 | `n28_unanimous_architecture_opposition` | 0.82230 | 低于最佳 | [59056829](reports/proposal_n28_unanimous_architecture_opposition/online_attempts/20261128T143448906751Z.json) |
-| 115 | 11/28 22:44:07 | `n28_deletion_confirmed_routes` | 0.82324 | 低于最佳 | [59057191](reports/proposal_n28_deletion_confirmed_routes/online_attempts/20261128T144407975478Z.json) |
-| 116 | 11/28 22:45:56 | `n28_unanimous_payment_dispatch` | 0.82347 | 低于最佳 | [59057253](reports/proposal_n28_unanimous_payment_dispatch/online_attempts/20261128T144556506379Z.json) |
-| 117 | 11/28 23:03:21 | `n28_repeated_block_response` | 0.82137 | 低于最佳 | [59057949](reports/proposal_n28_repeated_block_response/online_attempts/20261128T150321519990Z.json) |
-| 118 | 11/28 23:16:16 | `n28_joint_foundation_raw` | 0.82300 | 低于最佳 | [59058448](reports/proposal_n28_joint_foundation_raw/online_attempts/20261128T151616071609Z.json) |
-| 119 | 11/28 23:19:17 | `n28_tied_raw_crosscheck` | 0.82370 | 追平 | [59058577](reports/proposal_n28_tied_raw_crosscheck/online_attempts/20261128T151917119198Z.json) |
-| 120 | 11/28 23:23:59 | `n28_profile_and_bill_review` | 0.82370 | 追平 | [59058727](reports/proposal_n28_profile_and_bill_review/online_attempts/20261128T152359309822Z.json) |
-| 121 | 11/29 13:43:26 | `n29_zero_receipt_density` | 0.82440 | 新高 | [59086862](reports/proposal_n29_zero_receipt_density/online_attempts/20261129T054326522164Z.json) |
-| 122 | 11/29 14:01:40 | `n29_basket_end_evidence` | 0.82394 | 低于最佳 | [59087521](reports/proposal_n29_basket_end_evidence/online_attempts/20261129T060140960551Z.json) |
-| 123 | 11/29 21:36:52 | `n29_coupled_service_families` | 0.82464 | 新高 | [59105828](reports/proposal_n29_coupled_service_families/online_attempts/20261129T133652555783Z.json) |
-| 124 | 11/29 21:43:53 | `n29_paying_service_partitions` | 0.82277 | 低于最佳 | [59106105](reports/proposal_n29_paying_service_partitions/online_attempts/20261129T134353092556Z.json) |
-| 125 | 11/29 21:48:54 | `n29_origin_companion_spending` | 0.82394 | 低于最佳 | [59106313](reports/proposal_n29_origin_companion_spending/online_attempts/20261129T134854721867Z.json) |
-| 126 | 11/29 23:11:12 | `n29_cabin_basket_concordance` | 0.82534 | 新高 | [59109605](reports/proposal_n29_cabin_basket_concordance/online_attempts/20261129T151112155133Z.json) |
-| 127 | 11/29 23:27:45 | `n29_missing_age_distribution` | 0.82534 | 追平 | [59110280](reports/proposal_n29_missing_age_distribution/online_attempts/20261129T152745953899Z.json) |
-| 128 | 11/30 00:01:25 | `n29_age_companion_retail` | 0.82511 | 低于最佳 | [59111582](reports/proposal_n29_age_companion_retail/online_attempts/20261129T160125467945Z.json) |
-| 129 | 11/30 00:03:24 | `n29_age_joint_absence` | 0.82511 | 低于最佳 | [59111664](reports/proposal_n29_age_joint_absence/online_attempts/20261129T160324118805Z.json) |
-| 130 | 11/30 00:15:29 | `n30_routed_consensus_age_receipt` | 0.82534 | 追平 | [59112114](reports/proposal_n30_routed_consensus_age_receipt/online_attempts/20261129T161529436593Z.json) |
-| 131 | 11/30 11:02:35 | `n30_repeated_unbilled_age` | 0.82440 | 低于最佳 | [59135741](reports/proposal_n30_repeated_unbilled_age/online_attempts/20261130T030235609798Z.json) |
-| 132 | 11/30 11:08:26 | `n30_retained_tabnet` | 0.82300 | 低于最佳 | [59135974](reports/proposal_n30_retained_tabnet/online_attempts/20261130T030826872612Z.json) |
-| 133 | 11/30 11:31:51 | `n30_solo_and_group_cabin_evidence` | 0.82487 | 低于最佳 | [59136979](reports/proposal_n30_solo_and_group_cabin_evidence/online_attempts/20261130T033151316582Z.json) |
-| 134 | 11/30 11:48:49 | `n30_paid_age_stage_corrections` | 0.82440 | 低于最佳 | [59137635](reports/proposal_n30_paid_age_stage_corrections/online_attempts/20261130T034849626485Z.json) |
-| 135 | 11/30 12:28:18 | `n30_destination_and_zero_errors` | 0.82534 | 追平 | [59138979](reports/proposal_n30_destination_and_zero_errors/online_attempts/20261130T042818809274Z.json) |
-| 136 | 11/30 12:50:07 | `n30_mixed_service_identity_evidence` | 0.82464 | 低于最佳 | [59139697](reports/proposal_n30_mixed_service_identity_evidence/online_attempts/20261130T045007351129Z.json) |
-| 137 | 11/30 13:17:44 | `n30_persistent_cabin_and_pair_evidence` | 0.82440 | 低于最佳 | [59140581](reports/proposal_n30_persistent_cabin_and_pair_evidence/online_attempts/20261130T051744017764Z.json) |
-| 138 | 11/30 14:07:37 | `n30_broad_cabin_placebo_check` | 0.82277 | 低于最佳 | [59142273](reports/proposal_n30_broad_cabin_placebo_check/online_attempts/20261130T060737631733Z.json) |
-| 139 | 11/30 14:18:17 | `n30_consensus_profile_twins` | 0.82370 | 低于最佳 | [59142738](reports/proposal_n30_consensus_profile_twins/online_attempts/20261130T061817697813Z.json) |
-| 140 | 11/30 14:24:22 | `n30_receipt_and_consensus_review` | 0.82534 | 追平 | [59142971](reports/proposal_n30_receipt_and_consensus_review/online_attempts/20261130T062422456117Z.json) |
-| 141 | 12/01 13:58:17 | `d01_paid_balanced_matches` | 0.82511 | 低于最佳 | [59191991](reports/proposal_d01_paid_balanced_matches/online_attempts/20261201T055817949181Z.json) |
-| 142 | 12/01 14:04:04 | `d01_route_archived_challenges_by_passenger` | 0.81716 | 低于最佳 | [59192193](reports/proposal_d01_route_archived_challenges_by_passenger/online_attempts/20261201T060404655713Z.json) |
-| 143 | 12/01 14:45:11 | `d01_rebased_booking_and_cabin_votes` | 0.82417 | 低于最佳 | [59193669](reports/proposal_d01_rebased_booking_and_cabin_votes/online_attempts/20261201T064511286416Z.json) |
-| 144 | 12/01 15:13:16 | `d01_supported_context_and_consensus` | 0.82534 | 追平 | [59194640](reports/proposal_d01_supported_context_and_consensus/online_attempts/20261201T071316199525Z.json) |
-| 145 | 12/01 17:36:27 | `d01_replicated_missing_receipts` | 0.82651 | 新高 | [59199611](reports/proposal_d01_replicated_missing_receipts/online_attempts/20261201T093627844884Z.json) |
-| 146 | 12/02 20:48:06 | `rank_first_causilo_default` | 0.83048 | 新高 | [59254533](reports/proposal_rank_first_causilo_default/online_attempts/20261202T124806725260Z.json) |
-| 147 | 12/02 20:50:24 | `rank_first_causilo_incumbent` | 0.83235 | 新高 | [59254610](reports/proposal_rank_first_causilo_incumbent/online_attempts/20261202T125024387024Z.json) |
-| 148 | 12/02 21:22:20 | `rank_first_archive_support` | 0.83165 | 低于最佳 | [59255819](reports/proposal_rank_first_archive_support/online_attempts/20261202T132220576007Z.json) |
-| 149 | 12/02 22:06:51 | `rank_first_combined_context` | 0.83282 | 新高 | [59257434](reports/proposal_rank_first_combined_context/online_attempts/20261202T140651915991Z.json) |
-| 150 | 12/02 22:27:50 | `rank_first_cluster_context` | 0.83329 | 新高 | [59258194](reports/proposal_rank_first_cluster_context/online_attempts/20261202T142750259652Z.json) |
-| 151 | 12/02 22:51:04 | `rank_first_query_imputation` | 0.83306 | 低于最佳 | [59258974](reports/proposal_rank_first_query_imputation/online_attempts/20261202T145104244999Z.json) |
-| 152 | 12/02 23:07:11 | `rank_first_soft_cluster_assignment` | 0.83329 | 追平 | [59259559](reports/proposal_rank_first_soft_cluster_assignment/online_attempts/20261202T150711061702Z.json) |
-| 153 | 12/02 23:11:40 | `rank_first_cluster_consensus` | 0.83235 | 低于最佳 | [59259682](reports/proposal_rank_first_cluster_consensus/online_attempts/20261202T151140239875Z.json) |
-| 154 | 12/02 23:25:49 | `rank_first_protected_committee` | 0.83189 | 低于最佳 | [59260132](reports/proposal_rank_first_protected_committee/online_attempts/20261202T152549251770Z.json) |
-| 155 | 12/02 23:27:36 | `rank_first_four_member_cluster_exploratory` | 0.83376 | 新高 | [59260190](reports/proposal_rank_first_four_member_cluster_exploratory/online_attempts/20261202T152736524484Z.json) |
-| 156 | 12/03 16:14:53 | `rank_first_recovered_nine_amplitude` | 0.83376 | 追平 | [59293243](reports/proposal_rank_first_recovered_nine_amplitude/online_attempts/20261203T081453632040Z.json) |
-| 157 | 12/03 16:46:56 | `rank_first_continuous_expert_stack` | 0.83306 | 低于最佳 | [59294538](reports/proposal_rank_first_continuous_expert_stack/online_attempts/20261203T084656748129Z.json) |
-| 158 | 12/03 17:01:59 | `rank_first_rebased_tabicl_increment` | 0.83235 | 低于最佳 | [59295067](reports/proposal_rank_first_rebased_tabicl_increment/online_attempts/20261203T090159443869Z.json) |
-| 159 | 12/03 17:10:54 | `rank_first_four_view_tabicl` | 0.83376 | 追平 | [59295372](reports/proposal_rank_first_four_view_tabicl/online_attempts/20261203T091054953986Z.json) |
-| 160 | 12/03 17:15:17 | `rank_first_historical_tabicl_average` | 0.83306 | 低于最佳 | [59295523](reports/proposal_rank_first_historical_tabicl_average/online_attempts/20261203T091517439538Z.json) |
-| 161 | 12/03 17:25:25 | `rank_first_relative_prior_sources` | 0.83352 | 低于最佳 | [59295930](reports/proposal_rank_first_relative_prior_sources/online_attempts/20261203T092525316537Z.json) |
-| 162 | 12/03 18:03:07 | `rank_first_native_eight_causilo` | 0.83352 | 低于最佳 | [59297034](reports/proposal_rank_first_native_eight_causilo/online_attempts/20261203T100307170929Z.json) |
-| 163 | 12/03 18:33:38 | `rank_first_tabicl_row_representation` | 0.83376 | 追平 | [59298023](reports/proposal_rank_first_tabicl_row_representation/online_attempts/20261203T103338872316Z.json) |
-| 164 | 12/03 18:47:06 | `rank_first_tabicl_conditional_calibration` | 0.83376 | 追平 | [59298458](reports/proposal_rank_first_tabicl_conditional_calibration/online_attempts/20261203T104706637494Z.json) |
-| 165 | 12/03 18:58:03 | `rank_first_tabicl_mixed_geometries` | 0.83352 | 低于最佳 | [59298804](reports/proposal_rank_first_tabicl_mixed_geometries/online_attempts/20261203T105803900537Z.json) |
-| 166 | 12/04 09:00:05 | `rank_first_tababax_eight_delta` | 0.83306 | 低于最佳 | [59325588](reports/proposal_rank_first_tababax_eight_delta/online_attempts/20261204T010005805562Z.json) |
-| 167 | 12/04 09:09:24 | `rank_first_eight_region_four_ordinary` | 0.83422 | 新高 | [59325896](reports/proposal_rank_first_eight_region_four_ordinary/online_attempts/20261204T010924631443Z.json) |
-| 168 | 12/04 09:22:19 | `rank_first_causilo_paired_target_views` | 0.83399 | 低于最佳 | [59326367](reports/proposal_rank_first_causilo_paired_target_views/online_attempts/20261204T012219682561Z.json) |
-| 169 | 12/04 09:25:59 | `rank_first_eight_region_plus_tabicl_representation` | 0.83493 | 新高 | [59326492](reports/proposal_rank_first_eight_region_plus_tabicl_representation/online_attempts/20261204T012559573400Z.json) |
-| 170 | 12/04 09:44:15 | `rank_first_eight_learned_tabicl_regions` | 0.83493 | 追平 | [59327057](reports/proposal_rank_first_eight_learned_tabicl_regions/online_attempts/20261204T014415293750Z.json) |
-| 171 | 12/04 09:56:00 | `rank_first_tabicl_support_prevalence` | 0.83469 | 低于最佳 | [59327398](reports/proposal_rank_first_tabicl_support_prevalence/online_attempts/20261204T015600613567Z.json) |
-| 172 | 12/04 10:11:09 | `rank_first_tabicl_bernoulli_regression_mean` | 0.83446 | 低于最佳 | [59327876](reports/proposal_rank_first_tabicl_bernoulli_regression_mean/online_attempts/20261204T021109697918Z.json) |
-| 173 | 12/04 11:44:43 | `rank_first_sixteen_learned_tabicl_regions` | 0.83493 | 追平 | [59330873](reports/proposal_rank_first_sixteen_learned_tabicl_regions/online_attempts/20261204T034443694130Z.json) |
-| 174 | 12/04 14:06:23 | `rank_first_label_sensitive_retrieval` | 0.83539 | 新高 | [59334900](reports/proposal_rank_first_label_sensitive_retrieval/online_attempts/20261204T060623542458Z.json) |
-| 175 | 12/04 14:18:17 | `rank_first_class_name_invariant_geometry` | 0.83516 | 低于最佳 | [59335257](reports/proposal_rank_first_class_name_invariant_geometry/online_attempts/20261204T061817569656Z.json) |
-| 176 | 12/05 13:24:26 | `rank_first_crossfit_conformity_ranks` | 0.83586 | 新高 | [59376537](reports/proposal_rank_first_crossfit_conformity_ranks/online_attempts/20261205T052426069476Z.json) |
-| 177 | 12/05 14:52:51 | `rank_first_conditional_exception_encoding` | 0.83586 | 追平 | [59379002](reports/proposal_rank_first_conditional_exception_encoding/online_attempts/20261205T065251625227Z.json) |
-| 178 | 12/05 15:53:16 | `rank_first_recurrent_tabular` | 0.83352 | 低于最佳 | [59381250](reports/proposal_rank_first_recurrent_tabular/online_attempts/20261205T075316392986Z.json) |
-| 179 | 12/05 16:22:13 | `rank_first_conditional_difficulty_odds` | 0.83563 | 低于最佳 | [59382350](reports/proposal_rank_first_conditional_difficulty_odds/online_attempts/20261205T082213513633Z.json) |
-| 180 | 12/05 16:27:44 | `rank_first_pooled_difficulty_odds` | 0.83586 | 追平 | [59382556](reports/proposal_rank_first_pooled_difficulty_odds/online_attempts/20261205T082744774328Z.json) |
-| 181 | 12/05 16:36:05 | `rank_first_receipt_interaction` | 0.83586 | 追平 | [59382812](reports/proposal_rank_first_receipt_interaction/online_attempts/20261205T083605019751Z.json) |
-| 182 | 12/05 16:48:20 | `rank_first_shared_service_association` | 0.83563 | 低于最佳 | [59383205](reports/proposal_rank_first_shared_service_association/online_attempts/20261205T084820373107Z.json) |
-| 183 | 12/05 17:38:20 | `rank_first_flanking_cabin_counts` | 0.83539 | 低于最佳 | [59385014](reports/proposal_rank_first_flanking_cabin_counts/online_attempts/20261205T093820926166Z.json) |
-| 184 | 12/05 18:04:48 | `rank_first_solo_target_influence` | 0.83563 | 低于最佳 | [59385850](reports/proposal_rank_first_solo_target_influence/online_attempts/20261205T100448750044Z.json) |
-| 185 | 12/05 19:51:12 | `rank_first_angular_booking_depth` | 0.83539 | 低于最佳 | [59389465](reports/proposal_rank_first_angular_booking_depth/online_attempts/20261205T115112779721Z.json) |
-| 186 | 12/06 09:07:21 | `rank_first_booking_graph_variation` | 0.83563 | 低于最佳 | [59421538](reports/proposal_rank_first_booking_graph_variation/online_attempts/20261206T010721695844Z.json) |
-| 187 | 12/06 14:06:25 | `rank_first_tied_probability_mean` | 0.83586 | 追平 | [59425633](reports/proposal_rank_first_tied_probability_mean/online_attempts/20261206T060625329304Z.json) |
-| 188 | 12/06 14:28:37 | `rank_first_capacity_interval` | 0.83563 | 低于最佳 | [59426455](reports/proposal_rank_first_capacity_interval/online_attempts/20261206T062837013492Z.json) |
-| 189 | 12/06 23:05:16 | `rank_first_cross_booking_partner_features` | 0.83633 | 新高 | [59446939](reports/proposal_rank_first_cross_booking_partner_features/online_attempts/20261206T150516931797Z.json) |
-| 190 | 12/06 23:25:08 | `rank_first_partner_role_transport` | 0.83610 | 低于最佳 | [59447615](reports/proposal_rank_first_partner_role_transport/online_attempts/20261206T152508182261Z.json) |
-| 191 | 12/06 23:43:41 | `rank_first_basket_dominance_query` | 0.83563 | 低于最佳 | [59448321](reports/proposal_rank_first_basket_dominance_query/online_attempts/20261206T154341632797Z.json) |
-| 192 | 12/06 23:57:07 | `rank_first_booking_relative_distill` | 0.83610 | 低于最佳 | [59448847](reports/proposal_rank_first_booking_relative_distill/online_attempts/20261206T155707641227Z.json) |
-| 193 | 12/10 10:28:22 | `final10_d10_ancestry150` | 0.83399 | 低于最佳 | [59630936](reports/proposal_final10_d10_ancestry150/online_attempts/20261210T022822729634Z.json) |
-| 194 | 12/10 10:29:15 | `final10_d10_long_half` | 0.83306 | 低于最佳 | [59630966](reports/proposal_final10_d10_long_half/online_attempts/20261210T022915760847Z.json) |
-| 195 | 12/10 10:29:40 | `final10_d10_accuracy` | 0.83516 | 低于最佳 | [59630984](reports/proposal_final10_d10_accuracy/online_attempts/20261210T022940825129Z.json) |
-| 196 | 12/10 10:30:55 | `final10_d10_global` | 0.83095 | 低于最佳 | [59631046](reports/proposal_final10_d10_global/online_attempts/20261210T023055532284Z.json) |
-| 197 | 12/10 10:32:26 | `final10_d10_ancestry050` | 0.83306 | 低于最佳 | [59631099](reports/proposal_final10_d10_ancestry050/online_attempts/20261210T023226263947Z.json) |
-| 198 | 12/10 10:32:45 | `final10_d10_threshold525` | 0.83610 | 低于最佳 | [59631108](reports/proposal_final10_d10_threshold525/online_attempts/20261210T023245644600Z.json) |
-| 199 | 12/10 10:33:08 | `final10_d10_threshold575` | 0.83282 | 低于最佳 | [59631124](reports/proposal_final10_d10_threshold575/online_attempts/20261210T023308002044Z.json) |
-| 200 | 12/10 10:36:21 | `final10_d10_states` | 0.83072 | 低于最佳 | [59631246](reports/proposal_final10_d10_states/online_attempts/20261210T023621548059Z.json) |
-| 201 | 12/10 10:36:48 | `final10_d10_long_replace` | 0.83539 | 低于最佳 | [59631255](reports/proposal_final10_d10_long_replace/online_attempts/20261210T023648906722Z.json) |
-| 202 | 12/10 10:37:10 | `final10_d10_long_native` | 0.82440 | 低于最佳 | [59631264](reports/proposal_final10_d10_long_native/online_attempts/20261210T023710522570Z.json) |
-| 203 | 12/11 10:50:03 | `d11_lq_partner_loss` | 0.83539 | 低于最佳 | [59681568](reports/proposal_d11_lq_partner_loss/online_attempts/20261211T025003689562Z.json) |
-| 204 | 12/11 10:51:44 | `d11_random_feature_subspaces` | 0.83516 | 低于最佳 | [59681618](reports/proposal_d11_random_feature_subspaces/online_attempts/20261211T025144241425Z.json) |
-| 205 | 12/11 10:52:56 | `d11_rank_gaussian_context` | 0.83610 | 低于最佳 | [59681646](reports/proposal_d11_rank_gaussian_context/online_attempts/20261211T025256069583Z.json) |
-| 206 | 12/11 10:57:07 | `d11_brier_newton` | 0.83469 | 低于最佳 | [59681774](reports/proposal_d11_brier_newton/online_attempts/20261211T025707678722Z.json) |
-| 207 | 12/11 11:00:10 | `d11_smooth_regional_trees` | 0.83539 | 低于最佳 | [59681877](reports/proposal_d11_smooth_regional_trees/online_attempts/20261211T030010581050Z.json) |
-| 208 | 12/11 11:11:24 | `d11_lightgbm_partner` | 0.83399 | 低于最佳 | [59682303](reports/proposal_d11_lightgbm_partner/online_attempts/20261211T031124396923Z.json) |
-| 209 | 12/11 11:14:13 | `d11_xgb_partner` | 0.83165 | 低于最佳 | [59682442](reports/proposal_d11_xgb_partner/online_attempts/20261211T031413554493Z.json) |
-| 210 | 12/11 11:18:36 | `d11_antithetic_feature_signs` | 0.83680 | 新高 | [59682644](reports/proposal_d11_antithetic_feature_signs/online_attempts/20261211T031836317025Z.json) |
-| 211 | 12/11 11:27:38 | `d11_reversed_native_views` | 0.83680 | 追平 | [59683004](reports/proposal_d11_reversed_native_views/online_attempts/20261211T032738886888Z.json) |
-| 212 | 12/11 11:40:08 | `d11_sign_pair_plus_focal` | 0.83656 | 低于最佳 | [59683414](reports/proposal_d11_sign_pair_plus_focal/online_attempts/20261211T034008017515Z.json) |
-| 213 | 12/12 20:02:19 | `d12_ordered_partner_training` | 0.83516 | 低于最佳 | [59751545](reports/proposal_d12_ordered_partner_training/online_attempts/20261212T120219701313Z.json) |
-| 214 | 12/12 20:04:11 | `d12_depthwise_partner_training` | 0.83352 | 低于最佳 | [59751633](reports/proposal_d12_depthwise_partner_training/online_attempts/20261212T120411666764Z.json) |
-| 215 | 12/12 20:05:23 | `d12_posterior_partner_training` | 0.83539 | 低于最佳 | [59751683](reports/proposal_d12_posterior_partner_training/online_attempts/20261212T120523526838Z.json) |
-| 216 | 12/12 20:08:55 | `d12_depthwise_partner_effect` | 0.83446 | 低于最佳 | [59751811](reports/proposal_d12_depthwise_partner_effect/online_attempts/20261212T120855429935Z.json) |
-| 217 | 12/12 20:11:15 | `d12_posterior_partner_effect` | 0.83610 | 低于最佳 | [59751895](reports/proposal_d12_posterior_partner_effect/online_attempts/20261212T121115108246Z.json) |
-| 218 | 12/12 20:26:34 | `d12_bills_sign_orbit` | 0.83656 | 低于最佳 | [59752651](reports/proposal_d12_bills_sign_orbit/online_attempts/20261212T122634309703Z.json) |
-| 219 | 12/12 20:30:26 | `d12_ordinary_sign_pair` | 0.83610 | 低于最佳 | [59752876](reports/proposal_d12_ordinary_sign_pair/online_attempts/20261212T123026024800Z.json) |
-| 220 | 12/12 21:05:30 | `d12_causilo_partner_replacement` | 0.83633 | 低于最佳 | [59754652](reports/proposal_d12_causilo_partner_replacement/online_attempts/20261212T130530918076Z.json) |
-| 221 | 12/12 21:07:46 | `d12_causilo_partner_regional` | 0.83610 | 低于最佳 | [59754790](reports/proposal_d12_causilo_partner_regional/online_attempts/20261212T130746897637Z.json) |
-| 222 | 12/12 21:30:24 | `d12_second_category_order_reversed` | 0.83703 | 新高 | [59755884](reports/proposal_d12_second_category_order_reversed/online_attempts/20261212T133024582976Z.json) |
-| 223 | 12/13 13:12:40 | `d13_deck_g` | 0.83656 | 低于最佳 | [59789498](reports/proposal_d13_deck_g/online_attempts/20261213T051240332081Z.json) |
-| 224 | 12/13 13:13:42 | `d13_fare` | 0.83633 | 低于最佳 | [59789555](reports/proposal_d13_fare/online_attempts/20261213T051342352367Z.json) |
-| 225 | 12/13 13:14:04 | `d13_global_pair` | 0.83446 | 低于最佳 | [59789573](reports/proposal_d13_global_pair/online_attempts/20261213T051404762294Z.json) |
-| 226 | 12/13 13:14:19 | `d13_neighborhood` | 0.83797 | 新高 | [59789584](reports/proposal_d13_neighborhood/online_attempts/20261213T051419938244Z.json) |
-| 227 | 12/13 13:17:44 | `d13_kernel_leaf_zero_2` | 0.83703 | 低于最佳 | [59789732](reports/proposal_d13_kernel_leaf_zero_2/online_attempts/20261213T051744602802Z.json) |
-| 228 | 12/13 13:19:20 | `d13_kernel_geo_away_2` | 0.83773 | 低于最佳 | [59789794](reports/proposal_d13_kernel_geo_away_2/online_attempts/20261213T051920125332Z.json) |
-| 229 | 12/13 13:20:54 | `d13_paired_zero` | 0.83703 | 低于最佳 | [59789866](reports/proposal_d13_paired_zero/online_attempts/20261213T052054563281Z.json) |
-| 230 | 12/13 13:23:26 | `d13_context_discount` | 0.82908 | 低于最佳 | [59789986](reports/proposal_d13_context_discount/online_attempts/20261213T052326066678Z.json) |
-| 231 | 12/13 13:24:56 | `d13_context_unanimous` | 0.83119 | 低于最佳 | [59790065](reports/proposal_d13_context_unanimous/online_attempts/20261213T052456268578Z.json) |
-| 232 | 12/13 13:25:39 | `d13_context_no_anchor` | 0.82347 | 低于最佳 | [59790093](reports/proposal_d13_context_no_anchor/online_attempts/20261213T052539320674Z.json) |
-| 233 | 12/14 09:57:40 | `d14_mars_ratio` | 0.83773 | 低于最佳 | [59840008](reports/proposal_d14_mars_ratio/online_attempts/20261214T015740478876Z.json) |
-| 234 | 12/14 09:58:01 | `d14_trappist` | 0.82698 | 低于最佳 | [59840019](reports/proposal_d14_trappist/online_attempts/20261214T015801897752Z.json) |
-| 235 | 12/14 10:03:28 | `d14_missing_position` | 0.83750 | 低于最佳 | [59840185](reports/proposal_d14_missing_position/online_attempts/20261214T020328403581Z.json) |
-| 236 | 12/14 10:53:58 | `d14_adjacent_margin` | 0.83633 | 低于最佳 | [59841906](reports/proposal_d14_adjacent_margin/online_attempts/20261214T025358595157Z.json) |
-| 237 | 12/14 14:20:14 | `d14_late_stable` | 0.83843 | 新高 | [59849904](reports/proposal_d14_late_stable/online_attempts/20261214T062014743348Z.json) |
-| 238 | 12/14 14:36:14 | `d14_extra_relaxed` | 0.83750 | 低于最佳 | [59850628](reports/proposal_d14_extra_relaxed/online_attempts/20261214T063614472373Z.json) |
-| 239 | 12/14 16:12:25 | `d14_fare_posterior` | 0.83750 | 低于最佳 | [59855690](reports/proposal_d14_fare_posterior/online_attempts/20261214T081225116314Z.json) |
-| 240 | 12/14 16:32:00 | `d14_binary_vote` | 0.83633 | 低于最佳 | [59856604](reports/proposal_d14_binary_vote/online_attempts/20261214T083200138542Z.json) |
-| 241 | 12/14 17:31:02 | `d14_bill_response` | 0.83680 | 低于最佳 | [59859130](reports/proposal_d14_bill_response/online_attempts/20261214T093102930300Z.json) |
-| 242 | 12/15 01:06:05 | `d14_four_vote` | 0.83937 | 新高 | [59879182](reports/proposal_d14_four_vote/online_attempts/20261214T170605886871Z.json) |
-| 243 | 12/16 09:57:33 | `d16_location` | 0.83516 | 低于最佳 | [59944704](reports/proposal_d16_location/online_attempts/20261216T015733673715Z.json) |
-| 244 | 12/16 09:59:08 | `d16_dual_rise` | 0.83843 | 低于最佳 | [59944759](reports/proposal_d16_dual_rise/online_attempts/20261216T015908666849Z.json) |
-| 245 | 12/16 09:59:37 | `d16_party` | 0.83656 | 低于最佳 | [59944779](reports/proposal_d16_party/online_attempts/20261216T015937969278Z.json) |
-| 246 | 12/16 10:00:35 | `d16_fare_delta` | 0.84007 | 新高 | [59944820](reports/proposal_d16_fare_delta/online_attempts/20261216T020035625476Z.json) |
-| 247 | 12/16 10:01:25 | `d16_calibrated_fare` | 0.84007 | 追平 | [59944854](reports/proposal_d16_calibrated_fare/online_attempts/20261216T020125363536Z.json) |
-| 248 | 12/16 10:04:11 | `d16_route_fare` | 0.83960 | 低于最佳 | [59944943](reports/proposal_d16_route_fare/online_attempts/20261216T020411111989Z.json) |
-| 249 | 12/16 10:04:48 | `d16_bill_fare` | 0.84288 | 新高 | [59944973](reports/proposal_d16_bill_fare/online_attempts/20261216T020448871068Z.json) |
-| 250 | 12/16 10:08:11 | `d16_price_vote` | 0.84404 | 新高 | [59945123](reports/proposal_d16_price_vote/online_attempts/20261216T020811156359Z.json) |
-| 251 | 12/16 10:17:14 | `d16_eight` | 0.84404 | 追平 | [59945427](reports/proposal_d16_eight/online_attempts/20261216T021714928757Z.json) |
-| 252 | 12/16 10:17:47 | `d16_partial` | 0.84428 | 新高 | [59945444](reports/proposal_d16_partial/online_attempts/20261216T021747022856Z.json) |
-
-</details>
